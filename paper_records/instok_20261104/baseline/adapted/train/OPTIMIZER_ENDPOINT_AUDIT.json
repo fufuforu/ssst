@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "finite": true,
+  "reconstruction_steps": 4172,
+  "states": 732,
+  "all_parameter_sha256": "46ed9471c6599d2d4f29f1ce71f70cf61e5549de15d2dd21c08e70253f607579"
+}

@@ -62,11 +62,19 @@ def stage(candidates,expected,commit,local_parent='/tmp/mawb_qp_verified_runtime
 
 def load_run_config(run):
     run=Path(run);local=os.environ.get('SSST_RUNTIME_CONFIG')
-    if not local:return json.loads((run/'configuration.json').read_text())
+    if not local:
+        cfg=json.loads((run/'configuration.json').read_text())
+        if cfg.get('source_binding') and os.environ.get('SSST_RUNTIME_MODE')!='bind':
+            from scripts.instok_D_support import resolve_source
+            cfg=resolve_source(cfg)
+        return cfg
     if sha(local)!=os.environ['SSST_RUNTIME_CONFIG_SHA256']:raise ValueError('Local config changed after staging')
     cfg=json.loads(Path(local).read_text())
     if Path(cfg['run_root'])!=run:raise ValueError('Local config belongs to a different run')
     if cfg['code_sha']!=os.environ['SSST_RUNTIME_CODE_SHA']:raise ValueError('Config commit mismatch')
+    if cfg.get('source_binding') and os.environ.get('SSST_RUNTIME_MODE')!='bind':
+        from scripts.instok_D_support import resolve_source
+        cfg=resolve_source(cfg)
     return cfg
 
 def publish_probe(run,mode,record):
@@ -89,15 +97,19 @@ def main():
     folder,manifest=stage(json.loads(candidates),expected,commit)
     config=folder/arm/'configuration.json';cfg=json.loads(config.read_text());run=Path(base)/arm
     if cfg['run_root']!=str(run) or cfg['code_sha']!=commit:raise ValueError('Run/config identity mismatch')
-    env=dict(os.environ,SSST_LOCAL_CODE=str(folder/'code'),SSST_RUNTIME_CONFIG=str(config),SSST_RUNTIME_CONFIG_SHA256=manifest['files'][arm+'/configuration.json'],SSST_RUNTIME_CODE_SHA=commit,SSST_RUNTIME_VIEW_MANIFEST=str(folder/'view_manifest.json'),SSST_RUNTIME_COMPARISON=str(folder/'comparison_runs.json'),PYTHONDONTWRITEBYTECODE='1')
+    if cfg.get('source_binding') and mode!='bind':
+        sys.path.insert(0,str(folder/'code'))
+        from scripts.instok_D_support import resolve_source
+        cfg=resolve_source(cfg)
+    env=dict(os.environ,SSST_RUNTIME_MODE=mode,SSST_LOCAL_CODE=str(folder/'code'),SSST_RUNTIME_CONFIG=str(config),SSST_RUNTIME_CONFIG_SHA256=manifest['files'][arm+'/configuration.json'],SSST_RUNTIME_CODE_SHA=commit,SSST_RUNTIME_VIEW_MANIFEST=str(folder/'view_manifest.json'),SSST_RUNTIME_COMPARISON=str(folder/'comparison_runs.json'),SSST_RUNTIME_CANONICAL_SAM_MANIFEST=str(folder/'canonical_sam_manifest.json'),PYTHONDONTWRITEBYTECODE='1')
     if os.uname().nodename.split('.')[0] not in cfg['allowed_nodes']:raise RuntimeError('Node is outside the configured allowed pool')
-    if mode in ('smoke','train') or mode.startswith('export'):
+    if mode in ('smoke','train','pre_smoke','pre_train') or mode.startswith('export'):
         for pin in cfg['pinned_files']+[dict(path=cfg['source_checkpoint'],sha256=cfg['source_sha256'])]:
             if sha(pin['path'])!=pin['sha256']:raise ValueError('Pinned dependency mismatch: '+pin['path'])
         print(json.dumps(dict(event='DEPENDENCIES_VERIFIED',node=os.uname().nodename)),flush=True)
     publish_probe(run,mode,json.loads((folder/'STAGED.json').read_text()))
     # Code, config and Git checks below are all against the verified local copy.
-    subprocess.run(['bash',str(folder/'code/scripts/run_view24_ft1.sh'),base,arm,mode],cwd=folder/'code',env=env,check=True)
+    subprocess.run(['bash',str(folder/'code/scripts/run_instok_tokenonly.sh'),base,arm,mode],cwd=folder/'code',env=env,check=True)
 
 if __name__=='__main__':
     try:main()

@@ -1,0 +1,170 @@
+{
+  "jobs": [
+    {
+      "job_id": 74459,
+      "mode": "smoke",
+      "gpus": 8,
+      "cpus": 32,
+      "mem": "256G",
+      "time_limit": "02:00:00",
+      "dependencies": [],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=3090,4090,a6000",
+        "--exclude=3dimage-11,3dimage-12,3dimage-17,3dimage-18",
+        "--chdir=/tmp",
+        "--cpus-per-task=32",
+        "--mem=256G",
+        "--time=02:00:00",
+        "--job-name=QP_InstTok_fix_smoke",
+        "--output=/space/blocks/mawb_qpanchor1_instok_numericfix_20261102_v4/logs/adapted_smoke_%j.out",
+        "--gres=gpu:8",
+        "--hold",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4",
+        "adapted",
+        "smoke"
+      ]
+    },
+    {
+      "job_id": 74460,
+      "mode": "train",
+      "gpus": 8,
+      "cpus": 32,
+      "mem": "256G",
+      "time_limit": "24:00:00",
+      "dependencies": [
+        "afterok:74459"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=3090,4090,a6000",
+        "--exclude=3dimage-11,3dimage-12,3dimage-17,3dimage-18",
+        "--chdir=/tmp",
+        "--cpus-per-task=32",
+        "--mem=256G",
+        "--time=24:00:00",
+        "--job-name=QP_InstTok_fix_train",
+        "--output=/space/blocks/mawb_qpanchor1_instok_numericfix_20261102_v4/logs/adapted_train_%j.out",
+        "--gres=gpu:8",
+        "--hold",
+        "--dependency=afterok:74459",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4",
+        "adapted",
+        "train"
+      ]
+    },
+    {
+      "job_id": 74461,
+      "mode": "export",
+      "gpus": 4,
+      "cpus": 16,
+      "mem": "128G",
+      "time_limit": "08:00:00",
+      "dependencies": [
+        "afterok:74460"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=3090,4090,a6000",
+        "--exclude=3dimage-11,3dimage-12,3dimage-17,3dimage-18",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=128G",
+        "--time=08:00:00",
+        "--job-name=QP_InstTok_fix_export",
+        "--output=/space/blocks/mawb_qpanchor1_instok_numericfix_20261102_v4/logs/adapted_export_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:74460",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4",
+        "adapted",
+        "export"
+      ]
+    },
+    {
+      "job_id": 74462,
+      "mode": "score",
+      "gpus": 1,
+      "cpus": 8,
+      "mem": "64G",
+      "time_limit": "04:00:00",
+      "dependencies": [
+        "afterok:74461"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=3090,4090,a6000",
+        "--exclude=3dimage-11,3dimage-12,3dimage-17,3dimage-18",
+        "--chdir=/tmp",
+        "--cpus-per-task=8",
+        "--mem=64G",
+        "--time=04:00:00",
+        "--job-name=QP_InstTok_fix_score",
+        "--output=/space/blocks/mawb_qpanchor1_instok_numericfix_20261102_v4/logs/adapted_score_%j.out",
+        "--gres=gpu:1",
+        "--hold",
+        "--dependency=afterok:74461",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4",
+        "adapted",
+        "score"
+      ]
+    },
+    {
+      "job_id": 74463,
+      "mode": "summary",
+      "gpus": 0,
+      "cpus": 2,
+      "mem": "16G",
+      "time_limit": "01:00:00",
+      "dependencies": [
+        "afterok:74462"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=3090,4090,a6000",
+        "--exclude=3dimage-11,3dimage-12,3dimage-17,3dimage-18",
+        "--chdir=/tmp",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=01:00:00",
+        "--job-name=QP_InstTok_fix_summary",
+        "--output=/space/blocks/mawb_qpanchor1_instok_numericfix_20261102_v4/logs/adapted_summary_%j.out",
+        "--hold",
+        "--dependency=afterok:74462",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4",
+        "adapted",
+        "summary"
+      ]
+    }
+  ],
+  "held": false
+}

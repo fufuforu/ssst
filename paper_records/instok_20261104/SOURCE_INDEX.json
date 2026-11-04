@@ -1,0 +1,172 @@
+{
+  "primary_execution_commit": "9faae42200625b0ec5f1ada572b652de3171a95f",
+  "exact_primary_source_tree": "ca73c5510f2de7f4cfdf00efac1f490ca91a4442",
+  "branch": "paper/instok-metric-pipeline-20261104",
+  "runs": {
+    "baseline": {
+      "train_job": 74460,
+      "execution_commit": "f82acb35f7480d82342fa8b2edc46077722419d8",
+      "source_tree": "6931217b584e63c7cdc7cfd446924a6fbb5b8e81",
+      "overrides": [
+        "native_scannet/anchor_geometry.py",
+        "native_scannet/core.py",
+        "scripts/qp_anchor_diagnostics.py",
+        "scripts/unposed_gt_protocol.py",
+        "scripts/verified_runtime_stage.py",
+        "tokengs/models/instok_metric_omega.py",
+        "tokengs/models/qp_anchor_joint4.py",
+        "tokengs/models/qp_anchor_unposed_gt.py"
+      ],
+      "delete_from_primary": [
+        "scripts/canonical_sam_cache.py",
+        "scripts/canonical_sam_integrity.py",
+        "scripts/export_instok_D.py",
+        "scripts/export_instok_tokenonly.py",
+        "scripts/export_instok_train4_eval2.py",
+        "scripts/instok_D_data.py",
+        "scripts/instok_D_pipeline.py",
+        "scripts/instok_D_support.py",
+        "scripts/instok_tokenonly_data.py",
+        "scripts/instok_tokenonly_pipeline.py",
+        "scripts/instok_tokenonly_support.py",
+        "scripts/instok_train4_eval2_data.py",
+        "scripts/instok_train4_eval2_pipeline.py",
+        "scripts/run_instok_D.sh",
+        "scripts/run_instok_tokenonly.sh",
+        "scripts/run_instok_train4_eval2.sh",
+        "scripts/train_instok_D.py",
+        "scripts/train_instok_tokenonly_continue.py",
+        "scripts/train_instok_tokenonly_fresh.py",
+        "scripts/train_instok_train4_eval2.py",
+        "tokengs/models/instok_D.py",
+        "tokengs/models/instok_tokenonly.py",
+        "tokengs/models/instok_train4_eval2.py"
+      ],
+      "config_path": "paper_records/instok_20261104/baseline/adapted/configuration.json"
+    },
+    "D_continue": {
+      "train_job": 74571,
+      "execution_commit": "540176c79e9c8cadd5be1a3e25d3b128c19b30be",
+      "source_tree": "3d275a69c8876e608a99978afc9250efd91515b4",
+      "overrides": [
+        "scripts/verified_runtime_stage.py",
+        "tokengs/models/qp_anchor_unposed_gt.py"
+      ],
+      "delete_from_primary": [
+        "scripts/canonical_sam_cache.py",
+        "scripts/canonical_sam_integrity.py",
+        "scripts/export_instok_tokenonly.py",
+        "scripts/export_instok_train4_eval2.py",
+        "scripts/instok_tokenonly_data.py",
+        "scripts/instok_tokenonly_pipeline.py",
+        "scripts/instok_tokenonly_support.py",
+        "scripts/instok_train4_eval2_data.py",
+        "scripts/instok_train4_eval2_pipeline.py",
+        "scripts/run_instok_tokenonly.sh",
+        "scripts/run_instok_train4_eval2.sh",
+        "scripts/train_instok_tokenonly_continue.py",
+        "scripts/train_instok_tokenonly_fresh.py",
+        "scripts/train_instok_train4_eval2.py",
+        "tokengs/models/instok_tokenonly.py",
+        "tokengs/models/instok_train4_eval2.py"
+      ],
+      "config_path": "paper_records/instok_20261104/D_continue/D/configuration.json"
+    },
+    "D_fresh999": {
+      "train_job": 75234,
+      "execution_commit": "4635aa157016b1f78e6da8b3e858c803fc8a0cb6",
+      "source_tree": "c23b8bd8574c917753ca276a69c8596c4a3a123a",
+      "overrides": [
+        "scripts/instok_train4_eval2_pipeline.py",
+        "scripts/train_instok_train4_eval2.py",
+        "scripts/verified_runtime_stage.py",
+        "tokengs/models/instok_metric_omega.py"
+      ],
+      "delete_from_primary": [
+        "scripts/canonical_sam_cache.py",
+        "scripts/canonical_sam_integrity.py",
+        "scripts/export_instok_tokenonly.py",
+        "scripts/instok_tokenonly_data.py",
+        "scripts/instok_tokenonly_pipeline.py",
+        "scripts/instok_tokenonly_support.py",
+        "scripts/run_instok_tokenonly.sh",
+        "scripts/train_instok_tokenonly_continue.py",
+        "scripts/train_instok_tokenonly_fresh.py",
+        "tokengs/models/instok_tokenonly.py"
+      ],
+      "config_path": "paper_records/instok_20261104/D_fresh999/fresh/configuration.json"
+    },
+    "token_fresh": {
+      "train_job": 75081,
+      "execution_commit": "797527f632f21b6e3fde2558150a16048aa20caf",
+      "source_tree": "0d3d246eb603558c09484c8ae3a43caca1573cf4",
+      "overrides": [
+        "scripts/instok_tokenonly_pipeline.py",
+        "scripts/run_instok_tokenonly.sh",
+        "scripts/train_instok_tokenonly_continue.py"
+      ],
+      "delete_from_primary": [],
+      "config_path": "paper_records/instok_20261104/token_fresh/fresh/configuration.json"
+    },
+    "token_continue_A6000": {
+      "train_job": 75394,
+      "execution_commit": "9faae42200625b0ec5f1ada572b652de3171a95f",
+      "source_tree": "ca73c5510f2de7f4cfdf00efac1f490ca91a4442",
+      "overrides": [],
+      "delete_from_primary": [],
+      "config_path": "paper_records/instok_20261104/token_continue_A6000/continue/configuration.json"
+    },
+    "StageA": {
+      "train_job": 74090,
+      "execution_commit": "ae0217b6249ce9a084ac2140dac4e161abcf676d",
+      "source_tree": "108d89fe3f4ef616783416952d5c3269ce21d7de",
+      "overrides": [
+        "native_scannet/anchor_geometry.py",
+        "native_scannet/core.py",
+        "scripts/qp_anchor_diagnostics.py",
+        "scripts/train_qp_anchor_instok_adapt.py",
+        "scripts/unposed_gt_protocol.py",
+        "scripts/verified_runtime_stage.py",
+        "tokengs/models/instok_metric_omega.py",
+        "tokengs/models/qp_anchor_instok_adapt.py",
+        "tokengs/models/qp_anchor_joint4.py",
+        "tokengs/models/qp_anchor_unposed_gt.py"
+      ],
+      "delete_from_primary": [
+        "scripts/canonical_sam_cache.py",
+        "scripts/canonical_sam_integrity.py",
+        "scripts/export_instok_D.py",
+        "scripts/export_instok_tokenonly.py",
+        "scripts/export_instok_train4_eval2.py",
+        "scripts/instok_D_data.py",
+        "scripts/instok_D_pipeline.py",
+        "scripts/instok_D_support.py",
+        "scripts/instok_numeric_stability.py",
+        "scripts/instok_tokenonly_data.py",
+        "scripts/instok_tokenonly_pipeline.py",
+        "scripts/instok_tokenonly_support.py",
+        "scripts/instok_train4_eval2_data.py",
+        "scripts/instok_train4_eval2_pipeline.py",
+        "scripts/run_instok_D.sh",
+        "scripts/run_instok_tokenonly.sh",
+        "scripts/run_instok_train4_eval2.sh",
+        "scripts/train_instok_D.py",
+        "scripts/train_instok_tokenonly_continue.py",
+        "scripts/train_instok_tokenonly_fresh.py",
+        "scripts/train_instok_train4_eval2.py",
+        "tokengs/models/instok_D.py",
+        "tokengs/models/instok_tokenonly.py",
+        "tokengs/models/instok_train4_eval2.py"
+      ],
+      "config_path": "paper_records/instok_20261104/StageA/pretrain/configuration.json"
+    }
+  },
+  "evidence_snapshot": "2026-11-04 11:49 Asia/Shanghai",
+  "no_new_scheduler_queries": true,
+  "documentation_overlay": [
+    "README.md"
+  ],
+  "original_overlaid_files": "paper_records/instok_20261104/source_base",
+  "local_source_mirror_commit": "812e2586a75790a8266a23a0d98b3291029d77d7",
+  "commit_scope_note": "execution commits and local mirror identify sealed local histories; the uploaded branch and its publication commit identify GitHub-accessible source. Exact source trees and complete SHA256 manifests are authoritative."
+}

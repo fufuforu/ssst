@@ -1,0 +1,410 @@
+{
+  "status": "PASSED",
+  "results": {
+    "InstTok_style_adapted_QP": {
+      "status": "PASSED",
+      "recipe": "InstTok_metric_preadapt3_QP_fresh4_numericfix_v4",
+      "native": {
+        "absrel": 0.05622255261787163,
+        "rmse": 0.16496270122857745,
+        "psnr": 23.900924302557463,
+        "ssim": 0.7660982446431259,
+        "lpips": 0.30640648619595606,
+        "context_miou": 58.23680251836777,
+        "context_pq": 68.55543966531692,
+        "context_map": 26.01095139980316,
+        "target_miou": 58.05991396307946,
+        "target_pq": 66.68215730437123,
+        "target_map": 24.736927449703217
+      },
+      "novel": {
+        "official_evaluator_used": true,
+        "siu3r_repo": "/space/mawb/SIU3R",
+        "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+        "eval_path": "/datapool/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/workspace/score_74462/GT/eval/novel",
+        "result": {
+          "psnr": 23.670608511214617,
+          "ssim": 0.7624269028464633,
+          "lpips": 0.3114335769066407,
+          "absrel": 0.05641898542282081,
+          "rmse": 0.1654614044393423
+        }
+      },
+      "reference_predicted_camera": {
+        "absrel": 0.047866706824761324,
+        "rmse": 0.16608678409683694,
+        "psnr": 23.111622323870233,
+        "ssim": 0.7649892646565659,
+        "lpips": 0.32179384370297726,
+        "context_miou": 58.21753174066544,
+        "context_pq": 69.32552468312389,
+        "context_map": 26.109296083450317,
+        "target_miou": 58.0100628733635,
+        "target_pq": 67.23647175094425,
+        "target_map": 24.68511164188385
+      },
+      "delta_from_original_QPanchor1_epoch4": {
+        "absrel": 0.008355845793110307,
+        "rmse": -0.0011240828682594906,
+        "psnr": 0.7893019786872308,
+        "ssim": 0.0011089799865600103,
+        "lpips": -0.015387357507021193,
+        "context_miou": 0.019270777702324438,
+        "context_pq": -0.7700850178069629,
+        "context_map": -0.09834468364715576,
+        "target_miou": 0.04985108971595764,
+        "target_pq": -0.5543144465730165,
+        "target_map": 0.051815807819366455
+      },
+      "source_initialization_sha256": "bf5b5325adcc8346eb89ebdceac36149c510402d18e8c7dd0c8fe8046f245397",
+      "checkpoint_sha256": "b94408a7289dbaf0c490490411c3881fbbc26dde50075b26c8368425c03036fa",
+      "camera_protocol": "Unposed_RGB_K_fixed_metric_GT_render_scale_ablation_v1",
+      "GT_provider_units_per_meter": 0.15,
+      "scene_units_per_meter": 0.15,
+      "Context_GT_camera_conditioned": false,
+      "scene_scale_head": false,
+      "physical_render": {
+        "units_per_meter": 0.15,
+        "background": "black",
+        "near_m": 0.1,
+        "far_m": 100.0,
+        "near_public": 0.015,
+        "far_public": 15.0,
+        "renderer": "Pinned SH1 gsplat full pixel K; not byte-identical SIU FoV rasterizer"
+      },
+      "training_updates": 4172,
+      "training_epochs": 4,
+      "token_count": 1024,
+      "context_views": 2,
+      "windows": 1860,
+      "scenes": 312,
+      "quality_head": false,
+      "parameter_updates_during_export": 0,
+      "caveat": "One InstTok-style preadapted-geometry arm, NOT an exact reproduction or a pure scale-head ablation. StageA adds3epochs/3129updates with RGB+knownK conditioning, then stageB freezes adapted Omega, preserves metric scale without depth-median normalization, and trains fresh4epochs without scalar scene-scale head. Local anchors/XYZ and original native losses/SH1/full-K renderer remain. Historical original and GTv2 differ in camera/render protocols; current ON differs in frozen backbone/normalization/K-conditioning and scalar head. Cancelled OFF supplies no completed4epoch formal metrics. Extra adaptation budget must be disclosed. Numeric repair additionally masks predicted Context geometry outside the fixed physical render frustum and aligns Chamfer support with seed per-view confidence filtering; no GT depth/pose or sample filtering, no median renormalization. Gradient norm accumulation uses FP64 and true nonfinite gradients still fail.",
+      "geometry_preadaptation": {
+        "status": "PASSED",
+        "updates": 3129,
+        "world_size": 4,
+        "global_batch": 8,
+        "code_sha": "ae0217b6249ce9a084ac2140dac4e161abcf676d",
+        "smoke_weights_used_for_training": false,
+        "elapsed_seconds": 46988.38065577764,
+        "depth_median_normalization": false,
+        "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_adapt_20261101_v1/pretrain/train/omega_adapted_final.pt",
+        "checkpoint_sha256": "e75fb0500098892f14cbe227d4ea1214a9f24d8b44a44e585d1388495efa28c4",
+        "optimizer_step": 3129,
+        "optimizer_finite": true,
+        "omega_parameters_frozen_in_stageB": true
+      },
+      "geometry_protocol": "InstTok_preadapt3_metric_renderable_supported_geometry_V4",
+      "depth_median_normalization": false
+    },
+    "original_predicted_camera_QP4": {
+      "status": "PASSED",
+      "recipe": "QPnative_anchor_v1_scratch4",
+      "native": {
+        "absrel": 0.047866706824761324,
+        "rmse": 0.16608678409683694,
+        "psnr": 23.111622323870233,
+        "ssim": 0.7649892646565659,
+        "lpips": 0.32179384370297726,
+        "context_miou": 58.21753174066544,
+        "context_pq": 69.32552468312389,
+        "context_map": 26.109296083450317,
+        "target_miou": 58.0100628733635,
+        "target_pq": 67.23647175094425,
+        "target_map": 24.68511164188385
+      },
+      "baseline1024": {
+        "absrel": 0.05272796110205826,
+        "rmse": 0.17645892476446853,
+        "psnr": 23.05196244336371,
+        "ssim": 0.7685438640322202,
+        "lpips": 0.3855995406039513,
+        "context_miou": 58.16584423184394,
+        "context_pq": 68.41936202117024,
+        "context_map": 24.535201489925385,
+        "target_miou": 57.78259947896004,
+        "target_pq": 66.06432887279455,
+        "target_map": 23.135530948638916
+      },
+      "delta_from_baseline1024": {
+        "absrel": -0.004861254277296938,
+        "rmse": -0.01037214066763159,
+        "psnr": 0.05965988050652271,
+        "ssim": -0.003554599375654277,
+        "lpips": -0.06380569690097404,
+        "context_miou": 0.05168750882150164,
+        "context_pq": 0.906162661953644,
+        "context_map": 1.5740945935249329,
+        "target_miou": 0.22746339440346475,
+        "target_pq": 1.1721428781496996,
+        "target_map": 1.549580693244934
+      },
+      "novel": {
+        "official_evaluator_used": true,
+        "siu3r_repo": "/space/mawb/SIU3R",
+        "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+        "eval_path": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qp_anchor_pair_20261026_v1/v1/eval/novel",
+        "result": {
+          "psnr": 22.787587731243462,
+          "ssim": 0.7567266104963197,
+          "lpips": 0.3288475468434313,
+          "absrel": 0.0491745662016754,
+          "rmse": 0.16867184409044272
+        }
+      },
+      "checkpoint_sha256": "c25895cfdc47401e926a2206f8b7e15aec43e3fc1ab13211eb706de429570e83",
+      "windows": 1860,
+      "scenes": 312,
+      "matched_inputs_and_gt": true,
+      "parameter_updates_during_export": 0,
+      "quality_head": false,
+      "text_language_head": false,
+      "training": {
+        "status": "PASSED",
+        "code_sha": "8044069a67c156956ba3d0de97b6407a716adbfd",
+        "updates": 1043,
+        "full_updates": 4172,
+        "world_size": 8,
+        "global_batch": 8,
+        "start_step": 3129,
+        "source_sha256": "51283e61ab9435c96651bb2b36cbbdf000c8ddcda58ef2289a7db127a7bbd83e",
+        "elapsed_seconds": 11315.712177386507,
+        "frozen_updates": 0,
+        "gradient_isolation_verified": true,
+        "cache_counts_rank0": {
+          "omega_hits": 0,
+          "sam_hits": 2086,
+          "calibration_hits": 1043
+        },
+        "smoke_weights_used_for_training": false,
+        "progress": {
+          "epoch": 4,
+          "update_in_epoch": 0,
+          "full_updates": 4172
+        },
+        "resume_provenance": {
+          "status": "PASSED",
+          "model": {
+            "status": "PASSED",
+            "tensors": 760,
+            "bitwise_equal": true
+          },
+          "optimizer": {
+            "status": "PASSED",
+            "local_states": 78,
+            "all_moments_and_steps_bitwise_equal": true
+          },
+          "start_step": 3129,
+          "source_sha256": "51283e61ab9435c96651bb2b36cbbdf000c8ddcda58ef2289a7db127a7bbd83e",
+          "RNG_policy": "deterministic_reset_missing_historical_rng; model+Adam exact; no bitwise trajectory claim",
+          "restart_seed": 20264156,
+          "original_code_sha": "8044069a67c156956ba3d0de97b6407a716adbfd",
+          "recovery_code_sha": "94aeafac098116a5023fde062f9570234d419de3"
+        }
+      },
+      "evaluation_weights": "live final epoch4; EMA separate, no test selection",
+      "baseline1024_novel": {
+        "official_evaluator_used": true,
+        "siu3r_repo": "/space/mawb/SIU3R",
+        "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+        "eval_path": "/space/mawb/ssst/group_plus/semantic_resolution_v1/reconstruction4096_scratch4_formal_20261026_v1/eval/reference_novel",
+        "result": {
+          "psnr": 22.73642344955475,
+          "ssim": 0.7611180634968864,
+          "lpips": 0.3909135125497336,
+          "absrel": 0.05374048775930699,
+          "rmse": 0.17826423534093255
+        }
+      },
+      "model_changes": [
+        "1024 FPS Omega anchors; Context XYZ/radius/RGB and exact-pixel2048 features condition native2048 tokens",
+        "XYZ head predicts anchor-local raw offsets; native scale/rotation/SH1/opacity unchanged"
+      ],
+      "native_control_root": "/space/mawb/ssst/group_plus/semantic_resolution_v1/querysplat_native_baseline_understanding_scratch4_20261026_v3",
+      "QPnative_control": {
+        "absrel": 0.18307789397587845,
+        "rmse": 0.3984609989385958,
+        "psnr": 19.62735861245022,
+        "ssim": 0.6530083793973196,
+        "lpips": 0.5602580801587165,
+        "context_miou": 56.73541724681854,
+        "context_pq": 66.96562789685234,
+        "context_map": 22.471272945404053,
+        "target_miou": 56.423750668764114,
+        "target_pq": 64.55977908648102,
+        "target_map": 20.83013951778412
+      },
+      "delta_from_QPnative": {
+        "absrel": -0.13521118715111713,
+        "rmse": -0.23237421484175888,
+        "psnr": 3.484263711420013,
+        "ssim": 0.11198088525924632,
+        "lpips": -0.23846423645573922,
+        "context_miou": 1.4821144938469004,
+        "context_pq": 2.3598967862715483,
+        "context_map": 3.6380231380462646,
+        "target_miou": 1.5863122045993876,
+        "target_pq": 2.676692664463232,
+        "target_map": 3.8549721240997314
+      }
+    },
+    "posed_GT_v2": {
+      "status": "PASSED",
+      "recipe": "QPanchor1_scratch4_GT_context_geometry_consistent_GT_target_v2",
+      "native": {
+        "absrel": 0.04901003427478054,
+        "rmse": 0.1682987515225015,
+        "psnr": 22.671026562106224,
+        "ssim": 0.7496946413443828,
+        "lpips": 0.33254464678199275,
+        "context_miou": 58.29323410987855,
+        "context_pq": 68.93964703916697,
+        "context_map": 25.979745388031006,
+        "target_miou": 58.03795471787453,
+        "target_pq": 66.90994183929178,
+        "target_map": 24.31735396385193
+      },
+      "novel": {
+        "official_evaluator_used": true,
+        "siu3r_repo": "/space/mawb/SIU3R",
+        "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+        "eval_path": "/dev/shm/mawb_QP_GT_eval/73849_iqt6_baw/GT/eval/novel",
+        "result": {
+          "psnr": 22.473293675786707,
+          "ssim": 0.7438637830617447,
+          "lpips": 0.3387622040005461,
+          "absrel": 0.05017618213076725,
+          "rmse": 0.17009477795280706
+        }
+      },
+      "reference_predicted_camera": {
+        "absrel": 0.047866706824761324,
+        "rmse": 0.16608678409683694,
+        "psnr": 23.111622323870233,
+        "ssim": 0.7649892646565659,
+        "lpips": 0.32179384370297726,
+        "context_miou": 58.21753174066544,
+        "context_pq": 69.32552468312389,
+        "context_map": 26.109296083450317,
+        "target_miou": 58.0100628733635,
+        "target_pq": 67.23647175094425,
+        "target_map": 24.68511164188385
+      },
+      "delta_from_original_QPanchor1_epoch4": {
+        "absrel": 0.0011433274500192159,
+        "rmse": 0.0022119674256645683,
+        "psnr": -0.4405957617640084,
+        "ssim": -0.01529462331218312,
+        "lpips": 0.010750803079015492,
+        "context_miou": 0.07570236921310425,
+        "context_pq": -0.3858776439569169,
+        "context_map": -0.12955069541931152,
+        "target_miou": 0.027891844511025,
+        "target_pq": -0.3265299116524716,
+        "target_map": -0.3677576780319214
+      },
+      "source_initialization_sha256": "bf5b5325adcc8346eb89ebdceac36149c510402d18e8c7dd0c8fe8046f245397",
+      "checkpoint_sha256": "5ee94ba6e0e00db36692722c76faf7476f4283fd583f3d8d7d4c203a5cab3b02",
+      "camera_protocol": "GT_context_reprojected_Omega_depth_bounded_context_gauge_v2",
+      "GT_provider_units_per_meter": 0.15,
+      "scene_units_per_meter": "per-window .15*a",
+      "Context_GT_camera_conditioned": true,
+      "training_updates": 4172,
+      "training_epochs": 4,
+      "token_count": 1024,
+      "context_views": 2,
+      "windows": 1860,
+      "scenes": 312,
+      "quality_head": false,
+      "parameter_updates_during_export": 0,
+      "caveat": "Context geometry is reprojected with GT Context cameras in one bounded Context-only gauge; Target GT cameras use that same gauge. Changes include generation camera conditioning, supervision and evaluation versus the old predicted-camera baseline; this is not a training-only ablation. Original background/clipping/PNG writer retained; no GT depth in generation or alignment."
+    },
+    "unposed_scale_ON": {
+      "status": "PASSED",
+      "recipe": "QPanchor1_unposed_GT4_scale_on",
+      "native": {
+        "absrel": 0.05210824126092296,
+        "rmse": 0.17383872129191646,
+        "psnr": 21.88966812096189,
+        "ssim": 0.726821299960109,
+        "lpips": 0.3559510927567238,
+        "context_miou": 57.414713352918625,
+        "context_pq": 67.29897227279497,
+        "context_map": 24.299587309360504,
+        "target_miou": 57.298872172832496,
+        "target_pq": 65.48074485906157,
+        "target_map": 23.055778443813324
+      },
+      "novel": {
+        "official_evaluator_used": true,
+        "siu3r_repo": "/space/mawb/SIU3R",
+        "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+        "eval_path": "/dev/shm/mawb_QP_GT_eval/73940_rqpv1yd1/GT/eval/novel",
+        "result": {
+          "psnr": 21.79537788257804,
+          "ssim": 0.724558378335449,
+          "lpips": 0.35931114442245937,
+          "absrel": 0.05245995620204266,
+          "rmse": 0.17394226584996608
+        }
+      },
+      "reference_predicted_camera": {
+        "absrel": 0.047866706824761324,
+        "rmse": 0.16608678409683694,
+        "psnr": 23.111622323870233,
+        "ssim": 0.7649892646565659,
+        "lpips": 0.32179384370297726,
+        "context_miou": 58.21753174066544,
+        "context_pq": 69.32552468312389,
+        "context_map": 26.109296083450317,
+        "target_miou": 58.0100628733635,
+        "target_pq": 67.23647175094425,
+        "target_map": 24.68511164188385
+      },
+      "delta_from_original_QPanchor1_epoch4": {
+        "absrel": 0.00424153443616164,
+        "rmse": 0.007751937195079522,
+        "psnr": -1.2219542029083428,
+        "ssim": -0.03816796469645689,
+        "lpips": 0.03415724905374656,
+        "context_miou": -0.802818387746818,
+        "context_pq": -2.026552410328918,
+        "context_map": -1.8097087740898132,
+        "target_miou": -0.7111907005310059,
+        "target_pq": -1.7557268918826736,
+        "target_map": -1.6293331980705261
+      },
+      "source_initialization_sha256": "bf5b5325adcc8346eb89ebdceac36149c510402d18e8c7dd0c8fe8046f245397",
+      "checkpoint_sha256": "d9dbc05fae0307433dbb5735758fb4346a32efa4438ddf1fc6e6e19ec4f1f881",
+      "camera_protocol": "Unposed_RGB_K_fixed_metric_GT_render_scale_ablation_v1",
+      "GT_provider_units_per_meter": 0.15,
+      "scene_units_per_meter": 0.15,
+      "Context_GT_camera_conditioned": false,
+      "scene_scale_head": true,
+      "physical_render": {
+        "units_per_meter": 0.15,
+        "background": "black",
+        "near_m": 0.1,
+        "far_m": 100.0,
+        "near_public": 0.015,
+        "far_public": 15.0,
+        "renderer": "Pinned SH1 gsplat full pixel K; not byte-identical SIU FoV rasterizer"
+      },
+      "training_updates": 4172,
+      "training_epochs": 4,
+      "token_count": 1024,
+      "context_views": 2,
+      "windows": 1860,
+      "scenes": 312,
+      "quality_head": false,
+      "parameter_updates_during_export": 0,
+      "caveat": "Only the extra Context-feature scene scale head differs between the two new arms; fixed anchors and XYZ offsets remain. Both use RGB+known K generation, no GT pose/depth/Target RGB in generation, fixed-unit GT render supervision, black .1..100m. Historical original differs in camera/input/render protocol. Pinned full-K native SH1 rasterizer and original loss/PNG writer retained; not a byte-identical SIU3R implementation."
+    }
+  },
+  "unavailable": {},
+  "OFF_cancelled": true,
+  "not_a_pure_scale_head_ablation": true,
+  "caveat": "One InstTok-style preadapted-geometry arm, NOT an exact reproduction or a pure scale-head ablation. StageA adds3epochs/3129updates with RGB+knownK conditioning, then stageB freezes adapted Omega, preserves metric scale without depth-median normalization, and trains fresh4epochs without scalar scene-scale head. Local anchors/XYZ and original native losses/SH1/full-K renderer remain. Historical original and GTv2 differ in camera/render protocols; current ON differs in frozen backbone/normalization/K-conditioning and scalar head. Cancelled OFF supplies no completed4epoch formal metrics. Extra adaptation budget must be disclosed. Numeric repair additionally masks predicted Context geometry outside the fixed physical render frustum and aligns Chamfer support with seed per-view confidence filtering; no GT depth/pose or sample filtering, no median renormalization. Gradient norm accumulation uses FP64 and true nonfinite gradients still fail."
+}

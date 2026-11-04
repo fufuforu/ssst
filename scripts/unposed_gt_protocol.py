@@ -9,15 +9,15 @@ FAR_PUBLIC=15.
 
 
 def validate_K(intrinsics):
-    if intrinsics.shape!=(1,2,4) or not torch.isfinite(intrinsics).all() or not (intrinsics[...,:2]>0).all():raise ValueError('Known Context pixel K must be [1,2,4],finite,positive focal')
+    if (intrinsics.ndim!=3 or intrinsics.shape[0]!=1 or intrinsics.shape[1] not in (2,4) or intrinsics.shape[2]!=4) or not torch.isfinite(intrinsics).all() or not (intrinsics[...,:2]>0).all():raise ValueError('Known Context pixel K must be [1,V,4], V=2 or4,finite,positive focal')
 
 
 @torch.no_grad()
 def context_geometry(omega,intrinsics):
     validate_K(intrinsics)
-    if omega['c2w'].shape!=(1,2,4,4) or not torch.isfinite(omega['c2w']).all():raise ValueError('Invalid RGB-predicted Context pose')
+    if omega['c2w'].shape!=(1,intrinsics.shape[1],4,4) or not torch.isfinite(omega['c2w']).all():raise ValueError('Invalid RGB-predicted Context pose')
     if not torch.allclose(omega['c2w'][:,0],torch.eye(4,device=omega['c2w'].device,dtype=omega['c2w'].dtype)[None],atol=2e-5,rtol=0):raise ValueError('Predicted geometry must use the first Context frame')
-    k=intrinsics.new_zeros((1,2,3,3));k[...,0,0]=intrinsics[...,0];k[...,1,1]=intrinsics[...,1];k[...,0,2]=intrinsics[...,2];k[...,1,2]=intrinsics[...,3];k[...,2,2]=1
+    k=intrinsics.new_zeros((1,intrinsics.shape[1],3,3));k[...,0,0]=intrinsics[...,0];k[...,1,1]=intrinsics[...,1];k[...,0,2]=intrinsics[...,2];k[...,1,2]=intrinsics[...,3];k[...,2,2]=1
     depth=omega['depth'];points=unproject(depth,k,omega['c2w']);valid=torch.isfinite(depth)&(depth>0)
     points=points.masked_fill(~valid.permute(0,1,3,4,2),float('nan'))
     return dict(omega,k=k,points=points)

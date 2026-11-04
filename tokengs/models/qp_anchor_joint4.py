@@ -74,7 +74,7 @@ class AnchorBaselineCore(nn.Module):
     def prepare_memory(self,omega,rgb,renderer):
         return dict(fm=self.semantic_memory(omega['patch_layers'],rgb),renderer=renderer,
             decoder=ModelInputDecoder(cam_view=torch.linalg.inv(omega['c2w']).transpose(-1,-2),intrinsics=camera_vectors(omega['k'])),
-            native=native_row(omega,rgb),anchor_seed=make_seed(omega,rgb))
+            native=native_row(omega,rgb),anchor_seed=make_seed(omega,rgb,self.reconstruction.opt.num_gs_tokens))
 
     def forward(self,cloud,memory,superpoint_ids=None):
         if superpoint_ids is not None:cloud=dict(cloud,point_superpoint_ids=superpoint_ids)
@@ -90,7 +90,8 @@ class AnchorBaselineCore(nn.Module):
         if set(reads)!=set(READ_LAYERS):raise ValueError('Native semantic read states missing')
         g=scale_gaussians(g_native,.25)
         image=F.interpolate(fm.flatten(0,1),size=(32,32),mode='bilinear',align_corners=False)
-        image=image.reshape(1,2,256,1024).permute(0,1,3,2).reshape(1,2048,256)
+        views=row['rgb'].shape[1]
+        image=image.reshape(1,views,256,1024).permute(0,1,3,2).reshape(1,views*1024,256)
         q=c=s=ell=None;states=[]
         for layer in READ_LAYERS:
             raw=reads[layer]
@@ -115,7 +116,7 @@ class AnchorBaselineCore(nn.Module):
         # All LU geometry paths, including feature lift and mask rasterization,
         # use detached GS. No semantic module feeds native generation.
         semantic_g=g.detach()
-        grid=F.interpolate(fm.flatten(0,1),size=(256,256),mode='bilinear',align_corners=False).reshape(1,2,256,256,256)
+        grid=F.interpolate(fm.flatten(0,1),size=(256,256),mode='bilinear',align_corners=False).reshape(1,views,256,256,256)
         evidence,gate,_=lift_features(grid,semantic_g,memory['decoder'],memory['renderer'])
         child,_=self.panoptic.gaussian_child_features(final['anchor_embedding'],final['f_anchor'],semantic_g,final['mu'],final['radii'])
         features=gate*evidence+(1-gate)*child+.1*self.panoptic.W_res(child).tanh()

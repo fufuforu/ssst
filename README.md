@@ -1,3 +1,5 @@
+> **Current InstTok pipeline (2026-11-04):** start with [论文代码阅读入口 / paper reading guide](PAPER_READING_INSTTOK_ZH.md) and [可复制的论文对话提示词](PAPER_PROMPT_ZH.md). Exact executed variants, configurations and completed metrics are in [paper_records/instok_20261104](paper_records/instok_20261104). The documentation below also includes historical upstream material.
+
 # TokenGS
 
 ![Teaser: TokenGS results and exploration](assets/tokengs_explore.gif)

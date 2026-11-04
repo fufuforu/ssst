@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "models": [
+    "InstTok_style_adapted_QP",
+    "original_predicted_camera_QP4",
+    "posed_GT_v2",
+    "unposed_scale_ON"
+  ],
+  "unavailable": {}
+}

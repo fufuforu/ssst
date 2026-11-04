@@ -1,0 +1,6 @@
+JOBID                       NAME        STATE       NODELIST NODELIST(REASON)
+     75237 InstTok_fresh_sp999_summar      PENDING                (None)
+     75236  InstTok_fresh_sp999_score      PENDING                (None)
+     75235 InstTok_fresh_sp999_export      PENDING                (None)
+     75234  InstTok_fresh_sp999_train      PENDING                (None)
+     75233  InstTok_fresh_sp999_smoke      PENDING                (None)

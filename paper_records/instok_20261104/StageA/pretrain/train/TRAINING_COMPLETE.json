@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "updates": 3129,
+  "world_size": 4,
+  "global_batch": 8,
+  "code_sha": "ae0217b6249ce9a084ac2140dac4e161abcf676d",
+  "smoke_weights_used_for_training": false,
+  "elapsed_seconds": 46988.38065577764,
+  "depth_median_normalization": false,
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_adapt_20261101_v1/pretrain/train/omega_adapted_final.pt",
+  "checkpoint_sha256": "e75fb0500098892f14cbe227d4ea1214a9f24d8b44a44e585d1388495efa28c4",
+  "optimizer_step": 3129,
+  "optimizer_finite": true,
+  "omega_parameters_frozen_in_stageB": true
+}

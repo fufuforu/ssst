@@ -10,9 +10,15 @@ from tokengs.models.gfm_dual_stream_components import gfm_grid,sample_anchor_gfm
 from tokengs.models.locusgs_recon import anchor_ray_geometric_bias
 
 
-def make_seed(omega,rgb):
-    mu,r,col,indices=seed_anchors(omega['points'],omega['confidence'],rgb,1024,return_source_indices=True)
-    if indices[0].unique().numel()!=1024:raise ValueError('Nonunique seed pixels')
+def make_seed(omega,rgb,count=1024):
+    prefix=seed_anchors(omega['points'],omega['confidence'],rgb,1024,return_source_indices=True)
+    if any(row.unique().numel()!=1024 for row in prefix[3]):raise ValueError('Nonunique original seed pixels')
+    if count==1024:
+        mu,r,col,indices=prefix
+    else:
+        assert count==4096
+        mu,r,col,indices=seed_anchors(omega['points'],omega['confidence'],rgb,count,return_source_indices=True,minimum_candidates=count,prefix=prefix)
+    if any(row.unique().numel()!=count for row in indices):raise ValueError('Nonunique expanded seed pixels')
     visual=sample_anchor_gfm(gfm_grid(omega['patch_layers']),indices,image_hw=tuple(rgb.shape[-2:]))
     return dict(mu=mu*4,radius=r*4,color=col,visual=visual,indices=indices,omega=omega)
 
@@ -48,8 +54,8 @@ class AnchoredQuerySplat(native.QuerySplat):
     def _forward_decoder_tokens(self,latent):
         seed=self.anchor_seed
         if seed is None:raise ValueError('Missing Context-only anchor seed')
-        mu=seed['mu'].float();radius=seed['radius'].float();origin=mu.mean(1,keepdim=True)
-        ell=(mu-origin).square().sum(-1).mean(-1).sqrt().clamp_min(.2)
+        mu=seed['mu'].float();radius=seed['radius'].float();origin=mu[:,:1024].mean(1,keepdim=True)
+        ell=(mu[:,:1024]-origin).square().sum(-1).mean(-1).sqrt().clamp_min(.2)
         content=torch.cat(((mu-origin)/ell[:,None,None],(radius/ell[:,None])[...,None],seed['color']),-1)
         tokens=self.get_gs_tokens(len(mu))+self.anchor_content(content)+self.anchor_visual(seed['visual'])
         if latent.eye_token is None:raise ValueError('Native eye token required')

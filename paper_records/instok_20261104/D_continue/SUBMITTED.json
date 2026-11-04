@@ -1,0 +1,208 @@
+{
+  "jobs": [
+    {
+      "job_id": 74569,
+      "mode": "bind",
+      "gpus": 0,
+      "cpus": 2,
+      "mem": "16G",
+      "time_limit": "01:00:00",
+      "dependencies": [
+        "afterok:74460"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=01:00:00",
+        "--job-name=QP_InstTok_D_bind",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_bind_%j.out",
+        "--hold",
+        "--dependency=afterok:74460",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "bind"
+      ]
+    },
+    {
+      "job_id": 74570,
+      "mode": "smoke",
+      "gpus": 4,
+      "cpus": 16,
+      "mem": "256G",
+      "time_limit": "02:00:00",
+      "dependencies": [
+        "afterok:74569"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=256G",
+        "--time=02:00:00",
+        "--job-name=QP_InstTok_D_smoke",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_smoke_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:74569",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "smoke"
+      ]
+    },
+    {
+      "job_id": 74571,
+      "mode": "train",
+      "gpus": 4,
+      "cpus": 16,
+      "mem": "256G",
+      "time_limit": "96:00:00",
+      "dependencies": [
+        "afterok:74570"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=256G",
+        "--time=96:00:00",
+        "--job-name=QP_InstTok_D_train",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_train_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:74570",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "train"
+      ]
+    },
+    {
+      "job_id": 74572,
+      "mode": "export",
+      "gpus": 4,
+      "cpus": 16,
+      "mem": "128G",
+      "time_limit": "12:00:00",
+      "dependencies": [
+        "afterok:74571"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=128G",
+        "--time=12:00:00",
+        "--job-name=QP_InstTok_D_export",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_export_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:74571",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "export"
+      ]
+    },
+    {
+      "job_id": 74573,
+      "mode": "score",
+      "gpus": 1,
+      "cpus": 8,
+      "mem": "64G",
+      "time_limit": "04:00:00",
+      "dependencies": [
+        "afterok:74572"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=8",
+        "--mem=64G",
+        "--time=04:00:00",
+        "--job-name=QP_InstTok_D_score",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_score_%j.out",
+        "--gres=gpu:1",
+        "--hold",
+        "--dependency=afterok:74572",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "score"
+      ]
+    },
+    {
+      "job_id": 74574,
+      "mode": "summary",
+      "gpus": 0,
+      "cpus": 2,
+      "mem": "16G",
+      "time_limit": "01:00:00",
+      "dependencies": [
+        "afterok:74573",
+        "afterany:74462"
+      ],
+      "partition": "a6000",
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--no-requeue",
+        "--partition=a6000",
+        "--chdir=/tmp",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=01:00:00",
+        "--job-name=QP_InstTok_D_summary",
+        "--output=/space/blocks/mawb_qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/logs/D_summary_%j.out",
+        "--hold",
+        "--dependency=afterok:74573,afterany:74462",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_ctx4_ft4_20261102_v1",
+        "D",
+        "summary"
+      ]
+    }
+  ],
+  "held": false
+}

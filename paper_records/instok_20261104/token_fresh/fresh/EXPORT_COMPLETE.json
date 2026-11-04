@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "sha256": "8dcb86dc47e135e99bf5428ea10fa4c9d63d4bb35887d6dfccec74f2d460fa44",
+  "candidates": [
+    "/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/eval_archives/fresh/InstTok_tokenonly4096_2view_fresh4_8dcb86dc47e135e99bf5428ea10fa4c9d63d4bb35887d6dfccec74f2d460fa44.tar",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/fresh/archives/InstTok_tokenonly4096_2view_fresh4_8dcb86dc47e135e99bf5428ea10fa4c9d63d4bb35887d6dfccec74f2d460fa44.tar"
+  ],
+  "windows": 1860,
+  "scenes": 312,
+  "files": 78125,
+  "camera_protocol": "Unposed_RGB_K_fixed_metric_GT_render_scale_ablation_v1",
+  "empty_depth_views": 0,
+  "checkpoint_sha256": "2bd9d2f0097981235e92f053cb50c452cbc11831803bc47683f17354716477aa"
+}

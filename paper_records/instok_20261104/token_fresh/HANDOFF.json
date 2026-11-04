@@ -1,0 +1,346 @@
+{
+  "status": "ACCEPTED",
+  "jobs": [
+    {
+      "job_id": 75081,
+      "arm": "fresh",
+      "stage": "train",
+      "gpus": 8,
+      "cpus": 32,
+      "memory": "256G",
+      "dependencies": [],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=32",
+        "--mem=256G",
+        "--time=96:00:00",
+        "--job-name=InstTok_samfix8_fresh_train",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/fresh_train_%j.out",
+        "--gres=gpu:8",
+        "--hold",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "fresh",
+        "train"
+      ]
+    },
+    {
+      "job_id": 75082,
+      "arm": "fresh",
+      "stage": "export",
+      "gpus": 4,
+      "cpus": 16,
+      "memory": "128G",
+      "dependencies": [
+        "afterok:75081"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=128G",
+        "--time=12:00:00",
+        "--job-name=InstTok_samfix8_fresh_export",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/fresh_export_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:75081",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "fresh",
+        "export"
+      ]
+    },
+    {
+      "job_id": 75083,
+      "arm": "fresh",
+      "stage": "score",
+      "gpus": 1,
+      "cpus": 8,
+      "memory": "64G",
+      "dependencies": [
+        "afterok:75082"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=8",
+        "--mem=64G",
+        "--time=04:00:00",
+        "--job-name=InstTok_samfix8_fresh_score",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/fresh_score_%j.out",
+        "--gres=gpu:1",
+        "--hold",
+        "--dependency=afterok:75082",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "fresh",
+        "score"
+      ]
+    },
+    {
+      "job_id": 75084,
+      "arm": "fresh",
+      "stage": "summary",
+      "gpus": 0,
+      "cpus": 2,
+      "memory": "16G",
+      "dependencies": [
+        "afterok:75083"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=01:00:00",
+        "--job-name=InstTok_samfix8_fresh_summary",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/fresh_summary_%j.out",
+        "--hold",
+        "--dependency=afterok:75083",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "fresh",
+        "summary"
+      ]
+    },
+    {
+      "job_id": 75085,
+      "arm": "continue",
+      "stage": "train",
+      "gpus": 8,
+      "cpus": 32,
+      "memory": "256G",
+      "dependencies": [],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=32",
+        "--mem=256G",
+        "--time=96:00:00",
+        "--job-name=InstTok_samfix8_continue_train",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/continue_train_%j.out",
+        "--gres=gpu:8",
+        "--hold",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "continue",
+        "train"
+      ]
+    },
+    {
+      "job_id": 75086,
+      "arm": "continue",
+      "stage": "export",
+      "gpus": 4,
+      "cpus": 16,
+      "memory": "128G",
+      "dependencies": [
+        "afterok:75085"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=16",
+        "--mem=128G",
+        "--time=12:00:00",
+        "--job-name=InstTok_samfix8_continue_export",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/continue_export_%j.out",
+        "--gres=gpu:4",
+        "--hold",
+        "--dependency=afterok:75085",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "continue",
+        "export"
+      ]
+    },
+    {
+      "job_id": 75087,
+      "arm": "continue",
+      "stage": "score",
+      "gpus": 1,
+      "cpus": 8,
+      "memory": "64G",
+      "dependencies": [
+        "afterok:75086"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=8",
+        "--mem=64G",
+        "--time=04:00:00",
+        "--job-name=InstTok_samfix8_continue_score",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/continue_score_%j.out",
+        "--gres=gpu:1",
+        "--hold",
+        "--dependency=afterok:75086",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "continue",
+        "score"
+      ]
+    },
+    {
+      "job_id": 75088,
+      "arm": "continue",
+      "stage": "summary",
+      "gpus": 0,
+      "cpus": 2,
+      "memory": "16G",
+      "dependencies": [
+        "afterok:75087"
+      ],
+      "eligible_nodes": [
+        "3dimage-11",
+        "3dimage-13"
+      ],
+      "args": [
+        "sbatch",
+        "--parsable",
+        "--nodes=1",
+        "--ntasks=1",
+        "--partition=3090",
+        "--exclude=3dimage-12",
+        "--no-requeue",
+        "--chdir=/tmp",
+        "--cpus-per-task=2",
+        "--mem=16G",
+        "--time=01:00:00",
+        "--job-name=InstTok_samfix8_continue_summary",
+        "--output=/space/blocks/mawb_qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/logs/continue_summary_%j.out",
+        "--hold",
+        "--dependency=afterok:75087",
+        "--kill-on-invalid-dep=yes",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/launch_verified.sh",
+        "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix",
+        "continue",
+        "summary"
+      ]
+    }
+  ],
+  "code_sha": "797527f632f21b6e3fde2558150a16048aa20caf",
+  "runtime_sha256": "aa69b5c5047750bf1870ee74b411c4190c0aa51e70b1d951b93d6d2dfe40f04d",
+  "sam_archive_sha256": "ce319795889232c700237e1f9f6d90b19f5f4ac5a5182e8281f269411869dfc0",
+  "sam_manifest_sha256": "b340dcdb08b659571c2c38c3592c40dc5942dd87bdd8fbe64febc032d180cad5",
+  "all_20255_SAM_members_verified_before_updates": true,
+  "old_jobs_replaced": [
+    75042,
+    75043,
+    75044,
+    75045,
+    75046,
+    75047,
+    75048,
+    75049
+  ],
+  "preserved_jobs": [
+    74571,
+    74840,
+    74910,
+    74911,
+    74912,
+    74841,
+    74842,
+    74843
+  ],
+  "world_size": 8,
+  "accumulation": 1,
+  "global_batch": 8,
+  "tokens": 4096,
+  "train_contexts": 2,
+  "eval_contexts": 2,
+  "fresh_epochs": 4,
+  "continue_added_epochs": 4,
+  "continue_total_epochs": 8,
+  "quality_head": false,
+  "eligible_nodes": [
+    "3dimage-11",
+    "3dimage-13"
+  ],
+  "preflight_real_eight_rank_updates_per_arm": 3,
+  "status_once": "JOBID                                   NAME        STATE         NODELIST NODELIST(REASON)\n       75088       InstTok_samfix8_continue_summary      PENDING                  (None)\n       75087         InstTok_samfix8_continue_score      PENDING                  (None)\n       75086        InstTok_samfix8_continue_export      PENDING                  (None)\n       75085         InstTok_samfix8_continue_train      PENDING                  (None)\n       75084          InstTok_samfix8_fresh_summary      PENDING                  (None)\n       75083            InstTok_samfix8_fresh_score      PENDING                  (None)\n       75082           InstTok_samfix8_fresh_export      PENDING                  (None)\n       75081            InstTok_samfix8_fresh_train      PENDING                  (None)",
+  "formal_training_progress_not_yet_checked": true,
+  "polling_stopped": true,
+  "tensorboard_aliases": {
+    "QPanchor1_InstTok_tokenonly4096_2view_fresh4_8gpu_samfix_20261103": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/fresh/tensorboard",
+    "QPanchor1_InstTok_tokenonly4096_2view_continue_epoch8_8gpu_samfix_20261103": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/continue/tensorboard"
+  }
+}

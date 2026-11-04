@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "step": 4172,
+  "finite": true,
+  "all_parameter_sha256": "c5116ed90654e4d7b4a24e17b32e520ecb8b7850e334e66f142979232f01b356",
+  "reconstruction_steps": 4172,
+  "optimizer_saved": false
+}

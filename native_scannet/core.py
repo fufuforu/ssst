@@ -38,9 +38,13 @@ class CachedEncoder(nn.Module):
 
     def forward_with_cameras(self, images, image_hw):
         row = self.row
-        if row is None or not torch.equal(images,row['rgb'][:,:2]):
+        if row is None or not torch.equal(images,row['rgb']):
             raise ValueError('Cached Context/image identity mismatch')
         result = self._tokens_from_layers(row['layers'],row['patch_start'],1)
+        per_view=next(iter(row['layers'].values())).shape[-2]
+        assert result.tokens.shape[1]==images.shape[1]*per_view, 'Native mixer dropped context views'
+        self.last_context_views=int(images.shape[1])
+        self.last_memory_keys=int(result.tokens.shape[1])
         return result,row['context_cam_view'],row['context_intrinsics'],None
 
 
@@ -68,7 +72,7 @@ def build_model(opt=None):
 
 
 def model_input(row):
-    rgb = row['rgb'][:,:2]
+    rgb = row['rgb']
     mean = rgb.new_tensor([.485,.456,.406])[None,None,:,None,None]
     std = rgb.new_tensor([.229,.224,.225])[None,None,:,None,None]
     return ModelInput(ModelInputEncoder((rgb-mean)/std,rgb),
