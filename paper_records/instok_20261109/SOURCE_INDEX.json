@@ -1,0 +1,318 @@
+{
+  "branch": "paper/instok-experiments-20261109",
+  "repository": "fufuforu/ssst",
+  "base_publication_commit": "c3c1977218c2eae1e4f413eeb91aca57b6b7cf0a",
+  "scope": "Executed UTF-8 source/config/license files; runtime binaries, checkpoints and data are omitted, declared external",
+  "status_cutoff": "2026-11-09 08:14 Asia/Shanghai, plus D A6000 resource revision from this conversation; not a live status feed",
+  "variants": {
+    "baseline1024": {
+      "label": "1024token2view适配基线4epoch",
+      "execution_commit": "f82acb35f7480d82342fa8b2edc46077722419d8",
+      "execution_tree": "6931217b584e63c7cdc7cfd446924a6fbb5b8e81",
+      "source_manifest": "paper_records/instok_20261109/variants/baseline1024/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/baseline1024/source_overrides",
+      "source_files": 1279,
+      "overrides": 9,
+      "omitted_files": 16
+    },
+    "fresh4096": {
+      "label": "4096token2view从零4epoch",
+      "execution_commit": "797527f632f21b6e3fde2558150a16048aa20caf",
+      "execution_tree": "0d3d246eb603558c09484c8ae3a43caca1573cf4",
+      "source_manifest": "paper_records/instok_20261109/variants/fresh4096/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/fresh4096/source_overrides",
+      "source_files": 1302,
+      "overrides": 4,
+      "omitted_files": 16
+    },
+    "a_continue": {
+      "label": "a:1024token4epoch→4096token再4epoch",
+      "execution_commit": "9faae42200625b0ec5f1ada572b652de3171a95f",
+      "execution_tree": "ca73c5510f2de7f4cfdf00efac1f490ca91a4442",
+      "source_manifest": "paper_records/instok_20261109/variants/a_continue/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/a_continue/source_overrides",
+      "source_files": 1302,
+      "overrides": 1,
+      "omitted_files": 16
+    },
+    "b_continue": {
+      "label": "b:4096token从零4epoch再续训4epoch",
+      "execution_commit": "aa19bb25bab1cf207508569ae32bc7ac52351408",
+      "execution_tree": "06ded3d25a870c83c410fbd967b968410fb3cfe1",
+      "source_manifest": "paper_records/instok_20261109/variants/b_continue/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/b_continue/source_overrides",
+      "source_files": 1303,
+      "overrides": 3,
+      "omitted_files": 16
+    },
+    "D_fresh4": {
+      "label": "D从零4epoch，4096token，4view训练，2view原始评测",
+      "execution_commit": "4635aa157016b1f78e6da8b3e858c803fc8a0cb6",
+      "execution_tree": "c23b8bd8574c917753ca276a69c8596c4a3a123a",
+      "source_manifest": "paper_records/instok_20261109/variants/D_fresh4/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/D_fresh4/source_overrides",
+      "source_files": 1292,
+      "overrides": 5,
+      "omitted_files": 16
+    },
+    "D_warm8": {
+      "label": "1024基线4epoch后4096token4view微调4epoch",
+      "execution_commit": "82233c592562de0edf553ea1707d51216c524ba4",
+      "execution_tree": "863aa80b49ab03f7b9422ca712472f7a1207deb9",
+      "source_manifest": "paper_records/instok_20261109/variants/D_warm8/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/D_warm8/source_overrides",
+      "source_files": 1288,
+      "overrides": 8,
+      "omitted_files": 16
+    },
+    "D_fresh8": {
+      "label": "D从零4epoch后续训4epoch，累计8epoch，4view训练/评测",
+      "execution_commit": "114d5cb41df96c2c54cb709ded10f297a43d85eb",
+      "execution_tree": "c65f590b0e3e15b650143677420251901a093563",
+      "source_manifest": "paper_records/instok_20261109/variants/D_fresh8/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/D_fresh8/source_overrides",
+      "source_files": 1295,
+      "overrides": 8,
+      "omitted_files": 16
+    },
+    "ablations1024": {
+      "label": "六项受控消融，1024token2view4epoch",
+      "execution_commit": "5a82359f707b504a999d2bcf4cfa9b16eaf5738d",
+      "execution_tree": "332ce657f16e4deca4d0d3587a51bafe022b3deb",
+      "source_manifest": "paper_records/instok_20261109/variants/ablations1024/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/ablations1024/source_overrides",
+      "source_files": 1291,
+      "overrides": 21,
+      "omitted_files": 16
+    },
+    "SH4_FoV": {
+      "label": "1024token2view4epoch，严格官方现状SH4+FoV",
+      "execution_commit": "f4bede233f9a692b2eb70f061eef48e6c6d770a5",
+      "execution_tree": "e5a7ecb1888d70df5b1f2cbcd285af075e52a6e6",
+      "source_manifest": "paper_records/instok_20261109/variants/SH4_FoV/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/SH4_FoV/source_overrides",
+      "source_files": 1307,
+      "overrides": 38,
+      "omitted_files": 18
+    },
+    "a_quality": {
+      "label": "冻结a8，Token256+GS32质量头，固定Cal gamma=.25",
+      "execution_commit": "7f5841c208befaeae5c00a3be6af68bf3fa27445",
+      "execution_tree": "75201413c9778b1e0fe653268f53cf921f7e5910",
+      "source_manifest": "paper_records/instok_20261109/variants/a_quality/SOURCE_IDENTITY.json",
+      "source_override_root": "paper_records/instok_20261109/variants/a_quality/source_overrides",
+      "source_files": 1302,
+      "overrides": 4,
+      "omitted_files": 16
+    }
+  },
+  "experiments": {
+    "baseline1024": {
+      "label": "1024token2view适配基线4epoch",
+      "code_variant": "baseline1024",
+      "configuration": "paper_records/instok_20261109/variants/baseline1024/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/adapted",
+      "formal_results": "paper_records/instok_20261109/variants/baseline1024/RESULTS.json"
+    },
+    "fresh4096": {
+      "label": "4096token2view从零4epoch",
+      "code_variant": "fresh4096",
+      "configuration": "paper_records/instok_20261109/variants/fresh4096/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_pair_8gpu_20261103_v3_samfix/fresh",
+      "formal_results": "paper_records/instok_20261109/variants/fresh4096/RESULTS.json"
+    },
+    "a_continue": {
+      "label": "a:1024token4epoch→4096token再4epoch",
+      "code_variant": "a_continue",
+      "configuration": "paper_records/instok_20261109/variants/a_continue/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_continue_4gpu_a6000_20261103_v5/continue",
+      "formal_results": "paper_records/instok_20261109/variants/a_continue/RESULTS.json"
+    },
+    "b_continue": {
+      "label": "b:4096token从零4epoch再续训4epoch",
+      "code_variant": "b_continue",
+      "configuration": "paper_records/instok_20261109/variants/b_continue/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_tokenonly4096_fresh4_continue4_20261105_v1/continue",
+      "formal_results": "paper_records/instok_20261109/variants/b_continue/RESULTS.json"
+    },
+    "D_fresh4": {
+      "label": "D从零4epoch，4096token，4view训练，2view原始评测",
+      "code_variant": "D_fresh4",
+      "configuration": "paper_records/instok_20261109/variants/D_fresh4/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_4096_train4_eval2_fresh4_sp999_20261103_v2/fresh",
+      "formal_results": "paper_records/instok_20261109/variants/D_fresh4/RESULTS.json"
+    },
+    "D_warm8": {
+      "label": "1024基线4epoch后4096token4view微调4epoch",
+      "code_variant": "D_warm8",
+      "configuration": "paper_records/instok_20261109/variants/D_warm8/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D4096_train4_eval2_epoch8_20261102_v1/D",
+      "formal_results": "paper_records/instok_20261109/variants/D_warm8/RESULTS.json"
+    },
+    "D_fresh8": {
+      "label": "D从零4epoch后续训4epoch，累计8epoch，4view训练/评测",
+      "code_variant": "D_fresh8",
+      "configuration": "paper_records/instok_20261109/variants/D_fresh8/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_Dfresh4096_continue4_eval4_20261106_v1/continue",
+      "formal_results": null
+    },
+    "ablations1024": {
+      "label": "六项受控消融，1024token2view4epoch",
+      "code_variant": "ablations1024",
+      "configuration": null,
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx",
+      "formal_results": null
+    },
+    "SH4_FoV": {
+      "label": "1024token2view4epoch，严格官方现状SH4+FoV",
+      "code_variant": "SH4_FoV",
+      "configuration": "paper_records/instok_20261109/variants/SH4_FoV/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v3_descriptorfix/official",
+      "formal_results": null
+    },
+    "a_quality": {
+      "label": "冻结a8，Token256+GS32质量头，固定Cal gamma=.25",
+      "code_variant": "a_quality",
+      "configuration": "paper_records/instok_20261109/variants/a_quality/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_a8_tokenGS_quality_20261108_v1",
+      "formal_results": null
+    },
+    "no_preadaptation": {
+      "label": "w/o Geometry Pre-adaptation",
+      "definition": "Use identical MetricOmega architecture and official pretrained weights with zero K conditioner, freeze; skip StageA; same metric/K/render contract",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/no_preadaptation/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/no_preadaptation",
+      "formal_results": null
+    },
+    "no_geometric_anchor": {
+      "label": "w/o Geometric Anchor Init.",
+      "definition": "Native learned GS tokens and native absolute XYZ activation; no scene mu/radius offsets, anchor content or visual token initialization; note parameterization change explicitly",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/no_geometric_anchor/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/no_geometric_anchor",
+      "formal_results": null
+    },
+    "no_superpoint_query": {
+      "label": "w/o Superpoint Query Init.",
+      "definition": "Learned512x256 query table truncated to same scene query count; scene-wide origin/scale initial geometry, no superpoint-specific query content/centers/radii; preserve source-superpoint support supervision and count",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/no_superpoint_query/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/no_superpoint_query",
+      "formal_results": null
+    },
+    "anchor_membership": {
+      "label": "Anchor-level Membership",
+      "definition": "Mean pool constructed64 Gaussian mask features per anchor, predict one membership vector and broadcast to64children; same Gaussian count and feature construction",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/anchor_membership/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/anchor_membership",
+      "formal_results": "paper_records/instok_20261109/experiments/anchor_membership/RESULTS.json"
+    },
+    "no_semantic_lifting": {
+      "label": "w/o Semantic Lifting",
+      "definition": "Remove projected 2D semantic evidence and gate; use child feature + original .1 W_res(child).tanh",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/no_semantic_lifting/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/no_semantic_lifting",
+      "formal_results": null
+    },
+    "no_local_descriptor": {
+      "label": "w/o Local Descriptor",
+      "definition": "Remove child geometric/index MLP residual; broadcast f_anchor to64children; retain lifted semantic evidence/gating and original W_res branch",
+      "code_variant": "ablations1024",
+      "configuration": "paper_records/instok_20261109/experiments/no_local_descriptor/configuration.json",
+      "origin_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/no_local_descriptor",
+      "formal_results": null
+    }
+  },
+  "auxiliary": {
+    "a_quality": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_a8_tokenGS_quality_20261108_v1",
+      "published_directory": "paper_records/instok_20261109/evaluation_and_quality/a_quality",
+      "files": [
+        "common.py",
+        "worker.py",
+        "pipeline.py",
+        "metrics.py",
+        "launch.sh",
+        "preflight.py",
+        "submit.py",
+        "PROTOCOL.md",
+        "scene_split.json",
+        "FIT_COMPLETE.json"
+      ]
+    },
+    "a_SH1_FoV": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_a_SH1_officialFoV_eval_20261108_v2_pathfix",
+      "published_directory": "paper_records/instok_20261109/evaluation_and_quality/a_SH1_FoV",
+      "files": [
+        "common.py",
+        "generate.py",
+        "render.py",
+        "fov_adapter.py",
+        "pipeline.py",
+        "metrics.py",
+        "launch.sh",
+        "configuration.json",
+        "RESULTS.json",
+        "FORMAL_COMPLETE.json",
+        "SUMMARY_COMPLETE.json",
+        "COMPARISON.md",
+        "PROTOCOL.md"
+      ]
+    },
+    "D_eval4": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_D_pair_custom4view_eval_20261106_v1",
+      "published_directory": "paper_records/instok_20261109/evaluation_and_quality/D_eval4",
+      "files": [
+        "runner.py",
+        "scorer.py",
+        "support.py",
+        "model_eval4.py",
+        "write_context4.py",
+        "PROTOCOL_AUDIT.json",
+        "val_pair_4views.json"
+      ]
+    },
+    "D8_eval4_repaired": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_Dfresh8_eval4_pathfix_20261109_v1",
+      "published_directory": "paper_records/instok_20261109/evaluation_and_quality/D8_eval4_repaired",
+      "files": [
+        "runner.py",
+        "scorer.py",
+        "support.py",
+        "model_eval4.py",
+        "write_context4.py",
+        "launch.sh",
+        "submit.py",
+        "preflight.py",
+        "report.py",
+        "PROTOCOL_AUDIT.json",
+        "val_pair_4views.json",
+        "PROTOCOL.md",
+        "CPU_PREFLIGHT.json",
+        "fresh4/EVAL_CONFIG.json",
+        "fresh4/CHECKPOINT_BINDING.json",
+        "a6000_resource_revision/launch_shard0.sh",
+        "a6000_resource_revision/HANDOFF.json"
+      ]
+    },
+    "official2view": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/siu3r_public_epoch100_official2view_parallel_20261108_v1",
+      "published_directory": "paper_records/instok_20261109/evaluation_and_quality/official2view",
+      "files": [
+        "evaluate.py",
+        "parallel.py",
+        "comparison.py",
+        "val_pair.json",
+        "RESULTS.json",
+        "FORMAL_COMPLETE.json",
+        "SUMMARY_COMPLETE.json"
+      ]
+    }
+  },
+  "reading_guide": "RECENT_EXPERIMENTS_ZH.md",
+  "handoff": "CODEX_HANDOFF_20261109_ZH.md",
+  "prompt": "PAPER_PROMPT_ZH.md"
+}

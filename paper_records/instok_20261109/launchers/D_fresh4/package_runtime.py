@@ -1,0 +1,34 @@
+from pathlib import Path
+import json,hashlib,subprocess,shutil,tarfile,tempfile,shlex
+B=Path(__file__).resolve().parent;C=B/'code';S=Path('/space/blocks/mawb_qpanchor1_instok_4096_train4_eval2_fresh4_sp999_20261103_v2')
+def read(p):return json.loads(p.read_text())
+def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
+def sha(p):
+ h=hashlib.sha256()
+ with open(p,'rb') as f:
+  for x in iter(lambda:f.read(4*1024*1024),b''):h.update(x)
+ return h.hexdigest()
+assert not (B/'SUBMISSION_ATTEMPT.json').exists() and not (B/'CODE_MANIFEST.json').exists(),'Do not repackage an already sealed runtime'
+for n in ['DATA_PREFLIGHT','SP999_PREFLIGHT','PIPELINE_PREFLIGHT','RECIPE_PREFLIGHT']:assert read(B/(n+'.json'))['status']=='PASSED'
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=C,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain'],cwd=C,text=True).strip();assert read(B/'fresh/configuration.json')['code_sha']==commit
+tracked=subprocess.check_output(['git','ls-files','-z'],cwd=C).decode().strip('\0').split('\0');extras=['cohort.json','reference_manifest.json','view_manifest.json','comparison_runs.json']+[a+'/'+n for a in ['fresh'] for n in ['configuration.json','code.sha','config.sha']]
+manifest={**{'code/'+n:sha(C/n) for n in tracked},**{n:sha(B/n) for n in extras}};write(B/'runtime_manifest.json',dict(code_sha=commit,files=manifest))
+with tempfile.TemporaryDirectory(prefix='instok_numericfix_pack_') as td:
+ root=Path(td)/'payload';root.mkdir();shutil.copytree(C,root/'code',ignore=shutil.ignore_patterns('__pycache__'))
+ for n in extras+['runtime_manifest.json']:
+  p=root/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(B/n,p)
+ archive=Path(td)/'runtime.tar.gz'
+ with tarfile.open(archive,'w:gz') as tf:
+  for p in sorted(root.iterdir()):tf.add(p,arcname=p.name)
+ with tarfile.open(archive) as tf:
+  for n,h in manifest.items():assert hashlib.sha256(tf.extractfile(n).read()).hexdigest()==h,n
+ digest=sha(archive);name='runtime_'+digest+'.tar.gz';candidates=[str(S/'runtime'/name),str(B/name)]
+ for p in candidates:shutil.copyfile(archive,p);assert sha(p)==digest;Path(p).chmod(0o444)
+ launcher=B/'launch_verified.sh';renderer=read(B/'fresh/configuration.json')['renderer']
+ launcher.write_text('#!/bin/bash\nset -euo pipefail\nexport GSPLAT_PRECOMPILED_SO='+shlex.quote(renderer)+'\ncd /tmp\nexec /usr/bin/python3 - '+shlex.quote(json.dumps(candidates))+' '+digest+' '+commit+' "$1" "$2" "$3" <<\'PY_VERIFIED_RUNTIME\'\n'+(C/'scripts/verified_runtime_stage.py').read_text()+'\nPY_VERIFIED_RUNTIME\n');launcher.chmod(0o755);subprocess.run(['bash','-n',str(launcher)],check=True)
+ ns={'__name__':'numericfix_stage_validation'};exec(compile((C/'scripts/verified_runtime_stage.py').read_text(),'stage','exec'),ns);folder,_=ns['stage'](candidates,digest,commit,local_parent='/tmp/mawb_instok_numericfix_stage_validation')
+ try:assert read(folder/'fresh/configuration.json')==read(B/'fresh/configuration.json')
+ finally:shutil.rmtree(folder)
+write(B/'CODE_MANIFEST.json',dict(code_sha=commit,files=manifest,archive_sha256=digest,archive_candidates=candidates,launcher_sha256=sha(launcher)))
+write(B/'RUNTIME_PREFLIGHT.json',dict(status='PASSED',files=len(manifest),local_runtime_staging=True,fresh_ZERO_source_pinned=True,eval_two_contexts_only=True,same_adapted_Omega=True,GPU_execution_verified=False,four_rank_smoke_required_before_training=True))
+print('Immutable runtime prepared',commit,digest,flush=True)

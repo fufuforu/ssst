@@ -1,0 +1,17 @@
+{
+  "status": "BUILT",
+  "torch": "2.7.0+cu126",
+  "python": "3.11",
+  "architectures": [
+    "sm86",
+    "sm89"
+  ],
+  "numerical_CUDA_changes": false,
+  "files": {
+    "__init__.py": "0ef349b89b2dfac3a08ef4a949fb7c94de4840aa5f0fa9778e254317b229017c",
+    "_C.cpython-311-x86_64-linux-gnu.so": "6b67cb36f1e5cece10868d4631c7d1b2a6e5dd240313d7d60dfa8370c10ec725",
+    "libcudart.so.12": "095296727cfb5f51e5b3ae69a3cb88cbd7b6592f314ace0fdfc4e1d758c2aa85"
+  },
+  "relinked_CUDA12": true,
+  "link_receipt": "CUDA12_LINK_PREFLIGHT.json"
+}

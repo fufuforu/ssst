@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "name": "checkpoint_final_live.pt",
+  "sha256": "6fd58f3c7f601a32a28990098610b294828374c035a5e7a2addb1cc99b4537d9",
+  "size": 4465975763,
+  "final_path": "/space/blocks/mawb_instok_1024_SH4officialFoV_2view4ep_20261108_v3_descriptorfix/official/train/checkpoint_final_live.pt",
+  "workspace_link": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v3_descriptorfix/official/train/checkpoint_final_live.pt",
+  "storage": "final_task_weights_only_blocks",
+  "optimizer_saved": false,
+  "ema_saved": false,
+  "exact_payload_readback": true,
+  "published_sha256_verified": true
+}

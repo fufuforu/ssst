@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-11-09T08:15:21.936173+08:00",
+  "jobs": [
+    [
+      "a组Token+GS质量头",
+      "80479–80486",
+      "特征提取、质量头训练、1860窗口三组导出均完成；80485评分运行，Native已结束、Rank日志161/1860，Cal随后执行；汇总待依赖",
+      "node12，1×3090"
+    ],
+    [
+      "a组固定SH1官方FoV对照",
+      "80212–80217",
+      "全部COMPLETED；正式1860窗口/312场景结果及SHA收据一致",
+      "已完成"
+    ],
+    [
+      "1024token 2view SH4+FoV",
+      "80367–80371",
+      "4172更新训练及正式导出完成；80370评分运行，分割日志1241/1860；汇总待依赖",
+      "node15，1×A6000评分"
+    ],
+    [
+      "D从零4epoch续训至8epoch",
+      "77157–77164",
+      "77158完成4172新增更新，累计8epoch8344更新；77160评测冒烟FAILED；77161–77164被依赖取消",
+      "训练已完成，评测需修复"
+    ],
+    [
+      "w/o Geometry Pre-adaptation",
+      "80427–80431",
+      "训练80428运行，2380/4172=57.0%；导出评分待依赖",
+      "node18，4×4090"
+    ],
+    [
+      "w/o Geometric Anchor Init.",
+      "80432–80436",
+      "训练80433运行，2440/4172=58.5%；导出评分待依赖",
+      "node14，4×4090"
+    ],
+    [
+      "w/o Superpoint Query Init.",
+      "80437–80441",
+      "4172更新训练完成；80439正式导出运行；评分待依赖",
+      "node17，4×4090导出"
+    ],
+    [
+      "Anchor-level Membership",
+      "80442–80446",
+      "训练、导出、评分、汇总全部完成；正式结果收据PASSED",
+      "已完成"
+    ],
+    [
+      "w/o Semantic Lifting",
+      "80447–80451",
+      "训练80448运行，2050/4172=49.1%；导出评分待依赖",
+      "node14，4×4090"
+    ],
+    [
+      "w/o Local Descriptor",
+      "80452–80456",
+      "训练80453运行，700/4172=16.8%；导出评分待依赖",
+      "node13，4×3090"
+    ]
+  ],
+  "new_completed_metrics": [
+    {
+      "method": "Full Model:适配基线1024token4epoch",
+      "absrel": 0.05622255261787163,
+      "rmse": 0.16496270122857745,
+      "psnr": 23.900924302557463,
+      "ssim": 0.7660982446431259,
+      "lpips": 0.30640648619595606,
+      "context_miou": 58.23680251836777,
+      "context_map": 26.01095139980316,
+      "context_pq": 68.55543966531692,
+      "target_miou": 58.05991396307946,
+      "target_map": 24.736927449703217,
+      "target_pq": 66.68215730437123
+    },
+    {
+      "method": "Anchor-level Membership",
+      "absrel": 0.05628147152749868,
+      "rmse": 0.164938578322216,
+      "psnr": 23.89522877012957,
+      "ssim": 0.7657270005059605,
+      "lpips": 0.304930733328545,
+      "context_miou": 58.23272332549095,
+      "context_map": 25.952637195587158,
+      "context_pq": 67.28869173112273,
+      "target_miou": 58.206792026758194,
+      "target_map": 24.799470603466034,
+      "target_pq": 65.90792324204567
+    },
+    {
+      "method": "a8 paired fullK",
+      "absrel": 0.05529332863964728,
+      "rmse": 0.16299834487856263,
+      "psnr": 24.759616161717307,
+      "ssim": 0.791817372526613,
+      "lpips": 0.26736436189422685,
+      "context_miou": 57.983460426330566,
+      "context_map": 26.199212670326233,
+      "context_pq": 68.84966794567589,
+      "target_miou": 57.922352850437164,
+      "target_map": 24.863962829113007,
+      "target_pq": 67.26618359139032
+    },
+    {
+      "method": "a8 paired FoV",
+      "absrel": 0.06310659110718023,
+      "rmse": 0.19129206150650016,
+      "psnr": 24.400339558047634,
+      "ssim": 0.7808011096184506,
+      "lpips": 0.2707369425377431,
+      "context_miou": 57.983460426330566,
+      "context_map": 26.199212670326233,
+      "context_pq": 68.84966794567589,
+      "target_miou": 57.922352850437164,
+      "target_map": 24.863962829113007,
+      "target_pq": 67.26618359139032
+    }
+  ],
+  "verified_receipts": [
+    {
+      "file": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_a_SH1_officialFoV_eval_20261108_v2_pathfix/FORMAL_COMPLETE.json",
+      "status": "PASSED",
+      "results_sha256": "93b42f4a7aa10a51c899343216c390b4ba017ff514e9a483c1e7148657c7efc1"
+    },
+    {
+      "file": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_a_SH1_officialFoV_eval_20261108_v2_pathfix/SUMMARY_COMPLETE.json",
+      "status": "PASSED",
+      "results_sha256": "93b42f4a7aa10a51c899343216c390b4ba017ff514e9a483c1e7148657c7efc1"
+    },
+    {
+      "file": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v4_allrtx/anchor_membership/FORMAL_COMPLETE.json",
+      "status": "PASSED",
+      "results_sha256": "86fb347518008443ba6667fe66715c7cc41f616051a765af7b0fe42ca1fc754b"
+    }
+  ],
+  "quality_head_fit": {
+    "status": "PASSED",
+    "arms": [
+      "C"
+    ],
+    "head_fits": {
+      "C": {
+        "status": "PASSED",
+        "head_sha256": "1867f29679571f151347283508b36871a450d26d288df58f3980470b3e481fca",
+        "best_epoch": 13,
+        "total_steps": 2700,
+        "initial_sha256": "883b4db4c3febe23cf4b44380119e0e47e53d4bcecd09005e79d866f1933c6a5",
+        "parameters": 74753,
+        "changed_tensors": [
+          "token_norm.weight",
+          "token_norm.bias",
+          "net.0.weight",
+          "net.0.bias",
+          "net.2.weight",
+          "net.2.bias"
+        ],
+        "dev": {
+          "mse": 0.0275601577013731,
+          "mae": 0.08167301118373871,
+          "pearson": 0.8379907011985779,
+          "queries": 12551
+        },
+        "official_gt_used_for_selection": false
+      }
+    },
+    "official_predictions_sha256": "6bc1b63a6ee5377792f46c9d37ccc8a7e6f319e5962b48410df3615647bf8911",
+    "historical_A_reused": false,
+    "official_gt_used_for_selection": false,
+    "geometry_scaler_train_only": true
+  },
+  "d_eval_failure": {
+    "job_id": 77160,
+    "error": "FileNotFoundError",
+    "expected": "eval/fresh4/PROTOCOL_AUDIT.json",
+    "actual": "eval/PROTOCOL_AUDIT.json",
+    "training_preserved": true,
+    "downstream_cancelled": [
+      77161,
+      77162,
+      77163,
+      77164
+    ]
+  },
+  "new_submissions": false,
+  "polling_stopped": true
+}

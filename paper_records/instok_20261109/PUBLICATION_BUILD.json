@@ -1,0 +1,9 @@
+{
+  "status": "PREPARED",
+  "base_tree": "9cf8eff9324507a612490a09f93df05678398871",
+  "branch": "paper/instok-experiments-20261109",
+  "source_variants": 10,
+  "experiment_entries": 16,
+  "new_checkpoints_or_data_included": false,
+  "no_scheduler_query_or_job_mutation": true
+}

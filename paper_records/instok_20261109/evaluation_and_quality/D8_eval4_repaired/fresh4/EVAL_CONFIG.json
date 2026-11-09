@@ -1,0 +1,20 @@
+{
+  "arm": "fresh4",
+  "source_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_Dfresh4096_continue4_eval4_20261106_v1/continue",
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_Dfresh4096_continue4_eval4_20261106_v1/continue/train/checkpoint_final_live.pt",
+  "checkpoint_sha256": null,
+  "training_context_views": 4,
+  "eval_context_views": 4,
+  "token_count": 4096,
+  "cumulative_epochs": 8,
+  "artifact_root": "/space/blocks/mawb_instok_Dfresh8_eval4_pathfix_20261109_v1",
+  "smoke_indices": [
+    0,
+    930,
+    1859
+  ],
+  "shards": 4,
+  "official_source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_Dfresh4096_continue4_eval4_20261106_v1/eval/siu_source",
+  "siu4_export_receipt": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/siu3r_public_epoch100_custom4view_parallel_20261105_v2/EXPORT_COMPLETE.json",
+  "checkpoint_binding": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_Dfresh8_eval4_pathfix_20261109_v1/fresh4/CHECKPOINT_BINDING.json"
+}

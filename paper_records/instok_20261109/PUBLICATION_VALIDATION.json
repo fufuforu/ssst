@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "variants": 10,
+  "experiment_entries": 16,
+  "new_text_files": 285,
+  "parsed_python_files": 129,
+  "local_navigation_links_verified": 36,
+  "source_bytes_verified": "verify_sources.py: all10 variants passed",
+  "new_weights_datasets_or_binaries": false,
+  "credential_scan_passed": true,
+  "no_gpu_work_performed": true
+}

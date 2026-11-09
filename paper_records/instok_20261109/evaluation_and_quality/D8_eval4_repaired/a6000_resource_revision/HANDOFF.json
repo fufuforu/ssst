@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-09T08:27:01.524332+08:00",
+  "new_shard0_job": 80731,
+  "replaces": "80721_0",
+  "kept_a6000_shards": [
+    "80721_1",
+    "80721_2",
+    "80721_3"
+  ],
+  "wrapper_sha256": "83732a6495b209baa1832bba51cf1fc0f5b613bd4aa7c95aee45b617c98e4add",
+  "source_config_unchanged": true,
+  "reason": "User explicitly requested A6000; array0 started on3090 before partition update; manual requeue disabled",
+  "test_only_stderr": "sbatch: Job 80730 to start at 2026-11-10T08:57:01 using 4 processors on nodes 3dimage-20 in partition a6000\n",
+  "status_once": "JOBID    PARTITION                           NAME        STATE       NODELIST TRES_PER_N NODELIST(REASON)\n         80721_0         3090             D8_eval4_fix_shard   COMPLETING     3dimage-12 gres/gpu:1 3dimage-12\n           80724    3090,4090           D8_eval4_fix_summary      PENDING                       N/A (None)\n           80722    3090,4090             D8_eval4_fix_merge      PENDING                       N/A (None)\n         80731_0        a6000          D8_eval4_A6000_shard0      PENDING                gres/gpu:1 (None)\n           80723        a6000             D8_eval4_fix_score      PENDING                gres/gpu:1 (None)\n         80721_1        a6000             D8_eval4_fix_shard      RUNNING     3dimage-15 gres/gpu:1 3dimage-15\n         80721_2        a6000             D8_eval4_fix_shard      RUNNING     3dimage-20 gres/gpu:1 3dimage-20\n         80721_3        a6000             D8_eval4_fix_shard      RUNNING     3dimage-20 gres/gpu:1 3dimage-20",
+  "polling_stopped": true,
+  "partitions": "a6000 for all remaining GPU workers",
+  "training_submitted": false,
+  "dependencies_rewired": true
+}

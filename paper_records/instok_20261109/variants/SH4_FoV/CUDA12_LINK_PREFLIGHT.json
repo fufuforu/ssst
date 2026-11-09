@@ -1,0 +1,38 @@
+{
+  "status": "PASSED",
+  "root_cause": "Missing unversioned libcudart.so link in compile toolkit let linker resolve login CUDA10.1; compute node16 lacks it",
+  "fix": "Explicitly link copied genuine CUDA12 runtime by full path, add ORIGIN runpath; no soname renaming or source arithmetic change",
+  "CUDA_numerical_object_files_unchanged": {
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/backward.o": "0170b34fc04a3ecdd27223acce47d1dedc66bd1a7164643a1e86187375fdb327",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/forward.o": "db412e6b2f4b8993019aaa882fa0a18fa481ace60786fe8baef79f1a8f6b4c5f",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/rasterizer_impl.o": "162cf3aa8a8fa17684d0a174e1b8dfb5ef06a37f594f17a31e59ecfc5cf5a4a8",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/ext.o": "cceb7f837ff162b85ffac60add667e2c8dcad5ec59fac9ccc53dafc2abbca9ab",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/rasterize_points.o": "9998729a28ff16795a5d39fef4eab0484ca2aef478f199941651fa092db5f40f"
+  },
+  "command": [
+    "/usr/bin/g++-9",
+    "-shared",
+    "-pthread",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/backward.o",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/forward.o",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/cuda_rasterizer/rasterizer_impl.o",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/ext.o",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v1/native_source/build/temp.linux-x86_64-cpython-311/rasterize_points.o",
+    "-L/space/mawb/anaconda3/envs/tokengs/lib/python3.11/site-packages/torch/lib",
+    "-lc10",
+    "-ltorch",
+    "-ltorch_cpu",
+    "-ltorch_python",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v2_cudartfix/code/third_party/official_siu3r_native/diff_gaussian_rasterization/libcudart.so.12",
+    "-lc10_cuda",
+    "-ltorch_cuda",
+    "-Wl,-rpath,$ORIGIN",
+    "-o",
+    "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v2_cudartfix/code/third_party/official_siu3r_native/diff_gaussian_rasterization/_C.cpython-311-x86_64-linux-gnu.so"
+  ],
+  "dynamic": "\nDynamic section at offset 0x1d0a20 contains 32 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc10.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libtorch.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libtorch_cpu.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libtorch_python.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.12]\n 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]\n 0x000000000000000c (INIT)               0x39000\n 0x000000000000000d (FINI)               0x9d764\n 0x0000000000000019 (INIT_ARRAY)         0x1d15d8\n 0x000000000000001b (INIT_ARRAYSZ)       64 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1d1618\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x2f0\n 0x0000000000000005 (STRTAB)             0xf4a0\n 0x0000000000000006 (SYMTAB)             0x3620\n 0x000000000000000a (STRSZ)              121841 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x1d2000\n 0x0000000000000002 (PLTRELSZ)           34848 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x30638\n 0x0000000000000007 (RELA)               0x2e1a8\n 0x0000000000000008 (RELASZ)             9360 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x2e078\n 0x000000006fffffff (VERNEEDNUM)         4\n 0x000000006ffffff0 (VERSYM)             0x2d092\n 0x000000006ffffff9 (RELACOUNT)          198\n 0x0000000000000000 (NULL)               0x0\n",
+  "native_sha256": "6b67cb36f1e5cece10868d4631c7d1b2a6e5dd240313d7d60dfa8370c10ec725",
+  "runtime_sha256": "095296727cfb5f51e5b3ae69a3cb88cbd7b6592f314ace0fdfc4e1d758c2aa85",
+  "runtime_source": "/space/mawb/anaconda3/envs/tokengs/lib/python3.11/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12",
+  "GPU_compute_verified": false
+}

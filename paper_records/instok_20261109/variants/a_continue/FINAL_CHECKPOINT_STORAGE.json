@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "policy": "final_live_only",
+  "optimizer_saved": false,
+  "name": "checkpoint_final_live.pt",
+  "sha256": "2a95a323503eedf2ec196273f48dd16064309dfbad8d139af04d6331d7129f23",
+  "size": 4483312507
+}

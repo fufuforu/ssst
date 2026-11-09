@@ -1,0 +1,18 @@
+{
+  "status": "PASSED",
+  "original_GS86_failure_reproduced": true,
+  "real_DynamicPanopticController_method_used": true,
+  "nonzero_child_residual_exercised": true,
+  "SH1_baseline_outputs_and_gradients_bitwise_equal": true,
+  "SH4_and_explicit_RGB_outputs_equal": true,
+  "SH4_uses_same_DC_and_geometry": true,
+  "nonDC_SH_descriptor_gradients_zero": true,
+  "descriptor_parameter_gradients_nonzero": true,
+  "children_per_anchor_assertion_preserved": true,
+  "GPU_compute_used": false,
+  "core_forward_uses_real_descriptor": true,
+  "core_forward_backward_and_child_MLP_gradient_passed": true,
+  "CUDA12_binary_and_runtime_exactly_reused": true,
+  "prior_GPU_renderer_contract": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_1024_SH4officialFoV_2view4ep_20261108_v2_cudartfix/official/smoke/PHYSICAL_RENDER_CONTRACT.json",
+  "new_GPU_training_verified": false
+}

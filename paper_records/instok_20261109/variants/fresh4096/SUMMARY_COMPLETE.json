@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "models": [
+    "InstTok_tokenonly4096_2view_fresh4",
+    "InstTok_1024_2view_epoch4"
+  ],
+  "unavailable": {
+    "InstTok_4096_train4_eval2_fresh4": "No formal completion receipt; do not substitute partial metrics",
+    "InstTok_4096_train4_eval2_epoch8": "No formal completion receipt; do not substitute partial metrics"
+  }
+}

@@ -1,3 +1,5 @@
+> **近期实验与消融（2026-11-09）:** 请从 [近期实验源码阅读入口](RECENT_EXPERIMENTS_ZH.md)、[新对话交接](CODEX_HANDOFF_20261109_ZH.md) 和 [网页GPT提示词](PAPER_PROMPT_ZH.md) 开始。包含适配基线、4096token、各条续训、六项受控消融、SH4/FoV、质量头及精确源码版本索引。
+
 > **Current InstTok pipeline (2026-11-04):** start with [论文代码阅读入口 / paper reading guide](PAPER_READING_INSTTOK_ZH.md) and [可复制的论文对话提示词](PAPER_PROMPT_ZH.md). Exact executed variants, configurations and completed metrics are in [paper_records/instok_20261104](paper_records/instok_20261104). The documentation below also includes historical upstream material.
 
 # TokenGS

@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_Dfresh4096_continue4_eval4_20261106_v1/continue/train/checkpoint_final_live.pt",
+  "checkpoint_sha256": "a03413602f2d9325bd49e5fdd33e51cd5c655e0d5f20ca3ba6be42b70366aa5a",
+  "training_config_sha256": "9b3725ca4214344663df3e0a837b9f41b6169dd1375fc545a812cbfad3b15ebd",
+  "source_sha256": "e2672e1cffc39d45b2a90cb5516a9fa6e03c83fabe8f231f24f4e1e897391a0c",
+  "code_sha": "114d5cb41df96c2c54cb709ded10f297a43d85eb",
+  "cumulative_epochs": 8,
+  "cumulative_updates": 8344,
+  "context_views": 4,
+  "token_count": 4096,
+  "task_tensors": 760,
+  "all_finite": true,
+  "DDP_hash_equal": true,
+  "source_omega_and_sam_equal": true,
+  "parameter_updates_during_binding": 0
+}

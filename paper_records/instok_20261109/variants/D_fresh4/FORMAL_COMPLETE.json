@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "windows": 1860,
+  "scenes": 312,
+  "archive_sha256": "fdb949fe41dc57c66e4f9635baacac208d3d2f46247499f689fbb484236870ae",
+  "checkpoint_sha256": "e2672e1cffc39d45b2a90cb5516a9fa6e03c83fabe8f231f24f4e1e897391a0c",
+  "metrics_sha256": "a2cf075d7630b7384d01204fca8bf31395c748b27b999b9b635215cf10a7515c"
+}

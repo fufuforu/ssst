@@ -1,0 +1,21 @@
+# Frozen a8 + Token/GS quality head
+
+User authorized 2026-11-08: train the previous best quality head on a = 1024 tokens for 4 epochs then 4096 tokens for 4 additional epochs. Original source and all earlier results remain intact.
+
+Source checkpoint SHA256: 2a95a323503eedf2ec196273f48dd16064309dfbad8d139af04d6331d7129f23. Cumulative 8 epochs / 8344 native updates. Frozen source commit: 9faae42200625b0ec5f1ada572b652de3171a95f. Native renderer remains pinned full-K SH1; this is independent of the FoV/SH4 experiments.
+
+Historical reference: frozen_baseline8_gs_quality_20261025_v4_export_recovery C8_Cal. Fresh Token256 + original 32 GT-free Gaussian descriptors, train-only standardized, std floor 1e-4, clip [-10,10]. LN(Token256), concat GS32, Linear288→256, GELU, Linear256→1, Sigmoid, 74753 parameters, zero final affine initialization. AdamW lr .001, weight decay .0001, batch 1024, clip1, seed31415, max100 epochs, patience12. Select lowest head-dev MSE only. No token-only auxiliary head, shuffle experiment, class-aware targets, or gamma search.
+
+The 8337 training windows cover 1191 scenes, split into the historical fixed 1072 head-train and119 head-dev scenes. Head-dev was seen by backbone training. Official1860windows/312scenes are disjoint and never used for fitting, normalization, selection, or tuning. Official targets appear only in post-fit diagnostics.
+
+GT-free GS32 uses opacity, membership, scale/spatial covariance, dynamic parent-anchor top64 connectivity, and visibility from predicted Context cameras/depth/alpha. All descriptors are computed before labels. Historical math is retained; query blocks of8 bound memory for4096*64 GS, with CPU equivalence verification. No GT geometry or poses enter features.
+
+Targets remain class-agnostic maximum IoU against Context GT thing instances, with the original final binary-mask competition and .05 class/no-object/NMS candidate policy, retaining selected empty queries. The camera contract follows this source model: targets are evaluated on its original full-K GT-camera Context render, which is also its reconstruction/segmentation training and formal evaluation path. This is the necessary source-specific replacement for the historical baseline's Context render. Predicted Context cameras still provide descriptor visibility; GT never enters generation or GS features.
+
+A frozen forward produces native official masks and cached float32 selected mask channels. Native/Rank/Cal outputs derive from that same state. Reconstruction is exported once, shared by filesystem symlinks and unchanged by quality. Rank replaces instance score with predicted IoU and preserves masks. Cal uses fixed gamma .25 pixel competition factors (score/selected mean clipped .5..2) ** .25, preserves original candidates/classes/stuff/filtering. Native must reconstruct exactly from the saved channels before calibration. GT PNGs are checked against the existing a8 reference hashes.
+
+Frozen main-model parameters must have no gradients, requires_grad=false, and unchanged parameter versions. The head optimizer is constructed only over the small head. Native-versus-original a8 drift is reported separately from paired quality effects. Score all11 columns under original2view1860 protocol, Target6=Context2+Novel4, and separately report Novel4 reconstruction. No assertion that PQ improves or that the resulting model is best before metrics are reviewed.
+
+Stages: one-GPU smoke including source forward, GT-free descriptors, one disposable head backward/update, Native/Rank/Cal exports and official scoring; four independent single-GPU full cache workers; CPU cache merge; CPU C-head fit; four single-GPU cached export workers; CPU export merge; one-GPU official reconstruction plus streamed CPU global segmentation scoring; CPU CSV and model-reference summary. Each stage is gated by afterok. All3090/4090 nodes allowed, at most4 GPU workers at a time, no A6000 requested.
+
+Deployable helper: code/scripts/instok_quality_inference.py, FrozenInstTokQuality. Final model consists of unchanged a8 source checkpoint + heads/C/head_best.pt + gamma .25. Snapshot and file hashes are sealed in PINS.json and the independent runtime archive. Stop polling after one scheduler acceptance check.

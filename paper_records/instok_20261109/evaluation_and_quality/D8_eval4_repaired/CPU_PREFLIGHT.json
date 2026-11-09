@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "source_checkpoint_sha256": "a03413602f2d9325bd49e5fdd33e51cd5c655e0d5f20ca3ba6be42b70366aa5a",
+  "source_cumulative_epochs": 8,
+  "source_cumulative_updates": 8344,
+  "source_checkpoint_and_dependencies_hashes_verified": true,
+  "score_math_AST_unchanged": true,
+  "protocol_lookup_resolved": true,
+  "smoke_saved_scores_novel4_and_target6_counts_verified": true,
+  "windows": 1860,
+  "scenes": 312,
+  "four_shards_exact_coverage": true,
+  "gpu_rescoring_verified": false
+}

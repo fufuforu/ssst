@@ -1,0 +1,35 @@
+{
+  "status": "PASSED",
+  "arms": [
+    "C"
+  ],
+  "head_fits": {
+    "C": {
+      "status": "PASSED",
+      "head_sha256": "1867f29679571f151347283508b36871a450d26d288df58f3980470b3e481fca",
+      "best_epoch": 13,
+      "total_steps": 2700,
+      "initial_sha256": "883b4db4c3febe23cf4b44380119e0e47e53d4bcecd09005e79d866f1933c6a5",
+      "parameters": 74753,
+      "changed_tensors": [
+        "token_norm.weight",
+        "token_norm.bias",
+        "net.0.weight",
+        "net.0.bias",
+        "net.2.weight",
+        "net.2.bias"
+      ],
+      "dev": {
+        "mse": 0.0275601577013731,
+        "mae": 0.08167301118373871,
+        "pearson": 0.8379907011985779,
+        "queries": 12551
+      },
+      "official_gt_used_for_selection": false
+    }
+  },
+  "official_predictions_sha256": "6bc1b63a6ee5377792f46c9d37ccc8a7e6f319e5962b48410df3615647bf8911",
+  "historical_A_reused": false,
+  "official_gt_used_for_selection": false,
+  "geometry_scaler_train_only": true
+}

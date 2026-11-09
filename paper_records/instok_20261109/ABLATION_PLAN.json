@@ -1,0 +1,53 @@
+{
+  "status": "LOCKED_BEFORE_TRAINING",
+  "baseline": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/adapted",
+  "baseline_job": 74460,
+  "train_views": 2,
+  "token_count": 1024,
+  "superpoint_max512": true,
+  "epochs": 4,
+  "updates": 4172,
+  "global_batch": 8,
+  "world_size": 4,
+  "seed": 42,
+  "variants": {
+    "no_preadaptation": {
+      "label": "w/o Geometry Pre-adaptation",
+      "definition": "Use identical MetricOmega architecture and official pretrained weights with zero K conditioner, freeze; skip StageA; same metric/K/render contract"
+    },
+    "no_geometric_anchor": {
+      "label": "w/o Geometric Anchor Init.",
+      "definition": "Native learned GS tokens and native absolute XYZ activation; no scene mu/radius offsets, anchor content or visual token initialization; note parameterization change explicitly"
+    },
+    "no_superpoint_query": {
+      "label": "w/o Superpoint Query Init.",
+      "definition": "Learned512x256 query table truncated to same scene query count; scene-wide origin/scale initial geometry, no superpoint-specific query content/centers/radii; preserve source-superpoint support supervision and count"
+    },
+    "anchor_membership": {
+      "label": "Anchor-level Membership",
+      "definition": "Mean pool constructed64 Gaussian mask features per anchor, predict one membership vector and broadcast to64children; same Gaussian count and feature construction"
+    },
+    "no_semantic_lifting": {
+      "label": "w/o Semantic Lifting",
+      "definition": "Remove projected 2D semantic evidence and gate; use child feature + original .1 W_res(child).tanh"
+    },
+    "no_local_descriptor": {
+      "label": "w/o Local Descriptor",
+      "definition": "Remove child geometric/index MLP residual; broadcast f_anchor to64children; retain lifted semantic evidence/gating and original W_res branch"
+    }
+  },
+  "gradient_isolation_ablation_requested": false,
+  "reconstruction_column_scope": "AbsRel/RMSE Target6;PSNR/SSIM/LPIPS Novel4",
+  "semantic_scope": "Context2 and Target6(Context2+Novel4)",
+  "gradient_accumulation_steps": 2,
+  "replaces": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/instok_baseline4_six_paper_ablations_4gpu_20261108_v3_storagefix",
+  "repair": "Resource-only pool expansion; every3090/4090 node allowed; model/training code unchanged",
+  "allowed_nodes": [
+    "3dimage-11",
+    "3dimage-12",
+    "3dimage-13",
+    "3dimage-14",
+    "3dimage-17",
+    "3dimage-18"
+  ]
+}

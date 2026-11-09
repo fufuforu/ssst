@@ -1,0 +1,30 @@
+{
+  "status": "PASSED",
+  "code_sha": "f4bede233f9a692b2eb70f061eef48e6c6d770a5",
+  "updates": 4172,
+  "world_size": 4,
+  "gradient_accumulation_steps": 2,
+  "global_batch": 8,
+  "full_updates": 4172,
+  "elapsed_seconds": 28658.11840173276,
+  "frozen_updates": 0,
+  "gradient_isolation_verified": true,
+  "cache_counts_rank0": {
+    "sam_hits": 16687,
+    "sam_computed": 1,
+    "omega_hits": 0,
+    "calibration_hits": 0,
+    "sam_cache_errors": 1,
+    "sam_local_hits": 0,
+    "sam_parity_verified": 0,
+    "sam_online_determinism_verified": 0
+  },
+  "smoke_weights_used_for_training": false,
+  "camera_protocol": "Unposed_RGB_K_fixed_metric_GT_render_scale_ablation_v1",
+  "smoke_offsets": null,
+  "progress": {
+    "epoch": 4,
+    "update_in_epoch": 0,
+    "full_updates": 4172
+  }
+}
