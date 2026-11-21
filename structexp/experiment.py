@@ -157,7 +157,8 @@ def reset(native,cfg,arm,bound):
 def train(run,cfg,native,renderer,bound):
     import lpips
     perceptual=lpips.LPIPS(net='vgg',verbose=False).cuda().eval().requires_grad_(False)
-    validation={'CPU_tests':cfg['CPU_tests'],'GPU':'IN_PROGRESS','arms':{}}
+    validation=json.loads((run/'CPU_PREFLIGHT.json').read_text())
+    validation.update(GPU='IN_PROGRESS',arms={})
     curves=[];rows=[];efficiency=[]
     for arm in cfg['arms']:
         model=reset(native,cfg,arm,bound)
@@ -250,7 +251,8 @@ def train(run,cfg,native,renderer,bound):
             train_seconds=time.perf_counter()-start,cached_decoder_seconds=seconds,peak_bytes=torch.cuda.max_memory_allocated(),checkpoint_sha256=sha(checkpoint)))
         csvwrite(run/'EFFICIENCY_COMPARISON.csv',efficiency)
         model.cpu();del optimizer,trainable;gc.collect();torch.cuda.empty_cache()
-    validation['GPU']='PASSED';write(run/'VALIDATION.json',validation)
+    validation.update(GPU='PASSED',real_checkpoint_forward_backward='PASSED')
+    write(run/'VALIDATION.json',validation)
     from structexp.report import summarize
     summarize(run,cfg,rows,curves,efficiency)
     write(run/'COMPLETE.json',dict(status='PASSED',steps_each=cfg['steps'],arms=['B0','B1','B2']))
