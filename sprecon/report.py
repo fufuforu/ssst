@@ -74,7 +74,14 @@ def main():
         'Q5：真实支持扰动与新分支梯度见smoke/SUPERPOINT*.json；全评测后备比例与残差上界违例：'+json.dumps(distribution),
         'Q6：本报告以Novel RGB指标为主；GT depth只用于评测。Context和Novel均单独列出，输入pointmap距离不是成功判据。']
     h1=pairs['B1-B0']['ci95'][0]>0;h2=pairs['B2-B1']['ci95'][0]>0
-    text+=['Q7：'+('当前结果支持继续研究，但需独立种子复验。' if h1 and h2 else '尚无充分证据同时支持H1/H2；不自动添加loss、训练阶段或复杂decoder。'),
+    decisions={(True,True):'情况A：初始化与局部支持生成均有配对PSNR收益，可继续研究自适应预算或共享tokens，但须独立种子复验。',
+        (True,False):'情况B：初始化有证据支持；当前局部支持生成未证明额外必要性，不自动增加loss或复杂decoder。',
+        (False,True):'情况C：收益证据主要来自局部支持生成，下一步应比较更简单的支持机制。',
+        (False,False):'情况D：本轮未证实收益；核验实现与训练收据后停止此原型，不追加几何loss或训练阶段。'}
+    base=next(r for r in comparison if r['arm']=='B0')
+    for row in comparison[1:]:
+        text.append(row['arm']+'相对B0的Novel变化：'+json.dumps({key:row[key]-base[key] for key in keys},ensure_ascii=False)+'；Context PSNR变化：'+str(row['context_psnr']-base['context_psnr']))
+    text+=['Q7：'+decisions[(h1,h2)],
         '', '完整数值、真实图、训练曲线与checkpoint身份见同目录交付；收益判断须同时审视LPIPS、深度及运行成本。']
     (doc/'REPORT_ZH.md').write_text('\n\n'.join(text)+'\n')
     manifest=json.loads((doc/'MANIFEST.json').read_text());manifest.update(status='TRAINING_AND_EVALUATION_COMPLETE',paired_psnr=pairs)

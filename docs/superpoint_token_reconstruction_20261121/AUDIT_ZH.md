@@ -52,3 +52,5 @@ B0冻结的是从官方VGGT出发，经过3129updates/3Epoch、RGB+已知K预适
 ## 验证状态
 
 CPU单测日志见LOGS/CPU_TESTS.log；真实B0 strict CPU加载见CPU_CHECKPOINT.json。GPU前反向、真实65,536 GS渲染、梯度隔离与支持扰动检查由smoke执行，提交状态不能替代通过收据。本任务遵循`/space/mawb/AGENTS.md`：完成准备后提交一次链式作业，只做一次有界状态核对，然后停止轮询。
+
+已完成独立split核验：8337训练窗/1191扫描/561物理房间，1860评测窗/312扫描/142物理房间；物理房间交集为空。房间按sceneXXXX前缀合并不同扫描。完整收据见DATA_SPLIT_AUDIT.json，配对bootstrap以142个房间为单位，不把312次扫描当作312个独立房间。

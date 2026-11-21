@@ -128,6 +128,8 @@ exec {PY} {code}/scripts/scannet_data_snapshot.py --manifest {cfg['dataset_snaps
 '''
     (run/'run.sbatch').write_text(sbatch)
     subprocess.run(['bash','-n',str(run/'pipeline.sh')],check=True);subprocess.run(['bash','-n',str(run/'run.sbatch')],check=True)
+    for name in ('pipeline.sh','run.sbatch','verify.py','PINS.json'):manifest[name]=sha(run/name)
+    write(run/'SOURCE_MANIFEST.json',manifest)
     identity=dict(status='PREPARED_NOT_SUBMITTED',run=str(run),git_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         historical_B0=dict(checkpoint=str(baseline),sha256=baseline_sha,git_commit=cfg['code_sha'],epochs=4,updates=4172),
         frozen_omega=dict(pre_adaptation=cfg['pre_adaptation'],receipt=cfg['adaptation_receipt']),source_manifest_sha256=sha(run/'SOURCE_MANIFEST.json'),
