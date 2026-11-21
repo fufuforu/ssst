@@ -78,11 +78,11 @@ def summarize(run,cfg,rows,curves,efficiency):
         ids=[int(ratio.argmax()),int(ratio.argsort()[len(ratio)//2]),int(ratio.argmin())]
         fig=plt.figure(figsize=(12,4))
         for col,tid in enumerate(ids):
-            ax=fig.add_subplot(1,3,col+1,projection='3d');anchor=data['B2']['anchors'][0,tid].numpy()
+            ax=fig.add_subplot(1,3,col+1,projection='3d');anchor=data['B2']['anchors'][0,tid].detach().numpy()
             for arm in ('B0','B1','B2'):
-                pts=data[arm]['gs'][0,tid*64:(tid+1)*64,:3].numpy()-anchor
+                pts=data[arm]['gs'][0,tid*64:(tid+1)*64,:3].detach().numpy()-anchor
                 ax.scatter(*pts.T,s=5,label=arm,alpha=.6)
-            r=data['B2']['state']['rotation'][0,tid].numpy();scale=s[tid].numpy()
+            r=data['B2']['state']['rotation'][0,tid].detach().numpy();scale=s[tid].detach().numpy()
             radius=float(data['B2']['radius'][0,tid]);bound=float(json.loads((run/'CACHE_COMPLETE.json').read_text())['bound'])
             ax.scatter(0,0,0,c='black',marker='x')
             for k in range(3):
@@ -91,11 +91,11 @@ def summarize(run,cfg,rows,curves,efficiency):
             # GS shape axes come from actual child quaternion and scale, not token support.
             gs=data['B2']['gs'][0,tid*64:(tid+1)*64]
             for child in range(0,64,16):
-                q=gs[child,7:11].numpy();w,x,y,z=q
+                q=gs[child,7:11].detach().numpy();w,x,y,z=q
                 rot=np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],
                               [2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],
                               [2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
-                center=gs[child,:3].numpy()-anchor
+                center=gs[child,:3].detach().numpy()-anchor
                 for k in range(3):
                     axis=rot[:,k]*float(gs[child,4+k]);ends=np.stack((center-axis,center+axis));ax.plot(*ends.T,c='orange',alpha=.6)
             ax.set_title(f'Token {tid}, anisotropy={ratio[tid]:.2f}');ax.legend(fontsize=7)
