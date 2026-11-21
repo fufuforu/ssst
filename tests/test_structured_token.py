@@ -8,7 +8,7 @@ def test_identity_disable_and_count():
     tokens = torch.randn(1, 1024, 16)
     raw = torch.randn(1, 1024, 64, 3)
     for mode in ('B1', 'B2'):
-        module = ChildSupport(16, 8, mode=mode)
+        module = ChildSupport(16, 8, mode=mode,bound=7.3)
         torch.testing.assert_close(module(tokens, raw), raw, rtol=0, atol=0)
         module.enabled = False
         assert torch.equal(module(tokens, raw*100), raw*100)

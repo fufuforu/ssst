@@ -44,9 +44,11 @@ class ChildSupport(nn.Module):
             rotation = rotation_matrix(state[..., :3])
             scales = torch.exp(math.log(4)*torch.tanh(state[..., 3:]))
             local = torch.einsum('bnji,bnpj->bnpi', rotation, raw)
-            normalized = (local/self.bound).clamp(-1, 1)
+            # Equivalent to C*clip(local/C), avoiding identity roundoff for
+            # non-power-of-two calibrated C.
+            bounded = local.clamp(-self.bound, self.bound)
             result = torch.einsum('bnij,bnpj->bnpi', rotation,
-                                  normalized*self.bound*scales[:, :, None])
+                                  bounded*scales[:, :, None])
             self.last = dict(rotation=rotation.detach(), scales=scales.detach(),
                              clip_fraction=(local.abs()>self.bound).float().mean().detach(),
                              raw=raw.detach(), local=local.detach(), centers=result.detach())
