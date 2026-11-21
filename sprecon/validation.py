@@ -1,0 +1,36 @@
+"""Integrated real-model checks called by the preserved training loop."""
+import json,os
+from pathlib import Path
+import torch
+
+
+def verify_anchor_output(model,pred,step):
+    native=model.core.reconstruction;s=native.anchor_seed;plan=s['plan']
+    assert pred['native_gaussians'].shape==(1,65536,23)
+    assert pred['initial_anchor_mu'].shape==(1,1024,3)
+    assert torch.isfinite(pred['native_gaussians']).all()
+    owner=s['sp_owner'][0]
+    assert owner.shape==(1024,) and len(plan['indices'])==1024
+    assert plan['diagnostics']['invalid_anchor_fraction']==0
+    if plan['diagnostics']['repeated_anchor_fraction']==0:
+        assert plan['indices'].unique().numel()==1024
+    root=Path(model._anchor_diagnostic_config['run_root'])/('smoke' if model._anchor_smoke else 'train')
+    record=dict(status='PASSED',step=step,**plan['diagnostics'])
+    if hasattr(native,'sp_centers'):
+        state=native.sp_centers.last
+        fraction=float(state['fallback'].float().mean())
+        record.update(fallback_fraction=fraction,constrained_fraction=1-fraction,
+            residual_limit_mean=float(state['limit'].mean()),reliability_mean=float(state['reliability'].mean()))
+        assert fraction<.5,'Most anchors bypass support; refuse formal run'
+        assert (state['residual'].abs()<=state['limit'][:,:,None,None]+1e-6).all()
+        # Forward captured from the actual final geometry tokens, without any Target access.
+        args=native._sp_last_inputs
+        shifted=list(args);shifted[4]=args[4]+.1*args[3][:,:,None,None]*torch.tensor([1.,0.,0.],device=owner.device)
+        with torch.no_grad():
+            baseline=native.sp_centers(*args)
+            intervention=native.sp_centers(*shifted)
+        native.sp_centers.last=state
+        effect=float((baseline-intervention).abs().mean())
+        assert effect>0
+        record['support_shift_center_mean_abs']=effect
+    (root/f'SUPERPOINT_{step+1}_rank{int(os.environ["RANK"]):02d}.json').write_text(json.dumps(record,indent=2))
