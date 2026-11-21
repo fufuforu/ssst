@@ -1,0 +1,1 @@
+{"mode":"B2","new_branch":true,"rank":64,"generation":"bounded_oriented_anisotropic_support","bound":"max(8,1.25*training_context_initial_raw_max_norm+1)","scale_range":[0.25,4.0],"tokens":1024,"children":64,"SH_degree":1}
