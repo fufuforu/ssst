@@ -99,13 +99,13 @@ unset SSST_RUNTIME_CONFIG SSST_LOCAL_CODE SSST_RUNTIME_CODE_SHA RANK LOCAL_RANK 
 cd {source}
 trap 'rc=$?; {PY} -m sprecon.failure {run} "$rc"' ERR
 {PY} {run}/verify.py {run}
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.evaluate --run {run} --arm B0
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.train --run-root {run}/B1 --smoke
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.train --run-root {run}/B2 --smoke
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.train --run-root {run}/B1
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.evaluate --run {run} --arm B1
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.train --run-root {run}/B2
-{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m sprecon.evaluate --run {run} --arm B2
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.evaluate --run {run} --arm B0
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.train --run-root {run}/B1 --smoke
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.train --run-root {run}/B2 --smoke
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.train --run-root {run}/B1
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.evaluate --run {run} --arm B1
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.train --run-root {run}/B2
+{PY} -m torch.distributed.run --standalone --nproc_per_node=8 -m -- sprecon.evaluate --run {run} --arm B2
 {PY} -m sprecon.report --run {run}
 '''
     (run/'pipeline.sh').write_text(pipeline)
