@@ -48,7 +48,7 @@ def main():
     from PIL import Image
     # Actual final checkpoint official PNGs: no synthetic reconstruction images.
     root=run/'B3/siu3r/novel'
-    for n,folder in enumerate(sorted(root.iterdir())[:6]):
+    for n,folder in enumerate(sorted(d for d in root.iterdir() if d.is_dir())[:6]):
         name=sorted((folder/'rgb').glob('*.png'))[0].name
         gt=np.array(Image.open(folder/'rgb_gt'/name).convert('RGB'))/255
         images=[('GT',gt)]

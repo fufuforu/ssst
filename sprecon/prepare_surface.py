@@ -34,9 +34,14 @@ def main():
     (run/'model_code').symlink_to(parent/'model_code',target_is_directory=True)
     (run/'tensorboard_comparison').symlink_to(parent/'tensorboard_comparison',target_is_directory=True)
     arm=run/'B3';arm.mkdir()
-    for folder in ('smoke','train','tensorboard','smoke_tensorboard','LOGS'):(arm/folder).mkdir()
+    artifacts=Path('/space/blocks/mawb_superpoint_surface_components_20261122_v1')
+    assert not artifacts.exists(),'Never overwrite artifacts'
+    (artifacts/'B3/train').mkdir(parents=True);(artifacts/'B3/siu3r').mkdir()
+    (arm/'train').symlink_to(artifacts/'B3/train',target_is_directory=True)
+    (arm/'siu3r').symlink_to(artifacts/'B3/siu3r',target_is_directory=True)
+    for folder in ('smoke','tensorboard','smoke_tensorboard','LOGS'):(arm/folder).mkdir()
     cfg=json.loads((parent/'B2/configuration.json').read_text())
-    cfg.update(arm='B3',run_root=str(arm),training_root=str(arm/'train'),evaluation_checkpoint=str(arm/'train/checkpoint_final_live.pt'),report_directory=str(doc),
+    cfg.update(artifact_root=str(artifacts),arm='B3',run_root=str(arm),training_root=str(arm/'train'),evaluation_checkpoint=str(arm/'train/checkpoint_final_live.pt'),report_directory=str(doc),
         new_method='surface_component_child_ownership',checkpoint_policy='rolling model+optimizer+per-rank RNG at100/every250/epochs, keep recovery checkpoint',
         model_changes=['B2 SP construction/allocation/init and learned parameter shapes retained','input-only adaptive distance connected components of same K16 supports','exact64 child allocation, sqrt(count) largest remainder; no component deletion','hard child/component attention masks, deterministic cyclic support seed prior','component-wise confidence/extent residual, gap-limited Euclidean residual','safe native scale/rotation activation excludes discarded expm1 graph'],
         experimental_changes=['B3 surface decomposition + explicit Child ownership only; no structure classifier or new loss'],
