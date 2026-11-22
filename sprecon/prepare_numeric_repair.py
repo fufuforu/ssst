@@ -1,12 +1,13 @@
 """Prepare an isolated B1 replay/repair + full4 run; never touch the live B2."""
 from pathlib import Path
-import ast,hashlib,json,os,shutil,subprocess
+import argparse,ast,hashlib,json,os,re,shutil,subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 PY='/space/mawb/anaconda3/envs/tokengs/bin/python'
 
 
 def adapt_trainer(text,old_identity):
+ old_identity=Path(old_identity).resolve()
  text=text.replace('from sprecon.model import install','from sprecon.model import install\nfrom sprecon.numeric_guard import NumericHeadGuard')
  original='    model._anchor_diagnostic_config=cfg;model._anchor_smoke=a.smoke'
  assert text.count(original)==1
@@ -37,15 +38,19 @@ def adapt_trainer(text,old_identity):
 
 
 def main():
- run=ROOT/'experiments/superpoint_token_reconstruction_20261121_v1';repair=run/'B1_numericfix_v1';view=run/'numericfix_comparison_v1';doc=ROOT/'docs/superpoint_token_reconstruction_20261121'
+ p=argparse.ArgumentParser();p.add_argument('--suffix',default='v1');a=p.parse_args();assert re.fullmatch(r'v[0-9]+',a.suffix)
+ run=(ROOT/'experiments/superpoint_token_reconstruction_20261121_v1').resolve();repair=run/('B1_numericfix_'+a.suffix);view=run/('numericfix_comparison_'+a.suffix);doc=ROOT/'docs/superpoint_token_reconstruction_20261121'
  assert not repair.exists() and not view.exists(),'Do not overwrite a repair attempt'
+ assert (run/'B1/train/INITIALIZATION_IDENTITY.json').is_file()
  repair.mkdir();view.mkdir()
+ shutil.copy2(ROOT/'sprecon/replay_preflight.py',repair/'preflight.py')
  source=repair/'source';shutil.copytree(run/'source/sprecon',source/'sprecon',ignore=shutil.ignore_patterns('__pycache__'))
  for name in ('numeric_head.py','numeric_guard.py'):shutil.copy2(ROOT/'sprecon'/name,source/'sprecon'/name)
  trainer=adapt_trainer((run/'source/sprecon/train.py').read_text(),run/'B1/train/INITIALIZATION_IDENTITY.json');(source/'sprecon/train.py').write_text(trainer)
  cfg=json.loads((run/'B1/configuration.json').read_text());cfg.update(run_root=str(repair),training_root=str(repair/'train'),evaluation_checkpoint=str(repair/'train/checkpoint_final_live.pt'),
    numeric_repair='remove discarded absolute-position expm1 graph after actual overflow reproduction; preserve active anchored center/shape/rotation functions',
    replay_source=str(run/'B1/train'),replay_first_updates=118,checkpoint_policy='rolling optimizer+per-rank RNG at100/119/250 and epochs',smoke_offsets=[0,1,2,1391,4171])
+ cfg.update(parent_method_package_sha256=cfg['method_package_sha256'],method_package_sha256=hashlib.sha256(''.join(str(f.relative_to(source))+hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(source.rglob('*.py'))).encode()).hexdigest(),numeric_fix_git_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
  (repair/'configuration.json').write_text(json.dumps(cfg,indent=2)+'\n')
  for name in ('smoke','train','smoke_tensorboard','LOGS'):(repair/name).mkdir()
  backup=repair/'failed_86816_tensorboard';backup.mkdir()
@@ -77,12 +82,14 @@ trap 'rc=$?; {PY} -m sprecon.failure {repair} "$rc"' ERR
 #SBATCH --error={doc}/LOGS/B1-numericfix-%j.err
 set -euo pipefail
 export PYTHONPATH={source}:{run}/source:{run}/model_code
+/usr/bin/python3 {repair}/preflight.py --trainer {source}/sprecon/train.py --config {repair}/configuration.json --output {repair}/REPLAY_PREFLIGHT.json
 exec {PY} {run}/model_code/scripts/scannet_data_snapshot.py --manifest {cfg['dataset_snapshot_manifest']} --sha256 {cfg['dataset_snapshot_sha256']} --splits train val -- bash {repair}/run.sh
 '''
  (repair/'run.sbatch').write_text(batch)
+ subprocess.run(['/usr/bin/python3',str(repair/'preflight.py'),'--trainer',str(source/'sprecon/train.py'),'--config',str(repair/'configuration.json'),'--output',str(repair/'REPLAY_PREFLIGHT.json')],cwd='/tmp',check=True)
  for file in source.rglob('*.py'):ast.parse(file.read_text())
  for file in ('run.sh','run.sbatch'):subprocess.run(['bash','-n',str(repair/file)],check=True)
- files=[*sorted(source.rglob('*.py')),repair/'configuration.json',repair/'run.sh',repair/'run.sbatch']
+ files=[*sorted(source.rglob('*.py')),repair/'configuration.json',repair/'run.sh',repair/'run.sbatch',repair/'preflight.py']
  (repair/'SOURCE_SHA256SUMS').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+str(f.relative_to(repair))+'\n' for f in files))
  subprocess.run(['sha256sum','--check','SOURCE_SHA256SUMS'],cwd=repair,check=True)
  metadata=dict(repair=str(repair),comparison_view=str(view),original_failed_run=str(run/'B1'),B2_unchanged=True,
