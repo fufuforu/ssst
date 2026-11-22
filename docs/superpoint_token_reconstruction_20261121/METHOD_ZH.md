@@ -1,3 +1,5 @@
+> 2026-11-22 协议修正：主评测直接沿用历史SIU3R官方协议及B0历史Epoch4分数；文中此前float RGB/raw米制深度方案降为诊断，正式表格不与其混用。训练与模型不变。
+
 # B1 / B2具体方法
 
 实现：`sprecon/allocation.py`、`sprecon/model.py`，统一使用1024×64=65,536 GS；B0路径不安装新模块。

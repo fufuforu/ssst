@@ -1,3 +1,5 @@
+> 2026-11-22 协议修正：主评测直接沿用历史SIU3R官方协议及B0历史Epoch4分数；文中此前float RGB/raw米制深度方案降为诊断，正式表格不与其混用。训练与模型不变。
+
 # Matched 4-epoch protocol
 
 B0 is the completed historical fresh4 checkpoint; it is never trained in this experiment. B1/B2 each construct the original seed42 scratch reconstruction network, copy only the original ZERO-step understanding tensors, then install the new modules before optimizer/DDP construction. No B0 decoder tensor is loaded in either training arm. The common adapted VGGT asset remains frozen; its historical 3-epoch preparation budget is disclosed and reused by all arms.

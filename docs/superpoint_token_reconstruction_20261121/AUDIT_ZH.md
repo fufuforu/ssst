@@ -1,3 +1,5 @@
+> 2026-11-22 协议修正：主评测直接沿用历史SIU3R官方协议及B0历史Epoch4分数；文中此前float RGB/raw米制深度方案降为诊断，正式表格不与其混用。训练与模型不变。
+
 # Phase 0 代码与Baseline审计
 
 审计对象为本地可运行的InstTok预适配后QPanchor1正式fresh4版本，不以论文公式替代代码。旧`structure_aware_token_20261121`是载入已训练Decoder后2000步续训，且有限盒边界未激活，本实验不复用它的训练结果或方法。

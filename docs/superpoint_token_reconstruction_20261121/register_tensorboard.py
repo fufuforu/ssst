@@ -16,7 +16,7 @@ pid,args=matches[0];position=args.index('--logdir_spec')+1;existing=args[positio
 added=[name+':'+path for name,path in aliases.items()]
 for name,path in aliases.items():assert not any(entry.startswith(name+':') and entry!=name+':'+path for entry in existing)
 record=dict(aliases=aliases,previous_pid=pid,previous_command=args.copy(),existing_aliases_preserved=len(existing),url='http://192.168.1.240:6006/#timeseries')
-if any(entry not in existing for entry in added):
+if any(entry not in existing for entry in added) or os.environ.get('SP_TB_FORCE_RESTART')=='1':
     args[position]=','.join(added+[entry for entry in existing if entry not in added])
     env={}
     for item in Path('/proc',str(pid),'environ').read_bytes().split(b'\0'):

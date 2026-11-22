@@ -16,16 +16,16 @@
 
 ## Epoch4独立评测点
 
-B0评测复用已有Epoch4权重，一次前馈生成GS并在同一正式验证集（1860窗、312扫描、142物理房间）渲染Context2+Novel4，重新计算指标，不训练、不更新权重。B1/B2满4Epoch后的独立评测使用同一协议。
+B0直接复用历史Epoch4的SIU3R正式结果，不再调用模型或评分。B1/B2满4Epoch后，使用同一1860窗/312扫描/142物理房间、原始PNG导出和SIU3R官方Evaluator，包含原Depth scale-shift处理。
 
 各组评测成功后，自动将单个Epoch4评测点写入同一run、Step4172：
 
-- `eval_epoch4/novel_psnr`、`novel_ssim`、`novel_lpips`。
-- `eval_epoch4/novel_depth_mae_m`、`novel_depth_rmse_m`。
-- 对应的`eval_epoch4/context_*`用于辅助判断Context拟合。
+- `siu3r_epoch4/novel_psnr`、`novel_ssim`、`novel_lpips`。
+- `siu3r_epoch4/novel_depth_mae_m`、`novel_depth_rmse_m`。
+- 对应的`siu3r_epoch4/context_*`用于辅助判断Context拟合。
 
-这是最终Checkpoint的独立评测点，不是每步验证曲线，也不把它复制到所有训练步。B0新评测与历史PNG/深度对齐结果区分，不混入同一个指标。
+这是最终Checkpoint的独立评测点，不是每步验证曲线，也不把它复制到所有训练步。主表及这些标签全部使用SIU3R PNG/深度对齐协议；额外float/raw诊断不混入。
 
-自动导出仅运行CPU日志转换，不改变任何训练或评测作业：86823←B0评测86815；86824←B1训练评测86816；86825←B2训练评测86817。源脚本、校验和与依赖记录位于`experiments/superpoint_token_reconstruction_20261121_v1/tensorboard_comparison/`。
+正式SIU3R导出、评分与TensorBoard写入会在现有B1/B2训练任务结束后自动执行；新依赖关系见SIU3R_SUBMITTED.json。旧raw导出任务86824/86825已取消，86823输出已归档为诊断。
 
-导出器检查完整1860窗、每窗2Context/4Novel、无重复视图、arm一致且评测未更新权重，避免将不完整日志展示成最终结果。4项针对性测试通过。
+原始正式导出器逐窗口核对输入RGB和GT PNG哈希，并验证1860窗/312扫描及参数零更新。SIU3R适配器3项针对性测试通过。
