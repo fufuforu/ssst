@@ -93,15 +93,20 @@ class SpatialInitializer(nn.Module):
 def install(model,mode):
     """Call AFTER original seed42 construction/strict ZERO initialization, BEFORE optimizer/DDP."""
     if mode=='B0':return model
-    if mode not in ('B1','B2'):raise ValueError(mode)
+    if mode not in ('B1','B2','B3'):raise ValueError(mode)
     native=model.core.reconstruction
     # B1/B2 shared modules and RNG clocks are identical.
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(20261121)
         native.sp_initializer=SpatialInitializer(model.config,native.opt.enc_embed_dim)
-        if mode=='B2':native.sp_centers=LocalCenters(native.opt.enc_embed_dim,model.config.dim)
+        if mode in ('B2','B3'):
+            if mode=='B3':
+                from sprecon.surface_components import SurfaceCenters
+                center_type=SurfaceCenters
+            else:center_type=LocalCenters
+            native.sp_centers=center_type(native.opt.enc_embed_dim,model.config.dim)
     native.sp_initializer.to(next(native.parameters()).device)
-    if mode=='B2':native.sp_centers.to(next(native.parameters()).device)
+    if mode in ('B2','B3'):native.sp_centers.to(next(native.parameters()).device)
     original_prepare=model.core.prepare_memory
     def prepare(self,omega,rgb,renderer):
         memory=original_prepare(omega,rgb,renderer)
@@ -117,15 +122,19 @@ def install(model,mode):
     def add_structure(module,args,output):
         return output+native.sp_initializer.projection(native.anchor_seed['sp_query'])
     native.anchor_visual.register_forward_hook(add_structure)
-    if mode=='B2':
+    if mode in ('B2','B3'):
         def decode(self,tokens,mu,radius):
             raw=self.non_rgb_activation_head.deconv(tokens).reshape(*tokens.shape[:2],64,10)
-            activated=self.non_rgb_activation_head(tokens)
+            if mode=='B3':
+                from sprecon.numeric_head import shape_from_raw
+                h=self.non_rgb_activation_head
+                shape=shape_from_raw(raw,h.scale_shift,h.scale_cap)
+            else:shape=self.non_rgb_activation_head(tokens)[...,3:]
             s=self.anchor_seed
             args=(tokens.float(),raw[...,:3],mu,radius,s['support'],s['support_features'],
                   s['sp_query'],s['support_mask'],s['support_confidence'])
             self._sp_last_inputs=tuple(x.detach() for x in args)
             pos=self.sp_centers(*args)
-            return torch.cat((pos.flatten(1,2),activated[...,3:].float()),-1)
+            return torch.cat((pos.flatten(1,2),shape.float()),-1)
         native._decode_partial_gaussians_at=types.MethodType(decode,native)
     return model
