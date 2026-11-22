@@ -1,0 +1,49 @@
+{
+  "status": "PASSED",
+  "training_epochs": 4,
+  "training_updates": 4172,
+  "checkpoint_sha256": "b94408a7289dbaf0c490490411c3881fbbc26dde50075b26c8368425c03036fa",
+  "source_initialization_sha256": "bf5b5325adcc8346eb89ebdceac36149c510402d18e8c7dd0c8fe8046f245397",
+  "token_count": 1024,
+  "context_views": 2,
+  "windows": 1860,
+  "scenes": 312,
+  "novel": {
+    "official_evaluator_used": true,
+    "siu3r_repo": "/space/mawb/SIU3R",
+    "siu3r_commit": "8ea80166be76854f938e90521f1a5b688b755c87",
+    "eval_path": "/datapool/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/qpanchor1_instok_numericfix_20261102_v4/workspace/score_74462/GT/eval/novel",
+    "result": {
+      "psnr": 23.670608511214617,
+      "ssim": 0.7624269028464633,
+      "lpips": 0.3114335769066407,
+      "absrel": 0.05641898542282081,
+      "rmse": 0.1654614044393423
+    }
+  },
+  "camera_protocol": "Unposed_RGB_K_fixed_metric_GT_render_scale_ablation_v1",
+  "physical_render": {
+    "units_per_meter": 0.15,
+    "background": "black",
+    "near_m": 0.1,
+    "far_m": 100.0,
+    "near_public": 0.015,
+    "far_public": 15.0,
+    "renderer": "Pinned SH1 gsplat full pixel K; not byte-identical SIU FoV rasterizer"
+  },
+  "geometry_protocol": "InstTok_preadapt3_metric_renderable_supported_geometry_V4",
+  "depth_median_normalization": false,
+  "native": {
+    "absrel": 0.05622255261787163,
+    "rmse": 0.16496270122857745,
+    "psnr": 23.900924302557463,
+    "ssim": 0.7660982446431259,
+    "lpips": 0.30640648619595606,
+    "context_miou": 58.23680251836777,
+    "context_pq": 68.55543966531692,
+    "context_map": 26.01095139980316,
+    "target_miou": 58.05991396307946,
+    "target_pq": 66.68215730437123,
+    "target_map": 24.736927449703217
+  }
+}

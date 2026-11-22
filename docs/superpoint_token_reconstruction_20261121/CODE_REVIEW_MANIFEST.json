@@ -1,0 +1,1285 @@
+{
+  "purpose": "Source-only review snapshot of actual superpoint B1/B2 and B1 numeric-repair v2",
+  "local_source_commit": "5750a668ee6924f7e72ef1607c62f410fdde9bd1",
+  "frozen_baseline_code_commit": "f82acb35f7480d82342fa8b2edc46077722419d8",
+  "default_repository_branch_is_not_the_experimental_model": true,
+  "latest_known_audit_only": {
+    "B1_latest_job": "86846",
+    "B1_actual_GPU_step119_replay_confirmation": "pending at last audit; not checked during publication",
+    "B2_last_inspected_update": 611,
+    "formal_updates_required": 4172,
+    "final_B1_B2_official_metrics_available": false
+  },
+  "notes": [
+    "Root baseline dependency files are copied from the sealed running-model snapshot, not from unrelated dirty workspace files.",
+    "Historical paths are cluster-specific references; data, weights, optimizer states and TensorBoard event files are excluded.",
+    "B2 original trainer and B1 numericfix v2 trainer are included as exact runtime snapshots.",
+    "No new training status polling or job changes are performed by this publication."
+  ],
+  "files": {
+    "docs/superpoint_token_reconstruction_20261121/AUDIT_ZH.md": {
+      "sha256": "14c6bd5c4330e99d5b3df10d85ad3655eb2983f3c9a5231d73e13e3f0a5cdfb4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/AUDIT_ZH.md"
+    },
+    "docs/superpoint_token_reconstruction_20261121/B0_OFFICIAL_REFERENCE.json": {
+      "sha256": "8f148f2c9efc28d8fdfb8d45e3d62384de85a8f58d217422b47f7cbe3b967565",
+      "source": "generated review metadata"
+    },
+    "docs/superpoint_token_reconstruction_20261121/B1_NUMERIC_REPAIR_ZH.md": {
+      "sha256": "5598198774a970274287baafb3f9111718cd49a64cdade7c68e7f9ae8f32cdd0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/B1_NUMERIC_REPAIR_ZH.md"
+    },
+    "docs/superpoint_token_reconstruction_20261121/METHOD_ZH.md": {
+      "sha256": "d77708e75f14fef9649dda936b1016be9c4758727ef519c89d348dc7ea1b218f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/METHOD_ZH.md"
+    },
+    "docs/superpoint_token_reconstruction_20261121/TENSORBOARD_ZH.md": {
+      "sha256": "01591a037f599683a34efeaf8cdc53fa2f44dd4b58f297457488405bb5fec786",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/TENSORBOARD_ZH.md"
+    },
+    "docs/superpoint_token_reconstruction_20261121/TRAINING_PROTOCOL.md": {
+      "sha256": "4676f5ef06b6b1392032411ad115cbfaba8931e96762b25bbc59b9ae39dc4c77",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/TRAINING_PROTOCOL.md"
+    },
+    "docs/superpoint_token_reconstruction_20261121/configs/B1_numericfix_v2.json": {
+      "sha256": "d9bec2bdcfaab9028531207d51717251b09e03e4e3079399664954c94b6b3324",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/configuration.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/configs/B1_original.json": {
+      "sha256": "a96ef1553437e4e315116c0dca4bb644f93b82432842d92ee862d49c8cfffaba",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1/configuration.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/configs/B2_original.json": {
+      "sha256": "75c6ac8232d0f59b5fee29ba0e06482ef2d9f65ae7c392ba3ecb3b489e39c1fa",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B2/configuration.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/B1_NUMERIC_REPAIR_AUDIT.json": {
+      "sha256": "c972ebed0458df68d38f563354791cd234e53f350ae76c966852af5bd754baf7",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/B1_NUMERIC_REPAIR_AUDIT.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/CPU_TESTS_FINAL.log": {
+      "sha256": "0cc0f6424e43c3927a60ca454ca6a34cfb73d42b17c2c3cb9116c35bedb9bf25",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/CPU_TESTS_FINAL.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/DATA_SPLIT_AUDIT.json": {
+      "sha256": "c09864fe38518ed75f18cc4f2e8db167bea823a913927fdccf8f1c8b25a6fa2e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/DATA_SPLIT_AUDIT.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/LAUNCH_ARGUMENT_TESTS.log": {
+      "sha256": "ddbd0712af33e863d4366889aff9628df09ba730f737868ac9a237842c8813ae",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/LAUNCH_ARGUMENT_TESTS.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/NUMERIC_DDP_RETRY_TEST.log": {
+      "sha256": "f13c1cb11a4d0a7f7317abd6be33de49b0b49bc66a55aafb5debd48b1d9c6d50",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/NUMERIC_DDP_RETRY_TEST.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/NUMERIC_HEAD_CPU_PROOF.json": {
+      "sha256": "dc09786398a2a0417569caffb9518914dfc3f0a407512f15c351a949d4ea40df",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/NUMERIC_HEAD_CPU_PROOF.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/NUMERIC_HEAD_TESTS.log": {
+      "sha256": "7ff2933726de1e45326767e9b048f2cc9ff9d17d92f3f6254443a40985dbd437",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/NUMERIC_HEAD_TESTS.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/NUMERIC_REPAIR_V2_TESTS.log": {
+      "sha256": "2f10a5f848f8160a6c1afe0996ee2e29f2d97d97e04e9b41f9d6cf5ef39279f6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/NUMERIC_REPAIR_V2_TESTS.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/SIU3R_PROTOCOL_TESTS.log": {
+      "sha256": "98c6af9d33a6b5b29a7021f56ed54945ef175ad39a16ecb69799bd18d66a0f2a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/SIU3R_PROTOCOL_TESTS.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/TENSORBOARD_TESTS.log": {
+      "sha256": "20b00d9cc4a3409a3582614799f69f2a82d46a590612cb448479055fd731933d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_token_reconstruction_20261121/LOGS/TENSORBOARD_TESTS.log"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B1_numericfix_v2.sbatch": {
+      "sha256": "5ebdea58acd3057de1610ea152a8c71b3e4e3a0344cfbfce3647d0a20fdffd16",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/run.sbatch"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B1_numericfix_v2.sh": {
+      "sha256": "0e44a2ffda858e096055249d75603ad82e531f8aec4f58398555bcddb2cfc7b1",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/run.sh"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B1_numericfix_v2_source_hashes.txt": {
+      "sha256": "8ee742de41f5b8fe07912b1576f9d048d7e2329c81f9fae100cfa22a27fb3e99",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/SOURCE_SHA256SUMS"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B2_runtime_manifest.json": {
+      "sha256": "9c8ffb1590486a247ed91e306fbaf2df86053759178fbf0a36b10fe5519b6170",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/SOURCE_MANIFEST.json"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/original_SIU3R_export_adapted.py": {
+      "sha256": "9ea43d3f8b707c4f36f0f6a8abc31e7a18c123933268baf6f44e6a287b6345af",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/siu3r_protocol/export_original.py"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/preflight.py": {
+      "sha256": "b380f12c04a0050e71a086a38b8dae5331e43446060efbb6bb15fb68df437d55",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/preflight.py"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/train_B1_numericfix_v2.py": {
+      "sha256": "e4894952c146dcf3ab31d1f5b7edbe197c8f6e2f93fdf74c0a925611aa635e40",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/source/sprecon/train.py"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/train_original_B1_B2.py": {
+      "sha256": "8185e86ac020c3d5364f611ebbe35b4a9d8b9192b863c05ed64ef76ba9bdc945",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/source/sprecon/train.py"
+    },
+    "gcad/__init__.py": {
+      "sha256": "b1b9e22a2779587ec04a8faf8183ef01d122356550ba7e102d145b5af20f5551",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/__init__.py"
+    },
+    "gcad/appearance.py": {
+      "sha256": "f067b0b4d6188d7cd507071c33ef012119dc4de54c0adfdc74c179be92b9f3a9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/appearance.py"
+    },
+    "gcad/data.py": {
+      "sha256": "90c3f6dae3b3ec756ead1efa89b007fe2d2afb9e94b68ed13ad063a418a17594",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/data.py"
+    },
+    "gcad/experiment.py": {
+      "sha256": "ed95c622891d4d5fa5144050f8c8aba9cb23c1d22b432b27323195e3d4bf0474",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/experiment.py"
+    },
+    "gcad/figures.py": {
+      "sha256": "7180e0220c839d9783c70cac986592fcabb927e2ae592093da0c38122ea5ba13",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/figures.py"
+    },
+    "gcad/finalize.py": {
+      "sha256": "2cb5ab2e0a9587512e7f977b7404fc8d2ab6792a6d78c7defbf17b168c39fefe",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/finalize.py"
+    },
+    "gcad/postrun_figures.py": {
+      "sha256": "0abfa925d6029b94688aa02d002ae8ffff5612c05d4d8d0f1ea62f308abdedc2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/postrun_figures.py"
+    },
+    "gcad/prepare.py": {
+      "sha256": "5dda176c35b9d5cd368010bb83cb90fb18587eeffa3deaf6327fa1d361d9d0da",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/prepare.py"
+    },
+    "gcad/verify_completed.py": {
+      "sha256": "a4cb706be269ccf2b8eb527066599557e81eec8cbd7ee75ee449f31cea1e95c6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/gcad/verify_completed.py"
+    },
+    "native_scannet/__init__.py": {
+      "sha256": "17843291f795aab21e5cf1fa65a71b27cf7d0bd0a916f09aa2e5c53af431e9d6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/native_scannet/__init__.py"
+    },
+    "native_scannet/anchor_geometry.py": {
+      "sha256": "7b67cbc463829a00f4cf3e6d0a5bf23ba688c5efdb839022806c7233e9897690",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/native_scannet/anchor_geometry.py"
+    },
+    "native_scannet/core.py": {
+      "sha256": "e86ff0db32b03dfae9ff7bedd7534b1408ad3d7da0c44ca461ffa45c9cb6a4e4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/native_scannet/core.py"
+    },
+    "native_scannet/render_contract.py": {
+      "sha256": "d67f8d9883b6f87c88c48eba118dcc872cd69c2e9e05ac7f2c83ddb54bfb7217",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/native_scannet/render_contract.py"
+    },
+    "native_scannet/runtime.py": {
+      "sha256": "cc86e87be36afa9c8eadc510f5e2d6a03f0545a1cf5b614531059a82acc20729",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/native_scannet/runtime.py"
+    },
+    "scripts/__init__.py": {
+      "sha256": "7c59341819493c6ee104bcb646884141b814d2f81c3cac5793d098893e5d4f6e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/__init__.py"
+    },
+    "scripts/b_continuation_pipeline.py": {
+      "sha256": "970fecda9363eaf737cafca1bb63a0a6680c166f5a853a03cc06583c4c01ce6e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/b_continuation_pipeline.py"
+    },
+    "scripts/continuation_export_validation.py": {
+      "sha256": "ac5bca663fd1c78e6d64b9b7e9b876dee520f8eabe200e9c1408a0afd9c7777e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/continuation_export_validation.py"
+    },
+    "scripts/dual_stream_frozen_cache.py": {
+      "sha256": "881089aa94d68d6ff085c6642149dbedf750911a347f8ffc6a932fab0fc5a9c1",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/dual_stream_frozen_cache.py"
+    },
+    "scripts/dual_stream_official_export.py": {
+      "sha256": "e0720f6aa7b97af5a5b0bfd4559a8ce02eee43eeecf41e66819569f398ffb41d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/dual_stream_official_export.py"
+    },
+    "scripts/dual_stream_training_policy.py": {
+      "sha256": "1b9aa1d0ea5ded64aa08c565e199295a666600d0841c02f65c7c77613566864f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/dual_stream_training_policy.py"
+    },
+    "scripts/eval_object_locus_frozen_vggt_posefree_v1.py": {
+      "sha256": "7e9326ab796e8b62e178d9c8c78ba955f49ab2b62a11eb222df048ad22ca116d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/eval_object_locus_frozen_vggt_posefree_v1.py"
+    },
+    "scripts/eval_object_locus_v1.py": {
+      "sha256": "591e79a05c40087c6a957013b184a34dba02a0d3ab41f88723a8c24d8151e08f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/eval_object_locus_v1.py"
+    },
+    "scripts/evaluate_ssst_validation.py": {
+      "sha256": "ab3e61399c5b7865b7902301f2a8a048ef3f1d5c69cd87fe19207321c2f71b27",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/evaluate_ssst_validation.py"
+    },
+    "scripts/export_object_locus_v1_official.py": {
+      "sha256": "815cb5775cf522c7e83fde10fedeb9cb232bd001a9913ecce98c86012fcc6952",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/export_object_locus_v1_official.py"
+    },
+    "scripts/export_object_locus_v3_set_official.py": {
+      "sha256": "eb8461691c0ddf5606f08a0149890f545f080d58db406dd8590d8a124604a22d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/export_object_locus_v3_set_official.py"
+    },
+    "scripts/export_qp_anchor_instok_adapt.py": {
+      "sha256": "6745a7588acc00dfcdcd6adfe85b0eb575320a5387a321574c5d3358f5c5c9db",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/export_qp_anchor_instok_adapt.py"
+    },
+    "scripts/factorial_contract.py": {
+      "sha256": "ca58079c2250149b5b7c88cf84bb13ab1009b607fddc362bd1835fb791ceb962",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/factorial_contract.py"
+    },
+    "scripts/gfm_anchor_seed_policy.py": {
+      "sha256": "6038adea50c7c40f384bb86403fe2a00f89486514c263af5cec2ac325aa8188d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_anchor_seed_policy.py"
+    },
+    "scripts/gfm_dual_stream_transition.py": {
+      "sha256": "d633aecb3f098854ebdc27f253866617c3f6d39fae98215ef6dbe3789236badd",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_dual_stream_transition.py"
+    },
+    "scripts/gfm_geometric_transition.py": {
+      "sha256": "bea27fd549b1f7a332cdd66ecbcea6eafdb78533b912b75eecc6741d822a9a6e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_geometric_transition.py"
+    },
+    "scripts/gfm_sam_residual_policy.py": {
+      "sha256": "e8feaa4d7428b6e6ab449b18bdf58e4e0af8208396145bd33bd685433797ad02",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_sam_residual_policy.py"
+    },
+    "scripts/gfm_v3_fresh_isolated_policy.py": {
+      "sha256": "b857f9b9f4834ac18291352747fd985973f29f93f74c5c92db40b1370247428a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_v3_fresh_isolated_policy.py"
+    },
+    "scripts/gfm_v4_direct_joint_policy.py": {
+      "sha256": "d6c9bb04c007cfd269d2d6c055d0651939bf111c13c1700f464945d7e9f50dba",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_v4_direct_joint_policy.py"
+    },
+    "scripts/gfm_v4_isolated_policy.py": {
+      "sha256": "c044862be75982f80452718f6b3c5ef122be91ce435dafce714fd5d8ea439e97",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_v4_isolated_policy.py"
+    },
+    "scripts/gfm_v4_weighted_policy.py": {
+      "sha256": "21470b7717fa971f0c4c6bc03a8dc06434d9b43f25f00b1e4a0d51a58931d6b0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gfm_v4_weighted_policy.py"
+    },
+    "scripts/gs_quality_runtime.py": {
+      "sha256": "91ff110d2221560d898c80489ae70c67bae753fc7291fc8717f49bcce2a015f2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/gs_quality_runtime.py"
+    },
+    "scripts/instok_adapt_pipeline.py": {
+      "sha256": "1b311820c09d8c62f9c5b27ca870d7bba8d620e4f206e4a11977372ecd94ec07",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/instok_adapt_pipeline.py"
+    },
+    "scripts/instok_numeric_stability.py": {
+      "sha256": "6ff1682f581bd94c4b171694e42eacbba5bd27de08708ebb023f1ff3669a256d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/instok_numeric_stability.py"
+    },
+    "scripts/invoke_siu3r_official_evaluator.py": {
+      "sha256": "900c55f62ca88b0f6c908efefc2aa66021870b7829ce78203c979a9cb69c7040",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/invoke_siu3r_official_evaluator.py"
+    },
+    "scripts/io_resilience.py": {
+      "sha256": "e554182902cd22738f615b2074f821d61b5e1d1ff0c87d4f2a913396741b4325",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/io_resilience.py"
+    },
+    "scripts/isolated_gradient_routing.py": {
+      "sha256": "9fa4feb0629ae929de6bf19cd014529af5fc4716fb130c5878fe3dbffe8c559f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/isolated_gradient_routing.py"
+    },
+    "scripts/membership_geometry_sdpa.py": {
+      "sha256": "8f1a59c0c70334e9131f4e0c30c89a8650da336b5fa68cfeb774b6ba12ac8371",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/membership_geometry_sdpa.py"
+    },
+    "scripts/native_joint4_support.py": {
+      "sha256": "5aedc2485af07b491f34baba01551b75392da177078c40534ad9b2a063ebbed7",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/native_joint4_support.py"
+    },
+    "scripts/object_locus_frozen_vggt_posefree_runtime.py": {
+      "sha256": "4e9a1bfdf7f7e130b8a3bf762570d11a6c4950365a33559dd05744a206b02db9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/object_locus_frozen_vggt_posefree_runtime.py"
+    },
+    "scripts/object_locus_v1_runtime.py": {
+      "sha256": "25278ff63979fbd70a1d777ae68757980a1c82f8105b0ee38d850362f0704f63",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/object_locus_v1_runtime.py"
+    },
+    "scripts/object_locus_v3_set_runtime.py": {
+      "sha256": "3a2cdb3326814ca393bbf6c42dbf464f4495961e1c50bb24ecbaf50b54e05209",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/object_locus_v3_set_runtime.py"
+    },
+    "scripts/olda4_ablation_initial_state.py": {
+      "sha256": "a4991acd18e40213e78356cd99b03a8d4b8401e27b87e3cd5a6a6f0634f2c465",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/olda4_ablation_initial_state.py"
+    },
+    "scripts/olda4_ablation_pipeline.py": {
+      "sha256": "da63200e6cfd9c6562b5ef1615fcb3b3ab73184e5df5f4c0221edbb32346b69a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/olda4_ablation_pipeline.py"
+    },
+    "scripts/persistent_eval_workspace.py": {
+      "sha256": "04c95d4d835c95886afa193950b5ea3fa58175f54bdcfd6e38f3a0c9dcfd07e1",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/persistent_eval_workspace.py"
+    },
+    "scripts/point1024_isoadapter_initial_state.py": {
+      "sha256": "01ecf278a7740a5243bd5b7fa23ee5a6d722dbcb89e2bb219d0cc747ea691a9e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/point1024_isoadapter_initial_state.py"
+    },
+    "scripts/posefree_cpu_adamw.py": {
+      "sha256": "c21ccfef1866e3fb7f3c487b5b4fa337da412712cd5eefeb6650d06f319d0284",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/posefree_cpu_adamw.py"
+    },
+    "scripts/qp_anchor_diagnostics.py": {
+      "sha256": "82f6190f962b264fb2dd6c03c58540fdc16f8d7887e217d7f80abb227b2f6402",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/qp_anchor_diagnostics.py"
+    },
+    "scripts/qp_anchor_pipeline.py": {
+      "sha256": "e1414d8cf46f9863896b8268d0b272793f6b0a238598ca7ad5f05933a1aae263",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/qp_anchor_pipeline.py"
+    },
+    "scripts/recon_fps_superpoint_initial_state.py": {
+      "sha256": "b1285ac7be39f95d57278bd508349635dbbca407cbf4fd7961ce145a7c9115d8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/recon_fps_superpoint_initial_state.py"
+    },
+    "scripts/recon_qp_initial_state.py": {
+      "sha256": "f1056ff1eab9eaa0ca6b10daef48e8a7b2cfd3c1d37e1fbd8b9141037a2486a8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/recon_qp_initial_state.py"
+    },
+    "scripts/reconstruction4096_scratch_policy.py": {
+      "sha256": "6caed48a03248372869ef5d64bd40d433af4fc82d3aaa9105f53f546c6ba51e4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/reconstruction4096_scratch_policy.py"
+    },
+    "scripts/reconstruction_abcd_policy.py": {
+      "sha256": "12741c3cf641c374cd86b9b158c4720c330ad6638ead8e76dd1aabfb28596ff4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/reconstruction_abcd_policy.py"
+    },
+    "scripts/resilient_esam_cache.py": {
+      "sha256": "49f730d98f3d9dadcea5a652c5d2f0dbd100e9b215fb43731f13c10511429753",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/resilient_esam_cache.py"
+    },
+    "scripts/runtime_bootstrap.py": {
+      "sha256": "063fab0982f3009fafe19e0896a5dfa2d93407f69242f6563c06c0845c0a73b9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/runtime_bootstrap.py"
+    },
+    "scripts/scannet_data_snapshot.py": {
+      "sha256": "5bd940156f30ecebda733469bcb0afa34552566146021bcff4523f88479de786",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/scannet_data_snapshot.py"
+    },
+    "scripts/smoke_v4init_isolated.py": {
+      "sha256": "6d6fa03ab801c78a52c27fc135eba555932f5a7aa2ae17707e594bf1f83639e6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/smoke_v4init_isolated.py"
+    },
+    "scripts/sprecon_numeric_ddp_probe.py": {
+      "sha256": "9664f11c5dfdeb2d193ea7cd9f26cdcd55f750e417baf43fb72a13c1de2d70d5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/scripts/sprecon_numeric_ddp_probe.py"
+    },
+    "scripts/train_dual_stream_v1.py": {
+      "sha256": "58db7e40efa6cb0c3e353f1776aeca224ebedcf22a5ed19b4dba2dd3958dc334",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/train_dual_stream_v1.py"
+    },
+    "scripts/train_qp_anchor_instok_adapt.py": {
+      "sha256": "86bb672990a4e27bcfcaa4eac59de241be6b3876cfe3149594b069d2fa79a629",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/train_qp_anchor_instok_adapt.py"
+    },
+    "scripts/train_unified_query_v1.py": {
+      "sha256": "1692496ea2a819462725cab65ebdc11f970d52df438ede8fee4640657e4c5221",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/train_unified_query_v1.py"
+    },
+    "scripts/training_windows_2ctx4novel.py": {
+      "sha256": "8ae23c68a46f09d29af074f25ce39796b62da4f3f5113952f346d86b9b34211c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/training_windows_2ctx4novel.py"
+    },
+    "scripts/unified_query_initial_state.py": {
+      "sha256": "97922d807a0f866ddbb283233ca54e789fff8bda55769643871779a93f20c14e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/unified_query_initial_state.py"
+    },
+    "scripts/unified_query_validation.py": {
+      "sha256": "15f10a68b5e92cec4bb89d27725455d0a3528ee37f4830b7af87c0d0e5359e34",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/unified_query_validation.py"
+    },
+    "scripts/unposed_gt_protocol.py": {
+      "sha256": "f0c61733a2c8d8628c4ba1b9622e993f1eb49b71c16c9b8d206b5a5475066305",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/unposed_gt_protocol.py"
+    },
+    "scripts/unposed_metric_render_contract.py": {
+      "sha256": "202ade61df25249347c85270760fbf73d8a4fdfca550cdd7abe2cc4a4e949fe9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/unposed_metric_render_contract.py"
+    },
+    "scripts/v4init_extend8_policy.py": {
+      "sha256": "00876ceaec4eb6154978ce7c440cd9e53b516e938f5f7eb59cb1480742960b5d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/v4init_extend8_policy.py"
+    },
+    "scripts/v4init_isolated_pipeline.py": {
+      "sha256": "08b5157aaf1910f36582b3fc9be76980963227a09d4c781c2c82c9bd0bddc7ba",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/v4init_isolated_pipeline.py"
+    },
+    "scripts/v4init_isolated_recipe.py": {
+      "sha256": "b18d061d63c58b4a35c537d1ed290134edbae3bc8ca85ae72f960902f47e1aa4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/v4init_isolated_recipe.py"
+    },
+    "scripts/v4init_recovery_policy.py": {
+      "sha256": "71b48d8ae329ac84452794dfeee2dc129cd5e0270639265d2fb9b318df083dd0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/v4init_recovery_policy.py"
+    },
+    "scripts/verified_runtime_stage.py": {
+      "sha256": "73b402c948170927bc267bfc0a206288739024fa69ba18975993b7dc55bc14a2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/scripts/verified_runtime_stage.py"
+    },
+    "sprecon/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/__init__.py"
+    },
+    "sprecon/allocation.py": {
+      "sha256": "e559ea0072fd0062a33ea0e14a7bbcd73fbbc9000e9259953c5cd5fd68f97312",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/allocation.py"
+    },
+    "sprecon/build_train.py": {
+      "sha256": "bf532799932ea6cea30c915b19222545daea8d54736c2e74ca3994454d3cb9ad",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/build_train.py"
+    },
+    "sprecon/evaluate.py": {
+      "sha256": "d1748b4d1e0490f5acf9386ce4701924d9b63e53030b00c56b6afa5657d2de8c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/evaluate.py"
+    },
+    "sprecon/failure.py": {
+      "sha256": "33eeb0b9bd977d7f649e3324fa42de257ba78a5b747fd36a9339b77a14e53432",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/failure.py"
+    },
+    "sprecon/model.py": {
+      "sha256": "c146a2bf9628fc6023c52011aa70bcd025146e6aba2e5cf1b024bfda57cb51fe",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/model.py"
+    },
+    "sprecon/numeric_guard.py": {
+      "sha256": "715daba787b8a52cc2389467d0c128f38ce99b98870a8408a1ba7d9f73230b82",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/numeric_guard.py"
+    },
+    "sprecon/numeric_head.py": {
+      "sha256": "2cbbc4c4e4748b0ed71d7ad0f874b52ebf9a5f737c0e29fe23b4a860b13a8398",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/numeric_head.py"
+    },
+    "sprecon/prepare.py": {
+      "sha256": "567bc7ec282b0efd0e875e0a5cf68ee9845564065b2e76796a2773b9967cdbee",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/prepare.py"
+    },
+    "sprecon/prepare_numeric_repair.py": {
+      "sha256": "6b42952be5a9ff585b575cd2c26f7f05ab1eb1f111417c98af34bf8cb31f7f4c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/prepare_numeric_repair.py"
+    },
+    "sprecon/prepare_siu3r.py": {
+      "sha256": "f0d2831c9d6d6778f5fe818a0eeb2be78d2274053caf154d238dd858e4055895",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/prepare_siu3r.py"
+    },
+    "sprecon/replay_preflight.py": {
+      "sha256": "b380f12c04a0050e71a086a38b8dae5331e43446060efbb6bb15fb68df437d55",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/replay_preflight.py"
+    },
+    "sprecon/report.py": {
+      "sha256": "67732726c4924b9e9b3f7717418d5898e43b824aa2588616b5a1a253c166682f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/report.py"
+    },
+    "sprecon/siu3r_protocol.py": {
+      "sha256": "95aa99beb812db8f2e2395c251fa10e927e706710ac95779c39be94e842e9cba",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/siu3r_protocol.py"
+    },
+    "sprecon/tensorboard_compare.py": {
+      "sha256": "88fe21167ba5a5e79ef524b55962c6588fb8fe910204f42d4827fecd461677fc",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/tensorboard_compare.py"
+    },
+    "sprecon/validation.py": {
+      "sha256": "de4229e94c08950fd56da1f1ed08e0fc63a349876f3681b08a578ac2d9d5df81",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/validation.py"
+    },
+    "structexp/__init__.py": {
+      "sha256": "4a03f9d3212cf59f5ee7d644452b87a80d15e0ef49d6ad1182512c8e1835e482",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/structexp/__init__.py"
+    },
+    "structexp/checkpoint_audit.py": {
+      "sha256": "708d47180eb4b648f731e61f651ce88859f03906e920327d5922073200e09f1b",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/structexp/checkpoint_audit.py"
+    },
+    "tests/test_sprecon.py": {
+      "sha256": "b3a8fe9808aea4746e23ca25cb27bdfdaf6c8ac7d4302dbc34607abbf09e59e2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon.py"
+    },
+    "tests/test_sprecon_launch.py": {
+      "sha256": "b46e08f3f1a95cce20fa92ec0496515ff0d368a4272ee1f9628623839514efa6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_launch.py"
+    },
+    "tests/test_sprecon_numeric_head.py": {
+      "sha256": "680ef84db10bb0298f320737fde9bca63bfc9fbf39793f1aee5c2e036d45e260",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_numeric_head.py"
+    },
+    "tests/test_sprecon_numeric_replay.py": {
+      "sha256": "43af01f36a6e3b4b9ec10d4d8c653e66a8f06129c439a4d95de146d6c5de66e7",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_numeric_replay.py"
+    },
+    "tests/test_sprecon_siu3r.py": {
+      "sha256": "fdc075e8738aad7d8ee696c43cffa4858a34aa4f78aadeb0dc3a7b6519cc537f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_siu3r.py"
+    },
+    "tests/test_sprecon_tensorboard.py": {
+      "sha256": "65839b9f45c68d191fe374ab20c1fe01cc4eab99b81857762887b7532928e376",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_tensorboard.py"
+    },
+    "third_party/locusgs_official/LICENSE": {
+      "sha256": "2cf9950f0a04f20fb12ed81db37b00110ee4d86a05852bafda53d2a41a4e0307",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/LICENSE"
+    },
+    "third_party/locusgs_official/locusgs/__init__.py": {
+      "sha256": "c2bf76c941d2d57677b3badc684eb28b839bef1791535fb0efbb00c43386cb15",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/data/__init__.py": {
+      "sha256": "78921eddd0cb74c0c7dbbba6e9cf2badb21e6211e3c8fd3038035e6098ff4a37",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/data/datafield.py": {
+      "sha256": "4f03f48bad7b2ef8a41783f6870eb11e0569421e76d59b45caa94a0e958e9f1e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/datafield.py"
+    },
+    "third_party/locusgs_official/locusgs/data/provider.py": {
+      "sha256": "5901f8306de32659064de913051ff336b4e1b8ebf1ba72bc0432eb78207cfa05",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/provider.py"
+    },
+    "third_party/locusgs_official/locusgs/data/registry.py": {
+      "sha256": "d9fae53ac8d0e1c8410357c63a19e0acbf81cf365df1e22627eafc77786b4376",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/registry.py"
+    },
+    "third_party/locusgs_official/locusgs/data/sampler.py": {
+      "sha256": "e46b24b8f7b2b3956a2c2da7ff4b067221467585fba69ee29bb4d12c7cc5a05e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/sampler.py"
+    },
+    "third_party/locusgs_official/locusgs/data/static/__init__.py": {
+      "sha256": "dd7d5f5e544e1d2923bf4f1aa548504255938f58a6e74a119356573e6ce9e36e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/static/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/data/static/dl3dv.py": {
+      "sha256": "2df435c0951f3add7be6652d2ca863b7e65c832bf2f0d935be4ebb780cba7d84",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/static/dl3dv.py"
+    },
+    "third_party/locusgs_official/locusgs/data/static/re10k.py": {
+      "sha256": "2e2fbf37181b9dcef8f70c37132bb480815d233df243de6fa81ab8e46fd5c135",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/data/static/re10k.py"
+    },
+    "third_party/locusgs_official/locusgs/evaluate.py": {
+      "sha256": "8b392290cb820c44322dc6d1ec656d06132e53c158d7dc50b9b4a08ad4ec779d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/evaluate.py"
+    },
+    "third_party/locusgs_official/locusgs/models/__init__.py": {
+      "sha256": "5294c7b398c4e9ae695b6a2ebf69c7369cf4ae932f4c675a4b40a9fb71f4b43d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/models/activations.py": {
+      "sha256": "6b652338350cb07716603ea1e3800db4d7eab02ce140d2f860b41a961fd64668",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/activations.py"
+    },
+    "third_party/locusgs_official/locusgs/models/attention.py": {
+      "sha256": "69455dadc07ee6a957104c61bca53b8bce2482be45a4ff7dfabde06f3a618d1e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/attention.py"
+    },
+    "third_party/locusgs_official/locusgs/models/decoder_blocks.py": {
+      "sha256": "e7affbf7fd3f0e55926906fe7e760d0858e38a11fa904a9c7eb1fe7f7a7cc817",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/decoder_blocks.py"
+    },
+    "third_party/locusgs_official/locusgs/models/enc_dec.py": {
+      "sha256": "3f2ad8b7a52403a65047de5d91ce0902db1f518e99a695fa397287eb3c94e97b",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/enc_dec.py"
+    },
+    "third_party/locusgs_official/locusgs/models/geometry.py": {
+      "sha256": "5409e4268298f1358babea4ce5150b8cdc368bb94c979ca520ed5a5aec3bae35",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/geometry.py"
+    },
+    "third_party/locusgs_official/locusgs/models/input_types.py": {
+      "sha256": "4b85dfd7bfb5302e640d10590901bc840f9d119d314c2a0579856f650c03983d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/input_types.py"
+    },
+    "third_party/locusgs_official/locusgs/models/locusgs.py": {
+      "sha256": "5c4c771d01d1a9dd1841ff28636379e775a8012c2898ef01a4e5ecdfaa6e36b3",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/locusgs.py"
+    },
+    "third_party/locusgs_official/locusgs/models/losses.py": {
+      "sha256": "0e99f068236ed181f18f28e4a103534e7ac1bb302df6113d637d713042a7ae89",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/losses.py"
+    },
+    "third_party/locusgs_official/locusgs/models/tokengs.py": {
+      "sha256": "2114e78b097d5831ca9a54fb97f375454d69a4a02c21194f3d04449571cbf6a4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/models/tokengs.py"
+    },
+    "third_party/locusgs_official/locusgs/options.py": {
+      "sha256": "83d4f83a0cbf78941a72411698d1591a668aa6ea97a2f93f0fd7b14cffefb3e0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/options.py"
+    },
+    "third_party/locusgs_official/locusgs/options_dl3dv.py": {
+      "sha256": "84498a35f9ce221f24c4aff47c93af93a13dd1fc7929f807003c7661ea81282b",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/options_dl3dv.py"
+    },
+    "third_party/locusgs_official/locusgs/options_dl3dv_ablation.py": {
+      "sha256": "d898e6594ca7ca3ff18547b68e85be8502cc9057587f01c95d48f531ce1a2c35",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/options_dl3dv_ablation.py"
+    },
+    "third_party/locusgs_official/locusgs/options_re10k.py": {
+      "sha256": "dbf89d404575d19883973dbb5911778b090d33184bd0cf58edd1070c2b4c9a4e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/options_re10k.py"
+    },
+    "third_party/locusgs_official/locusgs/rendering/__init__.py": {
+      "sha256": "521faaf576c76cf4815b15acae85b8091dde6adb6767dac513134cbde441b806",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/rendering/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/rendering/fused_ssim.py": {
+      "sha256": "8135e00a4dc02799fc60d6028794cfb67f83edf797ee12779b350dfdc976755e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/rendering/fused_ssim.py"
+    },
+    "third_party/locusgs_official/locusgs/rendering/gs.py": {
+      "sha256": "d8fd14d1e78681088996c0bc896be4d76b90ef8f507cafe74ee53962033696c0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/rendering/gs.py"
+    },
+    "third_party/locusgs_official/locusgs/train.py": {
+      "sha256": "dcf6387155dc28a6c75a52e4ff087436cb9026e0530873aa3c690bbfbe6335e8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/train.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/__init__.py": {
+      "sha256": "b275ef2da503179bc7f15c8af5353464e662eadf5bb2394078e2470c6b4f26eb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/__init__.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/augmentation.py": {
+      "sha256": "3c469d0c1e7b5a30786a30efe2cdca2e875812fc00ad05c534ff12a5334d781f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/augmentation.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/data.py": {
+      "sha256": "48152cac404dd2634c83ba7fa7d556878f2da5c2aed27e066919680588e8ef1a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/data.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/gaussians.py": {
+      "sha256": "936ba075181651c442b9cb679644b5b0fbc0dc2ca61e45b6107e4cafb012044f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/gaussians.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/images.py": {
+      "sha256": "471021a286a6a730ebc865664d9a90f092ebc3ef0396535cffb1efab01a6086c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/images.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/metrics.py": {
+      "sha256": "7ab61722fb4f32e6fc5fbc88c61a0d4f5077bc2eb3c085a675462ded70156596",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/metrics.py"
+    },
+    "third_party/locusgs_official/locusgs/utils/training.py": {
+      "sha256": "8114c6ab54baf171dc47278d7f728c69cc8985494f7c71e6e07d6cb3eb1ea7cf",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/locusgs_official/locusgs/utils/training.py"
+    },
+    "third_party/native_querysplat/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/LICENSE"
+    },
+    "third_party/native_querysplat/scripts/__init__.py": {
+      "sha256": "a26bb7d9c9df47c1ffacd47157aa921b69770d4307ba27e483bb8c6d2a0b71d6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/__init__.py"
+    },
+    "third_party/native_querysplat/scripts/infer.py": {
+      "sha256": "90e915ab01ae9442f040f86edb3b5c6fb1d539f5dbcab5c66a8773aa652cd0b5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/infer.py"
+    },
+    "third_party/native_querysplat/scripts/models/__init__.py": {
+      "sha256": "be5c8a70ea56cf8092c1da446b21f3d285702c5993e141cd50725c4d3526f3cd",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/__init__.py"
+    },
+    "third_party/native_querysplat/scripts/models/activations.py": {
+      "sha256": "f21e62a95a6ccbbd973faaddd993687a8d5ffe3e79cd970ddf6b95831819ebc0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/activations.py"
+    },
+    "third_party/native_querysplat/scripts/models/attention.py": {
+      "sha256": "986a248a9b86ae54c0572f95348488efceabbbca626a299a7361e00a5b75f280",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/attention.py"
+    },
+    "third_party/native_querysplat/scripts/models/enc_dec.py": {
+      "sha256": "a68994d33d7fe370bc539575fc8f33234369016e211c1c051b4bd6e1ca8019bb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/enc_dec.py"
+    },
+    "third_party/native_querysplat/scripts/models/input_types.py": {
+      "sha256": "e53a60126b3e9db2df88acaa47cfa5a5e394afaa58cf221332deacf6ae3bc675",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/input_types.py"
+    },
+    "third_party/native_querysplat/scripts/models/querysplat.py": {
+      "sha256": "12eb89ed6d1874e4489d458d3c4e22c8c1539d8373d024a5009d3cf746139aa6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/querysplat.py"
+    },
+    "third_party/native_querysplat/scripts/models/vggt_encoder.py": {
+      "sha256": "8fb369dd52de51edb692c4ed6b4ace050216e4e3262e63ba857b38ffc62193a0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/models/vggt_encoder.py"
+    },
+    "third_party/native_querysplat/scripts/options.py": {
+      "sha256": "625ec32a32a03c9ac5482fd11297b8dbcf017da11b2dffff517d049c69410300",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/options.py"
+    },
+    "third_party/native_querysplat/scripts/output_utils.py": {
+      "sha256": "b1038a3e32a678b3d8f279e2f325d1c8ae43ebd05e3ff7fc7ffa7a970825918d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/output_utils.py"
+    },
+    "third_party/native_querysplat/scripts/rendering/__init__.py": {
+      "sha256": "44ee219214fc2a11713ecceeea89bad1ef8d051f086b19a424a518fd72a73020",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/rendering/__init__.py"
+    },
+    "third_party/native_querysplat/scripts/rendering/fused_ssim.py": {
+      "sha256": "ae3ef21a1bf6c27e7a76338fb36fd1b94b9142fe579004ab86bcc13fe2538848",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/rendering/fused_ssim.py"
+    },
+    "third_party/native_querysplat/scripts/rendering/gs.py": {
+      "sha256": "863d9741cbda981155549ea4aa5de4a12adb96d8116e0c577e1c7a8a6c6b01a3",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/rendering/gs.py"
+    },
+    "third_party/native_querysplat/scripts/utils/__init__.py": {
+      "sha256": "f44195415e5e381ad54643dc7fdbb00487dfd3cb0e83c70bafd5ed1d0a69e52f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/utils/__init__.py"
+    },
+    "third_party/native_querysplat/scripts/utils/data.py": {
+      "sha256": "99361331b005efca842bec11c9506bf4ad5a755fdbc9c98df7a5c2c336a0b746",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/utils/data.py"
+    },
+    "third_party/native_querysplat/scripts/utils/gaussians.py": {
+      "sha256": "036fafeba943126e51f8ec6b16b2665168648c7be4b7dafece9d63be1b214088",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/scripts/utils/gaussians.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/LICENSE": {
+      "sha256": "27696e51930daf5d24222e2d9d65339f529153e853de0e2eb457133a1a6f5239",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/LICENSE"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/__init__.py": {
+      "sha256": "b24c63bfb1033deeba5527623fb2ca607e2d31e2341c40e0ef59afbc2f3c1dba",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/__init__.py": {
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/__init__.py": {
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/aggregator.py": {
+      "sha256": "6b78e36ce52873edce789c97cd37dd0092b1fd5186c8e81bc650cf9c6af0fa3e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/aggregator.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/__init__.py": {
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/camera_head.py": {
+      "sha256": "ff12f931f12df8cd2a65e58f13c2fed01e648747c9e06b0b966df283b600fd47",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/camera_head.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/dense_head.py": {
+      "sha256": "40261c8ae7f12aca04f1ae0ff1dc6e2ae10d09daf2c6ecd781bbd3e2aad123d8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/dense_head.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/utils.py": {
+      "sha256": "72b6c9edd0d0db49e780dd89e05c0f8c3e917df22b7ba373c3a1025fd598c468",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/heads/utils.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/__init__.py": {
+      "sha256": "853b8aaeb5d19724dff73b8acb32296bbd514bd8f8c18bd48ab7e3f2208e2164",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/attention.py": {
+      "sha256": "136d15af00bb08e135ae56c383323efefc366cf9c6aa95e2ed7e2bfa09c41cbd",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/attention.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/block.py": {
+      "sha256": "a88f7108999a5f256a26026797c8aced443f690e6d4f44c244ea01e2b46a622c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/block.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/ffn_layers.py": {
+      "sha256": "f1ac17ac2c335edfb9c423a3b5e935ff0e11a635c17d031effa229eba98dba7d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/ffn_layers.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/layer_scale.py": {
+      "sha256": "4817e001e32bc566a74ba9c17677e3c994a7802135dff42777a4fa95fa4f3b01",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/layer_scale.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/patch_embed.py": {
+      "sha256": "d2b8778793de1b2f31739263cd06e02214067bdde990da77d887b97a0d9c7be3",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/patch_embed.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/rms_norm.py": {
+      "sha256": "474a2f31700d8cbb6f7ba72ff696adc03b2b308dc4b715052c22c86c4e3d5b56",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/rms_norm.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/rope_position_encoding.py": {
+      "sha256": "75447ac59848596f0353009ce16fe024d911914debd81e23abd2255636ecc5a1",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/rope_position_encoding.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/utils.py": {
+      "sha256": "2c5fce71783d6cbb1eafe18619b1efd5814cb9eace72730516141d31cadc89bf",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/utils.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/vision_transformer.py": {
+      "sha256": "7464c73e1f229c3fe230764887353d1072c0c8e1a61867856fffd24774b8afb6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/models/layers/vision_transformer.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/__init__.py": {
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/__init__.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/pose_enc.py": {
+      "sha256": "494b1b2482c748bc07499f5e695e0d36fd36dda4380d5a112b5e1b0937d31359",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/pose_enc.py"
+    },
+    "third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/rotation.py": {
+      "sha256": "4f05fdf1f26c0dbcf6eb3246dc0dec0e050dd72003c964f44026d57e0b446669",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/native_querysplat/third_party/vggt_omega/vggt_omega/utils/rotation.py"
+    },
+    "third_party/shims/fused_ssim_cuda.py": {
+      "sha256": "ba3c6c7aa328c9e5894abebd9f05b3a30fa91beed2091b727f635baff686a691",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/third_party/shims/fused_ssim_cuda.py"
+    },
+    "tokengs/__init__.py": {
+      "sha256": "c2bf76c941d2d57677b3badc684eb28b839bef1791535fb0efbb00c43386cb15",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/__init__.py"
+    },
+    "tokengs/data/__init__.py": {
+      "sha256": "01c682b00b0a2dbf78891c32b71915d52fb834b8b8ccf2d7dcc2995ef322eef5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/__init__.py"
+    },
+    "tokengs/data/datafield.py": {
+      "sha256": "5f84fabb2debb4a94c1686c045e07e8421f7547c656bdaf80021150794b84364",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/datafield.py"
+    },
+    "tokengs/data/dynamic/__init__.py": {
+      "sha256": "818ad3d5f918c44eda0ca89f6da4b931a8536a33404518be80dae0a82734defb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/dynamic/__init__.py"
+    },
+    "tokengs/data/dynamic/kubric.py": {
+      "sha256": "5b63711eba89c1127aaf6a99dafd85a638e4c27e569770509e33adad95b2fbde",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/dynamic/kubric.py"
+    },
+    "tokengs/data/provider.py": {
+      "sha256": "cc2566c249a97c10b1b2a42b8911e0046513ee2559bc9d4221f701120512bccf",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/provider.py"
+    },
+    "tokengs/data/registry.py": {
+      "sha256": "f00fa2adcb51eb96a9e304d8e3b024010790b417596a1c5e8dff842687bf9b07",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/registry.py"
+    },
+    "tokengs/data/sampler.py": {
+      "sha256": "e46b24b8f7b2b3956a2c2da7ff4b067221467585fba69ee29bb4d12c7cc5a05e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/sampler.py"
+    },
+    "tokengs/data/siu3r_processed.py": {
+      "sha256": "a5444aa305dc62e8d780b0eeb39934b23b96ab44dfbdf04f3d407ccab0cf704d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/siu3r_processed.py"
+    },
+    "tokengs/data/static/__init__.py": {
+      "sha256": "dd7d5f5e544e1d2923bf4f1aa548504255938f58a6e74a119356573e6ce9e36e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/static/__init__.py"
+    },
+    "tokengs/data/static/dl3dv.py": {
+      "sha256": "6192e775aa79b0588f0a5f48ee55196dd4804cd3d49420a7ce4f6b3a71dde530",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/data/static/dl3dv.py"
+    },
+    "tokengs/models/__init__.py": {
+      "sha256": "9fabac906d53eec36f0cb6517d87e1c8530f5cfb6b331f7bfa20a06890dd75d4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/__init__.py"
+    },
+    "tokengs/models/activations.py": {
+      "sha256": "d2416ff7a56e1a0f7fce2e7db5344b80d59846b2c2fa8c4266b7d5d11ae589da",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/activations.py"
+    },
+    "tokengs/models/anchor_group_locusgs.py": {
+      "sha256": "eee1e159ed3c27e930f8c480a64833e9bbcacdc6b89ec99d15e06c24dba60722",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/anchor_group_locusgs.py"
+    },
+    "tokengs/models/anchor_group_loss.py": {
+      "sha256": "bdf3201c6f2a82efef71b3f59c3e5cb15a7d09c4a8b3a2ef8bc5c38e7b8952c4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/anchor_group_loss.py"
+    },
+    "tokengs/models/anchor_seed_initialization.py": {
+      "sha256": "73551ded6a179361d06318e183eea3fc4f4539630271d9eb2d6594e5499d70d2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/anchor_seed_initialization.py"
+    },
+    "tokengs/models/attention.py": {
+      "sha256": "66f5627991c4dba371b26822eb4d75eaa24675a2ede3edebf76add688cd2fb1d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/attention.py"
+    },
+    "tokengs/models/canonical_recon.py": {
+      "sha256": "a3cf6f030c4fb2c6699608ce9c1355bf82184aee4d598a4a6d2836fca5ab0fbb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/canonical_recon.py"
+    },
+    "tokengs/models/canonical_recon_models.py": {
+      "sha256": "abf0923b7e1142064ad73b1d01b73eb3c3b48a9b529ffdd0a42d911d1d12a1fe",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/canonical_recon_models.py"
+    },
+    "tokengs/models/direct_gaussian_core.py": {
+      "sha256": "f8589a9f3595f2d97c92fdba9334317e16b358ef34c5fabe7026362de7e287c5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/direct_gaussian_core.py"
+    },
+    "tokengs/models/direct_gaussian_mask.py": {
+      "sha256": "0edbc95ff4943d1aed66aa4d907873d01e5be6169a8a57890d7069c49af4ff8e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/direct_gaussian_mask.py"
+    },
+    "tokengs/models/dual_stream_calibration.py": {
+      "sha256": "b3ab7abfc7dc5c7d61802a08a866c9e7c4648b340f95604259d9dea6dd5bd685",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dual_stream_calibration.py"
+    },
+    "tokengs/models/dual_stream_decoder.py": {
+      "sha256": "c2bfd5b264a79a1c1f96938137f6024b3445b1c3c4cd7b874892caef200b699e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dual_stream_decoder.py"
+    },
+    "tokengs/models/dual_stream_frozen_backbones.py": {
+      "sha256": "f4e332fe5460eea52c241140beaabef06f541d91ec60629a24087325b9387077",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dual_stream_frozen_backbones.py"
+    },
+    "tokengs/models/dual_stream_initialization.py": {
+      "sha256": "2178eba1d079068083388a68054a8332e38c6e57315ff51a016024888643eb49",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dual_stream_initialization.py"
+    },
+    "tokengs/models/dual_superpoint_initialization.py": {
+      "sha256": "25d5cc13e37951e2122e49fae3c17b901a43d074cdd4bd9cd3809ab7722e94cf",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dual_superpoint_initialization.py"
+    },
+    "tokengs/models/dynamic_panoptic_controller.py": {
+      "sha256": "9cee996b7daa604e51ab918341f89e614b011540954c17a1e169195c61928031",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/dynamic_panoptic_controller.py"
+    },
+    "tokengs/models/enc_dec.py": {
+      "sha256": "ca14208d38be885549ae66cc028b88c3467b85d15d815805e698e5bdbf3ec639",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/enc_dec.py"
+    },
+    "tokengs/models/frozen_vggt_posefree.py": {
+      "sha256": "1a5fa44be7d0d92ba2f1d132a20387aafb49c57acb783c6d7e026b659a258ffc",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/frozen_vggt_posefree.py"
+    },
+    "tokengs/models/geometric_sam_initialization.py": {
+      "sha256": "4e9d036d2a98bf1d799c03d8fca3b668ce17029aa522da3b32e7f72255e1c870",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/geometric_sam_initialization.py"
+    },
+    "tokengs/models/gfm_dual_stream_components.py": {
+      "sha256": "96ae22009cc13c4171535a09a9076a262edeea9f1f368d996b7c99143c7992f0",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/gfm_dual_stream_components.py"
+    },
+    "tokengs/models/group_locusgs.py": {
+      "sha256": "361f332f4d0391afc8d073413446a737cca41eeed26eb284071017a1526e1f2f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/group_locusgs.py"
+    },
+    "tokengs/models/input_types.py": {
+      "sha256": "b7a1bae7e3560416425e505664f425e3e906ec47fa583f938617bb6fba7dd61d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/input_types.py"
+    },
+    "tokengs/models/instance_query_head.py": {
+      "sha256": "0ec2a3acf39e0377766c70ae5dec25670f882fb105dccbb457b070dbc5f9e776",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/instance_query_head.py"
+    },
+    "tokengs/models/instance_state_locusgs.py": {
+      "sha256": "a94fb0258945b80e3ef135f318993aa2daa3d2b62b50875236503fa16a0fd544",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/instance_state_locusgs.py"
+    },
+    "tokengs/models/instance_state_loss.py": {
+      "sha256": "2c0beed7ad1313408028eaba82aedab8883919f0425b8c6243b0dd4f7019c49a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/instance_state_loss.py"
+    },
+    "tokengs/models/instok_metric_omega.py": {
+      "sha256": "d9e1080f13262b6ab7fc5c7ce47a7e6fc803af5a37301c5afb0de55a63c6b63a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/instok_metric_omega.py"
+    },
+    "tokengs/models/locusgs_recon.py": {
+      "sha256": "55ecc923b8fe40b6a09726cab5cf8ace2c824667cd0f876483dcb7b01a65a48b",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/locusgs_recon.py"
+    },
+    "tokengs/models/losses.py": {
+      "sha256": "b29b15f9192c9235028e530ad21ed82b30d5cd94340b39de73a3327a2e8db493",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/losses.py"
+    },
+    "tokengs/models/object_locus_dual_stream_v1.py": {
+      "sha256": "d296a673d47e452f68965510bb20fbb5d948a48f15ba14cfb30676abe5ab97ac",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_dual_stream_v1.py"
+    },
+    "tokengs/models/object_locus_feedback_factorial_v1.py": {
+      "sha256": "6d354f5c720d33f72247cae100a59c1f5eb041cb78f4929ca4fdbbfbfd16c60b",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_feedback_factorial_v1.py"
+    },
+    "tokengs/models/object_locus_frozen_vggt_posefree.py": {
+      "sha256": "630a25de953a4a049d70ed45fc17f6ed09588e9e9274daf3ce40d58cd147069f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_frozen_vggt_posefree.py"
+    },
+    "tokengs/models/object_locus_gfm_dual_stream_v2.py": {
+      "sha256": "b58b38887526ac178e007689a681332bb659fd41de6e1801dcc2ebbe890950a9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_gfm_dual_stream_v2.py"
+    },
+    "tokengs/models/object_locus_gfm_dual_stream_v3.py": {
+      "sha256": "982b9cf3c2f13c85ed48c66b0331b94d46b4aa246f98bfecf72520c6b0614672",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_gfm_dual_stream_v3.py"
+    },
+    "tokengs/models/object_locus_gfm_dual_stream_v4.py": {
+      "sha256": "e7b0e231fa9c33792e92eded569c8d28c2efd94e0be80e3992a966a7ec9a1c6a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_gfm_dual_stream_v4.py"
+    },
+    "tokengs/models/object_locus_joint_v1.py": {
+      "sha256": "3d04022170fbfe54bdccd92914cd3b2268ee8dfc9e883c11f3a1da931d95a7a5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_joint_v1.py"
+    },
+    "tokengs/models/object_locus_panoptic_v1.py": {
+      "sha256": "daceb78cc751405b2002054404c8a68db499d95c3f8daf93b7682c981443e411",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_panoptic_v1.py"
+    },
+    "tokengs/models/object_locus_panoptic_v1_controller.py": {
+      "sha256": "cc24515e99e771ff1661fe3005bdf19701bd32225332ae97e3fc42d403ee60d5",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_panoptic_v1_controller.py"
+    },
+    "tokengs/models/object_locus_panoptic_v1_lift.py": {
+      "sha256": "4060b95e78cb27dabf8a5e331d681715a63319e8f4e8c9aa16bd25f146df404f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_panoptic_v1_lift.py"
+    },
+    "tokengs/models/object_locus_panoptic_v1_pretrained.py": {
+      "sha256": "e2510458e696636ee597fceb5a5c103c8d829c39203ddcfa7a4f1812c714f824",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_panoptic_v1_pretrained.py"
+    },
+    "tokengs/models/object_locus_posefree_geometry.py": {
+      "sha256": "6aca8c014a79a4b167eff65f4553434c00ac015570bb56c71f1da86b161d9522",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_posefree_geometry.py"
+    },
+    "tokengs/models/object_locus_v1.py": {
+      "sha256": "e6aaa8c31601adcef9aaec64a14e56d6f03e48f9f04c71880c82107a4d7bdbb3",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v1.py"
+    },
+    "tokengs/models/object_locus_v1_controller.py": {
+      "sha256": "d25ec5f4a8488280d809e792b471e65053c1b487fdbc7a80e7d8d42fce3d8249",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v1_controller.py"
+    },
+    "tokengs/models/object_locus_v1_loss.py": {
+      "sha256": "869e4c3b4c859f7af404fd7d306ed7aa2d2e2263d0605f18c723fdc16d13a41a",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v1_loss.py"
+    },
+    "tokengs/models/object_locus_v2.py": {
+      "sha256": "bf6deed9c67879da467f3947d2c493df1c47dc7e23952cc5409c42eb38342e10",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2.py"
+    },
+    "tokengs/models/object_locus_v2_1.py": {
+      "sha256": "f8b2147feea6407377a804d08097582b7d26edccfc8c7cff0df64eed0ef8569f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2_1.py"
+    },
+    "tokengs/models/object_locus_v2_1_controller.py": {
+      "sha256": "f57a87b6aebc446f3a7091ae3df568f732d9f8610aaa18a613f85a428679c5eb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2_1_controller.py"
+    },
+    "tokengs/models/object_locus_v2_1_loss.py": {
+      "sha256": "0dbbc685c987a7f9122d641415b2f6f10ab5789601dfb18d25a4eefe261dae64",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2_1_loss.py"
+    },
+    "tokengs/models/object_locus_v2_controller.py": {
+      "sha256": "12663fb663a4d5dbd278454fd1dce413f1a0358bb94804fd909e278794450640",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2_controller.py"
+    },
+    "tokengs/models/object_locus_v2_loss.py": {
+      "sha256": "71e3006213224994849ecfb66896ab9880ffc69e8e4b48d3d1a52f07f15216e1",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v2_loss.py"
+    },
+    "tokengs/models/object_locus_v3_set.py": {
+      "sha256": "355e138e7ede35fb43f314133e452b47a44ab8ba2bb1d7bb626df44643418d2e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v3_set.py"
+    },
+    "tokengs/models/object_locus_v3_set_controller.py": {
+      "sha256": "df7094adc4e2493a9cda6f130d18c6e420c0da423c403269ae719be8f452ca51",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v3_set_controller.py"
+    },
+    "tokengs/models/object_locus_v3_set_loss.py": {
+      "sha256": "2d49bdb1194f2564517f05c7945a2fdd9bd6b941f64373e80e3535c8d365b110",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locus_v3_set_loss.py"
+    },
+    "tokengs/models/object_locusgs.py": {
+      "sha256": "6bfc342e30dedbcc1ebb3004adbd5bc426051d8f2e8b6c8fc8f97b927400ea40",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/object_locusgs.py"
+    },
+    "tokengs/models/official_locusgs_recon.py": {
+      "sha256": "0adf2cfd0683b9830ba11dc4f63046e3ba211827f90418de5cee080a4d8d93e8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/official_locusgs_recon.py"
+    },
+    "tokengs/models/olda4_initialization_ablation.py": {
+      "sha256": "417e581f41153d0b352d7fc9a6fa5774287bb1546d16534fd5bf86862411b770",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/olda4_initialization_ablation.py"
+    },
+    "tokengs/models/point1024_isoadapter_core.py": {
+      "sha256": "338684035afb422d5eea18685d300cab79154759c0f48b42e7a3ef9a917f976f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/point1024_isoadapter_core.py"
+    },
+    "tokengs/models/point1024_isoadapter_model.py": {
+      "sha256": "5dafa4182ebb455cc5687147e11623b6fe9a88e56f3742b5bd228e271fd34ea2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/point1024_isoadapter_model.py"
+    },
+    "tokengs/models/point1024_isoadapter_noca.py": {
+      "sha256": "16af02aecd03bbfd02ee1aa5fca3d92b05e2b56e4efdd4a3902dd189706abb13",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/point1024_isoadapter_noca.py"
+    },
+    "tokengs/models/point1024_nofmca.py": {
+      "sha256": "2b95b134369d46d6a34e8628957a7a80c0561bbfe3dbd16bd6c91506823bc9ac",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/point1024_nofmca.py"
+    },
+    "tokengs/models/qp_anchor_instok_adapt.py": {
+      "sha256": "0bb7dc9a2a4d025a11aefdc972539336b3d72c14c3aa9cab221cbc98907dd3c4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/qp_anchor_instok_adapt.py"
+    },
+    "tokengs/models/qp_anchor_joint4.py": {
+      "sha256": "b3f3374e3aa49c5562e71b225eb949434adb2226e9d81c1512ab609e22c5975f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/qp_anchor_joint4.py"
+    },
+    "tokengs/models/qp_anchor_unposed_gt.py": {
+      "sha256": "c7fd72356aaeabc952516572480cb38699e07f1a32053587f379ba857568f352",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/qp_anchor_unposed_gt.py"
+    },
+    "tokengs/models/querysplat_native_joint4.py": {
+      "sha256": "475d77c057fb2615fbbb160bd491ea9660a4dcea2b2dc2061b31dee265602462",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/querysplat_native_joint4.py"
+    },
+    "tokengs/models/reconstruction4096_scratch4.py": {
+      "sha256": "b352fd3423df424cb8df2fd0743db209cc06899d94927d1e0356e29dd4c9f4db",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction4096_scratch4.py"
+    },
+    "tokengs/models/reconstruction_abcd.py": {
+      "sha256": "c55267ebac7bda6da5ed787fd61281e7604c9bbefa194fde0528b481c8442205",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction_abcd.py"
+    },
+    "tokengs/models/reconstruction_fps_superpoint.py": {
+      "sha256": "35a87096fbc0651c9f324339170f724d987cf39a3fa06a3c2976ab16e3104298",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction_fps_superpoint.py"
+    },
+    "tokengs/models/reconstruction_fps_superpoint_core.py": {
+      "sha256": "61105e98e60904c2b05f24bd4f7258bcb621ac38a3d7e1cfc8dced6ae6d524b2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction_fps_superpoint_core.py"
+    },
+    "tokengs/models/reconstruction_qp.py": {
+      "sha256": "19af163b555e6b069126de77956fcbbf47a13f5a27655d9590da79c3394426f8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction_qp.py"
+    },
+    "tokengs/models/reconstruction_qp_core.py": {
+      "sha256": "ccf6e2a4c334051083b5ca9ddc16c5186a1d037547cf419601b0aeb534db34eb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/reconstruction_qp_core.py"
+    },
+    "tokengs/models/siu3r_joint_ssst.py": {
+      "sha256": "e5e48c70a10003174296f70cab709fae60beda5c749952933725a6bd4847dde4",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/siu3r_joint_ssst.py"
+    },
+    "tokengs/models/spatial_grounded_tokens.py": {
+      "sha256": "763fa50ad7eaac80b79270766e7c0b528715b962397faead0080b183e14e12fc",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/spatial_grounded_tokens.py"
+    },
+    "tokengs/models/ssst_contracts.py": {
+      "sha256": "cb50753acf7c8008559e93cb402557fbced00bc84df82108b8a6ddb420296246",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/ssst_contracts.py"
+    },
+    "tokengs/models/ssst_diagnostics.py": {
+      "sha256": "162b0991d8dfa2603594fb1d26e5b80614dba5cfbd97d737bf6768f3a3d3414f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/ssst_diagnostics.py"
+    },
+    "tokengs/models/ssst_loss.py": {
+      "sha256": "a945492d05fe7fefc215f87b36c591ee041f80904bf609ab959a8c3317b37391",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/ssst_loss.py"
+    },
+    "tokengs/models/superpoint_dual_core.py": {
+      "sha256": "a28ead656d7f56c32dbb2660acc86b5464a4a048d4d6385cd0f7654dcf3770c2",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/superpoint_dual_core.py"
+    },
+    "tokengs/models/superpoint_structural_variants.py": {
+      "sha256": "b805eeade75279b7aeb6f39b5df4bd398ad6391a1eb630727774c8ceebad5d8e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/superpoint_structural_variants.py"
+    },
+    "tokengs/models/tokengs.py": {
+      "sha256": "adaa60cb958a629c121d80ca1c8fc720b325c75f0ce8d6728a58313558cab012",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/tokengs.py"
+    },
+    "tokengs/models/unified_object_queries.py": {
+      "sha256": "7fc52e27c92e58904843e06f4db3a465d3b0b84717ffe63d3bfc3d8a8f400d9c",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_object_queries.py"
+    },
+    "tokengs/models/unified_query_core.py": {
+      "sha256": "86db5187efb836c1785dda6e1075352237fab998efee3f6aeae1d3bf07b78951",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_query_core.py"
+    },
+    "tokengs/models/unified_query_loss.py": {
+      "sha256": "c2c287f1d73f0e6690e8ca6982f42886f6aee3037b87270784ea708f37c12fb9",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_query_loss.py"
+    },
+    "tokengs/models/unified_query_nms.py": {
+      "sha256": "68811b2c1a65b5fb6c0ee9e3ed173b0daf775060ec9e5e250f32bd4f0e2ad1d7",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_query_nms.py"
+    },
+    "tokengs/models/unified_query_v1.py": {
+      "sha256": "a218c9e3eef7575ef0189ce440b96c3248999701c1eea21ad889ff35fd43b9cb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_query_v1.py"
+    },
+    "tokengs/models/unified_superpoints.py": {
+      "sha256": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/unified_superpoints.py"
+    },
+    "tokengs/models/v4init_isolated_noca.py": {
+      "sha256": "afa96351c908bf36875f1dd7d96bc31f54ced06c72d9ce293bcdf896509466b6",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/models/v4init_isolated_noca.py"
+    },
+    "tokengs/options.py": {
+      "sha256": "d07f566f3074a10ad8aa8817e1027c9d78ca92ecbb6b08c7cc7a8f0cb3e730a8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/options.py"
+    },
+    "tokengs/rendering/__init__.py": {
+      "sha256": "4f71fd16b02d4ed142322b9547e2d6bc7a9e2ae1ff6ba36039b2ee6fa3ed57b8",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/rendering/__init__.py"
+    },
+    "tokengs/rendering/fused_ssim.py": {
+      "sha256": "8135e00a4dc02799fc60d6028794cfb67f83edf797ee12779b350dfdc976755e",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/rendering/fused_ssim.py"
+    },
+    "tokengs/rendering/gs.py": {
+      "sha256": "68862f04923fdca014bb7d53f83e674acb5b0b3b589cce29473ccc5afe7b23da",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/rendering/gs.py"
+    },
+    "tokengs/rendering/sh1.py": {
+      "sha256": "f934b5d02945eafcf817ff67be6df04f6837eb1dbcdfdeef86f5985a810f6b63",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/rendering/sh1.py"
+    },
+    "tokengs/utils/__init__.py": {
+      "sha256": "b275ef2da503179bc7f15c8af5353464e662eadf5bb2394078e2470c6b4f26eb",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/utils/__init__.py"
+    },
+    "tokengs/utils/augmentation.py": {
+      "sha256": "3c469d0c1e7b5a30786a30efe2cdca2e875812fc00ad05c534ff12a5334d781f",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/utils/augmentation.py"
+    },
+    "tokengs/utils/data.py": {
+      "sha256": "7aa237a609875aa685df0ab6d0246c4146f1c7627c9df2e131623328fd15e479",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/utils/data.py"
+    },
+    "tokengs/utils/metrics.py": {
+      "sha256": "7ab61722fb4f32e6fc5fbc88c61a0d4f5077bc2eb3c085a675462ded70156596",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/utils/metrics.py"
+    },
+    "tokengs/utils/training.py": {
+      "sha256": "8114c6ab54baf171dc47278d7f728c69cc8985494f7c71e6e07d6cb3eb1ea7cf",
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/model_code/tokengs/utils/training.py"
+    },
+    "SUPERPOINT_REVIEW_ZH.md": {
+      "sha256": "2002bdf6510c00cfcefd7984c241c7c63ff61c92cf59a3f79e7e663885dd4e93"
+    },
+    "docs/superpoint_token_reconstruction_20261121/REVIEW_ENTRY_ZH.md": {
+      "sha256": "29afc7f32183429848f3ab1ff4bf7e227f7faa9d40d2c1d0ff576d2d654b4289",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B2_original.sh": {
+      "sha256": "2235c7c23fc7fee2972acb18babe629953b76178f94bc24170f2bc14032d293a",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B2_original.sbatch": {
+      "sha256": "4816c671faaef9f0ca1e1aefac7a83b1dba461a7a06075398d5acafd58d644a3",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B1_numericfix_v2_SIU_export.sbatch": {
+      "sha256": "29335f71e260d65406c7171fa3fe5395584ed6c3313da6aff26b7c4a7d8c475c",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/B1_numericfix_v2_SIU_score.sbatch": {
+      "sha256": "5460f816549f6c582c999737375a4f16bc52e438d95d48907ce875d63faac95f",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/runtime_snapshots/numericfix_v2_SIU_summary.sbatch": {
+      "sha256": "5ea4adb4a124a78ce80262b730484a234a470ebd57304423582ddcfc37d478b1",
+      "source": "exact launcher snapshot or publication verification"
+    },
+    "docs/superpoint_token_reconstruction_20261121/evidence/REVIEW_SNAPSHOT_CPU_TESTS.log": {
+      "sha256": "7efdba78c48d78f94de5f266bd1e1d56e5972669b51a30ce9c484d303aceb59c",
+      "source": "exact launcher snapshot or publication verification"
+    }
+  },
+  "review_snapshot_CPU_tests": "25 passed from an isolated staging directory"
+}

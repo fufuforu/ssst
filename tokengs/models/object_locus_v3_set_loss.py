@@ -10,8 +10,9 @@ NO_OBJECT = 18
 
 
 def build_context_instance_targets(batch):
-    sem = batch["semantic_label_all"][:, :2].long()
-    ins = batch["instance_label_all"][:, :2].long()
+    views = int(batch.get("understanding_context_views", 2))
+    sem = batch["semantic_label_all"][:, :views].long()
+    ins = batch["instance_label_all"][:, :views].long()
     valid = (sem >= 0) & (sem <= 19) & ((sem < 2) | (ins > 0))
     ids_rows, classes_rows, masks_rows = [], [], []
     for b in range(sem.shape[0]):
@@ -30,7 +31,7 @@ def build_context_instance_targets(batch):
         ids_rows.append(torch.stack(row_ids).long() if row_ids else ins.new_empty((0,)))
         classes_rows.append(torch.stack(row_classes).long() if row_classes else ins.new_empty((0,)))
         masks_rows.append(torch.stack(row_masks) if row_masks else
-                          torch.zeros((0, 2, *sem.shape[-2:]), dtype=torch.bool, device=sem.device))
+                          torch.zeros((0, views, *sem.shape[-2:]), dtype=torch.bool, device=sem.device))
     return {"gt_instance_ids": ids_rows, "gt_classes": classes_rows,
             "gt_pixel_masks": masks_rows, "valid_pixels": valid}
 
@@ -73,7 +74,7 @@ def _probability(p):
     return p.clamp(0.0, 1.0)
 
 
-def v3_set_losses(prediction, batch, opt=None):
+def v3_set_losses(prediction, batch, opt=None, *, gradient_components=None):
     del opt
     targets, pairs = final_hungarian(prediction, batch)
     sem = batch["semantic_label_all"][:, :2].long()
@@ -121,6 +122,12 @@ def v3_set_losses(prediction, batch, opt=None):
     stuff_dice = torch.stack(stuff_dices).mean() if stuff_dices else zero
     understanding = 0.1 * (2 * classification + 5 * pixel_bce + 5 * pixel_dice
                            + 5 * stuff_bce + 5 * stuff_dice)
+    # Optional task-owned instrumentation. Expose the original weighted terms
+    # without recomputing matching, changing their mathematics or detaching them.
+    if gradient_components is not None:
+        gradient_components.update(classification=0.2 * classification,
+            thing_bce=0.5 * pixel_bce, thing_dice=0.5 * pixel_dice,
+            stuff_bce=0.5 * stuff_bce, stuff_dice=0.5 * stuff_dice)
     with torch.no_grad():
         correct = 0
         confusion = torch.zeros((18, 19), dtype=torch.long, device=device)

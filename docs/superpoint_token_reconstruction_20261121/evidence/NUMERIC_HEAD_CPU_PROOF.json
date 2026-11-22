@@ -1,0 +1,10 @@
+{
+  "raw_xyz_max": 100.0,
+  "unused_absolute_position_inf": 3,
+  "active_forward_finite": true,
+  "active_forward_exactly_equal": true,
+  "original_xyz_gradient_nan": 3,
+  "original_shape_gradient_finite": true,
+  "repaired_gradient_finite": true,
+  "repaired_xyz_gradient_nonzero": true
+}

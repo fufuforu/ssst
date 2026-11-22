@@ -1,0 +1,18 @@
+{
+  "train_windows": 8337,
+  "train_scans": 1191,
+  "train_rooms": 561,
+  "evaluation_windows": 1860,
+  "evaluation_scans": 312,
+  "evaluation_rooms": 142,
+  "physical_room_overlap": [],
+  "train_context_count": [
+    2
+  ],
+  "train_novel_count": [
+    2
+  ],
+  "evaluation_novel_count": [
+    4
+  ]
+}

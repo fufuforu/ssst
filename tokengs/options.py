@@ -31,6 +31,7 @@ class Options:
     workspace: str = "./workspace"
     resume: str | None = None
     model_type: str = "tokengs"
+    geometry_quality_policy: str = "monitor_v1"
     seed: int = 42
 
     # --- wandb / logging
@@ -1004,5 +1005,38 @@ config_doc["train_siu3r_object_locus_panoptic_v1"] = "Fixed pretrained panoptic 
 config_defaults["train_siu3r_object_locus_panoptic_v1"] = config_defaults["train_siu3r_object_locus_v3_set"].evolve(
     model_type="siu3r_object_locus_panoptic_v1", workspace="/space/mawb/ssst/workspace_group_plus/object_locus_panoptic_v1_8gpu",
     experiment_name="siu3r_object_locus_panoptic_v1", batch_size=1, mixed_precision="no")
+
+config_doc["train_siu3r_object_locus_frozen_vggt_posefree_v1"] = "Frozen official VGGT pose-free Object-Locus review recipe; training is not auto-started."
+config_defaults["train_siu3r_object_locus_frozen_vggt_posefree_v1"] = config_defaults["train_siu3r_object_locus_panoptic_v1"].evolve(
+    model_type="siu3r_object_locus_frozen_vggt_posefree_v1",
+    workspace="/space/mawb/ssst/workspace_group_plus/object_locus_frozen_vggt_posefree_v1",
+    experiment_name="object_locus_frozen_vggt_posefree_v1", batch_size=1, mixed_precision="no")
+
+config_doc["train_siu3r_object_locus_dual_stream_v1"] = "New Omega point/SAM seeded dual stream; no old understanding weights; write off by default."
+config_defaults["train_siu3r_object_locus_dual_stream_v1"] = config_defaults["train_siu3r_object_locus_panoptic_v1"].evolve(
+    model_type="siu3r_object_locus_dual_stream_v1",
+    workspace="/space/mawb/ssst/workspace_group_plus/object_locus_dual_stream_v1",
+    experiment_name="object_locus_dual_stream_v1", batch_size=1, mixed_precision="no",
+    locusgs_freeze_decode_radius=False)
+
+config_doc["train_siu3r_object_locus_gfm_dual_stream_v2"] = "Shared frozen Omega GFM, independent reconstruction/semantic adapters, SAM raw-GFM pooling queries."
+config_defaults["train_siu3r_object_locus_gfm_dual_stream_v2"] = config_defaults["train_siu3r_object_locus_dual_stream_v1"].evolve(
+    model_type="siu3r_object_locus_gfm_dual_stream_v2", experiment_name="object_locus_gfm_dual_stream_v2",
+    workspace="/space/mawb/ssst/workspace_group_plus/object_locus_gfm_dual_stream_v2")
+
+config_doc["train_siu3r_object_locus_gfm_dual_stream_v3"] = "Dual GFM adapters; pool semantic adapter output under SAM masks to initialize queries."
+config_defaults["train_siu3r_object_locus_gfm_dual_stream_v3"] = config_defaults["train_siu3r_object_locus_gfm_dual_stream_v2"].evolve(
+    model_type="siu3r_object_locus_gfm_dual_stream_v3", experiment_name="object_locus_gfm_dual_stream_v3",
+    workspace="/space/mawb/ssst/workspace_group_plus/object_locus_gfm_dual_stream_v3")
+
+config_doc['train_siu3r_object_locus_gfm_dual_stream_v4'] = 'V3 with geometric-aware SAM semantic pooling; decoder unchanged.'
+config_defaults['train_siu3r_object_locus_gfm_dual_stream_v4'] = config_defaults['train_siu3r_object_locus_gfm_dual_stream_v3'].evolve(
+    model_type='siu3r_object_locus_gfm_dual_stream_v4', experiment_name='object_locus_gfm_dual_stream_v4',
+    workspace='/space/mawb/ssst/workspace_group_plus/object_locus_gfm_dual_stream_v4')
+
+config_doc['train_siu3r_unified_query_v1'] = 'Frozen Omega -> 3D point encoding -> superpoint unified queries -> shared decoder and two task heads.'
+config_defaults['train_siu3r_unified_query_v1'] = config_defaults['train_siu3r_object_locus_gfm_dual_stream_v4'].evolve(
+    model_type='siu3r_unified_query_v1',experiment_name='unified_query_v1',
+    workspace='/space/mawb/ssst/workspace_group_plus/unified_query_v1',enc_embed_dim=256,enc_num_heads=8,num_gs_tokens=512)
 
 AllConfigs = tyro.extras.subcommand_type_from_defaults(config_defaults, config_doc)

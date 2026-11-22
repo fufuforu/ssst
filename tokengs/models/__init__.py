@@ -35,12 +35,28 @@ from .object_locus_v2_1 import LocusGSObjectLocusV2_1Recon
 from .object_locus_v3_set import LocusGSObjectLocusV3SetRecon
 
 from .object_locus_panoptic_v1 import LocusGSObjectLocusPanopticV1Recon
+from .object_locus_frozen_vggt_posefree import LocusGSObjectLocusFrozenVGGT
 from .official_locusgs_recon import OfficialLocusGSRecon
+
+from .object_locus_dual_stream_v1 import LocusGSDualStreamV1
+
+from .object_locus_gfm_dual_stream_v2 import LocusGSGFMDualStreamV2
+
+from .object_locus_gfm_dual_stream_v3 import LocusGSGFMDualStreamV3
+from .object_locus_gfm_dual_stream_v4 import LocusGSGFMDualStreamV4
+
+from .unified_query_v1 import LocusGSUnifiedQueryV1
 
 # Model registry
 from .object_locus_joint_v1 import LocusGSObjectLocusJointV1Recon
 
 model_registry = {
+    'siu3r_unified_query_v1': LocusGSUnifiedQueryV1,
+    'siu3r_object_locus_gfm_dual_stream_v4': LocusGSGFMDualStreamV4,
+    'siu3r_object_locus_gfm_dual_stream_v3': LocusGSGFMDualStreamV3,
+    'siu3r_object_locus_gfm_dual_stream_v2': LocusGSGFMDualStreamV2,
+    'siu3r_object_locus_dual_stream_v1': LocusGSDualStreamV1,
+    'siu3r_object_locus_frozen_vggt_posefree_v1': LocusGSObjectLocusFrozenVGGT,
     'siu3r_object_locus_panoptic_v1': LocusGSObjectLocusPanopticV1Recon,
     'siu3r_object_locus_joint_v1': LocusGSObjectLocusJointV1Recon,
     'siu3r_official_locusgs_recon': OfficialLocusGSRecon,
@@ -60,6 +76,7 @@ model_registry = {
 
 # Export for convenience
 __all__ = [
+    'LocusGSUnifiedQueryV1',
     'TokenGS',
     'split_data',
     'ModelInput',

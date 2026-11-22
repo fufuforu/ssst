@@ -1,0 +1,83 @@
+{
+  "status": "DETERMINISTIC_DEFECT_REPRODUCED_ACTUAL_GPU_FAILURE_REPLAY_PENDING",
+  "failed_update": 119,
+  "successful_updates": 118,
+  "head_gradient_evidence": {
+    "core.reconstruction.non_rgb_activation_head.deconv.weight": {
+      "shape": [
+        640,
+        2048
+      ],
+      "nan": 6144
+    },
+    "core.reconstruction.non_rgb_activation_head.deconv.bias": {
+      "shape": [
+        640
+      ],
+      "nan": 3
+    }
+  },
+  "all_bad_tensors": 392,
+  "appearance_head_in_bad_list": false,
+  "diagnosis": "discarded absolute XYZ expm1 overflow can generate zero-times-infinity in backward",
+  "code_fix": "keep a+r*raw_xyz and original scale/rotation; remove unused absolute position activation",
+  "tests": "6 passed",
+  "actual_two_process_CPU_DDP_retry": "PASSED",
+  "actual_GPU_step119_confirmed": false,
+  "repair_directory": "experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v1",
+  "B2_modified": false,
+  "latest_numeric_repair_submission": {
+    "submitted_at": "2026-11-22T11:33:52.203835+08:00",
+    "fix_git_commit": "5750a66",
+    "replaces_failed_job": "86841",
+    "previous_failure": "relative INITIALIZATION_IDENTITY path resolved under isolated job cwd; no training updates in86841",
+    "repair_directory": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2",
+    "comparison_view": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/numericfix_comparison_v2",
+    "CPU_tests": "8 passed",
+    "different_cwd_real_input_preflight": "PASSED from /tmp",
+    "preflight_before_GPU_loading": true,
+    "actual_GPU_step119_numeric_confirmation": "PENDING",
+    "epochs": 4,
+    "updates": 4172,
+    "global_batch": 8,
+    "GPUs": 8,
+    "partitions": "3090,4090,a6000",
+    "B2_unchanged": {
+      "training": "86817",
+      "export": "86828",
+      "score": "86829"
+    },
+    "B2_inspected_successful_updates": 611,
+    "superseded_unstarted_jobs": [
+      "86842",
+      "86843",
+      "86844"
+    ],
+    "source_sha256": "8ee742de41f5b8fe07912b1576f9d048d7e2329c81f9fae100cfa22a27fb3e99",
+    "jobs": {
+      "B1_numericfix_replay_full4": {
+        "job_id": "86846",
+        "gpus": 8,
+        "dependency": null
+      },
+      "B1_SIU3R_export": {
+        "job_id": "86847",
+        "gpus": 4,
+        "dependency": "afterok:86846"
+      },
+      "B1_SIU3R_score": {
+        "job_id": "86848",
+        "gpus": 1,
+        "dependency": "afterok:86847"
+      },
+      "SIU3R_summary": {
+        "job_id": "86849",
+        "gpus": 0,
+        "dependency": "afterok:86848:86829"
+      }
+    },
+    "released": true,
+    "bounded_status_check": "86849|SP_SIU_fixv2_summary|PENDING|(None)|N/A|\n86848|SP_SIU_B1_fixv2_score|PENDING|(None)|gres/gpu:1|\n86847|SP_SIU_B1_fixv2_export|PENDING|(None)|gres/gpu:4|\n86846|SPToken_B1_numericfix_full4|PENDING|(None)|gres/gpu:8|",
+    "polling": "STOPPED per workspace AGENTS.md"
+  }
+}
