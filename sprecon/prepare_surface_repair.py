@@ -40,6 +40,14 @@ def main():
     trainer.write_text(text.replace(needle,'from sprecon.sam_cache_parity import install_caches as install_readonly_caches'))
     for folder in ('model_code','tensorboard_comparison'):(run/folder).symlink_to((old/folder).resolve(),target_is_directory=True)
     shutil.copytree(old/'siu3r_protocol',run/'siu3r_protocol',ignore=shutil.ignore_patterns('__pycache__'))
+
+    export=run/'siu3r_protocol/export_original.py';export_text=export.read_text()
+    assert 'from scripts.resilient_esam_cache import install_caches' in export_text
+    export_text=export_text.replace('from scripts.resilient_esam_cache import install_caches','from sprecon.sam_cache_parity import install_caches')
+    assert 'model._anchor_smoke=False;install_caches' in export_text
+    export_text=export_text.replace('model._anchor_smoke=False;install_caches','model._anchor_smoke=False;model._anchor_diagnostic_config=cfg;install_caches')
+    export.write_text(export_text)
+
     arm=run/'B3';arm.mkdir();artifacts=Path('/space/blocks/mawb_superpoint_surface_components_20261122_v2');assert not artifacts.exists()
     (artifacts/'B3/train').mkdir(parents=True);(artifacts/'B3/siu3r').mkdir()
     for folder in ('train','siu3r'):(arm/folder).symlink_to(artifacts/'B3'/folder,target_is_directory=True)
