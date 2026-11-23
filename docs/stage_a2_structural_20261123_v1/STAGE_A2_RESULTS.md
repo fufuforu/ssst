@@ -53,3 +53,7 @@ Split重聚合P0比原基线改善0.00055211、copy改善0.00006014；二者初�
 cpu_v1下FIGURE_1/2按原始P0误差着色，条件效应以PRIMARY_CONDITIONAL.json为准；FIGURE_3展示二维收益、FIGURE_4为C组4臂MSE及房间CI。FIGURE_5_0–3包含GT RGB、预测depth/RGB/error、固定mask、正确坐标anchor及贡献着色GS；类别是低/高代理、覆盖候选与两者非正，未冒充已验证的单平面/多表面实例。GT depth缺失明确标注；可视化二维GS x/z不是投影footprint。初始化/利用率另图保存。
 
 稠密预测/Oracle比较、GT上游几何误差、真正多表面标签、均参数GPU控制、GS重布置、受控渲染与独立房间扩展未完成。GPU_COMPLETE.json不存在时，不得引用待提交组为实验证据。
+
+## 补充任务状态
+
+作业87283已接收；唯一调度核对为PENDING，1GPU、节点未分配，排除3dimage-12/13。训练/评测/汇总在同一作业串行执行，无另行作业号。GPU结果尚无完成证据，以上数值均来自已完成CPU复用分析。已停止轮询。

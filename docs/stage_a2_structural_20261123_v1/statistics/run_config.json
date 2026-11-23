@@ -1,0 +1,83 @@
+{
+  "stage_a_source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha",
+  "cpu_analysis": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a2_structural_20261123_v1/cpu_v1",
+  "targets": [
+    {
+      "id": "window00/token0014",
+      "room": "scene0011",
+      "structural_proxy": "0.3751008485711446",
+      "coverage_gap_proxy": "0.0006780545638192939",
+      "baseline_rgb_mse": "0.00358413252979517"
+    },
+    {
+      "id": "window02/token0286",
+      "room": "scene0149",
+      "structural_proxy": "0.05374293950479258",
+      "coverage_gap_proxy": "0.875",
+      "baseline_rgb_mse": "0.0037875627167522907"
+    },
+    {
+      "id": "window04/token0023",
+      "room": "scene0278",
+      "structural_proxy": "0.4120035371913268",
+      "coverage_gap_proxy": "0.0",
+      "baseline_rgb_mse": "0.0008258014568127692"
+    },
+    {
+      "id": "window06/token0178",
+      "room": "scene0382",
+      "structural_proxy": "0.08105533398227244",
+      "coverage_gap_proxy": "0.375",
+      "baseline_rgb_mse": "0.00015234707097988576"
+    },
+    {
+      "id": "window09/token0992",
+      "room": "scene0500",
+      "structural_proxy": "0.31005499842096895",
+      "coverage_gap_proxy": "0.005447629045155315",
+      "baseline_rgb_mse": "0.0062759993597865105"
+    },
+    {
+      "id": "window10/token0120",
+      "room": "scene0598",
+      "structural_proxy": "0.23575033526837258",
+      "coverage_gap_proxy": "0.625",
+      "baseline_rgb_mse": "0.042692866176366806"
+    },
+    {
+      "id": "window13/token0722",
+      "room": "scene0658",
+      "structural_proxy": "0.27078916927533053",
+      "coverage_gap_proxy": "0.2171008015817227",
+      "baseline_rgb_mse": "0.0039812540635466576"
+    },
+    {
+      "id": "window15/token0392",
+      "room": "scene0704",
+      "structural_proxy": "0.36163237879135157",
+      "coverage_gap_proxy": "0.6493525667398248",
+      "baseline_rgb_mse": "0.0052134753204882145"
+    }
+  ],
+  "selection": "one per room, alternating maximum structural proxy and maximum coverage_gap_proxy minus structural_proxy; outcomes unused; exploratory selected cohort, not independent confirmation",
+  "steps": [
+    0,
+    16,
+    64
+  ],
+  "lr": 0.01,
+  "seed": 20261123,
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/train/checkpoint_final_live.pt",
+  "checkpoint_sha256": "f9c83556bf9e8e33c832b79b2efeba6e942dd4fda8f3807861464a3bb0bf4f89",
+  "excluded_nodes": [
+    "3dimage-12",
+    "3dimage-13"
+  ],
+  "known_limitations": [
+    "Matched scalar count5568; differing latent and residual function spaces",
+    "Copied final features; no reaggregation or decoder interaction replay",
+    "New96 alpha-split preserves only pointwise composition idealization, not rasterized footprint",
+    "Reallocation shifts toward predicted surface; geometry truth unverified",
+    "Single adaptation seed, 8 selected Tokens; no broad H1/H2 confirmation"
+  ]
+}

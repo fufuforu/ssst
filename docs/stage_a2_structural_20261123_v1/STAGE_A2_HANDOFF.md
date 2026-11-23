@@ -23,3 +23,32 @@ Python `/space/mawb/anaconda3/envs/tokengs/bin/python`。CPU命令：`OMP_NUM_TH
 先检查源码hash/模型状态一致性、64GS P0回放、非有限梯度门禁、Context与Novel分离、9组参数数量及共享条件恒等性；再看匹配四臂/重布置的房间CI、16/64步敏感性与新GS贡献。核对稠密预测/Oracle是否比稀疏代理可靠；稠密采样法向仍不是mesh真值。分离低可见性候选、不能把空mask收益当零。
 
 只有测量/机制结果相容后才扩展独立房间或受控渲染。当前六份文档明示未完成项目，不能宣布整个Stage A2任务的科学验证已完成。
+
+## 本次提交收据
+
+```json
+{
+  "time": "2026-11-23T23:24:27.105830+08:00",
+  "job": "87283",
+  "resources": {
+    "gpus": 1,
+    "cpus": 8,
+    "memory": "96G",
+    "time_limit": "08:00:00",
+    "exclude": [
+      "3dimage-12",
+      "3dimage-13"
+    ]
+  },
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "source_commit": "fc89351",
+  "polling_stopped": true,
+  "global_jobs_modified": false,
+  "dependency": "Single job: dense16 capture -> eight-token controls -> CPU summaries; no separate evaluation job",
+  "single_scheduler_check": [
+    "87283|StageA2_structure_controls|PENDING|3090,4090,a6000||gres/gpu:1|(None)"
+  ]
+}
+```
+
+4项CPU测试通过。GPU前向/反向/首步尚未核实；已停止轮询，等用户通知完成后再检查。Git提交fc89351已创建；仓库自动gc随后报告历史对象缺失（bc61229d…），未尝试修复共享仓库。源码快照和SHA清单另行完整保存。

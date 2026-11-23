@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-23T23:24:27.105830+08:00",
+  "job": "87283",
+  "resources": {
+    "gpus": 1,
+    "cpus": 8,
+    "memory": "96G",
+    "time_limit": "08:00:00",
+    "exclude": [
+      "3dimage-12",
+      "3dimage-13"
+    ]
+  },
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "source_commit": "fc89351",
+  "polling_stopped": true,
+  "global_jobs_modified": false,
+  "dependency": "Single job: dense16 capture -> eight-token controls -> CPU summaries; no separate evaluation job",
+  "single_scheduler_check": [
+    "87283|StageA2_structure_controls|PENDING|3090,4090,a6000||gres/gpu:1|(None)"
+  ]
+}
