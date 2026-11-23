@@ -6,16 +6,17 @@ import torch
 
 def verify_anchor_output(model,pred,step):
     native=model.core.reconstruction;s=native.anchor_seed;plan=s['plan']
-    assert pred['native_gaussians'].shape==(1,65536,23)
-    assert pred['initial_anchor_mu'].shape==(1,1024,3)
+    budget=native.opt.num_gs_tokens;children=native.opt.num_gaussians_per_token
+    assert pred['native_gaussians'].shape==(1,budget*children,23)
+    assert pred['initial_anchor_mu'].shape==(1,budget,3)
     assert torch.isfinite(pred['native_gaussians']).all()
     owner=s['sp_owner'][0]
-    assert owner.shape==(1024,) and len(plan['indices'])==1024
+    assert owner.shape==(budget,) and len(plan['indices'])==budget
     assert plan['diagnostics']['invalid_anchor_fraction']==0
     if plan['diagnostics']['repeated_anchor_fraction']==0:
-        assert plan['indices'].unique().numel()==1024
+        assert plan['indices'].unique().numel()==budget
     root=Path(model._anchor_diagnostic_config['run_root'])/('smoke' if model._anchor_smoke else 'train')
-    record=dict(status='PASSED',step=step,**plan['diagnostics'])
+    record=dict(status='PASSED',step=step,token_count=budget,children_per_token=children,num_gaussians=budget*children,**plan['diagnostics'])
     if hasattr(native,'sp_centers'):
         state=native.sp_centers.last
         fraction=float(state['fallback'].float().mean())

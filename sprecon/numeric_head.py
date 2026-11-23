@@ -29,7 +29,7 @@ def anchored_from_raw(raw,mu,radius,scale_shift,scale_cap):
 def install(native):
     def decode(self,tokens,mu,radius):
         head=self.non_rgb_activation_head
-        raw=head.deconv(tokens).reshape(*tokens.shape[:2],64,10)
+        raw=head.deconv(tokens).reshape(*tokens.shape[:2],head.deconv.out_features//10,10)
         return anchored_from_raw(raw,mu,radius,head.scale_shift,head.scale_cap)
     native._decode_partial_gaussians_at=types.MethodType(decode,native)
 

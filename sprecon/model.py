@@ -48,8 +48,9 @@ class LocalCenters(nn.Module):
 
 
 class SpatialInitializer(nn.Module):
-    def __init__(self,config,width=2048):
+    def __init__(self,config,width=2048,budget=1024):
         super().__init__()
+        self.budget=int(budget)
         from tokengs.models.unified_superpoints import SuperpointQueryInitializer
         self.input=nn.Sequential(nn.LayerNorm(2048),nn.Linear(2048,config.dim))
         self.pool=SuperpointQueryInitializer(config)
@@ -62,7 +63,7 @@ class SpatialInitializer(nn.Module):
         if self.profile:
             torch.cuda.synchronize();tick=time.perf_counter()
         rgb=seed['rgb'];omega=seed['omega'];points=cloud['points']
-        plan=allocate(points,cloud['point_superpoint_ids'])
+        plan=allocate(points,cloud['point_superpoint_ids'],budget=self.budget)
         # Sample frozen four-layer VGGT descriptors on EXACT original source mapping.
         raw=sample_anchor_gfm(gfm_grid(omega['patch_layers']),cloud['source_indices'][None],image_hw=tuple(rgb.shape[-2:]))[0].detach()
         feat=scatter_mean(self.input(raw),cloud['source_to_point'],len(points))
@@ -98,7 +99,7 @@ def install(model,mode):
     # B1/B2 shared modules and RNG clocks are identical.
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(20261121)
-        native.sp_initializer=SpatialInitializer(model.config,native.opt.enc_embed_dim)
+        native.sp_initializer=SpatialInitializer(model.config,native.opt.enc_embed_dim,budget=getattr(native.opt,'num_gs_tokens',1024))
         if mode in ('B2','B3'):
             if mode=='B3':
                 from sprecon.surface_components import SurfaceCenters
