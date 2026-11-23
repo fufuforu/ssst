@@ -1,3 +1,5 @@
+> 更新：B3 实现及实际运行源码已补充，见 [B3 审阅入口](../superpoint_surface_components_20261122/REVIEW_ENTRY_ZH.md)。下文运行状态为原发布时记录；2026-11-23 已确认 B1/B2 完成正式评测、B3 完成训练。
+
 # B1/B2 源码审阅入口
 
 这是 **Superpoint-guided Spatial Tokens for Feed-forward 3D Gaussian Reconstruction** 的源码审阅快照。请以本分支以下文件为准，不要把仓库中旧的 `structure_aware_token` 各向异性盒原型当成本次B1/B2。

@@ -1,0 +1,202 @@
+{
+  "training_run": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2",
+  "training_job": 86944,
+  "local_implementation_commit": "1d693acc5b197b4fc843d6d71abc7e8ea0d8c6de",
+  "review_parent": "18c1dc6e61b11b72f56bbad1c823006d84c6ed76",
+  "sealed_source_manifest_sha256": "82f173d720411edd6df3d885179797b2f01c112976e1792dc6e3fc4dd03c12db",
+  "sealed_baseline_dependency_files_checked": 416,
+  "sealed_baseline_dependency_files_updated": [],
+  "excluded": [
+    "model checkpoints",
+    "optimizer states",
+    "RGB/depth data",
+    "SAM mask payloads",
+    "SAM cache manifest entries"
+  ],
+  "files": {
+    "sprecon/model.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/model.py",
+      "sha256": "00541b6773b4f3d95117929e677065cda8c908c81ad1ec7aa8ddbd63b4d834b0"
+    },
+    "sprecon/validation.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/validation.py",
+      "sha256": "ffc47bcfd802e11c011be164f4a8563a3e4af01389bdf38eb61240bf432b0860"
+    },
+    "sprecon/surface_components.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/surface_components.py",
+      "sha256": "b5afb7ea1c55f56c213df6e2ea2f4570b851d4fdd3b75058f24b462f4acc9b70"
+    },
+    "sprecon/sam_cache_parity.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/sam_cache_parity.py",
+      "sha256": "a39c7e6c89a4e35ba0c1e21f6a912c109e08815358fea105e6c4f5bac5053574"
+    },
+    "sprecon/prepare_surface.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/prepare_surface.py",
+      "sha256": "1190562c83ea10129c690c11127e5e50198808d241b39ea31b17e6660c2232c0"
+    },
+    "sprecon/prepare_surface_repair.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/prepare_surface_repair.py",
+      "sha256": "15471c99625543035213d740e1882b0ab3197018e5416bdc90daad4873a91908"
+    },
+    "sprecon/surface_report.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/sprecon/surface_report.py",
+      "sha256": "b0beb92488ee0ff2e3c976c710e03a5067b05b5d9f3b88682f8529d6d48ca2f9"
+    },
+    "tests/test_surface_components.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_surface_components.py",
+      "sha256": "0bd737180c9d4effd8e174292d9e6800a9c134be9681e9311cdbbad93f3bff46"
+    },
+    "tests/test_sprecon_sam_cache_parity.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tests/test_sprecon_sam_cache_parity.py",
+      "sha256": "938cd5583deb4ca4c9ca7037d5480aa2fe148aaa445a9c0392236a1d563fcce7"
+    },
+    "docs/superpoint_surface_components_20261122/METHOD_ZH.md": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_surface_components_20261122/METHOD_ZH.md",
+      "sha256": "cb440ee0f2b2abea00ee7584b7c221a2e9126e44f5050bef7fee90b8665c7e0f"
+    },
+    "docs/superpoint_surface_components_20261122/TRAINING_PROTOCOL.md": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/docs/superpoint_surface_components_20261122/TRAINING_PROTOCOL.md",
+      "sha256": "55f60d06b84946528494be7bbe53c02802e3c85ef2fb7e6d68e2a774f8f081ec"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/train.sh": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/train.sh",
+      "sha256": "8895e0ea993d31b0e0b8900d215e2f6356dcc099fb5b5495d6373a79942c73cf"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/train.sbatch": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/train.sbatch",
+      "sha256": "31e3cf6416c06eba53d30eec6646339583e88251ede5e6c83197b9aac7aecd57"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/export.sbatch": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/export.sbatch",
+      "sha256": "f42a602255af13672e1486c7b5717a2eae1ffa3ff1765fd421f42bbc79730531"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/score.sbatch": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/score.sbatch",
+      "sha256": "dead68b03fe1de468febefe81f121e41e6f88d2f5f64a933347a2e274185ff21"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/report.sbatch": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/report.sbatch",
+      "sha256": "627b36cfa5e8db3da9cf4f74df7d4f03ccfec01e51f5d3ccd265bd37d9b0789d"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/SOURCE_SHA256SUMS": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/SOURCE_SHA256SUMS",
+      "sha256": "82f173d720411edd6df3d885179797b2f01c112976e1792dc6e3fc4dd03c12db"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/sam_cache_parity.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/sam_cache_parity.py",
+      "sha256": "a39c7e6c89a4e35ba0c1e21f6a912c109e08815358fea105e6c4f5bac5053574"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/surface_report.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/surface_report.py",
+      "sha256": "b0beb92488ee0ff2e3c976c710e03a5067b05b5d9f3b88682f8529d6d48ca2f9"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/prepare_surface.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/prepare_surface.py",
+      "sha256": "1190562c83ea10129c690c11127e5e50198808d241b39ea31b17e6660c2232c0"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/replay_preflight.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/replay_preflight.py",
+      "sha256": "b380f12c04a0050e71a086a38b8dae5331e43446060efbb6bb15fb68df437d55"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/prepare_numeric_repair.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/prepare_numeric_repair.py",
+      "sha256": "6b42952be5a9ff585b575cd2c26f7f05ab1eb1f111417c98af34bf8cb31f7f4c"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/numeric_head.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/numeric_head.py",
+      "sha256": "2cbbc4c4e4748b0ed71d7ad0f874b52ebf9a5f737c0e29fe23b4a860b13a8398"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/prepare_siu3r.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/prepare_siu3r.py",
+      "sha256": "f0d2831c9d6d6778f5fe818a0eeb2be78d2274053caf154d238dd858e4055895"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/siu3r_protocol.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/siu3r_protocol.py",
+      "sha256": "95aa99beb812db8f2e2395c251fa10e927e706710ac95779c39be94e842e9cba"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/tensorboard_compare.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/tensorboard_compare.py",
+      "sha256": "88fe21167ba5a5e79ef524b55962c6588fb8fe910204f42d4827fecd461677fc"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/failure.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/failure.py",
+      "sha256": "33eeb0b9bd977d7f649e3324fa42de257ba78a5b747fd36a9339b77a14e53432"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/model.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/model.py",
+      "sha256": "00541b6773b4f3d95117929e677065cda8c908c81ad1ec7aa8ddbd63b4d834b0"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/evaluate.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/evaluate.py",
+      "sha256": "d1748b4d1e0490f5acf9386ce4701924d9b63e53030b00c56b6afa5657d2de8c"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/allocation.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/allocation.py",
+      "sha256": "e559ea0072fd0062a33ea0e14a7bbcd73fbbc9000e9259953c5cd5fd68f97312"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/validation.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/validation.py",
+      "sha256": "ffc47bcfd802e11c011be164f4a8563a3e4af01389bdf38eb61240bf432b0860"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/train.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/train.py",
+      "sha256": "5f6ff49b35d63ce31c77ca273d3600a106d7a9ecc0710b3e604a199327ca672a"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/__init__.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/prepare_surface_repair.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/prepare_surface_repair.py",
+      "sha256": "15471c99625543035213d740e1882b0ab3197018e5416bdc90daad4873a91908"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/surface_components.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/surface_components.py",
+      "sha256": "b5afb7ea1c55f56c213df6e2ea2f4570b851d4fdd3b75058f24b462f4acc9b70"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/numeric_guard.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/numeric_guard.py",
+      "sha256": "715daba787b8a52cc2389467d0c128f38ce99b98870a8408a1ba7d9f73230b82"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/prepare.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/prepare.py",
+      "sha256": "567bc7ec282b0efd0e875e0a5cf68ee9845564065b2e76796a2773b9967cdbee"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/report.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/report.py",
+      "sha256": "67732726c4924b9e9b3f7717418d5898e43b824aa2588616b5a1a253c166682f"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/sprecon/build_train.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/source/sprecon/build_train.py",
+      "sha256": "bf532799932ea6cea30c915b19222545daea8d54736c2e74ca3994454d3cb9ad"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/siu3r_protocol/siu3r_protocol.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/siu3r_protocol/siu3r_protocol.py",
+      "sha256": "0ba07ec05af265abce06d556485d7a57168227464fff27e2f7561a0db23b255a"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/siu3r_protocol/surface_report.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/siu3r_protocol/surface_report.py",
+      "sha256": "b0beb92488ee0ff2e3c976c710e03a5067b05b5d9f3b88682f8529d6d48ca2f9"
+    },
+    "docs/superpoint_surface_components_20261122/runtime_snapshots/siu3r_protocol/export_original.py": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/siu3r_protocol/export_original.py",
+      "sha256": "78afc1314568a7e82277b754f7341165c54c219fba4f61d10fc16377db243fb6"
+    },
+    "docs/superpoint_surface_components_20261122/configs/B3_actual_v2.json": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/B3/configuration.json",
+      "sha256": "748d335d7bda6a7343d8b143bd7c2f78ba87e394be0695cd09cf017da391718b"
+    },
+    "docs/superpoint_surface_components_20261122/receipts/TRAINING_COMPLETE.json": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/B3/train/TRAINING_COMPLETE.json",
+      "sha256": "9c4e0769133b84054846fe0f302036b0298ede6a0e30946578c6106d8b537b1d"
+    },
+    "docs/superpoint_surface_components_20261122/receipts/OPTIMIZER_ENDPOINT_AUDIT.json": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/B3/train/OPTIMIZER_ENDPOINT_AUDIT.json",
+      "sha256": "29a8572cad1c7266d0c1647334bb82bb99b6595d2c2b557a63d8ffdf27b03054"
+    },
+    "docs/superpoint_surface_components_20261122/receipts/SURFACE_OBSERVATIONS.json": {
+      "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_surface_components_20261122_v2/B3/train/SURFACE_OBSERVATIONS.json",
+      "sha256": "36b2c8a1b3c920c98ea469599605d3e40a0451d45f218b415896b463dfcc9232"
+    }
+  }
+}
