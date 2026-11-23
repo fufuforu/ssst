@@ -1,0 +1,22 @@
+{
+  "source": "experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha",
+  "source_checkpoint_sha256_reference": "f9c83556bf9e8e33c832b79b2efeba6e942dd4fda8f3807861464a3bb0bf4f89",
+  "seed": 20261123,
+  "cloud_pca_neighbors": 12,
+  "anchor_neighbors": 64,
+  "gs_cloud_neighbors": 8,
+  "normal_confidence_threshold": 0.1,
+  "coverage_spacing_threshold": 2,
+  "effective_gs_mass_threshold": 0.0001,
+  "room_bootstrap": 5000,
+  "regression_bootstrap": 2000,
+  "exploratory_bootstrap": 500,
+  "wild_cluster_sign_patterns": 256,
+  "ridge_penalty": 10,
+  "matching_calipers": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "feature_availability": "predicted geometry with GT Context camera attribution support; hybrid, not strict inference"
+}

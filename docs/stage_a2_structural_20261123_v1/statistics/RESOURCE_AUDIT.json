@@ -1,0 +1,22 @@
+{
+  "host": "3dimage-cl-new",
+  "host_nvidia_smi": "command not found",
+  "local_torch_cuda_available": false,
+  "remote_ssh_probe": {
+    "node": "3dimage-11",
+    "status": "authentication denied"
+  },
+  "global_jobs": {
+    "87011": {
+      "state_observed": "RUNNING",
+      "node": "3dimage-12"
+    },
+    "87015": {
+      "state_observed": "RUNNING",
+      "node": "3dimage-13"
+    }
+  },
+  "existing_jobs_modified": false,
+  "new_gpu_policy": "scheduler 1GPU; exclude 3dimage-12,3dimage-13; no direct node execution",
+  "inspection_scope": "one successful bounded scheduler query; status is observation, not live monitoring"
+}

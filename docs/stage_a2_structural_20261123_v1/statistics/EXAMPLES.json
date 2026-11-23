@@ -1,0 +1,22 @@
+[
+  {
+    "label": "low structural proxy",
+    "id": "window12/token0394",
+    "structural_status": "continuous_proxy_only"
+  },
+  {
+    "label": "high structural proxy",
+    "id": "window11/token0390",
+    "structural_status": "continuous_proxy_only"
+  },
+  {
+    "label": "high coverage-gap proxy",
+    "id": "window02/token0286",
+    "structural_status": "continuous_proxy_only"
+  },
+  {
+    "label": "both nonpositive",
+    "id": "window07/token0981",
+    "structural_status": "continuous_proxy_only"
+  }
+]

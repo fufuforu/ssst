@@ -1,0 +1,102 @@
+[
+  {
+    "feature": "structural_proxy",
+    "target": "delta_T",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "coverage_gap_proxy"
+    ],
+    "coefficient_per_sd": 0.0003381357983674137,
+    "ci95": [
+      -0.0014145565707973492,
+      0.0018578730797369522
+    ],
+    "wild_cluster_p": 0.6484375,
+    "tokens": 62,
+    "rooms": 8,
+    "rank": 15,
+    "columns": 15,
+    "condition": 7.1923085131837805,
+    "interpretation": "Exploratory conditional association; unequal intervention freedom and eight clusters prevent causal attribution",
+    "BH_q": 0.796875
+  },
+  {
+    "feature": "structural_proxy",
+    "target": "relative_gain",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "coverage_gap_proxy"
+    ],
+    "coefficient_per_sd": 0.00035309420990550886,
+    "ci95": [
+      -0.0013727847461048274,
+      0.0018381567745197932
+    ],
+    "wild_cluster_p": 0.6171875,
+    "tokens": 62,
+    "rooms": 8,
+    "rank": 15,
+    "columns": 15,
+    "condition": 7.1923085131837805,
+    "interpretation": "Exploratory conditional association; unequal intervention freedom and eight clusters prevent causal attribution",
+    "BH_q": 0.796875
+  },
+  {
+    "feature": "coverage_gap_proxy",
+    "target": "delta_G",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "structural_proxy"
+    ],
+    "coefficient_per_sd": -2.445378977968646e-05,
+    "ci95": [
+      -7.575383452291779e-05,
+      1.9761405476617397e-05
+    ],
+    "wild_cluster_p": 0.2890625,
+    "tokens": 62,
+    "rooms": 8,
+    "rank": 15,
+    "columns": 15,
+    "condition": 7.192308513183781,
+    "interpretation": "Exploratory conditional association; unequal intervention freedom and eight clusters prevent causal attribution",
+    "BH_q": 0.796875
+  },
+  {
+    "feature": "coverage_gap_proxy",
+    "target": "relative_gain",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "structural_proxy"
+    ],
+    "coefficient_per_sd": 0.00019848709284656075,
+    "ci95": [
+      -0.001273857330518602,
+      0.002105805526238798
+    ],
+    "wild_cluster_p": 0.796875,
+    "tokens": 62,
+    "rooms": 8,
+    "rank": 15,
+    "columns": 15,
+    "condition": 7.192308513183781,
+    "interpretation": "Exploratory conditional association; unequal intervention freedom and eight clusters prevent causal attribution",
+    "BH_q": 0.796875
+  }
+]

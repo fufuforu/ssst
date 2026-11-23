@@ -1,0 +1,370 @@
+[
+  {
+    "feature": "structural_proxy",
+    "target": "relative_gain",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "coverage_gap_proxy"
+    ],
+    "threshold": 0.1265197594157978,
+    "caliper": 1.5,
+    "pairs": [
+      {
+        "room": "scene0598",
+        "high": "window11/token0873",
+        "low": "window11/token0365",
+        "distance": 0.050815202374821136,
+        "difference": -8.675076969666407e-06,
+        "feature_gap": 0.1812505296278234
+      },
+      {
+        "room": "scene0149",
+        "high": "window03/token0894",
+        "low": "window02/token0966",
+        "distance": 0.1992901386931241,
+        "difference": 0.0012643934460356832,
+        "feature_gap": 0.1563829620028602
+      },
+      {
+        "room": "scene0011",
+        "high": "window00/token0014",
+        "low": "window01/token0836",
+        "distance": 0.21363995927195417,
+        "difference": 0.0018812757916748524,
+        "feature_gap": 0.2542776277946546
+      },
+      {
+        "room": "scene0011",
+        "high": "window00/token0102",
+        "low": "window01/token0010",
+        "distance": 0.2626181418448371,
+        "difference": -0.00039944006130099297,
+        "feature_gap": 0.09297244099968169
+      },
+      {
+        "room": "scene0278",
+        "high": "window05/token0025",
+        "low": "window04/token1004",
+        "distance": 0.3281045628107491,
+        "difference": 0.00020025833509862423,
+        "feature_gap": 0.1706130035197683
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0881",
+        "low": "window14/token0269",
+        "distance": 0.3685848753699277,
+        "difference": 0.0006909730145707726,
+        "feature_gap": 0.2950177686304208
+      },
+      {
+        "room": "scene0598",
+        "high": "window10/token0976",
+        "low": "window11/token0838",
+        "distance": 0.3704085854993825,
+        "difference": -0.002931282389909029,
+        "feature_gap": 0.18396719454983246
+      },
+      {
+        "room": "scene0500",
+        "high": "window09/token0992",
+        "low": "window08/token0304",
+        "distance": 0.3743905190929397,
+        "difference": 0.000766156823374331,
+        "feature_gap": 0.28172141872249645
+      },
+      {
+        "room": "scene0382",
+        "high": "window07/token0619",
+        "low": "window07/token0981",
+        "distance": 0.38346372065311246,
+        "difference": 0.008569536730647087,
+        "feature_gap": 0.08125485369073182
+      },
+      {
+        "room": "scene0658",
+        "high": "window12/token0528",
+        "low": "window13/token0389",
+        "distance": 0.4157832359215304,
+        "difference": -6.3363113440573215e-06,
+        "feature_gap": 0.10939000397982261
+      },
+      {
+        "room": "scene0011",
+        "high": "window00/token0003",
+        "low": "window00/token0746",
+        "distance": 0.552778838591386,
+        "difference": 0.000696883536875248,
+        "feature_gap": 0.20229247869255684
+      },
+      {
+        "room": "scene0011",
+        "high": "window00/token0222",
+        "low": "window01/token0053",
+        "distance": 0.6882690308291133,
+        "difference": 0.01732252584770322,
+        "feature_gap": 0.038444123463394014
+      },
+      {
+        "room": "scene0382",
+        "high": "window06/token0702",
+        "low": "window07/token0436",
+        "distance": 0.6946236185357079,
+        "difference": -0.0013029039837419987,
+        "feature_gap": 0.25346054797043444
+      },
+      {
+        "room": "scene0658",
+        "high": "window13/token0766",
+        "low": "window13/token0590",
+        "distance": 0.7173211285844053,
+        "difference": 0.009186800569295883,
+        "feature_gap": 0.13497799812697298
+      },
+      {
+        "room": "scene0500",
+        "high": "window09/token0828",
+        "low": "window09/token0864",
+        "distance": 0.7542093962981841,
+        "difference": 0.011602682992815971,
+        "feature_gap": 0.1272562644143542
+      },
+      {
+        "room": "scene0278",
+        "high": "window05/token0016",
+        "low": "window04/token0356",
+        "distance": 0.808605439377542,
+        "difference": 0.0015269392170011997,
+        "feature_gap": 0.35055646192875795
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0245",
+        "low": "window14/token0238",
+        "distance": 0.813278562841831,
+        "difference": 0.0004344638728071004,
+        "feature_gap": 0.10155739249398033
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0392",
+        "low": "window15/token0352",
+        "distance": 0.8162306517314929,
+        "difference": 0.0022015608847141266,
+        "feature_gap": 0.29426461650828173
+      },
+      {
+        "room": "scene0658",
+        "high": "window13/token0722",
+        "low": "window12/token0394",
+        "distance": 0.8840369895731003,
+        "difference": -0.0004011676646769047,
+        "feature_gap": 0.26779482988709097
+      },
+      {
+        "room": "scene0500",
+        "high": "window08/token0924",
+        "low": "window09/token0153",
+        "distance": 0.9275826400349577,
+        "difference": 0.002955029020085931,
+        "feature_gap": 0.07861199999693207
+      },
+      {
+        "room": "scene0598",
+        "high": "window11/token0390",
+        "low": "window10/token0207",
+        "distance": 1.0558082614492015,
+        "difference": 0.0005646701902151108,
+        "feature_gap": 0.4022814465376236
+      },
+      {
+        "room": "scene0011",
+        "high": "window01/token0115",
+        "low": "window00/token0717",
+        "distance": 1.1219136413707622,
+        "difference": -0.011655358597636223,
+        "feature_gap": 0.17249990189912587
+      },
+      {
+        "room": "scene0382",
+        "high": "window07/token0055",
+        "low": "window07/token0867",
+        "distance": 1.1599028755429093,
+        "difference": -0.00035984162241220474,
+        "feature_gap": 0.10962444845577654
+      }
+    ],
+    "summary": {
+      "tokens": 23,
+      "rooms": 8,
+      "mean": 0.0017938823177549542,
+      "median_room": 0.0014167853747494518,
+      "median_token": 0.0006909730145707726,
+      "ci95": [
+        0.0007197635467491637,
+        0.002965114370194138
+      ]
+    },
+    "standardized_control_difference": null
+  },
+  {
+    "feature": "coverage_gap_proxy",
+    "target": "delta_G",
+    "controls": [
+      "baseline_rgb_mse",
+      "context_texture_gradient",
+      "log_context_mass",
+      "log_pixels",
+      "effective_gs",
+      "structural_proxy"
+    ],
+    "threshold": 0.003232172508526008,
+    "caliper": 1.5,
+    "pairs": [
+      {
+        "room": "scene0382",
+        "high": "window07/token0981",
+        "low": "window06/token0983",
+        "distance": 0.32621741135040433,
+        "difference": -0.0002415357157588005,
+        "feature_gap": 0.06422591554870472
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0352",
+        "low": "window14/token0238",
+        "distance": 0.3515153244719218,
+        "difference": 0.00010914076119661331,
+        "feature_gap": 0.31537798834081743
+      },
+      {
+        "room": "scene0382",
+        "high": "window07/token0867",
+        "low": "window07/token0436",
+        "distance": 0.46904893571676587,
+        "difference": -0.0001882435753941536,
+        "feature_gap": 0.024343093915768145
+      },
+      {
+        "room": "scene0658",
+        "high": "window12/token0528",
+        "low": "window13/token0389",
+        "distance": 0.549792641608699,
+        "difference": -2.631277311593294e-07,
+        "feature_gap": 0.06109546169820724
+      },
+      {
+        "room": "scene0382",
+        "high": "window07/token0055",
+        "low": "window06/token0702",
+        "distance": 0.5563740245442075,
+        "difference": -3.51595226675272e-05,
+        "feature_gap": 0.2688914381653275
+      },
+      {
+        "room": "scene0658",
+        "high": "window13/token0590",
+        "low": "window12/token0394",
+        "distance": 0.6288787956809782,
+        "difference": 2.5346875190734863e-05,
+        "feature_gap": 0.003938877824101033
+      },
+      {
+        "room": "scene0011",
+        "high": "window01/token0115",
+        "low": "window00/token0102",
+        "distance": 0.6513409450742234,
+        "difference": 1.4049233868718147e-05,
+        "feature_gap": 0.11649614745748796
+      },
+      {
+        "room": "scene0011",
+        "high": "window01/token0836",
+        "low": "window01/token0010",
+        "distance": 0.6903153628821196,
+        "difference": -2.2485852241516113e-05,
+        "feature_gap": 0.020989182650961627
+      },
+      {
+        "room": "scene0598",
+        "high": "window10/token0976",
+        "low": "window11/token0873",
+        "distance": 0.7273820261223313,
+        "difference": -9.738261724123731e-06,
+        "feature_gap": 0.005555968415705666
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0881",
+        "low": "window15/token0245",
+        "distance": 0.8762951041242624,
+        "difference": -3.178560291416943e-06,
+        "feature_gap": 0.059421228494678284
+      },
+      {
+        "room": "scene0598",
+        "high": "window10/token0120",
+        "low": "window10/token0207",
+        "distance": 0.922642066605284,
+        "difference": 0.00015250872820615768,
+        "feature_gap": 0.625
+      },
+      {
+        "room": "scene0500",
+        "high": "window08/token0924",
+        "low": "window09/token0153",
+        "distance": 0.9306454766831135,
+        "difference": 6.170524284243584e-05,
+        "feature_gap": 0.15031030990787944
+      },
+      {
+        "room": "scene0500",
+        "high": "window09/token0992",
+        "low": "window08/token0304",
+        "distance": 1.0351590448490056,
+        "difference": -6.0372985899448395e-06,
+        "feature_gap": 0.005447629045155315
+      },
+      {
+        "room": "scene0011",
+        "high": "window00/token0717",
+        "low": "window01/token0719",
+        "distance": 1.0762266082764667,
+        "difference": -0.0005698651075363159,
+        "feature_gap": 0.13686748038404528
+      },
+      {
+        "room": "scene0278",
+        "high": "window05/token0709",
+        "low": "window04/token0356",
+        "distance": 1.170642275845114,
+        "difference": 0.0002889898605644703,
+        "feature_gap": 0.018133276363011413
+      },
+      {
+        "room": "scene0704",
+        "high": "window15/token0687",
+        "low": "window14/token0269",
+        "distance": 1.3793188831638035,
+        "difference": -1.9192579202353954e-05,
+        "feature_gap": 0.4195214954996207
+      }
+    ],
+    "summary": {
+      "tokens": 16,
+      "rooms": 7,
+      "mean": 1.1703900045609944e-05,
+      "median_room": 2.78339721262455e-05,
+      "median_token": -4.607929440680891e-06,
+      "ci95": [
+        -9.243244161812722e-05,
+        0.00012084228763428872
+      ]
+    },
+    "standardized_control_difference": null
+  }
+]
