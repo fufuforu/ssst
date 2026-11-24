@@ -67,3 +67,7 @@ Python：`/space/mawb/anaconda3/envs/tokengs/bin/python`。流程：
 ```
 
 GPU首步/反向尚未验证；提交中仅修复汇总对已完成历史作业号的依赖，原封存worker代码未更改。已停止轮询，等用户通知完成后再检查。
+
+## 完成核查
+
+两组训练、导出、评分、87390汇总全部成功，四卡1043更新、A2冻结、refiner最终文件SHA与正式评分一致。详见RESULTS_VERIFIED.md和verified_results/。R1/R2结果是Novel4，尚未评分其Target6理解，不混用口径。未新增提交。

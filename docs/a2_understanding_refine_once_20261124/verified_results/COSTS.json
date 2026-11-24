@@ -1,0 +1,16 @@
+{
+  "R1": {
+    "trainable_parameters": 66215,
+    "base_parameter_updates": 0,
+    "max_peak_allocated_bytes": 12161389568,
+    "mean_update_seconds": 6.2562157547620165,
+    "train_seconds": 6549.637673851103
+  },
+  "R2": {
+    "trainable_parameters": 66215,
+    "base_parameter_updates": 0,
+    "max_peak_allocated_bytes": 12161389568,
+    "mean_update_seconds": 6.223751846055321,
+    "train_seconds": 6514.180687556043
+  }
+}

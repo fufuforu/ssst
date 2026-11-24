@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "updates": 1043,
+  "initial_sha256": "bb72c683f8495a5ec35d1721d7096c162daffbc6569f2ec10831d828f63fa25a",
+  "endpoint_sha256": "23bc1e09fd3dacf2d229fe1e9ce9e6c24ce02a7049bbdaa6d6f2c59875c93d71",
+  "world_size": 4,
+  "global_batch": 8,
+  "base_parameter_updates": 0,
+  "seconds": 6514.180687556043,
+  "refine_steps": 1,
+  "smoke_weights_reused": false
+}

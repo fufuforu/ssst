@@ -9,6 +9,6 @@ A2 epoch4 /4096x16 /256D; paper-aligned Target6; semantic/instance/panoptic valu
 |Context2 miou|0.591310|
 |Context2 map|0.268275|
 |Context2 pq|0.686837|
-|Target6 miou|Pending scoring|
-|Target6 map|Pending scoring|
-|Target6 pq|Pending scoring|
+|Target6 miou|0.589527|
+|Target6 map|0.254695|
+|Target6 pq|0.671369|

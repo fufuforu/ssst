@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL_PENDING_TARGET6_SEGMENTATION",
+  "status": "COMPLETE",
   "checkpoint_sha256": "2eb83d98a12779bd763a99d632043f92f09c1d79c929cd8ad7211b90aba530fe",
   "metrics": [
     {
@@ -44,18 +44,18 @@
     },
     {
       "metric": "Target6 miou",
-      "result": null,
-      "status": "PENDING_TARGET6_SCORING"
+      "result": 0.5895273178815842,
+      "status": "COMPLETE"
     },
     {
       "metric": "Target6 map",
-      "result": null,
-      "status": "PENDING_TARGET6_SCORING"
+      "result": 0.25469499826431274,
+      "status": "COMPLETE"
     },
     {
       "metric": "Target6 pq",
-      "result": null,
-      "status": "PENDING_TARGET6_SCORING"
+      "result": 0.6713688570416265,
+      "status": "COMPLETE"
     }
   ],
   "reconstruction_aggregation": "Exact per-image means over6=Context2/3+Novel4*2/3; no averaging segmentation metrics",
