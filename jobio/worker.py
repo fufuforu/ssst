@@ -32,7 +32,7 @@ def main():
             source=shared/rel
             if source.exists():
                 for p in source.rglob('*'):
-                    if p.is_file() and '.partial' not in p.name and '.tmp.' not in p.name:copy_verified(p,run/p.relative_to(shared))
+                    if p.is_file() and p.name!='checkpoint_latest.pt' and '.partial' not in p.name and '.tmp.' not in p.name:copy_verified(p,run/p.relative_to(shared))
     if mode=='train' and boot['kind']=='rcgg':
         for rel in ['B1/smoke','B1/pilot']:
             for p in (shared/rel).rglob('*'):

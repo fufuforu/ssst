@@ -55,9 +55,9 @@ def main(cfg,mode):
             if free<cfg['env_bytes']*2+40*1024**3:raise OSError('Insufficient node-local space for environment/checkpoints')
             archive=root/('env_'+cfg['env_sha256'][:20]+'.tar');copy(cfg['env_archive'],archive,cfg['env_sha256'])
             envroot.mkdir(exist_ok=True);extract(archive,envroot)
-            env=dict(os.environ,PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',LD_LIBRARY_PATH=str(envroot/'lib'))
+            env=dict(os.environ,PYTHONPATH='',PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',LD_LIBRARY_PATH=str(envroot/'lib'))
             test="import sys,torch,numpy,scipy;from pathlib import Path;p=Path(sys.prefix).resolve();assert str(p).startswith('/tmp/mawb_jobio_');assert all(Path(m.__file__).resolve().is_relative_to(p) for m in [torch,numpy,scipy]);print('LOCAL_ENV_IMPORT_PASSED',sys.prefix,torch.__version__)"
-            subprocess.run([str(envroot/'bin/python'),'-c',test],env=env,check=True)
+            subprocess.run([str(envroot/'bin/python'),'-c',test],env=env,cwd=envroot,check=True)
             (envroot/'READY.json').write_text(json.dumps(dict(archive_sha256=cfg['env_sha256'],node=os.uname().nodename)))
     job=os.environ.get('SLURM_JOB_ID','cpu');run=root/(cfg['name']+'_'+mode+'_'+job)
     if run.exists():raise RuntimeError('Do not reuse a job attempt directory')

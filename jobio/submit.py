@@ -17,6 +17,8 @@ def main():
     ready=read(root/'READY.json');assert ready['status']=='PASSED'
     assert read(root/'CPU_TESTS.json')['status']=='PASSED'
     assert read(root/'CHECKPOINT_AUDIT.json')['status']=='PASSED'
+    for kind in (['rcgg'] if a.release_rcgg else ['a2wide','rcgg']):
+        subprocess.run(['sha256sum','--check','LAUNCH_SHA256SUMS'],cwd=root/kind,check=True,stdout=subprocess.DEVNULL)
     result=root/('RCGG_FORMAL_SUBMITTED.json' if a.release_rcgg else 'SUBMITTED.json');assert not result.exists(),'Do not duplicate jobs'
     if a.release_rcgg:
         run=root/'rcgg';assert read(run/'B1/smoke/SMOKE_PASSED.json')['status']=='PASSED'

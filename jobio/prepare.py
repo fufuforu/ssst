@@ -46,6 +46,7 @@ def prepare(kind,old):
         shutil.copy2(old/'B1/train/INITIALIZATION_IDENTITY.json',run/'reports/ORIGINAL_INITIALIZATION_IDENTITY.json')
         # Already-fixed report parser; mathematical model and scoring unchanged.
         shutil.copy2(ROOT/'stagea_next/report.py',run/'source/stagea_next/report.py')
+        report=run/'source/stagea_next/report.py';report.write_text(report.read_text().replace('新增训练{0 if cfg.get('eval_only') else 4}epoch。','本实验总训练{0 if cfg.get('eval_only') else 4}epoch（含断点恢复前更新）。'))
     else:
         trainer.write_text(no_tensorboard(trainer.read_text()))
         (run/'B1_disabled').mkdir();(run/'B1_disabled/train').symlink_to('../B1/train',target_is_directory=True)
