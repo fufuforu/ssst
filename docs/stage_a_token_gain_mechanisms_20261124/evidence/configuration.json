@@ -1,0 +1,2715 @@
+{
+  "experiment": "Frozen A0/A1/A2 epoch4 mechanism analysis",
+  "cases": [
+    {
+      "index": 0,
+      "record": {
+        "name": "scene0011_00_context1727_1744",
+        "scene": "scene0011_00",
+        "context": [
+          1727,
+          1744
+        ],
+        "source_index": 0,
+        "frame_ids": [
+          1727,
+          1729,
+          1732,
+          1738,
+          1739,
+          1744
+        ],
+        "official_pair": {
+          "scene": "scene0011_00",
+          "context": [
+            1727,
+            1744
+          ],
+          "frame_ids": [
+            1727,
+            1729,
+            1732,
+            1738,
+            1739,
+            1744
+          ],
+          "context_frames": [
+            1727,
+            1744
+          ],
+          "target_frames": [
+            1727,
+            1729,
+            1732,
+            1738,
+            1739,
+            1744
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1729,
+          1732,
+          1738,
+          1739
+        ],
+        "index": 0
+      },
+      "kind": "reuse16",
+      "reuse_window": 0
+    },
+    {
+      "index": 1,
+      "record": {
+        "name": "scene0011_00_context255_337",
+        "scene": "scene0011_00",
+        "context": [
+          255,
+          337
+        ],
+        "source_index": 1,
+        "frame_ids": [
+          255,
+          267,
+          310,
+          325,
+          331,
+          337
+        ],
+        "official_pair": {
+          "scene": "scene0011_00",
+          "context": [
+            255,
+            337
+          ],
+          "frame_ids": [
+            255,
+            267,
+            310,
+            325,
+            331,
+            337
+          ],
+          "context_frames": [
+            255,
+            337
+          ],
+          "target_frames": [
+            255,
+            267,
+            310,
+            325,
+            331,
+            337
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          267,
+          310,
+          325,
+          331
+        ],
+        "index": 1
+      },
+      "kind": "reuse16",
+      "reuse_window": 1
+    },
+    {
+      "index": 293,
+      "record": {
+        "name": "scene0149_00_context986_1035",
+        "scene": "scene0149_00",
+        "context": [
+          986,
+          1035
+        ],
+        "source_index": 293,
+        "frame_ids": [
+          986,
+          993,
+          995,
+          1001,
+          1034,
+          1035
+        ],
+        "official_pair": {
+          "scene": "scene0149_00",
+          "context": [
+            986,
+            1035
+          ],
+          "frame_ids": [
+            986,
+            993,
+            995,
+            1001,
+            1034,
+            1035
+          ],
+          "context_frames": [
+            986,
+            1035
+          ],
+          "target_frames": [
+            986,
+            993,
+            995,
+            1001,
+            1034,
+            1035
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          993,
+          995,
+          1001,
+          1034
+        ],
+        "index": 293
+      },
+      "kind": "reuse16",
+      "reuse_window": 2
+    },
+    {
+      "index": 294,
+      "record": {
+        "name": "scene0149_00_context223_238",
+        "scene": "scene0149_00",
+        "context": [
+          223,
+          238
+        ],
+        "source_index": 294,
+        "frame_ids": [
+          223,
+          225,
+          232,
+          234,
+          235,
+          238
+        ],
+        "official_pair": {
+          "scene": "scene0149_00",
+          "context": [
+            223,
+            238
+          ],
+          "frame_ids": [
+            223,
+            225,
+            232,
+            234,
+            235,
+            238
+          ],
+          "context_frames": [
+            223,
+            238
+          ],
+          "target_frames": [
+            223,
+            225,
+            232,
+            234,
+            235,
+            238
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          225,
+          232,
+          234,
+          235
+        ],
+        "index": 294
+      },
+      "kind": "reuse16",
+      "reuse_window": 3
+    },
+    {
+      "index": 524,
+      "record": {
+        "name": "scene0278_00_context712_760",
+        "scene": "scene0278_00",
+        "context": [
+          712,
+          760
+        ],
+        "source_index": 524,
+        "frame_ids": [
+          712,
+          719,
+          721,
+          727,
+          756,
+          760
+        ],
+        "official_pair": {
+          "scene": "scene0278_00",
+          "context": [
+            712,
+            760
+          ],
+          "frame_ids": [
+            712,
+            719,
+            721,
+            727,
+            756,
+            760
+          ],
+          "context_frames": [
+            712,
+            760
+          ],
+          "target_frames": [
+            712,
+            719,
+            721,
+            727,
+            756,
+            760
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          719,
+          721,
+          727,
+          756
+        ],
+        "index": 524
+      },
+      "kind": "reuse16",
+      "reuse_window": 4
+    },
+    {
+      "index": 525,
+      "record": {
+        "name": "scene0278_00_context115_142",
+        "scene": "scene0278_00",
+        "context": [
+          115,
+          142
+        ],
+        "source_index": 525,
+        "frame_ids": [
+          115,
+          118,
+          133,
+          134,
+          139,
+          142
+        ],
+        "official_pair": {
+          "scene": "scene0278_00",
+          "context": [
+            115,
+            142
+          ],
+          "frame_ids": [
+            115,
+            118,
+            133,
+            134,
+            139,
+            142
+          ],
+          "context_frames": [
+            115,
+            142
+          ],
+          "target_frames": [
+            115,
+            118,
+            133,
+            134,
+            139,
+            142
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          118,
+          133,
+          134,
+          139
+        ],
+        "index": 525
+      },
+      "kind": "reuse16",
+      "reuse_window": 5
+    },
+    {
+      "index": 770,
+      "record": {
+        "name": "scene0382_00_context169_214",
+        "scene": "scene0382_00",
+        "context": [
+          169,
+          214
+        ],
+        "source_index": 770,
+        "frame_ids": [
+          169,
+          176,
+          178,
+          204,
+          213,
+          214
+        ],
+        "official_pair": {
+          "scene": "scene0382_00",
+          "context": [
+            169,
+            214
+          ],
+          "frame_ids": [
+            169,
+            176,
+            178,
+            204,
+            213,
+            214
+          ],
+          "context_frames": [
+            169,
+            214
+          ],
+          "target_frames": [
+            169,
+            176,
+            178,
+            204,
+            213,
+            214
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          176,
+          178,
+          204,
+          213
+        ],
+        "index": 770
+      },
+      "kind": "reuse16",
+      "reuse_window": 6
+    },
+    {
+      "index": 771,
+      "record": {
+        "name": "scene0382_00_context31_47",
+        "scene": "scene0382_00",
+        "context": [
+          31,
+          47
+        ],
+        "source_index": 771,
+        "frame_ids": [
+          31,
+          32,
+          33,
+          38,
+          41,
+          47
+        ],
+        "official_pair": {
+          "scene": "scene0382_00",
+          "context": [
+            31,
+            47
+          ],
+          "frame_ids": [
+            31,
+            32,
+            33,
+            38,
+            41,
+            47
+          ],
+          "context_frames": [
+            31,
+            47
+          ],
+          "target_frames": [
+            31,
+            32,
+            33,
+            38,
+            41,
+            47
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          32,
+          33,
+          38,
+          41
+        ],
+        "index": 771
+      },
+      "kind": "reuse16",
+      "reuse_window": 7
+    },
+    {
+      "index": 1015,
+      "record": {
+        "name": "scene0500_00_context1700_1731",
+        "scene": "scene0500_00",
+        "context": [
+          1700,
+          1731
+        ],
+        "source_index": 1015,
+        "frame_ids": [
+          1700,
+          1704,
+          1705,
+          1708,
+          1724,
+          1731
+        ],
+        "official_pair": {
+          "scene": "scene0500_00",
+          "context": [
+            1700,
+            1731
+          ],
+          "frame_ids": [
+            1700,
+            1704,
+            1705,
+            1708,
+            1724,
+            1731
+          ],
+          "context_frames": [
+            1700,
+            1731
+          ],
+          "target_frames": [
+            1700,
+            1704,
+            1705,
+            1708,
+            1724,
+            1731
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1704,
+          1705,
+          1708,
+          1724
+        ],
+        "index": 1015
+      },
+      "kind": "reuse16",
+      "reuse_window": 8
+    },
+    {
+      "index": 1016,
+      "record": {
+        "name": "scene0500_00_context444_464",
+        "scene": "scene0500_00",
+        "context": [
+          444,
+          464
+        ],
+        "source_index": 1016,
+        "frame_ids": [
+          444,
+          446,
+          447,
+          458,
+          462,
+          464
+        ],
+        "official_pair": {
+          "scene": "scene0500_00",
+          "context": [
+            444,
+            464
+          ],
+          "frame_ids": [
+            444,
+            446,
+            447,
+            458,
+            462,
+            464
+          ],
+          "context_frames": [
+            444,
+            464
+          ],
+          "target_frames": [
+            444,
+            446,
+            447,
+            458,
+            462,
+            464
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          446,
+          447,
+          458,
+          462
+        ],
+        "index": 1016
+      },
+      "kind": "reuse16",
+      "reuse_window": 9
+    },
+    {
+      "index": 1268,
+      "record": {
+        "name": "scene0598_00_context217_259",
+        "scene": "scene0598_00",
+        "context": [
+          217,
+          259
+        ],
+        "source_index": 1268,
+        "frame_ids": [
+          217,
+          223,
+          224,
+          252,
+          255,
+          259
+        ],
+        "official_pair": {
+          "scene": "scene0598_00",
+          "context": [
+            217,
+            259
+          ],
+          "frame_ids": [
+            217,
+            223,
+            224,
+            252,
+            255,
+            259
+          ],
+          "context_frames": [
+            217,
+            259
+          ],
+          "target_frames": [
+            217,
+            223,
+            224,
+            252,
+            255,
+            259
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          223,
+          224,
+          252,
+          255
+        ],
+        "index": 1268
+      },
+      "kind": "reuse16",
+      "reuse_window": 10
+    },
+    {
+      "index": 1269,
+      "record": {
+        "name": "scene0598_00_context53_74",
+        "scene": "scene0598_00",
+        "context": [
+          53,
+          74
+        ],
+        "source_index": 1269,
+        "frame_ids": [
+          53,
+          54,
+          55,
+          56,
+          67,
+          74
+        ],
+        "official_pair": {
+          "scene": "scene0598_00",
+          "context": [
+            53,
+            74
+          ],
+          "frame_ids": [
+            53,
+            54,
+            55,
+            56,
+            67,
+            74
+          ],
+          "context_frames": [
+            53,
+            74
+          ],
+          "target_frames": [
+            53,
+            54,
+            55,
+            56,
+            67,
+            74
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          54,
+          55,
+          56,
+          67
+        ],
+        "index": 1269
+      },
+      "kind": "reuse16",
+      "reuse_window": 11
+    },
+    {
+      "index": 1538,
+      "record": {
+        "name": "scene0658_00_context483_533",
+        "scene": "scene0658_00",
+        "context": [
+          483,
+          533
+        ],
+        "source_index": 1538,
+        "frame_ids": [
+          483,
+          490,
+          492,
+          498,
+          531,
+          533
+        ],
+        "official_pair": {
+          "scene": "scene0658_00",
+          "context": [
+            483,
+            533
+          ],
+          "frame_ids": [
+            483,
+            490,
+            492,
+            498,
+            531,
+            533
+          ],
+          "context_frames": [
+            483,
+            533
+          ],
+          "target_frames": [
+            483,
+            490,
+            492,
+            498,
+            531,
+            533
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          490,
+          492,
+          498,
+          531
+        ],
+        "index": 1538
+      },
+      "kind": "reuse16",
+      "reuse_window": 12
+    },
+    {
+      "index": 1539,
+      "record": {
+        "name": "scene0658_00_context38_105",
+        "scene": "scene0658_00",
+        "context": [
+          38,
+          105
+        ],
+        "source_index": 1539,
+        "frame_ids": [
+          38,
+          42,
+          43,
+          50,
+          93,
+          105
+        ],
+        "official_pair": {
+          "scene": "scene0658_00",
+          "context": [
+            38,
+            105
+          ],
+          "frame_ids": [
+            38,
+            42,
+            43,
+            50,
+            93,
+            105
+          ],
+          "context_frames": [
+            38,
+            105
+          ],
+          "target_frames": [
+            38,
+            42,
+            43,
+            50,
+            93,
+            105
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          42,
+          43,
+          50,
+          93
+        ],
+        "index": 1539
+      },
+      "kind": "reuse16",
+      "reuse_window": 13
+    },
+    {
+      "index": 1848,
+      "record": {
+        "name": "scene0704_00_context2243_2306",
+        "scene": "scene0704_00",
+        "context": [
+          2243,
+          2306
+        ],
+        "source_index": 1848,
+        "frame_ids": [
+          2243,
+          2250,
+          2252,
+          2287,
+          2291,
+          2306
+        ],
+        "official_pair": {
+          "scene": "scene0704_00",
+          "context": [
+            2243,
+            2306
+          ],
+          "frame_ids": [
+            2243,
+            2250,
+            2252,
+            2287,
+            2291,
+            2306
+          ],
+          "context_frames": [
+            2243,
+            2306
+          ],
+          "target_frames": [
+            2243,
+            2250,
+            2252,
+            2287,
+            2291,
+            2306
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          2250,
+          2252,
+          2287,
+          2291
+        ],
+        "index": 1848
+      },
+      "kind": "reuse16",
+      "reuse_window": 14
+    },
+    {
+      "index": 1849,
+      "record": {
+        "name": "scene0704_00_context277_323",
+        "scene": "scene0704_00",
+        "context": [
+          277,
+          323
+        ],
+        "source_index": 1849,
+        "frame_ids": [
+          277,
+          283,
+          305,
+          312,
+          315,
+          323
+        ],
+        "official_pair": {
+          "scene": "scene0704_00",
+          "context": [
+            277,
+            323
+          ],
+          "frame_ids": [
+            277,
+            283,
+            305,
+            312,
+            315,
+            323
+          ],
+          "context_frames": [
+            277,
+            323
+          ],
+          "target_frames": [
+            277,
+            283,
+            305,
+            312,
+            315,
+            323
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          283,
+          305,
+          312,
+          315
+        ],
+        "index": 1849
+      },
+      "kind": "reuse16",
+      "reuse_window": 15
+    },
+    {
+      "index": 12,
+      "record": {
+        "name": "scene0015_00_context308_370",
+        "scene": "scene0015_00",
+        "context": [
+          308,
+          370
+        ],
+        "source_index": 12,
+        "frame_ids": [
+          308,
+          315,
+          317,
+          352,
+          356,
+          370
+        ],
+        "official_pair": {
+          "scene": "scene0015_00",
+          "context": [
+            308,
+            370
+          ],
+          "frame_ids": [
+            308,
+            315,
+            317,
+            352,
+            356,
+            370
+          ],
+          "context_frames": [
+            308,
+            370
+          ],
+          "target_frames": [
+            308,
+            315,
+            317,
+            352,
+            356,
+            370
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          315,
+          317,
+          352,
+          356
+        ],
+        "index": 12
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 66,
+      "record": {
+        "name": "scene0046_00_context1891_1962",
+        "scene": "scene0046_00",
+        "context": [
+          1891,
+          1962
+        ],
+        "source_index": 66,
+        "frame_ids": [
+          1891,
+          1905,
+          1909,
+          1920,
+          1961,
+          1962
+        ],
+        "official_pair": {
+          "scene": "scene0046_00",
+          "context": [
+            1891,
+            1962
+          ],
+          "frame_ids": [
+            1891,
+            1905,
+            1909,
+            1920,
+            1961,
+            1962
+          ],
+          "context_frames": [
+            1891,
+            1962
+          ],
+          "target_frames": [
+            1891,
+            1905,
+            1909,
+            1920,
+            1961,
+            1962
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1905,
+          1909,
+          1920,
+          1961
+        ],
+        "index": 66
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 120,
+      "record": {
+        "name": "scene0077_00_context67_134",
+        "scene": "scene0077_00",
+        "context": [
+          67,
+          134
+        ],
+        "source_index": 120,
+        "frame_ids": [
+          67,
+          72,
+          79,
+          81,
+          122,
+          134
+        ],
+        "official_pair": {
+          "scene": "scene0077_00",
+          "context": [
+            67,
+            134
+          ],
+          "frame_ids": [
+            67,
+            72,
+            79,
+            81,
+            122,
+            134
+          ],
+          "context_frames": [
+            67,
+            134
+          ],
+          "target_frames": [
+            67,
+            72,
+            79,
+            81,
+            122,
+            134
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          72,
+          79,
+          81,
+          122
+        ],
+        "index": 120
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 185,
+      "record": {
+        "name": "scene0088_00_context825_860",
+        "scene": "scene0088_00",
+        "context": [
+          825,
+          860
+        ],
+        "source_index": 185,
+        "frame_ids": [
+          825,
+          831,
+          832,
+          834,
+          840,
+          860
+        ],
+        "official_pair": {
+          "scene": "scene0088_00",
+          "context": [
+            825,
+            860
+          ],
+          "frame_ids": [
+            825,
+            831,
+            832,
+            834,
+            840,
+            860
+          ],
+          "context_frames": [
+            825,
+            860
+          ],
+          "target_frames": [
+            825,
+            831,
+            832,
+            834,
+            840,
+            860
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          831,
+          832,
+          834,
+          840
+        ],
+        "index": 185
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 263,
+      "record": {
+        "name": "scene0144_00_context970_1029",
+        "scene": "scene0144_00",
+        "context": [
+          970,
+          1029
+        ],
+        "source_index": 263,
+        "frame_ids": [
+          970,
+          977,
+          979,
+          1014,
+          1018,
+          1029
+        ],
+        "official_pair": {
+          "scene": "scene0144_00",
+          "context": [
+            970,
+            1029
+          ],
+          "frame_ids": [
+            970,
+            977,
+            979,
+            1014,
+            1018,
+            1029
+          ],
+          "context_frames": [
+            970,
+            1029
+          ],
+          "target_frames": [
+            970,
+            977,
+            979,
+            1014,
+            1018,
+            1029
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          977,
+          979,
+          1014,
+          1018
+        ],
+        "index": 263
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 335,
+      "record": {
+        "name": "scene0169_00_context1325_1393",
+        "scene": "scene0169_00",
+        "context": [
+          1325,
+          1393
+        ],
+        "source_index": 335,
+        "frame_ids": [
+          1325,
+          1337,
+          1339,
+          1343,
+          1380,
+          1393
+        ],
+        "official_pair": {
+          "scene": "scene0169_00",
+          "context": [
+            1325,
+            1393
+          ],
+          "frame_ids": [
+            1325,
+            1337,
+            1339,
+            1343,
+            1380,
+            1393
+          ],
+          "context_frames": [
+            1325,
+            1393
+          ],
+          "target_frames": [
+            1325,
+            1337,
+            1339,
+            1343,
+            1380,
+            1393
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1337,
+          1339,
+          1343,
+          1380
+        ],
+        "index": 335
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 377,
+      "record": {
+        "name": "scene0203_00_context163_193",
+        "scene": "scene0203_00",
+        "context": [
+          163,
+          193
+        ],
+        "source_index": 377,
+        "frame_ids": [
+          163,
+          167,
+          168,
+          185,
+          187,
+          193
+        ],
+        "official_pair": {
+          "scene": "scene0203_00",
+          "context": [
+            163,
+            193
+          ],
+          "frame_ids": [
+            163,
+            167,
+            168,
+            185,
+            187,
+            193
+          ],
+          "context_frames": [
+            163,
+            193
+          ],
+          "target_frames": [
+            163,
+            167,
+            168,
+            185,
+            187,
+            193
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          167,
+          168,
+          185,
+          187
+        ],
+        "index": 377
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 434,
+      "record": {
+        "name": "scene0222_00_context1307_1404",
+        "scene": "scene0222_00",
+        "context": [
+          1307,
+          1404
+        ],
+        "source_index": 434,
+        "frame_ids": [
+          1307,
+          1321,
+          1325,
+          1394,
+          1402,
+          1404
+        ],
+        "official_pair": {
+          "scene": "scene0222_00",
+          "context": [
+            1307,
+            1404
+          ],
+          "frame_ids": [
+            1307,
+            1321,
+            1325,
+            1394,
+            1402,
+            1404
+          ],
+          "context_frames": [
+            1307,
+            1404
+          ],
+          "target_frames": [
+            1307,
+            1321,
+            1325,
+            1394,
+            1402,
+            1404
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1321,
+          1325,
+          1394,
+          1402
+        ],
+        "index": 434
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 476,
+      "record": {
+        "name": "scene0251_00_context1356_1455",
+        "scene": "scene0251_00",
+        "context": [
+          1356,
+          1455
+        ],
+        "source_index": 476,
+        "frame_ids": [
+          1356,
+          1370,
+          1374,
+          1443,
+          1451,
+          1455
+        ],
+        "official_pair": {
+          "scene": "scene0251_00",
+          "context": [
+            1356,
+            1455
+          ],
+          "frame_ids": [
+            1356,
+            1370,
+            1374,
+            1443,
+            1451,
+            1455
+          ],
+          "context_frames": [
+            1356,
+            1455
+          ],
+          "target_frames": [
+            1356,
+            1370,
+            1374,
+            1443,
+            1451,
+            1455
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1370,
+          1374,
+          1443,
+          1451
+        ],
+        "index": 476
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 536,
+      "record": {
+        "name": "scene0300_00_context305_366",
+        "scene": "scene0300_00",
+        "context": [
+          305,
+          366
+        ],
+        "source_index": 536,
+        "frame_ids": [
+          305,
+          312,
+          349,
+          353,
+          363,
+          366
+        ],
+        "official_pair": {
+          "scene": "scene0300_00",
+          "context": [
+            305,
+            366
+          ],
+          "frame_ids": [
+            305,
+            312,
+            349,
+            353,
+            363,
+            366
+          ],
+          "context_frames": [
+            305,
+            366
+          ],
+          "target_frames": [
+            305,
+            312,
+            349,
+            353,
+            363,
+            366
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          312,
+          349,
+          353,
+          363
+        ],
+        "index": 536
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 578,
+      "record": {
+        "name": "scene0316_00_context528_615",
+        "scene": "scene0316_00",
+        "context": [
+          528,
+          615
+        ],
+        "source_index": 578,
+        "frame_ids": [
+          528,
+          542,
+          546,
+          557,
+          598,
+          615
+        ],
+        "official_pair": {
+          "scene": "scene0316_00",
+          "context": [
+            528,
+            615
+          ],
+          "frame_ids": [
+            528,
+            542,
+            546,
+            557,
+            598,
+            615
+          ],
+          "context_frames": [
+            528,
+            615
+          ],
+          "target_frames": [
+            528,
+            542,
+            546,
+            557,
+            598,
+            615
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          542,
+          546,
+          557,
+          598
+        ],
+        "index": 578
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 644,
+      "record": {
+        "name": "scene0342_00_context491_522",
+        "scene": "scene0342_00",
+        "context": [
+          491,
+          522
+        ],
+        "source_index": 644,
+        "frame_ids": [
+          491,
+          495,
+          496,
+          513,
+          515,
+          522
+        ],
+        "official_pair": {
+          "scene": "scene0342_00",
+          "context": [
+            491,
+            522
+          ],
+          "frame_ids": [
+            491,
+            495,
+            496,
+            513,
+            515,
+            522
+          ],
+          "context_frames": [
+            491,
+            522
+          ],
+          "target_frames": [
+            491,
+            495,
+            496,
+            513,
+            515,
+            522
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          495,
+          496,
+          513,
+          515
+        ],
+        "index": 644
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 686,
+      "record": {
+        "name": "scene0354_00_context780_827",
+        "scene": "scene0354_00",
+        "context": [
+          780,
+          827
+        ],
+        "source_index": 686,
+        "frame_ids": [
+          780,
+          787,
+          789,
+          795,
+          824,
+          827
+        ],
+        "official_pair": {
+          "scene": "scene0354_00",
+          "context": [
+            780,
+            827
+          ],
+          "frame_ids": [
+            780,
+            787,
+            789,
+            795,
+            824,
+            827
+          ],
+          "context_frames": [
+            780,
+            827
+          ],
+          "target_frames": [
+            780,
+            787,
+            789,
+            795,
+            824,
+            827
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          787,
+          789,
+          795,
+          824
+        ],
+        "index": 686
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 734,
+      "record": {
+        "name": "scene0377_00_context86_114",
+        "scene": "scene0377_00",
+        "context": [
+          86,
+          114
+        ],
+        "source_index": 734,
+        "frame_ids": [
+          86,
+          90,
+          91,
+          108,
+          110,
+          114
+        ],
+        "official_pair": {
+          "scene": "scene0377_00",
+          "context": [
+            86,
+            114
+          ],
+          "frame_ids": [
+            86,
+            90,
+            91,
+            108,
+            110,
+            114
+          ],
+          "context_frames": [
+            86,
+            114
+          ],
+          "target_frames": [
+            86,
+            90,
+            91,
+            108,
+            110,
+            114
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          90,
+          91,
+          108,
+          110
+        ],
+        "index": 734
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 818,
+      "record": {
+        "name": "scene0414_00_context874_931",
+        "scene": "scene0414_00",
+        "context": [
+          874,
+          931
+        ],
+        "source_index": 818,
+        "frame_ids": [
+          874,
+          881,
+          883,
+          889,
+          922,
+          931
+        ],
+        "official_pair": {
+          "scene": "scene0414_00",
+          "context": [
+            874,
+            931
+          ],
+          "frame_ids": [
+            874,
+            881,
+            883,
+            889,
+            922,
+            931
+          ],
+          "context_frames": [
+            874,
+            931
+          ],
+          "target_frames": [
+            874,
+            881,
+            883,
+            889,
+            922,
+            931
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          881,
+          883,
+          889,
+          922
+        ],
+        "index": 818
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 872,
+      "record": {
+        "name": "scene0430_00_context368_414",
+        "scene": "scene0430_00",
+        "context": [
+          368,
+          414
+        ],
+        "source_index": 872,
+        "frame_ids": [
+          368,
+          375,
+          377,
+          403,
+          412,
+          414
+        ],
+        "official_pair": {
+          "scene": "scene0430_00",
+          "context": [
+            368,
+            414
+          ],
+          "frame_ids": [
+            368,
+            375,
+            377,
+            403,
+            412,
+            414
+          ],
+          "context_frames": [
+            368,
+            414
+          ],
+          "target_frames": [
+            368,
+            375,
+            377,
+            403,
+            412,
+            414
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          375,
+          377,
+          403,
+          412
+        ],
+        "index": 872
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 926,
+      "record": {
+        "name": "scene0458_00_context1664_1704",
+        "scene": "scene0458_00",
+        "context": [
+          1664,
+          1704
+        ],
+        "source_index": 926,
+        "frame_ids": [
+          1664,
+          1670,
+          1671,
+          1673,
+          1699,
+          1704
+        ],
+        "official_pair": {
+          "scene": "scene0458_00",
+          "context": [
+            1664,
+            1704
+          ],
+          "frame_ids": [
+            1664,
+            1670,
+            1671,
+            1673,
+            1699,
+            1704
+          ],
+          "context_frames": [
+            1664,
+            1704
+          ],
+          "target_frames": [
+            1664,
+            1670,
+            1671,
+            1673,
+            1699,
+            1704
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1670,
+          1671,
+          1673,
+          1699
+        ],
+        "index": 926
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 985,
+      "record": {
+        "name": "scene0488_00_context409_447",
+        "scene": "scene0488_00",
+        "context": [
+          409,
+          447
+        ],
+        "source_index": 985,
+        "frame_ids": [
+          409,
+          416,
+          418,
+          424,
+          444,
+          447
+        ],
+        "official_pair": {
+          "scene": "scene0488_00",
+          "context": [
+            409,
+            447
+          ],
+          "frame_ids": [
+            409,
+            416,
+            418,
+            424,
+            444,
+            447
+          ],
+          "context_frames": [
+            409,
+            447
+          ],
+          "target_frames": [
+            409,
+            416,
+            418,
+            424,
+            444,
+            447
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          416,
+          418,
+          424,
+          444
+        ],
+        "index": 985
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1033,
+      "record": {
+        "name": "scene0527_00_context512_546",
+        "scene": "scene0527_00",
+        "context": [
+          512,
+          546
+        ],
+        "source_index": 1033,
+        "frame_ids": [
+          512,
+          518,
+          519,
+          521,
+          540,
+          546
+        ],
+        "official_pair": {
+          "scene": "scene0527_00",
+          "context": [
+            512,
+            546
+          ],
+          "frame_ids": [
+            512,
+            518,
+            519,
+            521,
+            540,
+            546
+          ],
+          "context_frames": [
+            512,
+            546
+          ],
+          "target_frames": [
+            512,
+            518,
+            519,
+            521,
+            540,
+            546
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          518,
+          519,
+          521,
+          540
+        ],
+        "index": 1033
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1062,
+      "record": {
+        "name": "scene0552_00_context124_168",
+        "scene": "scene0552_00",
+        "context": [
+          124,
+          168
+        ],
+        "source_index": 1062,
+        "frame_ids": [
+          124,
+          130,
+          131,
+          133,
+          159,
+          168
+        ],
+        "official_pair": {
+          "scene": "scene0552_00",
+          "context": [
+            124,
+            168
+          ],
+          "frame_ids": [
+            124,
+            130,
+            131,
+            133,
+            159,
+            168
+          ],
+          "context_frames": [
+            124,
+            168
+          ],
+          "target_frames": [
+            124,
+            130,
+            131,
+            133,
+            159,
+            168
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          130,
+          131,
+          133,
+          159
+        ],
+        "index": 1062
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1126,
+      "record": {
+        "name": "scene0565_00_context865_907",
+        "scene": "scene0565_00",
+        "context": [
+          865,
+          907
+        ],
+        "source_index": 1126,
+        "frame_ids": [
+          865,
+          872,
+          874,
+          880,
+          900,
+          907
+        ],
+        "official_pair": {
+          "scene": "scene0565_00",
+          "context": [
+            865,
+            907
+          ],
+          "frame_ids": [
+            865,
+            872,
+            874,
+            880,
+            900,
+            907
+          ],
+          "context_frames": [
+            865,
+            907
+          ],
+          "target_frames": [
+            865,
+            872,
+            874,
+            880,
+            900,
+            907
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          872,
+          874,
+          880,
+          900
+        ],
+        "index": 1126
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1204,
+      "record": {
+        "name": "scene0580_00_context2994_3078",
+        "scene": "scene0580_00",
+        "context": [
+          2994,
+          3078
+        ],
+        "source_index": 1204,
+        "frame_ids": [
+          2994,
+          3006,
+          3008,
+          3012,
+          3064,
+          3078
+        ],
+        "official_pair": {
+          "scene": "scene0580_00",
+          "context": [
+            2994,
+            3078
+          ],
+          "frame_ids": [
+            2994,
+            3006,
+            3008,
+            3012,
+            3064,
+            3078
+          ],
+          "context_frames": [
+            2994,
+            3078
+          ],
+          "target_frames": [
+            2994,
+            3006,
+            3008,
+            3012,
+            3064,
+            3078
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          3006,
+          3008,
+          3012,
+          3064
+        ],
+        "index": 1204
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1263,
+      "record": {
+        "name": "scene0595_00_context158_179",
+        "scene": "scene0595_00",
+        "context": [
+          158,
+          179
+        ],
+        "source_index": 1263,
+        "frame_ids": [
+          158,
+          159,
+          160,
+          172,
+          177,
+          179
+        ],
+        "official_pair": {
+          "scene": "scene0595_00",
+          "context": [
+            158,
+            179
+          ],
+          "frame_ids": [
+            158,
+            159,
+            160,
+            172,
+            177,
+            179
+          ],
+          "context_frames": [
+            158,
+            179
+          ],
+          "target_frames": [
+            158,
+            159,
+            160,
+            172,
+            177,
+            179
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          159,
+          160,
+          172,
+          177
+        ],
+        "index": 1263
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1334,
+      "record": {
+        "name": "scene0608_00_context1932_2014",
+        "scene": "scene0608_00",
+        "context": [
+          1932,
+          2014
+        ],
+        "source_index": 1334,
+        "frame_ids": [
+          1932,
+          1946,
+          1950,
+          1961,
+          2002,
+          2014
+        ],
+        "official_pair": {
+          "scene": "scene0608_00",
+          "context": [
+            1932,
+            2014
+          ],
+          "frame_ids": [
+            1932,
+            1946,
+            1950,
+            1961,
+            2002,
+            2014
+          ],
+          "context_frames": [
+            1932,
+            2014
+          ],
+          "target_frames": [
+            1932,
+            1946,
+            1950,
+            1961,
+            2002,
+            2014
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1946,
+          1950,
+          1961,
+          2002
+        ],
+        "index": 1334
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1394,
+      "record": {
+        "name": "scene0621_00_context1811_1867",
+        "scene": "scene0621_00",
+        "context": [
+          1811,
+          1867
+        ],
+        "source_index": 1394,
+        "frame_ids": [
+          1811,
+          1818,
+          1820,
+          1855,
+          1859,
+          1867
+        ],
+        "official_pair": {
+          "scene": "scene0621_00",
+          "context": [
+            1811,
+            1867
+          ],
+          "frame_ids": [
+            1811,
+            1818,
+            1820,
+            1855,
+            1859,
+            1867
+          ],
+          "context_frames": [
+            1811,
+            1867
+          ],
+          "target_frames": [
+            1811,
+            1818,
+            1820,
+            1855,
+            1859,
+            1867
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1818,
+          1820,
+          1855,
+          1859
+        ],
+        "index": 1394
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1442,
+      "record": {
+        "name": "scene0645_00_context3277_3361",
+        "scene": "scene0645_00",
+        "context": [
+          3277,
+          3361
+        ],
+        "source_index": 1442,
+        "frame_ids": [
+          3277,
+          3289,
+          3291,
+          3295,
+          3347,
+          3361
+        ],
+        "official_pair": {
+          "scene": "scene0645_00",
+          "context": [
+            3277,
+            3361
+          ],
+          "frame_ids": [
+            3277,
+            3289,
+            3291,
+            3295,
+            3347,
+            3361
+          ],
+          "context_frames": [
+            3277,
+            3361
+          ],
+          "target_frames": [
+            3277,
+            3289,
+            3291,
+            3295,
+            3347,
+            3361
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          3289,
+          3291,
+          3295,
+          3347
+        ],
+        "index": 1442
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1502,
+      "record": {
+        "name": "scene0652_00_context242_284",
+        "scene": "scene0652_00",
+        "context": [
+          242,
+          284
+        ],
+        "source_index": 1502,
+        "frame_ids": [
+          242,
+          248,
+          249,
+          251,
+          277,
+          284
+        ],
+        "official_pair": {
+          "scene": "scene0652_00",
+          "context": [
+            242,
+            284
+          ],
+          "frame_ids": [
+            242,
+            248,
+            249,
+            251,
+            277,
+            284
+          ],
+          "context_frames": [
+            242,
+            284
+          ],
+          "target_frames": [
+            242,
+            248,
+            249,
+            251,
+            277,
+            284
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          248,
+          249,
+          251,
+          277
+        ],
+        "index": 1502
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1550,
+      "record": {
+        "name": "scene0663_00_context2758_2816",
+        "scene": "scene0663_00",
+        "context": [
+          2758,
+          2816
+        ],
+        "source_index": 1550,
+        "frame_ids": [
+          2758,
+          2765,
+          2767,
+          2802,
+          2806,
+          2816
+        ],
+        "official_pair": {
+          "scene": "scene0663_00",
+          "context": [
+            2758,
+            2816
+          ],
+          "frame_ids": [
+            2758,
+            2765,
+            2767,
+            2802,
+            2806,
+            2816
+          ],
+          "context_frames": [
+            2758,
+            2816
+          ],
+          "target_frames": [
+            2758,
+            2765,
+            2767,
+            2802,
+            2806,
+            2816
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          2765,
+          2767,
+          2802,
+          2806
+        ],
+        "index": 1550
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1622,
+      "record": {
+        "name": "scene0678_00_context1775_1806",
+        "scene": "scene0678_00",
+        "context": [
+          1775,
+          1806
+        ],
+        "source_index": 1622,
+        "frame_ids": [
+          1775,
+          1779,
+          1780,
+          1797,
+          1799,
+          1806
+        ],
+        "official_pair": {
+          "scene": "scene0678_00",
+          "context": [
+            1775,
+            1806
+          ],
+          "frame_ids": [
+            1775,
+            1779,
+            1780,
+            1797,
+            1799,
+            1806
+          ],
+          "context_frames": [
+            1775,
+            1806
+          ],
+          "target_frames": [
+            1775,
+            1779,
+            1780,
+            1797,
+            1799,
+            1806
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          1779,
+          1780,
+          1797,
+          1799
+        ],
+        "index": 1622
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1688,
+      "record": {
+        "name": "scene0689_00_context162_206",
+        "scene": "scene0689_00",
+        "context": [
+          162,
+          206
+        ],
+        "source_index": 1688,
+        "frame_ids": [
+          162,
+          168,
+          169,
+          197,
+          200,
+          206
+        ],
+        "official_pair": {
+          "scene": "scene0689_00",
+          "context": [
+            162,
+            206
+          ],
+          "frame_ids": [
+            162,
+            168,
+            169,
+            197,
+            200,
+            206
+          ],
+          "context_frames": [
+            162,
+            206
+          ],
+          "target_frames": [
+            162,
+            168,
+            169,
+            197,
+            200,
+            206
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          168,
+          169,
+          197,
+          200
+        ],
+        "index": 1688
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1747,
+      "record": {
+        "name": "scene0696_00_context721_789",
+        "scene": "scene0696_00",
+        "context": [
+          721,
+          789
+        ],
+        "source_index": 1747,
+        "frame_ids": [
+          721,
+          733,
+          735,
+          739,
+          750,
+          789
+        ],
+        "official_pair": {
+          "scene": "scene0696_00",
+          "context": [
+            721,
+            789
+          ],
+          "frame_ids": [
+            721,
+            733,
+            735,
+            739,
+            750,
+            789
+          ],
+          "context_frames": [
+            721,
+            789
+          ],
+          "target_frames": [
+            721,
+            733,
+            735,
+            739,
+            750,
+            789
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          733,
+          735,
+          739,
+          750
+        ],
+        "index": 1747
+      },
+      "kind": "new32"
+    },
+    {
+      "index": 1830,
+      "record": {
+        "name": "scene0702_00_context784_812",
+        "scene": "scene0702_00",
+        "context": [
+          784,
+          812
+        ],
+        "source_index": 1830,
+        "frame_ids": [
+          784,
+          788,
+          789,
+          806,
+          808,
+          812
+        ],
+        "official_pair": {
+          "scene": "scene0702_00",
+          "context": [
+            784,
+            812
+          ],
+          "frame_ids": [
+            784,
+            788,
+            789,
+            806,
+            808,
+            812
+          ],
+          "context_frames": [
+            784,
+            812
+          ],
+          "target_frames": [
+            784,
+            788,
+            789,
+            806,
+            808,
+            812
+          ],
+          "target_set": "all"
+        },
+        "novel": [
+          788,
+          789,
+          806,
+          808
+        ],
+        "index": 1830
+      },
+      "kind": "new32"
+    }
+  ],
+  "selection": "Reuse outcome-independent16; new32 physical rooms evenly spaced from remaining room IDs, first window each; no gain selection",
+  "seed": 20261124,
+  "total_gs": 65536,
+  "no_training": true,
+  "GT_surface_voxel_m": 0.02,
+  "region_tile": 32
+}

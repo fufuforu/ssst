@@ -1,0 +1,9 @@
+test_common_tiles_separate_rgb_and_raw_depth_gain (tests.test_stagea_gain.GainMetrics.test_common_tiles_separate_rgb_and_raw_depth_gain) ... ok
+test_covariance_has_true_scale_and_quaternion_convention (tests.test_stagea_gain.GainMetrics.test_covariance_has_true_scale_and_quaternion_convention) ... ok
+test_observed_surface_distance_and_utilization_scaling (tests.test_stagea_gain.GainMetrics.test_observed_surface_distance_and_utilization_scaling) ... ok
+test_pixel_centers_and_fixed_metric_camera_conversion (tests.test_stagea_gain.GainMetrics.test_pixel_centers_and_fixed_metric_camera_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

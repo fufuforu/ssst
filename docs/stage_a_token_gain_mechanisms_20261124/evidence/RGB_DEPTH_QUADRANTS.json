@@ -1,0 +1,114 @@
+[
+  {
+    "arm": "A1",
+    "label": "RGB+/Depth+",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.3060379895314571,
+      "median": 0.29148307159266373,
+      "ci95": [
+        0.24895221668999915,
+        0.3721980088839514
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A1",
+    "label": "RGB+/Depth-",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.2822839328979554,
+      "median": 0.2780398322851153,
+      "ci95": [
+        0.23689937833644029,
+        0.32849185700187183
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A1",
+    "label": "RGB-/Depth+",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.19904829280223685,
+      "median": 0.1931633673921244,
+      "ci95": [
+        0.17103597349112548,
+        0.22891626845508145
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A1",
+    "label": "RGB-/Depth-",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.21262978476835068,
+      "median": 0.2075473558811231,
+      "ci95": [
+        0.16911430628371427,
+        0.2552429540455887
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A2",
+    "label": "RGB+/Depth+",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.3384718680722997,
+      "median": 0.32227088948787064,
+      "ci95": [
+        0.2747183793909437,
+        0.41266412426866234
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A2",
+    "label": "RGB+/Depth-",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.2620603060349333,
+      "median": 0.27254530130636323,
+      "ci95": [
+        0.22536760621971674,
+        0.29670438295030543
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A2",
+    "label": "RGB-/Depth+",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.19540797621363876,
+      "median": 0.18393786570975978,
+      "ci95": [
+        0.17809867513024313,
+        0.21880415733771452
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  },
+  {
+    "arm": "A2",
+    "label": "RGB-/Depth-",
+    "room_fraction": {
+      "rooms": 8,
+      "mean": 0.20405984967912832,
+      "median": 0.19172721750175536,
+      "ci95": [
+        0.1617626831961325,
+        0.24442667999274226
+      ]
+    },
+    "scope": "Raw sign only; not per-tile significance or a geometry/appearance causal label"
+  }
+]

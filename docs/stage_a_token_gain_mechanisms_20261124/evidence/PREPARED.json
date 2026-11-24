@@ -1,0 +1,11 @@
+{
+  "status": "SEALED",
+  "windows": 48,
+  "rooms": 40,
+  "full_cohort_windows": 1860,
+  "parameter_updates": 0,
+  "checkpoint_sha256_verified": true,
+  "common_GT_manifest_verified": true,
+  "source_files": 37,
+  "cpu_tests": "4 passed, including zero-visible contribution guard"
+}

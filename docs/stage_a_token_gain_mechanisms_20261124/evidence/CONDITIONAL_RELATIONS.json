@@ -1,0 +1,290 @@
+[
+  {
+    "arm": "A1",
+    "target": "rgb_gain",
+    "feature": "texture_gradient",
+    "adjustments": [
+      "depth_edge_fraction",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.0005255790170026616,
+    "ci95": [
+      -0.0009212694384661318,
+      0.00016811686266834667
+    ],
+    "wild_p": 0.050474762618690654,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.1775112443778111
+  },
+  {
+    "arm": "A1",
+    "target": "rgb_gain",
+    "feature": "depth_edge_fraction",
+    "adjustments": [
+      "texture_gradient",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.000134102585018159,
+    "ci95": [
+      -0.00044335942844252,
+      4.319091397997743e-05
+    ],
+    "wild_p": 0.2623688155922039,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.5043478260869565
+  },
+  {
+    "arm": "A1",
+    "target": "rgb_gain",
+    "feature": "normal_diversity",
+    "adjustments": [
+      "texture_gradient",
+      "depth_edge_fraction",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.00027849140663884403,
+    "ci95": [
+      -0.00044832939729831076,
+      -4.844703933375933e-05
+    ],
+    "wild_p": 0.06496751624187906,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.1775112443778111
+  },
+  {
+    "arm": "A1",
+    "target": "depth_gain",
+    "feature": "texture_gradient",
+    "adjustments": [
+      "depth_edge_fraction",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": 0.0018860358998524678,
+    "ci95": [
+      -0.003435281564102584,
+      0.005903346472604864
+    ],
+    "wild_p": 0.6611694152923538,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.7212757257734769
+  },
+  {
+    "arm": "A1",
+    "target": "depth_gain",
+    "feature": "depth_edge_fraction",
+    "adjustments": [
+      "texture_gradient",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.002902404803699167,
+    "ci95": [
+      -0.007750042035527784,
+      0.0009801597791886602
+    ],
+    "wild_p": 0.3003498250874563,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.5043478260869565
+  },
+  {
+    "arm": "A1",
+    "target": "depth_gain",
+    "feature": "normal_diversity",
+    "adjustments": [
+      "texture_gradient",
+      "depth_edge_fraction",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.0008536112825444153,
+    "ci95": [
+      -0.0034924768346085667,
+      0.00032761524563216024
+    ],
+    "wild_p": 0.4127936031984008,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.5043478260869565
+  },
+  {
+    "arm": "A2",
+    "target": "rgb_gain",
+    "feature": "texture_gradient",
+    "adjustments": [
+      "depth_edge_fraction",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.0005933284417662175,
+    "ci95": [
+      -0.001123413831949827,
+      7.260519434367485e-05
+    ],
+    "wild_p": 0.06296851574212893,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.1775112443778111
+  },
+  {
+    "arm": "A2",
+    "target": "rgb_gain",
+    "feature": "depth_edge_fraction",
+    "adjustments": [
+      "texture_gradient",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": 3.643172342905002e-05,
+    "ci95": [
+      -0.00017895130333699084,
+      0.00027787435780181086
+    ],
+    "wild_p": 0.7536231884057971,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.7536231884057972
+  },
+  {
+    "arm": "A2",
+    "target": "rgb_gain",
+    "feature": "normal_diversity",
+    "adjustments": [
+      "texture_gradient",
+      "depth_edge_fraction",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.00037875651313805283,
+    "ci95": [
+      -0.0006532049399926928,
+      -4.1131446486829554e-05
+    ],
+    "wild_p": 0.07246376811594203,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.1775112443778111
+  },
+  {
+    "arm": "A2",
+    "target": "depth_gain",
+    "feature": "texture_gradient",
+    "adjustments": [
+      "depth_edge_fraction",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": 0.003364056942831574,
+    "ci95": [
+      -0.0017944962401231729,
+      0.007486143048044359
+    ],
+    "wild_p": 0.42028985507246375,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.5043478260869565
+  },
+  {
+    "arm": "A2",
+    "target": "depth_gain",
+    "feature": "depth_edge_fraction",
+    "adjustments": [
+      "texture_gradient",
+      "normal_diversity",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.00348880776983358,
+    "ci95": [
+      -0.008800143915166864,
+      0.0013040065207792747
+    ],
+    "wild_p": 0.3583208395802099,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.5043478260869565
+  },
+  {
+    "arm": "A2",
+    "target": "depth_gain",
+    "feature": "normal_diversity",
+    "adjustments": [
+      "texture_gradient",
+      "depth_edge_fraction",
+      "gt_depth_mean_m",
+      "A0_rgb_mse",
+      "A0_depth_absrel",
+      "A0_depth_coverage"
+    ],
+    "coefficient_per_sd": -0.002869723497249696,
+    "ci95": [
+      -0.006565561340914555,
+      -0.0010149000844296354
+    ],
+    "wild_p": 0.07396301849075462,
+    "tiles": 3868,
+    "rooms": 8,
+    "rank": 7,
+    "scope": "Room fixed-effects/equal-room weights; exploratory conditional association, not causal mediation",
+    "BH_q": 0.1775112443778111
+  }
+]

@@ -1,0 +1,1586 @@
+[
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.027908559083605074,
+    "median": 0.02374618275697775,
+    "ci95": [
+      0.016375707594107572,
+      0.04348836738091541
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.09460695763517384,
+    "median": 0.10125325774449279,
+    "ci95": [
+      0.07489499246233358,
+      0.11111797075491618
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.05410739152653001,
+    "median": 0.045666841744865495,
+    "ci95": [
+      0.034692756798576745,
+      0.0748006178327315
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.08093149051992589,
+    "median": -0.08483006346463143,
+    "ci95": [
+      -0.10261483159912353,
+      -0.057540207582414446
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0010403881320241797,
+    "median": -0.001085876313191121,
+    "ci95": [
+      -0.0022323235210533273,
+      -1.217477210386448e-05
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.00728689859198867,
+    "median": -0.008818163621182817,
+    "ci95": [
+      -0.015258868344743683,
+      0.000279566396628906
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.030791787860054903,
+    "median": 0.025624111095257574,
+    "ci95": [
+      0.017943906119983137,
+      0.04794557435097529
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.1020866998083747,
+    "median": 0.11261179477535171,
+    "ci95": [
+      0.0804374032316659,
+      0.12058137399546708
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.05294297169354499,
+    "median": 0.04806949912708161,
+    "ci95": [
+      0.03538487263456582,
+      0.07146238033347692
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.010020385642903208,
+    "median": -0.008229104048699372,
+    "ci95": [
+      -0.012352423160904295,
+      -0.00803475645737148
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.011472998876600735,
+    "median": -0.009989968269191676,
+    "ci95": [
+      -0.01462373669692002,
+      -0.008538969249350074
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.01116874999858413,
+    "median": -0.009471898496787652,
+    "ci95": [
+      -0.017650560379871935,
+      -0.006682461415893997
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.000729286762071638,
+    "median": 0.0015968675756452971,
+    "ci95": [
+      -0.0003697593859232343,
+      0.0017170329868327228
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0016452959180907928,
+    "median": 0.0035605269757401567,
+    "ci95": [
+      -0.0029029277990790378,
+      0.006104163241311047
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.00881425507818745,
+    "median": -0.008343111456115257,
+    "ci95": [
+      -0.01463939113764113,
+      -0.002988438656721097
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.002447893719907582,
+    "median": 0.0017594784376832456,
+    "ci95": [
+      0.0011909750794206102,
+      0.004111245979795381
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0007968145580056168,
+    "median": 0.00023934220879187444,
+    "ci95": [
+      -0.0010315299794967378,
+      0.0030780306447205008
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.006837162143500046,
+    "median": 0.005683766281830802,
+    "ci95": [
+      0.0045394148124777815,
+      0.0095080449892269
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.002506691836915297,
+    "median": -0.002517842416472318,
+    "ci95": [
+      -0.0029195357416391195,
+      -0.0021093548762337036
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0010342892461725373,
+    "median": -0.0010103632943379859,
+    "ci95": [
+      -0.0012600397524385584,
+      -0.0008119178607269605
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.003831852090878528,
+    "median": -0.0033149161411284945,
+    "ci95": [
+      -0.004704951057950045,
+      -0.0030896213705777277
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.037690162658691406,
+    "median": 0.042209625244140625,
+    "ci95": [
+      0.030243873596191406,
+      0.04445340633392333
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.06614017486572266,
+    "median": 0.06562042236328125,
+    "ci95": [
+      0.057206130027770995,
+      0.07530715465545652
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.038352012634277344,
+    "median": 0.039272308349609375,
+    "ci95": [
+      0.032135748863220216,
+      0.0447373867034912
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0832471797633953,
+    "median": -0.0873999488893433,
+    "ci95": [
+      -0.10490103168807555,
+      -0.06071190636318259
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0028458408501823933,
+    "median": -0.0023562195026376022,
+    "ci95": [
+      -0.004501294840732082,
+      -0.0013206688528724887
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.013962271202412484,
+    "median": -0.010675844600314639,
+    "ci95": [
+      -0.020437148397638768,
+      -0.008052820659135878
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.03081181068236518,
+    "median": -0.014219432778004689,
+    "ci95": [
+      -0.05556491434620535,
+      -0.010232605432811757
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.001680378030598869,
+    "median": -0.0017888493649621186,
+    "ci95": [
+      -0.0024408339449990997,
+      -0.0008827903436706684
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.007926413580475404,
+    "median": -0.007298682677008575,
+    "ci95": [
+      -0.01082887729019547,
+      -0.005660964816815949
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.014669418334960938,
+    "median": 0.017513275146484375,
+    "ci95": [
+      0.00434112548828125,
+      0.023906707763671875
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.02356719970703125,
+    "median": 0.024578094482421875,
+    "ci95": [
+      0.014421463012695312,
+      0.03241999149322509
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.02339458465576172,
+    "median": 0.01630401611328125,
+    "ci95": [
+      0.014792132377624511,
+      0.033126091957092284
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.031232833862304688,
+    "median": 0.0299224853515625,
+    "ci95": [
+      0.028281188011169432,
+      0.03451879024505614
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.009970418523207753,
+    "median": -0.00785943178821698,
+    "ci95": [
+      -0.012629576954367217,
+      -0.007746978995604945
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.011747431272170643,
+    "median": -0.010004782264532878,
+    "ci95": [
+      -0.015143613566205569,
+      -0.00872736390086045
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.009455677204057954,
+    "median": -0.006730500549080115,
+    "ci95": [
+      -0.01608092378134781,
+      -0.005359608920182106
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.024888778725848305,
+    "median": 0.025548788219989016,
+    "ci95": [
+      0.020521471711867474,
+      0.028473129702773863
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.02609989946233948,
+    "median": 0.02740948634143102,
+    "ci95": [
+      0.019738215627335645,
+      0.031191883496370483
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.024870568393208496,
+    "median": 0.023163954942933884,
+    "ci95": [
+      0.0203273316530286,
+      0.02968265255851975
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.020681813687854735,
+    "median": -0.021280951926993343,
+    "ci95": [
+      -0.023149096086215404,
+      -0.018115189520061845
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.014044574594290623,
+    "median": -0.013484516973084868,
+    "ci95": [
+      -0.01624075566187981,
+      -0.0121923089095457
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.03295982781784153,
+    "median": -0.02850174450869713,
+    "ci95": [
+      -0.042241129993603264,
+      -0.025457805904789868
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0173797607421875,
+    "median": 0.017276763916015625,
+    "ci95": [
+      0.00739288330078125,
+      0.027111053466796875
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.059160063103998725,
+    "median": 0.051620603435922716,
+    "ci95": [
+      0.037547100165622516,
+      0.08681145633912503
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.14104836707100016,
+    "median": 0.14537986741030118,
+    "ci95": [
+      0.11386107325766362,
+      0.16287740850470447
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.07296815880093074,
+    "median": 0.05749320983904667,
+    "ci95": [
+      0.04423533365432364,
+      0.10443725066313107
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.08900601703334886,
+    "median": -0.08870963074194728,
+    "ci95": [
+      -0.11391102870926634,
+      -0.06336459237550027
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0021834768590347263,
+    "median": -0.001483210915031688,
+    "ci95": [
+      -0.0048584015955286134,
+      0.00034633796562584204
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.007379916522913843,
+    "median": -0.015252872854910206,
+    "ci95": [
+      -0.024798965012349426,
+      0.013451279368860453
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.06594886068214763,
+    "median": 0.061503112618667116,
+    "ci95": [
+      0.04114290810206956,
+      0.09706862705619115
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.15084256018983744,
+    "median": 0.15262060079224185,
+    "ci95": [
+      0.12103155721560654,
+      0.17511558869774044
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.07075650218229783,
+    "median": 0.06059350677136891,
+    "ci95": [
+      0.045182244505164525,
+      0.09915659793054028
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.014401940026610438,
+    "median": -0.012050685454902909,
+    "ci95": [
+      -0.01771624525804338,
+      -0.011510922999916103
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.016507849174663657,
+    "median": -0.014176768140873628,
+    "ci95": [
+      -0.021182093483478402,
+      -0.012121211361562871
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.014093854886828298,
+    "median": -0.012426092326622545,
+    "ci95": [
+      -0.021784215576836227,
+      -0.008645597965761972
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0010921700399407078,
+    "median": 0.0012149360424325534,
+    "ci95": [
+      -0.004928333666962081,
+      0.0020907055617067844
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.005114877324378515,
+    "median": -0.0034650345795341642,
+    "ci95": [
+      -0.012462982549879167,
+      0.0010990977520430355
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.015663714629144433,
+    "median": -0.02539407655263687,
+    "ci95": [
+      -0.02631175830319109,
+      -0.003209456316436106
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.004280256375922363,
+    "median": 0.0038862995056118538,
+    "ci95": [
+      0.0024556157443379415,
+      0.006351290558875537
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0013971737427248758,
+    "median": 0.0012635492388706968,
+    "ci95": [
+      -0.0014370987533762992,
+      0.004103137890870269
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.010277674029163861,
+    "median": 0.011334018869125353,
+    "ci95": [
+      0.006445303473221219,
+      0.014147205210020929
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.007139591674632996,
+    "median": -0.006468109910190359,
+    "ci95": [
+      -0.00864831985934426,
+      -0.005709525808549674
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.00293823360912114,
+    "median": -0.002859769616254463,
+    "ci95": [
+      -0.0035734382956669085,
+      -0.002372332686105938
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.008404542959189125,
+    "median": -0.007063678500999701,
+    "ci95": [
+      -0.010585449582665662,
+      -0.006469021469819993
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.16945838928222656,
+    "median": 0.17033004760742188,
+    "ci95": [
+      0.13889856338500978,
+      0.201606273651123
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.18021297454833984,
+    "median": 0.17217254638671875,
+    "ci95": [
+      0.15485858917236328,
+      0.20790357589721678
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0821990966796875,
+    "median": 0.08128738403320312,
+    "ci95": [
+      0.06378674507141113,
+      0.10053825378417969
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.09247729702535429,
+    "median": -0.09134529215228801,
+    "ci95": [
+      -0.11709821670997178,
+      -0.06716860048471364
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.005024360843418777,
+    "median": -0.00425323089090214,
+    "ci95": [
+      -0.007563012493764621,
+      -0.0026349863134950947
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.01633545231520451,
+    "median": -0.022413337920006812,
+    "ci95": [
+      -0.03116596537369729,
+      0.0015733238155708007
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.031310837727722515,
+    "median": -0.014931828720243045,
+    "ci95": [
+      -0.05754004675397135,
+      -0.010175125423495659
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0018889920096682238,
+    "median": -0.0016166719624967248,
+    "ci95": [
+      -0.0032777592448578786,
+      -0.0006056000096843034
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.001224712456326358,
+    "median": -0.009985096779099277,
+    "ci95": [
+      -0.012742988470010805,
+      0.012389868292742476
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.018692970275878906,
+    "median": 0.020702362060546875,
+    "ci95": [
+      0.00672149658203125,
+      0.03143393993377684
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.030069351196289062,
+    "median": 0.032543182373046875,
+    "ci95": [
+      0.012855911254882812,
+      0.04576399326324463
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.029497146606445312,
+    "median": 0.034610748291015625,
+    "ci95": [
+      0.012646675109863281,
+      0.04199702739715576
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.15871524810791016,
+    "median": 0.15108871459960938,
+    "ci95": [
+      0.12889704704284669,
+      0.18902587890625
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.01424029738210898,
+    "median": -0.011408107848374035,
+    "ci95": [
+      -0.01799770508435379,
+      -0.011036424703663878
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.016827105804506297,
+    "median": -0.014012229653852676,
+    "ci95": [
+      -0.02185466475468049,
+      -0.012219932965492857
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.012197991028088192,
+    "median": -0.009326924522451093,
+    "ci95": [
+      -0.01996783912658049,
+      -0.007237862478313781
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.02836781438121898,
+    "median": 0.026233202599247815,
+    "ci95": [
+      0.020031654231135818,
+      0.03648079096899627
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.02278056085265468,
+    "median": 0.019134099127081375,
+    "ci95": [
+      0.012124820783219,
+      0.034823729324209414
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.057192025443564165,
+    "median": 0.0575828760953041,
+    "ci95": [
+      0.04075788095184183,
+      0.07395813217016456
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.034198354373661435,
+    "median": -0.03559727967533738,
+    "ci95": [
+      -0.0380300464973994,
+      -0.030093867338919444
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.026214626491092418,
+    "median": -0.025574214750454294,
+    "ci95": [
+      -0.029685695304488377,
+      -0.02314180920956949
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.054894161868306125,
+    "median": -0.04885658042269088,
+    "ci95": [
+      -0.06912290437368354,
+      -0.042886532710515235
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.04442024230957031,
+    "median": 0.031040191650390625,
+    "ci95": [
+      0.024792575836181642,
+      0.06528575420379638
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.031251504020393645,
+    "median": 0.02735158384842794,
+    "ci95": [
+      0.020756156563158584,
+      0.04357521179594883
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.046441409435826336,
+    "median": 0.04571047800888528,
+    "ci95": [
+      0.03639421802155717,
+      0.056220327757608414
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.018860767274400732,
+    "median": 0.012677450491567516,
+    "ci95": [
+      0.009180629216026165,
+      0.030474066558206996
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.008074526513422966,
+    "median": -0.010315338364708354,
+    "ci95": [
+      -0.01339998028703328,
+      -0.0017221963715462342
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0011430887270105468,
+    "median": -0.00036472957399686073,
+    "ci95": [
+      -0.003655601307007023,
+      0.0009124759973387988
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -9.301793092517281e-05,
+    "median": -0.0009676855762086843,
+    "ci95": [
+      -0.0196344352115097,
+      0.01941133623258459
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.035157072822092725,
+    "median": 0.03110857774115603,
+    "ci95": [
+      0.02263431026884251,
+      0.049428638628921495
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.04875586038146272,
+    "median": 0.047151934095252084,
+    "ci95": [
+      0.038532966593301035,
+      0.05901634004950411
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.017813530488752838,
+    "median": 0.0125240076442873,
+    "ci95": [
+      0.00926359052055354,
+      0.027812883382617434
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.00438155438370723,
+    "median": -0.003821581406203537,
+    "ci95": [
+      -0.005366320352750766,
+      -0.003478135195881308
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.005034850298062923,
+    "median": -0.004186799871681951,
+    "ci95": [
+      -0.006584171881500963,
+      -0.0035739462930367157
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.002925104888244167,
+    "median": -0.002660330442340885,
+    "ci95": [
+      -0.004147408658495982,
+      -0.0018906843197800218
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0018214568020123456,
+    "median": -0.00015569485319607656,
+    "ci95": [
+      -0.004724043095301489,
+      0.00052390790293794
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.006760173242469308,
+    "median": -0.004636788786355397,
+    "ci95": [
+      -0.01065805672857102,
+      -0.0039125236520533655
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.006849459550956984,
+    "median": -0.011473090787241597,
+    "ci95": [
+      -0.013133929456888016,
+      0.0004272306774177942
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0018323626560147813,
+    "median": 0.0022290546450739225,
+    "ci95": [
+      0.0011561958613923629,
+      0.0024370942315456363
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.000600359184719259,
+    "median": 0.0009683930739103688,
+    "ci95": [
+      -0.0006440665363636617,
+      0.0015829834023875975
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.003440511885663815,
+    "median": 0.004270387522163618,
+    "ci95": [
+      0.000976706358423886,
+      0.0053945493888674775
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0046328998377177,
+    "median": -0.004152974870050251,
+    "ci95": [
+      -0.00574154810098287,
+      -0.003578513722930379
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0019039443629486025,
+    "median": -0.0018511528319233605,
+    "ci95": [
+      -0.002325529430369164,
+      -0.0015422898882097998
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.004572690868310596,
+    "median": -0.0037487623598712067,
+    "ci95": [
+      -0.0059058034985980355,
+      -0.0033558210780990794
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.13176822662353516,
+    "median": 0.13074874877929688,
+    "ci95": [
+      0.10508441925048828,
+      0.1607494354248047
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.11407279968261719,
+    "median": 0.10936355590820312,
+    "ci95": [
+      0.09553263187408448,
+      0.1338428258895874
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.043847084045410156,
+    "median": 0.040096282958984375,
+    "ci95": [
+      0.031336498260498044,
+      0.05648622512817381
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.009230117261958992,
+    "median": -0.011626779527292297,
+    "ci95": [
+      -0.01439022967625276,
+      -0.0029525235977332456
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.002178519993236384,
+    "median": -0.0009116266778673547,
+    "ci95": [
+      -0.005081009155039177,
+      1.2226135030764728e-05
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0023731811127920225,
+    "median": -0.0030492060517631862,
+    "ci95": [
+      -0.019842730027850752,
+      0.015553419471668786
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0004990270453573346,
+    "median": -0.0009367431581334736,
+    "ci95": [
+      -0.004527551629550554,
+      0.0034636322784688503
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.00020861397906935474,
+    "median": 0.0006359231918231208,
+    "ci95": [
+      -0.0015334840937410354,
+      0.0009524189298259434
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.006701701124149046,
+    "median": -0.001329206736187305,
+    "ci95": [
+      -0.00540914111225567,
+      0.020667058570339687
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_02cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.004023551940917969,
+    "median": 0.0067291259765625,
+    "ci95": [
+      -0.003093719482421875,
+      0.010712027549743647
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_05cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0065021514892578125,
+    "median": 0.01044464111328125,
+    "ci95": [
+      -0.010382151603698727,
+      0.022003173828125
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_10cm",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.006102561950683594,
+    "median": 0.009765625,
+    "ci95": [
+      -0.007848095893859864,
+      0.017425823211669918
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.12748241424560547,
+    "median": 0.12427902221679688,
+    "ci95": [
+      0.09774942398071289,
+      0.15648176670074457
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0042698788589012274,
+    "median": -0.003550413048485362,
+    "ci95": [
+      -0.0053772367258548975,
+      -0.003288054283124861
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.005079674532335653,
+    "median": -0.004007447389319798,
+    "ci95": [
+      -0.006782825388364115,
+      -0.0035157092960125974
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0027423138240302387,
+    "median": -0.0021278845286872745,
+    "ci95": [
+      -0.003991906480058664,
+      -0.0017060011894558399
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.0034790356553706762,
+    "median": 0.005288656176836298,
+    "ci95": [
+      -0.006112097856262421,
+      0.01177593871471333
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0033193386096847972,
+    "median": -0.005013749466214412,
+    "ci95": [
+      -0.014753507684624533,
+      0.008410047052269672
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.03232145705035567,
+    "median": 0.03535435092905845,
+    "ci95": [
+      0.014998503700079817,
+      0.04848761462948091
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.0135165406858067,
+    "median": -0.014196254342844513,
+    "ci95": [
+      -0.015115151398020055,
+      -0.011937415889225504
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.012170051896801795,
+    "median": -0.012291237574534996,
+    "ci95": [
+      -0.01351244267847693,
+      -0.01089182699137254
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 16,
+    "rooms": 8,
+    "mean": -0.021934334050464598,
+    "median": -0.02035483591399375,
+    "ci95": [
+      -0.026922396312436953,
+      -0.01740353827591182
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 16,
+    "rooms": 8,
+    "mean": 0.027040481567382812,
+    "median": 0.019451141357421875,
+    "ci95": [
+      0.01515650749206543,
+      0.039989471435546875
+    ]
+  }
+]

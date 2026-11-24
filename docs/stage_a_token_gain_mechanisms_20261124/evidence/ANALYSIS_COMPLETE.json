@@ -1,0 +1,9 @@
+{
+  "status": "REGIONAL_STATISTICS_COMPLETE",
+  "tiles": 4096,
+  "rooms": 8,
+  "tests": 12,
+  "features": "Oracle GT Novel texture/depth; not inference features",
+  "tests_adjustment": "BH across12 primary conditional tests",
+  "bootstrap_seed": 20261124
+}
