@@ -1,0 +1,12 @@
+test_camera_projection_pixel_centers (tests.test_a2_one_step_refine.OneStep.test_camera_projection_pixel_centers) ... ok
+test_gradient_isolation_bounds_and_unchanged_attributes (tests.test_a2_one_step_refine.OneStep.test_gradient_isolation_bounds_and_unchanged_attributes) ... /space/mawb/anaconda3/envs/tokengs/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_no_visible_support_means_no_update (tests.test_a2_one_step_refine.OneStep.test_no_visible_support_means_no_update) ... ok
+test_parameter_match_identity_and_initial_weights (tests.test_a2_one_step_refine.OneStep.test_parameter_match_identity_and_initial_weights) ... ok
+test_true_understanding_changes_updates_but_zero_slot_does_not (tests.test_a2_one_step_refine.OneStep.test_true_understanding_changes_updates_but_zero_slot_does_not) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.150s
+
+OK

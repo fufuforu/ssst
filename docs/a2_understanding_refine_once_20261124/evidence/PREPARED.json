@@ -1,0 +1,8 @@
+{
+  "status": "SEALED_NOT_SUBMITTED",
+  "source_checkpoint_verified": true,
+  "refiner_parameters": 66215,
+  "equal_structure_initialization_and_parameter_count": true,
+  "baseline_training_repeated": false,
+  "files": 53
+}
