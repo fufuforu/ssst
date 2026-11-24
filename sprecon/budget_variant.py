@@ -75,4 +75,21 @@ def exporter(text):
     text=text.replace('from sprecon.model import install as install_sp','from sprecon.budget_variant import install as install_sp, native_options')
     assert "install_sp(model,os.environ['SP_ARM'])" in text
     text=text.replace("install_sp(model,os.environ['SP_ARM'])",'install_sp(model,cfg)')
-    ast.parse(text);return text
+    return repair_exporter_import_order(text)
+
+
+def repair_exporter_import_order(text):
+    """Bind constructor options before use, including previously sealed exports.
+
+    The SIU adapter installs its budget helper inside main. Importing that
+    helper after constructing the model makes native_options an unbound local.
+    Keep the import local but move it before construction; don't change weights,
+    native options, the installer, or any rendering/evaluation code.
+    """
+    binding='    from sprecon.budget_variant import install as install_sp, native_options\n'
+    constructor='    model=AnchorQPUnposedGT('
+    assert text.count(binding)==1 and text.count(constructor)==1
+    text=text.replace(binding,'')
+    text=text.replace(constructor,binding+constructor)
+    ast.parse(text)
+    return text

@@ -1,0 +1,12 @@
+--- /space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A1/siu3r_protocol/export_original.py
++++ experiments/stage_a_export_recovery_20261124_v1/A1/siu3r_protocol/export_original.py
+@@ -28,8 +28,8 @@
+     source=run/'train/checkpoint_final_live.pt';saved=torch.load(source,map_location='cpu',mmap=True,weights_only=False)
+     assert saved['progress']==dict(epoch=4,update_in_epoch=0,full_updates=4172) and saved['meta']['code_sha']==cfg['code_sha'] and saved['meta']['camera_protocol']==PROTOCOL
+     opt=config_defaults['train_siu3r_unified_query_v1'].evolve(num_input_views=2,num_views=6)
++    from sprecon.budget_variant import install as install_sp, native_options
+     model=AnchorQPUnposedGT(opt,config=UnifiedQueryConfig(**saved['meta']['config']),scene_scale_head=False,adaptation_config=cfg,native_options=native_options(cfg)).to(device)
+-    from sprecon.budget_variant import install as install_sp, native_options
+     install_sp(model,cfg)
+     target=task_state(model);assert set(target)==set(saved['model'])
+     with torch.no_grad():
