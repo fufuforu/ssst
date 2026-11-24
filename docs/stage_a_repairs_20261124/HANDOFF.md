@@ -31,3 +31,50 @@
 代码stagea_repair/、stagea_gain/repair_gpu.py；stagea_next/report.py修复。源码/配置/原模型关键文件SHA清单及checkpoint引用在本独立运行根。CPU新AP解析3项测试和原几何4项测试须通过；原A2基线CPU完整报告已通过。新的GPU重放和ESS仍必须等实际作业运行验证，不将代码修改或RUNNING当成重放通过。
 
 本次提交应为2个替换CPU报告、1个单GPU诊断、1个依赖GPU成功的CPU合并/绘图。按/space/mawb/AGENTS.md仅一次调度接收核对后停止，等待用户通知再检查。GPU门禁若仍失败，读取已保存的逐视图差异与源状态审计后继续定位，禁止绕过门禁。
+
+## 实际提交
+
+```json
+{
+  "time": "2026-11-24T14:44:35.047869+08:00",
+  "jobs": {
+    "report_continue": "87393",
+    "report_wide": "87394",
+    "gain_gpu": "87395",
+    "gain_report": "87396"
+  },
+  "cancelled_only_pending_faulty_reports": [
+    "87349",
+    "87366"
+  ],
+  "unchanged_training": [
+    "87346",
+    "87363",
+    "87382",
+    "87386"
+  ],
+  "unchanged_export_and_score": [
+    "87347",
+    "87348",
+    "87364",
+    "87365"
+  ],
+  "baseline_report_repaired_on_CPU": true,
+  "reused_completed_full_regions": true,
+  "resources": {
+    "gain_gpu": "1GPU/8CPU/96GiB;3090/4090/A6000;12h limit",
+    "gain_report": "CPU;64GiB;6h limit",
+    "other_reports": "CPU;64GiB;2h limit"
+  },
+  "status": "SUBMITTED_GPU_GATE_UNVERIFIED",
+  "single_scheduler_check": [
+    "87396|StageA_repair_gain_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87395|StageA_repair_gain_gpu|PENDING|3090,4090,a6000||gres/gpu:1|(None)",
+    "87394|StageA_repair_report_wide|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87393|StageA_repair_report_continue|PENDING|3090,4090,a6000||N/A|(Dependency)"
+  ],
+  "polling_stopped": true
+}
+```
+
+GPU严格门禁尚未验证；已停止轮询，等用户通知完成后再检查。

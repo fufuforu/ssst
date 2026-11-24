@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-24T14:44:35.047869+08:00",
+  "jobs": {
+    "report_continue": "87393",
+    "report_wide": "87394",
+    "gain_gpu": "87395",
+    "gain_report": "87396"
+  },
+  "cancelled_only_pending_faulty_reports": [
+    "87349",
+    "87366"
+  ],
+  "unchanged_training": [
+    "87346",
+    "87363",
+    "87382",
+    "87386"
+  ],
+  "unchanged_export_and_score": [
+    "87347",
+    "87348",
+    "87364",
+    "87365"
+  ],
+  "baseline_report_repaired_on_CPU": true,
+  "reused_completed_full_regions": true,
+  "resources": {
+    "gain_gpu": "1GPU/8CPU/96GiB;3090/4090/A6000;12h limit",
+    "gain_report": "CPU;64GiB;6h limit",
+    "other_reports": "CPU;64GiB;2h limit"
+  },
+  "status": "SUBMITTED_GPU_GATE_UNVERIFIED",
+  "single_scheduler_check": [
+    "87396|StageA_repair_gain_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87395|StageA_repair_gain_gpu|PENDING|3090,4090,a6000||gres/gpu:1|(None)",
+    "87394|StageA_repair_report_wide|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87393|StageA_repair_report_continue|PENDING|3090,4090,a6000||N/A|(Dependency)"
+  ],
+  "polling_stopped": true
+}
