@@ -21,3 +21,45 @@ CPU真实四进程Gloo-DDP测试通过：运行原累积函数，比较3次更�
 B1/configuration.json、CONFIG_DIFF.json记录资源/路径变化，SOURCE_SHA256SUMS封存全部代码脚本，SOURCE_CHECKPOINT_SHA256固定原初始化资产。输出B1/train、B1/siu3r、reports/RESULTS.md和UNDERSTANDING_RESULTS.json，TensorBoard位于B1/tensorboard。旧TensorBoard服务未重启。
 
 遵守/space/mawb/AGENTS.md：提交后只做一次接收核对即停止，不等待首步、冒烟或训练完成。GPU未验证时明确标注，失败保留日志，不覆盖或自动重试。后续用户通知时检查SUBMITTED.json、门禁/训练/导出/评分/汇总收据，沿实际状态继续，不重复提交。
+
+## 实际提交收据（源实现4d2c278）
+
+```json
+{
+  "time": "2026-11-24T11:35:03.610162+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "smoke": "87362",
+    "train": "87363",
+    "export": "87364",
+    "score": "87365",
+    "report": "87366"
+  },
+  "node": "3dimage-15",
+  "partition": "a6000",
+  "training_gpus": 4,
+  "accumulation": 2,
+  "global_batch": 8,
+  "training_epochs": 4,
+  "optimizer_updates": 4172,
+  "resources": {
+    "smoke": "4A6000/192G/2h limit",
+    "train": "4A6000/192G/96h limit; includes fresh32-step pilot",
+    "export": "4A6000/192G/24h limit",
+    "score": "1A6000/64G/24h limit",
+    "report": "CPU/64G/2h limit"
+  },
+  "previous_failure_preserved": true,
+  "other_training_jobs_modified": false,
+  "polling_stopped": true,
+  "single_scheduler_check": [
+    "87366|A2wide_A6000_4gpu_v2_report|PENDING|a6000||N/A|(Dependency)",
+    "87365|A2wide_A6000_4gpu_v2_score|PENDING|a6000||gres/gpu:1|(Dependency)",
+    "87364|A2wide_A6000_4gpu_v2_export|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87363|A2wide_A6000_4gpu_v2_train|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87362|A2wide_A6000_4gpu_v2_smoke|PENDING|a6000||gres/gpu:4|(None)"
+  ]
+}
+```
+
+87362冒烟→87363训练（含32步pilot）→87364导出→87365评分→87366汇总。唯一状态核对时全部PENDING，尚未分配GPU；固定请求3dimage-15。完整GPU前后向、首步、48GB峰值尚未核实。已停止轮询，等用户通知完成后检查，不把PENDING或RUNNING写成门禁通过。

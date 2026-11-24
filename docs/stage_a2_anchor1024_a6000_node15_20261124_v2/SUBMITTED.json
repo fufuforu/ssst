@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-24T11:35:03.610162+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "smoke": "87362",
+    "train": "87363",
+    "export": "87364",
+    "score": "87365",
+    "report": "87366"
+  },
+  "node": "3dimage-15",
+  "partition": "a6000",
+  "training_gpus": 4,
+  "accumulation": 2,
+  "global_batch": 8,
+  "training_epochs": 4,
+  "optimizer_updates": 4172,
+  "resources": {
+    "smoke": "4A6000/192G/2h limit",
+    "train": "4A6000/192G/96h limit; includes fresh32-step pilot",
+    "export": "4A6000/192G/24h limit",
+    "score": "1A6000/64G/24h limit",
+    "report": "CPU/64G/2h limit"
+  },
+  "previous_failure_preserved": true,
+  "other_training_jobs_modified": false,
+  "polling_stopped": true,
+  "single_scheduler_check": [
+    "87366|A2wide_A6000_4gpu_v2_report|PENDING|a6000||N/A|(Dependency)",
+    "87365|A2wide_A6000_4gpu_v2_score|PENDING|a6000||gres/gpu:1|(Dependency)",
+    "87364|A2wide_A6000_4gpu_v2_export|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87363|A2wide_A6000_4gpu_v2_train|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87362|A2wide_A6000_4gpu_v2_smoke|PENDING|a6000||gres/gpu:4|(None)"
+  ]
+}
