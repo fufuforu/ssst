@@ -31,6 +31,12 @@ def figures(run):
         images=[(gt,'GT RGB',None,None),(b0,'B0 RGB',None,None),(b1,'B1 RGB',None,None),(np.abs(b1-gt).mean(-1),'B1 RGB error',rgbmax,'magma'),(gd,'GT depth',dmax,'viridis'),(b0d,'B0 depth',dmax,'viridis'),(b1d,'B1 depth',dmax,'viridis'),(np.where(valid,np.abs(b1d-gd),0),'B1 depth error',derrmax,'magma'),(np.abs(b0-gt).mean(-1),'B0 RGB error',rgbmax,'magma'),(np.where(valid,np.abs(b0d-gd),0),'B0 depth error',derrmax,'magma')]
         for ax,(im,title,vmax,cmap) in zip(axes.flat,images):ax.imshow(im,cmap=cmap,vmin=0 if vmax else None,vmax=vmax);ax.set_title(title);ax.axis('off')
         for ax in list(axes.flat)[len(images):]:ax.axis('off')
+        from stagea_gain.metrics import region_features
+        _,edge=region_features(gt,gd)
+        info['raw_selected_view_depth']={}
+        for label,dep in [('B0',b0d),('B1',b1d)]:
+            err=dep-gd;mask=edge&valid
+            info['raw_selected_view_depth'][label]=dict(absrel=float(np.mean(abs(err[valid])/gd[valid])) if valid.any() else None,rmse=float(np.sqrt(np.mean(err[valid]**2))) if valid.any() else None,boundary_mae=float(np.mean(abs(err[mask]))) if mask.any() else None)
         fig.suptitle(name+' Novel view; shared ranges; raw depth (official table uses alignment)');fig.tight_layout();fig.savefig(folder/'COMPARISON.png');plt.close(fig)
         maps=np.load(folder/'RESPONSIBILITY_MAPS.npz');fig,axes=plt.subplots(1,5,figsize=(20,4))
         for ax,key in zip(axes,maps.files):

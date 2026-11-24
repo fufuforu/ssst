@@ -26,6 +26,8 @@ def summarize(s,children=16):
         scale_ratio=stats((s['final'][:,4:7]/s['base'][:,4:7].clamp_min(1e-20)).mean(-1)),
         rotation_angle_radians=stats(2*torch.atan(s['rotation_delta'].norm(dim=-1))),opacity_delta=stats(s['opacity_delta']),
         position_boundary_fraction=float(((s['position_delta'].abs()/s['radius'][:,None].clamp_min(1e-6))>=.25*.99).any(-1).float().mean()),
+        scale_boundary_fraction=float((s['scale_log_delta'].abs()>=.99).any(-1).float().mean()),
+        rotation_boundary_fraction=float((s['rotation_delta'].abs()>=.99).any(-1).float().mean()),
         knn_seconds=s['knn_seconds'],scatter_seconds=s['scatter_seconds'])
     for key in ['mass','competition']:
         values=s[key].flatten();valid=s['valid'].flatten();bounds=torch.quantile(values[valid],torch.tensor([.33,.67],device=values.device)) if valid.any() else values.new_zeros(2)
