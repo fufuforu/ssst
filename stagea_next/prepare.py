@@ -63,7 +63,7 @@ sha256sum --check SOURCE_SHA256SUMS
   for mode,cmd in cmds.items():
    if eval_only and mode in ['smoke','train']:continue
    gpu=8 if mode in ['smoke','train'] else 4 if mode=='export' else 1 if mode=='score' else 0
-   partition='a6000' if wide and mode in ['smoke','train','export'] else '3090,4090,a6000'
+   partition='3090,4090,a6000'
    text=f'''#!/bin/bash
 #SBATCH --job-name=A2N_{name}_{mode}
 #SBATCH --nodes=1

@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-24T10:56:32.557051+08:00",
+  "action": "Broaden existing1024-wide smoke/train/export to3090,4090,a6000",
+  "jobs": [
+    "87350",
+    "87351",
+    "87352"
+  ],
+  "new_jobs_submitted": false,
+  "held": [
+    "87350",
+    "87351",
+    "87352"
+  ],
+  "updated": [
+    "87350",
+    "87351",
+    "87352"
+  ],
+  "released": [
+    "87350",
+    "87351",
+    "87352"
+  ],
+  "model_and_optimizer_changed": false,
+  "single_scheduler_check": [
+    "87350|RUNNING|3090|3dimage-13|gres/gpu:8|3dimage-13",
+    "87352|PENDING|3090,4090,a6000||gres/gpu:4|(None)",
+    "87351|PENDING|3090,4090,a6000||gres/gpu:8|(None)"
+  ],
+  "polling_stopped": true
+}

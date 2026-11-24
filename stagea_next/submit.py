@@ -21,7 +21,7 @@ def main():
    if deps:cmd+=['--dependency=afterok:'+':'.join(deps),'--kill-on-invalid-dep=yes']
    job=subprocess.check_output(cmd+[str(DEST/name/(mode+'.sbatch'))],text=True,timeout=30).strip().split(';')[0];assert job.isdigit();jobs[name][mode]=job;write(DEST/'SUBMISSION_PROGRESS.json',jobs)
  ids=','.join(job for chain in jobs.values() for job in chain.values())
- receipt=dict(time=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(),status='ACCEPTED_GPU_UNVERIFIED',jobs=jobs,resources=dict(continue_train='8GPU 3090/4090/A6000;240G;batch8',anchor1024_train='8GPU A6000;300G;batch8',export='4GPU; wide arm A6000; otherwise3090/4090/A6000',score='1GPU full official reconstruction + Context2/Novel4 segmentation',report='CPU'),polling_stopped=True,old_tasks_modified=False,baseline_training_repeated=False)
+ receipt=dict(time=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(),status='ACCEPTED_GPU_UNVERIFIED',jobs=jobs,resources=dict(continue_train='8GPU 3090/4090/A6000;240G;batch8',anchor1024_train='8GPU 3090/4090/A6000;300G;batch8',export='4GPU 3090/4090/A6000',score='1GPU full official reconstruction + Context2/Novel4 segmentation',report='CPU'),polling_stopped=True,old_tasks_modified=False,baseline_training_repeated=False)
  write(DEST/'SUBMITTED.json',receipt)
  try:receipt['single_scheduler_check']=subprocess.check_output(['squeue','-j',ids,'-h','-o','%i|%j|%T|%P|%N|%b|%R'],text=True,timeout=25).splitlines()
  except Exception as e:receipt['single_scheduler_check_error']=str(e)
