@@ -1,0 +1,50 @@
+{
+  "time": "2026-11-24T10:53:52.619265+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "baseline256_fresh4": {
+      "export": "87342",
+      "score": "87343",
+      "report": "87344"
+    },
+    "continue256_epoch8": {
+      "smoke": "87345",
+      "train": "87346",
+      "export": "87347",
+      "score": "87348",
+      "report": "87349"
+    },
+    "anchor1024_fresh4": {
+      "smoke": "87350",
+      "train": "87351",
+      "export": "87352",
+      "score": "87353",
+      "report": "87354"
+    }
+  },
+  "resources": {
+    "continue_train": "8GPU 3090/4090/A6000;240G;batch8",
+    "anchor1024_train": "8GPU A6000;300G;batch8",
+    "export": "4GPU; wide arm A6000; otherwise3090/4090/A6000",
+    "score": "1GPU full official reconstruction + Context2/Novel4 segmentation",
+    "report": "CPU"
+  },
+  "polling_stopped": true,
+  "old_tasks_modified": false,
+  "baseline_training_repeated": false,
+  "single_scheduler_check": [
+    "87354|A2N_anchor1024_fresh4_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87353|A2N_anchor1024_fresh4_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87349|A2N_continue256_epoch8_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87348|A2N_continue256_epoch8_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87347|A2N_continue256_epoch8_export|PENDING|3090,4090,a6000||gres/gpu:4|(Dependency)",
+    "87346|A2N_continue256_epoch8_train|PENDING|3090,4090,a6000||gres/gpu:8|(Dependency)",
+    "87345|A2N_continue256_epoch8_smoke|PENDING|3090,4090,a6000||gres/gpu:8|(None)",
+    "87344|A2N_baseline256_fresh4_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87343|A2N_baseline256_fresh4_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87342|A2N_baseline256_fresh4_export|PENDING|3090,4090,a6000||gres/gpu:4|(None)",
+    "87352|A2N_anchor1024_fresh4_export|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87351|A2N_anchor1024_fresh4_train|PENDING|a6000||gres/gpu:8|(Dependency)",
+    "87350|A2N_anchor1024_fresh4_smoke|PENDING|a6000||gres/gpu:8|(None)"
+  ]
+}

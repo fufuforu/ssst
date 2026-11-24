@@ -1,0 +1,12 @@
+{
+  "continue256_epoch8": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "sbatch: Job 87340 to start at 2069-06-05T21:53:20 using 32 processors on nodes 3dimage-11 in partition 3090\n"
+  },
+  "anchor1024_fresh4": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "sbatch: Job 87341 to start at 2026-11-25T22:00:49 using 32 processors on nodes 3dimage-16 in partition a6000\n"
+  }
+}

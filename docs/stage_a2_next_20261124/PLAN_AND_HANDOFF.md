@@ -47,3 +47,60 @@ TensorBoard事件保存在每组B1/tensorboard；续训训练步4173–8344，�
 提交收据见SUBMITTED.json；每组smoke→train（含pilot）→export→score→report，基线只有export→score→report。96h训练上限不是ETA；旧A2同预算8卡3090完成约17小时，新宽度无实测步时，排队和评测另计。
 
 遵守/space/mawb/AGENTS.md：提交后只做一次接收状态核对即结束，不等待首步/冒烟/训练完成；用户通知后再检查作业与完成收据。已有旧任务未更改，不重复提交。
+
+## 实际提交（2026-11-24，源实现提交ca82071）
+
+```json
+{
+  "time": "2026-11-24T10:53:52.619265+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "baseline256_fresh4": {
+      "export": "87342",
+      "score": "87343",
+      "report": "87344"
+    },
+    "continue256_epoch8": {
+      "smoke": "87345",
+      "train": "87346",
+      "export": "87347",
+      "score": "87348",
+      "report": "87349"
+    },
+    "anchor1024_fresh4": {
+      "smoke": "87350",
+      "train": "87351",
+      "export": "87352",
+      "score": "87353",
+      "report": "87354"
+    }
+  },
+  "resources": {
+    "continue_train": "8GPU 3090/4090/A6000;240G;batch8",
+    "anchor1024_train": "8GPU A6000;300G;batch8",
+    "export": "4GPU; wide arm A6000; otherwise3090/4090/A6000",
+    "score": "1GPU full official reconstruction + Context2/Novel4 segmentation",
+    "report": "CPU"
+  },
+  "polling_stopped": true,
+  "old_tasks_modified": false,
+  "baseline_training_repeated": false,
+  "single_scheduler_check": [
+    "87354|A2N_anchor1024_fresh4_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87353|A2N_anchor1024_fresh4_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87349|A2N_continue256_epoch8_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87348|A2N_continue256_epoch8_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87347|A2N_continue256_epoch8_export|PENDING|3090,4090,a6000||gres/gpu:4|(Dependency)",
+    "87346|A2N_continue256_epoch8_train|PENDING|3090,4090,a6000||gres/gpu:8|(Dependency)",
+    "87345|A2N_continue256_epoch8_smoke|PENDING|3090,4090,a6000||gres/gpu:8|(None)",
+    "87344|A2N_baseline256_fresh4_report|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87343|A2N_baseline256_fresh4_score|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87342|A2N_baseline256_fresh4_export|PENDING|3090,4090,a6000||gres/gpu:4|(None)",
+    "87352|A2N_anchor1024_fresh4_export|PENDING|a6000||gres/gpu:4|(Dependency)",
+    "87351|A2N_anchor1024_fresh4_train|PENDING|a6000||gres/gpu:8|(Dependency)",
+    "87350|A2N_anchor1024_fresh4_smoke|PENDING|a6000||gres/gpu:8|(None)"
+  ]
+}
+```
+
+唯一核对时全部PENDING、节点未分配，GPU冒烟/前向/反向尚未核实。87345–87349为续训组；87350–87354为从头1024维anchor读取组；87342–87344只补评旧256维共同基线。已停止轮询，等用户通知后再检查，不重复提交。Slurm test-only的预计开始时间不稳定，不作为ETA。
