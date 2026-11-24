@@ -78,3 +78,7 @@
 ```
 
 GPU严格门禁尚未验证；已停止轮询，等用户通知完成后再检查。
+
+## GPU诊断最终完成核查
+
+87395/87396均COMPLETED0:0，48窗/40房间/3组完整，864视图重放最大误差1LSB，144窗口alpha*T数组有限非负且守恒检查通过；零参数更新。报告已生成，详见docs/stage_a_token_gain_mechanisms_20261124/RESULTS_VERIFIED_48WINDOWS.md及其verified_48windows/VERIFIED_COMPLETE.json。未重新提交任务。

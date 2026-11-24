@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/train/checkpoint_final_live.pt",
+  "checkpoint_sha256_reference": "f9c83556bf9e8e33c832b79b2efeba6e942dd4fda8f3807861464a3bb0bf4f89",
+  "parameter_updates": 0,
+  "windows_newly_inferred": 48,
+  "original_A0_runtime": true
+}

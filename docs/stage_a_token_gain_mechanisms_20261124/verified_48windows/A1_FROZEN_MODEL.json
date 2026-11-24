@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A1/B1/train/checkpoint_final_live.pt",
+  "checkpoint_sha256_reference": "9f77e7c2d50befcdc0f07d8a26e3b3629ab475bf2818ab802aef2fd06940b99a",
+  "parameter_updates": 0,
+  "windows_newly_inferred": 32,
+  "original_A0_runtime": false
+}

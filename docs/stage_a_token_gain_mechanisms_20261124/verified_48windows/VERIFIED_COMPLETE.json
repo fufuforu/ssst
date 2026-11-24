@@ -1,0 +1,78 @@
+{
+  "time": "2026-11-24T15:14:38.830846+08:00",
+  "jobs": {
+    "87395": {
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:20:52",
+      "node": "3dimage-16"
+    },
+    "87396": {
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:42",
+      "node": "3dimage-12"
+    }
+  },
+  "scope": {
+    "arms": 3,
+    "windows": 48,
+    "physical_rooms": 40,
+    "GS_per_window": 65536,
+    "window_arm_records": 144
+  },
+  "replay": {
+    "A0": {
+      "windows": 48,
+      "views": 288,
+      "max_mean_uint8_difference": 0.00014750162760416666,
+      "max_pixel_uint8_difference": 1,
+      "frozen": {
+        "status": "PASSED",
+        "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/superpoint_token_reconstruction_20261121_v1/B1_numericfix_v2/train/checkpoint_final_live.pt",
+        "checkpoint_sha256_reference": "f9c83556bf9e8e33c832b79b2efeba6e942dd4fda8f3807861464a3bb0bf4f89",
+        "parameter_updates": 0,
+        "windows_newly_inferred": 48,
+        "original_A0_runtime": true
+      }
+    },
+    "A1": {
+      "windows": 48,
+      "views": 288,
+      "max_mean_uint8_difference": 0.0003102620442708333,
+      "max_pixel_uint8_difference": 1,
+      "frozen": {
+        "status": "PASSED",
+        "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A1/B1/train/checkpoint_final_live.pt",
+        "checkpoint_sha256_reference": "9f77e7c2d50befcdc0f07d8a26e3b3629ab475bf2818ab802aef2fd06940b99a",
+        "parameter_updates": 0,
+        "windows_newly_inferred": 32,
+        "original_A0_runtime": false
+      }
+    },
+    "A2": {
+      "windows": 48,
+      "views": 288,
+      "max_mean_uint8_difference": 0.00011189778645833333,
+      "max_pixel_uint8_difference": 1,
+      "frozen": {
+        "status": "PASSED",
+        "checkpoint": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A2/B1/train/checkpoint_final_live.pt",
+        "checkpoint_sha256_reference": "2eb83d98a12779bd763a99d632043f92f09c1d79c929cd8ad7211b90aba530fe",
+        "parameter_updates": 0,
+        "windows_newly_inferred": 32,
+        "original_A0_runtime": false
+      }
+    }
+  },
+  "all144_window_receipts_verified": true,
+  "contribution_arrays": "All144 arrays checked shape6x65536, finite/nonnegative; alpha*T conservation assertions passed on worker",
+  "parameter_updates": 0,
+  "room_equal_means_independently_verified": true,
+  "full_region_scope": {
+    "windows": 1860,
+    "rooms": 142,
+    "tiles": 476160
+  },
+  "resubmitted": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "ALL_SEVEN_AXES_ANALYZED",
+  "parameter_updates": 0,
+  "scope_mechanism": {
+    "status": "READONLY_DIAGNOSTICS_COMPLETE",
+    "arms": 3,
+    "windows": 48,
+    "rooms": 40,
+    "records": 144,
+    "parameter_updates": 0,
+    "repair": "Original A0 runtime fresh generation, strict six-view official replay, independent arm processes"
+  },
+  "scope_regions": {
+    "status": "REGIONAL_STATISTICS_COMPLETE",
+    "tiles": 476160,
+    "rooms": 142,
+    "tests": 12,
+    "features": "Oracle GT Novel texture/depth; not inference features",
+    "tests_adjustment": "BH across12 primary conditional tests",
+    "bootstrap_seed": 20261124
+  },
+  "limitations": [
+    "GT visible surface, not full mesh",
+    "One checkpoint seed per budget",
+    "Token count and decoder shape jointly differ",
+    "Oracle Novel features are explanatory, not inference router inputs"
+  ]
+}

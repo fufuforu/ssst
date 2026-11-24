@@ -1,0 +1,98 @@
+[
+  {
+    "window": "scene0011_00_context1727_1744",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window00/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0849437713329959,
+    "mean_center_difference_m": 0.8792957052268682
+  },
+  {
+    "window": "scene0011_00_context255_337",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window01/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.10109715896245167,
+    "mean_center_difference_m": 0.6738892268664858
+  },
+  {
+    "window": "scene0149_00_context986_1035",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window02/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0912190109020981,
+    "mean_center_difference_m": 0.41572766597475685
+  },
+  {
+    "window": "scene0149_00_context223_238",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window03/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0868360625344401,
+    "mean_center_difference_m": 0.8219718298725037
+  },
+  {
+    "window": "scene0278_00_context712_760",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window04/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.10576137741290718,
+    "mean_center_difference_m": 0.6751092806121904
+  },
+  {
+    "window": "scene0278_00_context115_142",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window05/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.08435111810265203,
+    "mean_center_difference_m": 0.34115372146106687
+  },
+  {
+    "window": "scene0382_00_context169_214",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window06/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.10115659115614377,
+    "mean_center_difference_m": 1.2488391901961713
+  },
+  {
+    "window": "scene0382_00_context31_47",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window07/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.11997246650554091,
+    "mean_center_difference_m": 0.6362016853554335
+  },
+  {
+    "window": "scene0500_00_context1700_1731",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window08/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.11145780084211745,
+    "mean_center_difference_m": 1.173219719396413
+  },
+  {
+    "window": "scene0500_00_context444_464",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window09/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.10697748992563832,
+    "mean_center_difference_m": 0.6975306315741369
+  },
+  {
+    "window": "scene0598_00_context217_259",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window10/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.10929472478988256,
+    "mean_center_difference_m": 1.449282185365159
+  },
+  {
+    "window": "scene0598_00_context53_74",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window11/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0891413611918807,
+    "mean_center_difference_m": 1.1989284001196634
+  },
+  {
+    "window": "scene0658_00_context483_533",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window12/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.07330079984574983,
+    "mean_center_difference_m": 0.7765910151267651
+  },
+  {
+    "window": "scene0658_00_context38_105",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window13/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0883398906633974,
+    "mean_center_difference_m": 0.5713446084500067
+  },
+  {
+    "window": "scene0704_00_context2243_2306",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window14/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.08084399599337312,
+    "mean_center_difference_m": 0.5177208605177441
+  },
+  {
+    "window": "scene0704_00_context277_323",
+    "legacy_state": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/local_counterfactual_v3_stable_alpha/full/window15/BASELINE_STATE.pt",
+    "mean_abs_gs_difference": 0.0739173617337696,
+    "mean_center_difference_m": 0.5116534029058488
+  }
+]

@@ -1,0 +1,2486 @@
+[
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.02245640127937349,
+    "median": 0.0184879699755685,
+    "ci95": [
+      0.016446523970935364,
+      0.0289289056746925
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08166961451868218,
+    "median": 0.09223151085573404,
+    "ci95": [
+      0.06773394301501852,
+      0.09559804561851792
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.05907996206403575,
+    "median": 0.04754852625134841,
+    "ci95": [
+      0.046047782572663634,
+      0.07361581994781496
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.07793336586900304,
+    "median": -0.07821631373112516,
+    "ci95": [
+      -0.09267499400573893,
+      -0.06362720457918963
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -6.537466139710512e-05,
+    "median": 1.718597134006336e-05,
+    "ci95": [
+      -0.0015725908294164914,
+      0.0014469441843601829
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.002293242860659621,
+    "median": -0.002778099097442213,
+    "ci95": [
+      -0.0076063691375848645,
+      0.0049164849259587685
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.025821696167302243,
+    "median": 0.022091193764919203,
+    "ci95": [
+      0.01911052835102182,
+      0.03309452324364073
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08984908774830572,
+    "median": 0.10448270660934211,
+    "ci95": [
+      0.07457158986027355,
+      0.10490984742504579
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.05948158522906142,
+    "median": 0.04843551660936324,
+    "ci95": [
+      0.04598591107338613,
+      0.07439226003506004
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.02911157024712279,
+    "median": 0.02971130491099047,
+    "ci95": [
+      0.02568157711930783,
+      0.03273652148186123
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004284881662759678,
+    "median": -0.0038745828641698205,
+    "ci95": [
+      -0.005378862633276928,
+      -0.0031817634879710652
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.020815277099609376,
+    "median": 0.01924896240234375,
+    "ci95": [
+      0.017900242805480956,
+      0.024145317077636716
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.12707557678222656,
+    "median": 0.12715530395507812,
+    "ci95": [
+      0.12128648281097412,
+      0.13254909992218017
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 8685.891405523636,
+    "median": 8938.790603405747,
+    "ci95": [
+      8225.834911063142,
+      9104.569946583226
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 5393.97668577979,
+    "median": 5720.439926566099,
+    "ci95": [
+      4798.397688022339,
+      5928.441978332943
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08230555245635666,
+    "median": 0.08728698618417509,
+    "ci95": [
+      0.07321773815952055,
+      0.09046084561665257
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.010317242641987948,
+    "median": -0.008993398276595052,
+    "ci95": [
+      -0.01176674959241422,
+      -0.008989547025353038
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.012228162003085921,
+    "median": -0.011087785077181866,
+    "ci95": [
+      -0.014123754371307666,
+      -0.010494987117310308
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.008953969053195307,
+    "median": -0.007216960232314745,
+    "ci95": [
+      -0.010952401796545325,
+      -0.0072411715845510025
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.1448147958971284,
+    "median": 0.14917542053405566,
+    "ci95": [
+      0.13979032756667542,
+      0.14955520178361587
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.14818592041462372,
+    "median": 0.14921137590935313,
+    "ci95": [
+      0.143273102575917,
+      0.15267188684080527
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 628.1395950577921,
+    "median": 653.9987144927003,
+    "ci95": [
+      596.3009475523946,
+      657.1512998186394
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "context_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 261.2525108202688,
+    "median": 60.32469233258598,
+    "ci95": [
+      70.45702909132748,
+      475.3890792657999
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0007889108824274821,
+    "median": 0.0007384135698408935,
+    "ci95": [
+      0.0002614618912005494,
+      0.0013196178385766009
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.003488345063054747,
+    "median": 0.004404468764788186,
+    "ci95": [
+      0.00026509877581304165,
+      0.006825089799907481
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.005448692065916127,
+    "median": -0.007082082207241838,
+    "ci95": [
+      -0.009797357111240409,
+      -0.000707663203528059
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0026530323949562817,
+    "median": 0.001611708828526938,
+    "ci95": [
+      0.0017464661184999268,
+      0.003650540395114051
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0013783805279509165,
+    "median": 0.0008902002786276269,
+    "ci95": [
+      0.000361070404488081,
+      0.0024690442570312276
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.007213675273856512,
+    "median": 0.004733322035566513,
+    "ci95": [
+      0.005220101684413757,
+      0.009598998184700116
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0025419155096670512,
+    "median": -0.0024839273741935506,
+    "ci95": [
+      -0.002836991386790901,
+      -0.0022551692334515246
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0010974318900268116,
+    "median": -0.0010518146790173405,
+    "ci95": [
+      -0.0012613251481056946,
+      -0.0009498713138621721
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0038877167559383157,
+    "median": -0.0034948858148782826,
+    "ci95": [
+      -0.004450116890706524,
+      -0.003391991014628117
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.03418426513671875,
+    "median": 0.0368194580078125,
+    "ci95": [
+      0.027718915939331058,
+      0.040378417968750004
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.06304988861083985,
+    "median": 0.06528472900390625,
+    "ci95": [
+      0.05641544818878174,
+      0.06971045970916749
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.04221763610839844,
+    "median": 0.040897369384765625,
+    "ci95": [
+      0.0363535737991333,
+      0.04827037334442137
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.08071226597731787,
+    "median": -0.07992685191508457,
+    "ci95": [
+      -0.09562023025761328,
+      -0.06628083851585843
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0022535840636093,
+    "median": -0.0017281570639684114,
+    "ci95": [
+      -0.004075694242735074,
+      -0.0006172778630895543
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.008566834183416236,
+    "median": -0.006622422190799282,
+    "ci95": [
+      -0.013396266511893986,
+      -0.0028989226688928647
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.028466076221320226,
+    "median": -0.014211340653426364,
+    "ci95": [
+      -0.04127852642549205,
+      -0.017410217990968174
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.000568234396358762,
+    "median": -0.0009612385688644691,
+    "ci95": [
+      -0.0019934649075422205,
+      0.0009323861470693213
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.007474324153262807,
+    "median": -0.007298597564927739,
+    "ci95": [
+      -0.010895131441045532,
+      -0.0042538398821380455
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.012712478637695312,
+    "median": 0.01451873779296875,
+    "ci95": [
+      0.00804692268371582,
+      0.017426366806030272
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.015833091735839844,
+    "median": 0.019428253173828125,
+    "ci95": [
+      0.009140095710754394,
+      0.022253623008728025
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "gs_within_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.01597900390625,
+    "median": 0.01456451416015625,
+    "ci95": [
+      0.008937883377075196,
+      0.02299299240112304
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.03004107522265132,
+    "median": 0.026045114299748234,
+    "ci95": [
+      0.025945673855649186,
+      0.034464504548098254
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004242153997260895,
+    "median": -0.004006097234613135,
+    "ci95": [
+      -0.005396562819867473,
+      -0.0030507033753244023
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.020411300659179687,
+    "median": 0.019565582275390625,
+    "ci95": [
+      0.016845135688781737,
+      0.024183712005615234
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.11622791290283203,
+    "median": 0.11804580688476562,
+    "ci95": [
+      0.10998784542083741,
+      0.12215178489685058
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 6969.297546536138,
+    "median": 6945.361211342613,
+    "ci95": [
+      6467.803964958885,
+      7472.309891021466
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 2861.576263268905,
+    "median": 2546.898814390921,
+    "ci95": [
+      2194.2856488136345,
+      3549.492244926238
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.04366418858747719,
+    "median": 0.0388625917723224,
+    "ci95": [
+      0.0334821418581182,
+      0.05416095344430905
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0019484564661979675,
+    "median": 0.0004025697708129883,
+    "ci95": [
+      0.00017238689586520194,
+      0.003990981411188833
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_per_view_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.03701052291055964,
+    "median": 0.03998654641301147,
+    "ci95": [
+      0.03005383343622272,
+      0.04423021524478498
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.14299073370448093,
+    "median": 0.14808572760722016,
+    "ci95": [
+      0.13767073119084114,
+      0.1481926577547935
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.14075467214956536,
+    "median": 0.14313777735932057,
+    "ci95": [
+      0.13573593676771137,
+      0.14531893999660672
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 471.11312884666967,
+    "median": 509.60124919354064,
+    "ci95": [
+      431.0485023517814,
+      508.9287443375841
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 510.7921518597999,
+    "median": 105.55267045633082,
+    "ci95": [
+      45.204057360316654,
+      1046.2378892143095
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "novel_valid_gt_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.001761021465063095,
+    "median": 0.0006602704524993896,
+    "ci95": [
+      -1.952514052391052e-05,
+      0.003775007873773572
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.032695579528808597,
+    "median": 0.030548095703125,
+    "ci95": [
+      0.030072946548461914,
+      0.03568791389465332
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.010161099554518088,
+    "median": -0.008453271980100385,
+    "ci95": [
+      -0.011613906195552632,
+      -0.008821297110246868
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.01199434500641957,
+    "median": -0.010588118909487323,
+    "ci95": [
+      -0.013907196176304162,
+      -0.010255380062213538
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.007839527795396142,
+    "median": -0.006562150568405357,
+    "ci95": [
+      -0.009634481021665395,
+      -0.006287091433049828
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.024430572376656134,
+    "median": 0.026220749167767177,
+    "ci95": [
+      0.020570563100166687,
+      0.02805107209308047
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.026793351524117437,
+    "median": 0.02886274754761463,
+    "ci95": [
+      0.022725212680470987,
+      0.030552101550119042
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.02409393417323582,
+    "median": 0.025540532436982177,
+    "ci95": [
+      0.017062761649678647,
+      0.030799238073014688
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.02108057530639994,
+    "median": -0.021399217203510932,
+    "ci95": [
+      -0.023249350925907956,
+      -0.019030269231409856
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.014602424646808786,
+    "median": -0.014848678911147786,
+    "ci95": [
+      -0.016183443445126254,
+      -0.013110116565896703
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.032806724314469585,
+    "median": -0.028393098248118427,
+    "ci95": [
+      -0.0370702487993089,
+      -0.0290341770483664
+    ]
+  },
+  {
+    "comparison": "A1-A0",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.021198081970214843,
+    "median": 0.01908111572265625,
+    "ci95": [
+      0.015846929550170898,
+      0.02667373180389404
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.05122206838799568,
+    "median": 0.04710391108062009,
+    "ci95": [
+      0.03882200554524068,
+      0.06457377832905985
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.1253881995567742,
+    "median": 0.13533347522423955,
+    "ci95": [
+      0.10422172579650993,
+      0.14707381664788374
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.07717310756067165,
+    "median": 0.06479432175113341,
+    "ci95": [
+      0.060354672636918016,
+      0.096004375475419
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.08587345139958752,
+    "median": -0.08450626165729878,
+    "ci95": [
+      -0.10149442248164797,
+      -0.07069959795680884
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0009443092291188679,
+    "median": -0.0005506139525634935,
+    "ci95": [
+      -0.004495522703209184,
+      0.002494673906144488
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.009192132138987986,
+    "median": -0.003202739089052671,
+    "ci95": [
+      -0.01902136245026935,
+      0.0004888543403356582
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.05928508392688407,
+    "median": 0.056307730037659584,
+    "ci95": [
+      0.04505701663452385,
+      0.07432099148872671
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.13731930297513611,
+    "median": 0.14613799651517373,
+    "ci95": [
+      0.11461453274108367,
+      0.16023102132876652
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.07687626629068632,
+    "median": 0.06659224725966137,
+    "ci95": [
+      0.059915581854080385,
+      0.09601935304922242
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.12867972731639923,
+    "median": 0.12210296352813832,
+    "ci95": [
+      0.11737406496797685,
+      0.14121627624032868
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.005658797373073015,
+    "median": -0.005297385140161769,
+    "ci95": [
+      -0.007405254393845333,
+      -0.0037795454580802235
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.02386341094970703,
+    "median": 0.02156829833984375,
+    "ci95": [
+      0.019856438636779786,
+      0.028268733024597165
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.19185962677001953,
+    "median": 0.19585418701171875,
+    "ci95": [
+      0.1817522192001343,
+      0.2018418502807617
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 15520.587750804785,
+    "median": 15772.272720801262,
+    "ci95": [
+      14582.747153002425,
+      16447.83130319126
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 10475.152800518184,
+    "median": 10708.60637259743,
+    "ci95": [
+      9133.686386592351,
+      11822.085233840588
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.15983814698056312,
+    "median": 0.16340036579280748,
+    "ci95": [
+      0.13936899393604052,
+      0.1803907048620695
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.01472543360224865,
+    "median": -0.013436234181359391,
+    "ci95": [
+      -0.016807434836604945,
+      -0.012861325124285766
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.01710690896903644,
+    "median": -0.015283156039882591,
+    "ci95": [
+      -0.01980705662668863,
+      -0.014635565428127821
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.011688388096038466,
+    "median": -0.010807384653878201,
+    "ci95": [
+      -0.014122712046805276,
+      -0.009614339221504125
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.23029570636323982,
+    "median": 0.23009989874090273,
+    "ci95": [
+      0.22333871377867995,
+      0.2370352787697351
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.2552567216283337,
+    "median": 0.2580928686669808,
+    "ci95": [
+      0.24728481394500232,
+      0.2626610506004438
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 2190.7604086180318,
+    "median": 2236.2735814503053,
+    "ci95": [
+      2078.0036589712286,
+      2284.7303542852346
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "context_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 214.62353649246523,
+    "median": 35.518072648963425,
+    "ci95": [
+      -21.991878804939333,
+      478.0756135379829
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.000765270635438897,
+    "median": 0.0007584942865553218,
+    "ci95": [
+      -0.0006365297974191306,
+      0.0022052752248255614
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.000999384963009491,
+    "median": -0.0011359846587579159,
+    "ci95": [
+      -0.004712638132432427,
+      0.006896396287759438
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.011844889691226249,
+    "median": -0.015113888024692879,
+    "ci95": [
+      -0.018006994368655254,
+      -0.005152950939927624
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.005044311195331592,
+    "median": 0.0032234548320548076,
+    "ci95": [
+      0.0035361080274629903,
+      0.006740695791852061
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0033330086159042093,
+    "median": 0.002119389527337076,
+    "ci95": [
+      0.0015938611831027094,
+      0.00523341184996235
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.011842973499787069,
+    "median": 0.009720431586838982,
+    "ci95": [
+      0.008854765236137731,
+      0.015316431779320542
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.007180192907182728,
+    "median": -0.007477661488322528,
+    "ci95": [
+      -0.00816682504787035,
+      -0.006276890297563432
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0031593307064855664,
+    "median": -0.0028795958494784914,
+    "ci95": [
+      -0.0036787118476452967,
+      -0.002718228166422391
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.008206004632806302,
+    "median": -0.007605399416731148,
+    "ci95": [
+      -0.009398166050163605,
+      -0.007147833457016629
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.16115360260009765,
+    "median": 0.156585693359375,
+    "ci95": [
+      0.1420730495452881,
+      0.17973344326019286
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.17969799041748047,
+    "median": 0.1810150146484375,
+    "ci95": [
+      0.16278964519500733,
+      0.19695204734802246
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.09091777801513672,
+    "median": 0.08411026000976562,
+    "ci95": [
+      0.07665565490722656,
+      0.1065674877166748
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0896549554322533,
+    "median": -0.08830571573582095,
+    "ci95": [
+      -0.10552427613910617,
+      -0.0742799948464685
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.003973027302853695,
+    "median": -0.00375035243911258,
+    "ci95": [
+      -0.0077767368554071455,
+      -0.000439340165771159
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.016182174108895466,
+    "median": -0.006993591161018407,
+    "ci95": [
+      -0.026760881370004375,
+      -0.005895299576194156
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.029318134141134305,
+    "median": -0.016750573855171154,
+    "ci95": [
+      -0.04292220348049984,
+      -0.01740216790762041
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.00012606651484776531,
+    "median": -0.0008275968764558288,
+    "ci95": [
+      -0.002945524620777552,
+      0.003748458271528632
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.006035406230850274,
+    "median": -0.0058149445826093105,
+    "ci95": [
+      -0.013513332921154638,
+      0.0013429857164619639
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.020554542541503906,
+    "median": 0.01568603515625,
+    "ci95": [
+      0.011608943939208985,
+      0.030282707214355466
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.024559593200683592,
+    "median": 0.025478363037109375,
+    "ci95": [
+      0.01051978588104248,
+      0.039440965652465784
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "gs_within_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.02329120635986328,
+    "median": 0.02552032470703125,
+    "ci95": [
+      0.009321660995483398,
+      0.03761617183685302
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.13419968506759364,
+    "median": 0.13579386476706165,
+    "ci95": [
+      0.12188997620634237,
+      0.14790464905874404
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.005921207828248505,
+    "median": -0.005363318999430565,
+    "ci95": [
+      -0.007818932747406346,
+      -0.0039102751527632105
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.023315238952636718,
+    "median": 0.021640777587890625,
+    "ci95": [
+      0.017274837493896484,
+      0.029440703392028804
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.17438621520996095,
+    "median": 0.17551422119140625,
+    "ci95": [
+      0.16332511425018312,
+      0.18537315368652343
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 12496.822263576803,
+    "median": 12886.190971908167,
+    "ci95": [
+      11547.717076869534,
+      13492.853329296653
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 5635.668904949474,
+    "median": 4288.750166879685,
+    "ci95": [
+      4334.637416556654,
+      7025.7660775544155
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08599348304671439,
+    "median": 0.06544113413817879,
+    "ci95": [
+      0.06614131800165793,
+      0.10720468257987084
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0007128775119781494,
+    "median": 4.385411739349365e-05,
+    "ci95": [
+      -0.000902156513184309,
+      0.0025423809327185147
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_per_view_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.07076872216956645,
+    "median": 0.0577248759636602,
+    "ci95": [
+      0.05604955924073949,
+      0.08619964488777268
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.2266776935848191,
+    "median": 0.22595949586128372,
+    "ci95": [
+      0.22017814732480356,
+      0.23332148746380282
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.24045854863805172,
+    "median": 0.24319294786777731,
+    "ci95": [
+      0.23223796870243846,
+      0.24831483174969932
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 1581.3187634689987,
+    "median": 1681.1706676375725,
+    "ci95": [
+      1432.7464905969364,
+      1726.300367939217
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 186.87249844418366,
+    "median": 11.491975238808664,
+    "ci95": [
+      -236.4983169478893,
+      666.4630537053837
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "novel_valid_gt_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0006834231317043304,
+    "median": -0.00034102797508239746,
+    "ci95": [
+      -0.0009197481535375118,
+      0.002444563452154398
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.15431632995605468,
+    "median": 0.135345458984375,
+    "ci95": [
+      0.13923327445983885,
+      0.17124794006347654
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.014394531165453011,
+    "median": -0.01223261895379179,
+    "ci95": [
+      -0.016469906783036593,
+      -0.012509654509147535
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.016681827327555337,
+    "median": -0.014626483008589415,
+    "ci95": [
+      -0.019441474079065615,
+      -0.0141662211553643
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.010363816810930331,
+    "median": -0.008870889007522087,
+    "ci95": [
+      -0.012525587041282595,
+      -0.00846378526183317
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.036752914863717304,
+    "median": 0.03167106263231484,
+    "ci95": [
+      0.02957186873686541,
+      0.0443325023503595
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.034335150994505195,
+    "median": 0.035884931987452684,
+    "ci95": [
+      0.026499002691976196,
+      0.04219731650061532
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.06280220556442699,
+    "median": 0.059711752186385636,
+    "ci95": [
+      0.0508452690850185,
+      0.07534713383703645
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.03492533472841196,
+    "median": -0.03480843070718355,
+    "ci95": [
+      -0.03859784127531375,
+      -0.03145730801885086
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.02790084216440758,
+    "median": -0.026968383758692364,
+    "ci95": [
+      -0.031323893902088874,
+      -0.02470983309408615
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0539376217084786,
+    "median": -0.050435111202258034,
+    "ci95": [
+      -0.060543700655920796,
+      -0.04798843085631898
+    ]
+  },
+  {
+    "comparison": "A2-A0",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.047190284729003905,
+    "median": 0.04018402099609375,
+    "ci95": [
+      0.03568745136260986,
+      0.05862476348876953
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.028765667108622182,
+    "median": 0.024892152154099508,
+    "ci95": [
+      0.02206199387787402,
+      0.03591307682925924
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.043718585038092006,
+    "median": 0.035939008507141795,
+    "ci95": [
+      0.0346837717666981,
+      0.05331129364118601
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.018093145496635897,
+    "median": 0.013083182668862686,
+    "ci95": [
+      0.013849778905040777,
+      0.023025577161945615
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.007940085530584482,
+    "median": -0.00629386769535191,
+    "ci95": [
+      -0.012133821903906168,
+      -0.004092274293299308
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.000878934567721763,
+    "median": -0.00018940200269567525,
+    "ci95": [
+      -0.003307264387593752,
+      0.0015549728885351044
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "anchor_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.006898889278328366,
+    "median": -0.00045155235493839554,
+    "ci95": [
+      -0.01861484710046143,
+      0.0036465630443025146
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.03346338775958183,
+    "median": 0.030138861450659298,
+    "ci95": [
+      0.025860114291786983,
+      0.04152489876231887
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.04747021522683041,
+    "median": 0.04000880601689015,
+    "ci95": [
+      0.03767760885661072,
+      0.057894293603114634
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.017394681061624902,
+    "median": 0.01195208653761988,
+    "ci95": [
+      0.013316038730244943,
+      0.022025353677272083
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.09956815706927645,
+    "median": 0.09567625296336714,
+    "ci95": [
+      0.08934704951699977,
+      0.11075628372625657
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0013739157103133373,
+    "median": -0.0014901062716586849,
+    "ci95": [
+      -0.0023426821929469445,
+      -0.00038383713818462037
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.003048133850097656,
+    "median": 0.00267791748046875,
+    "ci95": [
+      0.0012000656127929689,
+      0.004873909950256347
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.06478404998779297,
+    "median": 0.06725311279296875,
+    "ci95": [
+      0.058895106315612795,
+      0.07062890052795409
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 6834.696345281147,
+    "median": 7051.439710958609,
+    "ci95": [
+      6134.270247915289,
+      7554.495857826722
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 5081.176114738394,
+    "median": 5301.900606335572,
+    "ci95": [
+      4019.594688118718,
+      6159.709251414768
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.07753259452420645,
+    "median": 0.08090058298241534,
+    "ci95": [
+      0.06133414746274899,
+      0.09398970415366772
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004408190960260702,
+    "median": -0.0038490294586584137,
+    "ci95": [
+      -0.005056599203743493,
+      -0.003817769134001753
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004878746965950518,
+    "median": -0.004171313366049034,
+    "ci95": [
+      -0.005807692907435577,
+      -0.004036288475118345
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.002734419042843157,
+    "median": -0.002457919626172901,
+    "ci95": [
+      -0.003261706569407327,
+      -0.0022515605661659866
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08548091046611142,
+    "median": 0.08869184694412886,
+    "ci95": [
+      0.07957834754449362,
+      0.091052491436088
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.10707080121370996,
+    "median": 0.10861228330487796,
+    "ci95": [
+      0.1010288341684488,
+      0.1126922791718109
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 1562.6208135602396,
+    "median": 1604.700112456117,
+    "ci95": [
+      1469.149705323126,
+      1646.0300150626088
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "context_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -46.628974327803554,
+    "median": -13.010674527235096,
+    "ci95": [
+      -181.72770301348308,
+      101.91589356584184
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -2.3640246988585174e-05,
+    "median": 2.2773630116640527e-05,
+    "ci95": [
+      -0.0010921400699822285,
+      0.001039074676227564
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.002488960100045256,
+    "median": -0.003066160296866575,
+    "ci95": [
+      -0.006360386221979826,
+      0.0016480904325994635
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_anchor_coverage_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.006396197625310121,
+    "median": -0.007461951901786182,
+    "ci95": [
+      -0.009968147010888374,
+      -0.0026145061976760634
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.002391278800375311,
+    "median": 0.0018002856203448575,
+    "ci95": [
+      0.0015955085069800019,
+      0.0032307085008084955
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.001954628087953293,
+    "median": 0.0012124647942252514,
+    "ci95": [
+      0.0010215458237778604,
+      0.0030164083927234696
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "equal1024_surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.004629298225930557,
+    "median": 0.003847793320598869,
+    "ci95": [
+      0.0029315724969597415,
+      0.00649590650468189
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004638277397515678,
+    "median": -0.004773725950778492,
+    "ci95": [
+      -0.005350724041887074,
+      -0.003988715711179078
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0020618988164587547,
+    "median": -0.0018408021016302683,
+    "ci95": [
+      -0.002451251648669063,
+      -0.001726515379282437
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_nearest_neighbor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004318287876867987,
+    "median": -0.003954614443343884,
+    "ci95": [
+      -0.004968465995894796,
+      -0.0037523249931907024
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_0.5cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.1269693374633789,
+    "median": 0.1195526123046875,
+    "ci95": [
+      0.11001383781433105,
+      0.14472349643707275
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_1cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.11664810180664062,
+    "median": 0.11417007446289062,
+    "ci95": [
+      0.10245118141174316,
+      0.1320041561126709
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_neighbor_within_2cm_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.048700141906738284,
+    "median": 0.041748046875,
+    "ci95": [
+      0.03970714569091797,
+      0.059101696014404285
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.008942689454935428,
+    "median": -0.007302252591282386,
+    "ci95": [
+      -0.013125415060444621,
+      -0.0050624261394498875
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0017194432392443949,
+    "median": -0.0009939983071306571,
+    "ci95": [
+      -0.004156365660052857,
+      0.0006460199265167654
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_surface_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.007615339925479232,
+    "median": -0.0014620244263446082,
+    "ci95": [
+      -0.018709186098601012,
+      0.0025011641603089273
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0008520579198140768,
+    "median": -0.00020973476019579135,
+    "ci95": [
+      -0.00352468383787639,
+      0.0017648519428905887
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0006943009112065268,
+    "median": 0.00032489141971497534,
+    "ci95": [
+      -0.0015502848823501282,
+      0.003161287817043858
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_to_tangent_plane_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0014389179224125325,
+    "median": 0.0005749648218613193,
+    "ci95": [
+      -0.0042030825441622234,
+      0.007341248510470663
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_02cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.007842063903808594,
+    "median": 0.005706787109375,
+    "ci95": [
+      0.001456246376037598,
+      0.014623551368713374
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_05cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.00872650146484375,
+    "median": 0.00595855712890625,
+    "ci95": [
+      -0.0020038652420043945,
+      0.019846210479736313
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "gs_within_10cm",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.007312202453613281,
+    "median": 0.003711700439453125,
+    "ci95": [
+      -0.0018471097946166993,
+      0.016297755241394027
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_contribution_weighted_redundancy",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.10415860984494232,
+    "median": 0.10905052238012945,
+    "ci95": [
+      0.0932193190250602,
+      0.1160593304106542
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_contribution_weighted_surface_distance_m",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0016790538309876105,
+    "median": -0.002108700112934469,
+    "ci95": [
+      -0.0027206146657390235,
+      -0.000580768012130249
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_gs_effective_absolute_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.0029039382934570312,
+    "median": 0.002532958984375,
+    "ci95": [
+      -0.0010543203353881835,
+      0.00696902275085449
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_gs_effective_relative_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.05815830230712891,
+    "median": 0.06320953369140625,
+    "ci95": [
+      0.051116414070129394,
+      0.0649651050567627
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_gs_entropy_effective",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 5527.524717040667,
+    "median": 5413.886471755701,
+    "ci95": [
+      4831.949020155905,
+      6264.266445799768
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_gs_ess",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 2774.0926416805696,
+    "median": 1981.0329193342163,
+    "ci95": [
+      1916.6012640108413,
+      3733.0845523979456
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_gs_ess_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.04232929445923721,
+    "median": 0.030228163441989385,
+    "ci95": [
+      0.0292450144044623,
+      0.05696234973751748
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0012355789542198182,
+    "median": -0.0007435083389282227,
+    "ci95": [
+      -0.0027645074017345903,
+      0.0002719265408813946
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_per_view_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.033758199259006805,
+    "median": 0.026669025795166775,
+    "ci95": [
+      0.0236139899599986,
+      0.04483368363030594
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_token_ess_fraction_mass_weighted",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.08368695988033818,
+    "median": 0.08189799810161308,
+    "ci95": [
+      0.07784313781754393,
+      0.0895364437013402
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_token_ess_fraction_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.09970387648848636,
+    "median": 0.10144397435521846,
+    "ci95": [
+      0.09392299880649273,
+      0.10541078077597978
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_token_ess_global",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 1110.205634622329,
+    "median": 1196.8417537186415,
+    "ci95": [
+      988.8043819088514,
+      1229.5738411287177
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_total_alpha_T",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -323.91965341561627,
+    "median": -194.95165495059337,
+    "ci95": [
+      -724.700045294706,
+      71.27091558759533
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "novel_valid_gt_mean_alpha",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0010775983333587646,
+    "median": -0.0007543861865997314,
+    "ci95": [
+      -0.0025916930846869948,
+      0.00038807820528745645
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "overlap_and_similar_dc_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.1216207504272461,
+    "median": 0.10163116455078125,
+    "ci95": [
+      0.10704625129699706,
+      0.137366828918457
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004233431610934925,
+    "median": -0.0035017962050842358,
+    "ci95": [
+      -0.004881650198088953,
+      -0.0036416894130692906
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.004687482321135768,
+    "median": -0.004128371537112721,
+    "ci95": [
+      -0.005604783257094655,
+      -0.0038676888649567765
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "surface_to_anchor_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.0025242890155341884,
+    "median": -0.002295418852382991,
+    "ci95": [
+      -0.002984312428715973,
+      -0.0021051147753216246
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.012322342487061171,
+    "median": 0.012530952526065037,
+    "ci95": [
+      0.00580616369449581,
+      0.018677295436169365
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.00754179947038775,
+    "median": 0.010143339248810695,
+    "ci95": [
+      0.0007537010891411571,
+      0.014253850687117936
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_per_knn6_spacing_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.03870827139119117,
+    "median": 0.03664204852275532,
+    "ci95": [
+      0.028044730278245292,
+      0.04956803038475885
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_mean",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.013844759422012024,
+    "median": -0.01357488091476353,
+    "ci95": [
+      -0.015531267207976708,
+      -0.01230772005928625
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_median",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.013298417517598794,
+    "median": -0.01205764214101861,
+    "ci95": [
+      -0.015327484498148046,
+      -0.011486307106200296
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "token_dispersion_unbiased_m_p90",
+    "windows": 48,
+    "rooms": 40,
+    "mean": -0.02113089739400902,
+    "median": -0.021443921027406283,
+    "ci95": [
+      -0.023661395197420793,
+      -0.018805749317198063
+    ]
+  },
+  {
+    "comparison": "A2-A1",
+    "metric": "valid_nearest_gt_normal_fraction",
+    "windows": 48,
+    "rooms": 40,
+    "mean": 0.025992202758789062,
+    "median": 0.0223236083984375,
+    "ci95": [
+      0.01859058380126953,
+      0.03326308727264404
+    ]
+  }
+]
