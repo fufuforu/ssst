@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-24T14:23:07.616889+08:00",
+  "job": "87392",
+  "purpose": "A2 Target6 official segmentation then paper-aligned11 report",
+  "resource": "CPU16,128GiB,no GPU,12h limit",
+  "no_training": true,
+  "no_new_inference": true,
+  "status": "SUBMITTED_EXECUTION_UNVERIFIED",
+  "single_scheduler_check": [
+    "87392|A2_Target6_paper11|PENDING|3090,4090,a6000||N/A|(None)"
+  ],
+  "polling_stopped": true
+}

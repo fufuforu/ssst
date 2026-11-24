@@ -13,3 +13,23 @@
 prepare.py验证所有窗口目标/输入帧数、分割文件数和pred.json存在，封存源码SHA。score.sbatch先计算target6_segmentation.json，再运行report.py，验证同时计算的Context3项与原值差<1e-5，生成PAPER_ALIGNED_11.json/csv/md。完成状态COMPLETE前，Target6三项必须标Pending，禁止填Novel4或估计值。
 
 提交后一次有界状态核对即停止轮询，遵循/space/mawb/AGENTS.md。未提交新训练、未更改已有refiner/续训作业。作业号及状态见随后收据。
+
+## 提交收据
+
+```json
+{
+  "time": "2026-11-24T14:23:07.616889+08:00",
+  "job": "87392",
+  "purpose": "A2 Target6 official segmentation then paper-aligned11 report",
+  "resource": "CPU16,128GiB,no GPU,12h limit",
+  "no_training": true,
+  "no_new_inference": true,
+  "status": "SUBMITTED_EXECUTION_UNVERIFIED",
+  "single_scheduler_check": [
+    "87392|A2_Target6_paper11|PENDING|3090,4090,a6000||N/A|(None)"
+  ],
+  "polling_stopped": true
+}
+```
+
+已停止轮询，等用户通知完成后再检查。
