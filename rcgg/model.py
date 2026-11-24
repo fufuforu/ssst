@@ -92,7 +92,7 @@ def quaternion_product(a,b):
 
 class Conditioning(nn.Module):
     def __init__(self,width,children,cfg):
-        super().__init__();self.cfg=dict(DEFAULTS,**cfg);self.children=children;self.disabled=False;self.last=[]
+        super().__init__();self.cfg=dict(DEFAULTS,**cfg);self.child_count=children;self.disabled=False;self.last=[]
         self.parent=nn.Sequential(nn.LayerNorm(width),nn.Linear(width,64))
         self.child=nn.Embedding(children,16)
         self.encoder=nn.Sequential(nn.Linear(13,64),nn.GELU(),nn.Linear(64,64))
@@ -103,7 +103,7 @@ class Conditioning(nn.Module):
 
     def forward(self,base,tokens,raw,alpha_raw,mu,radius,omega):
         if self.disabled:return base
-        cfg=self.cfg;b,t,_=tokens.shape;j=self.children
+        cfg=self.cfg;b,t,_=tokens.shape;j=self.child_count
         assert base.shape==(b,t*j,23) and raw.shape==(b,t,j,10)
         assert torch.isfinite(base).all()
         obs=observations(omega,dict(mu=mu,config=cfg));out=[];self.last=[]

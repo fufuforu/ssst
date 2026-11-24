@@ -22,7 +22,7 @@ def main():
     scale_shift=native.non_rgb_activation_head.scale_shift;scale_cap=native.non_rgb_activation_head.scale_cap
     del native
     torch.manual_seed(42);torch.set_num_threads(4)
-    m=Conditioning(2048,16,DEFAULTS);m.scale_shift=scale_shift;m.scale_cap=scale_cap
+    m=Conditioning(2048,16,DEFAULTS).to(torch.device('cpu'));m.scale_shift=scale_shift;m.scale_cap=scale_cap
     tokens=torch.randn(1,4096,2048);raw=torch.randn(1,4096,16,10)*.1;mu=torch.randn(1,4096,3);radius=torch.ones(1,4096)*.2
     xyz=(mu[:,:,None]+radius[:,:,None,None]*raw[...,:3]).reshape(1,65536,3)
     alpha=torch.randn(1,65536,1);rot=torch.nn.functional.normalize(raw[...,6:10].reshape(1,65536,4),dim=-1)

@@ -60,3 +60,19 @@ def test_observation_dedup_confidence_and_batch():
     assert samples[1][0][0,0]==40
     x,d,_,s=run([[40,40,40],[41,40,40]],[[40,40,40]])
     assert s['indices'][0,0]==0
+
+
+def test_module_lifecycle_and_state_roundtrip():
+    """Production install uses .to(); parent model recursively calls .train()."""
+    m=Conditioning(12,2,DEFAULTS)
+    wrapped=torch.nn.Sequential(m).to(device='cpu',dtype=torch.float64)
+    assert callable(m.children) and list(m.children())
+    assert all(p.dtype==torch.float64 for p in m.parameters())
+    wrapped.eval();assert not m.training and not m.encoder.training
+    wrapped.train();assert m.training and m.encoder.training
+    wrapped.float().requires_grad_(False)
+    assert all(not p.requires_grad for p in m.parameters())
+    clone=Conditioning(12,2,DEFAULTS).to('cpu')
+    clone.load_state_dict(m.state_dict(),strict=True)
+    assert clone.child_count==2
+    assert all(torch.equal(v,clone.state_dict()[k]) for k,v in m.state_dict().items())
