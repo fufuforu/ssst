@@ -28,6 +28,7 @@ def main():
     shutil.copytree(BASE/'source',RUN/'source',ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(ROOT/'rcgg',RUN/'source/rcgg',ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(ROOT/'stagea_gain',RUN/'source/stagea_gain',ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copy2(ROOT/'stagea/local_probe.py',RUN/'source/stagea/local_probe.py')
     (RUN/'model_code').symlink_to(BASE/'model_code',target_is_directory=True)
     # Original dependency is immutable and checked at every job bootstrap.
     stage=RUN/'siu3r_protocol';stage.mkdir()
