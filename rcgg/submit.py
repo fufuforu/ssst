@@ -1,7 +1,7 @@
 """Submit smoke first; only successful GPU gates can submit formal training.
 No status polling, automatic retries, or additional trained arms.
 """
-import argparse,json,subprocess
+import argparse,json,subprocess,os
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -28,7 +28,7 @@ def main():
         for rank in range(8):
             assert read(run/f'B1/pilot/smoke/RCGG_GRADIENTS_32_rank{rank:02d}.json')['status']=='PASSED'
             assert read(run/f'B1/smoke/RCGG_RENDER_IDENTITY_rank{rank:02d}.json')['status']=='PASSED'
-        dep=None
+        dep=os.environ['SLURM_JOB_ID']
         for mode in ['train','export','score','disabled_export','disabled_score','report']:
             jobs[mode]=sbatch(run/(mode+'.sbatch'),dep);dep=jobs[mode];write(progress,jobs)
     else:
