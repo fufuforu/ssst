@@ -15,7 +15,12 @@ def main():
   jobs[arm]={};dep=[]
   for mode in ['smoke','train','export','score']:
    job=submit(RUN/(arm+'_'+mode+'.sbatch'),dep);jobs[arm][mode]=job;dep=[job];write(RUN/'SUBMISSION_PROGRESS.json',jobs)
- jobs['report']=submit(RUN/'report.sbatch',[jobs['R1']['score'],jobs['R2']['score'],'87343']);write(RUN/'SUBMISSION_PROGRESS.json',jobs)
+ baseline_complete=(BASE/'B1/siu3r/FORMAL_COMPLETE.json').exists()
+ deps=[jobs['R1']['score'],jobs['R2']['score']]
+ if baseline_complete:
+  assert read(BASE/'B1/siu3r/FORMAL_COMPLETE.json')['status']=='PASSED' and read(BASE/'B1/siu3r/RESULTS.json')['checkpoint_sha256']==CHECKPOINT_SHA
+ else:deps.append('87343')
+ jobs['report']=submit(RUN/'report.sbatch',deps);write(RUN/'SUBMISSION_PROGRESS.json',jobs)
  ids=[job for arm in ['R1','R2'] for job in jobs[arm].values()]+[jobs['report']]
  status=subprocess.check_output(['squeue','-j',','.join(ids),'-h','-o','%i|%j|%T|%P|%N|%b|%R'],text=True,timeout=30).splitlines()
  receipt=dict(time=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),jobs=jobs,status='SUBMITTED_GPU_UNVERIFIED',single_scheduler_check=status,resources='Each arm:4GPU smoke/train/export,1GPU score;3090/4090/A6000; CPU report',base_retrained=False,source_checkpoint_sha256=CHECKPOINT_SHA,base_epoch=4,refine_steps=1,refiner_epochs=1,old_jobs_modified=False,polling_stopped=True)
