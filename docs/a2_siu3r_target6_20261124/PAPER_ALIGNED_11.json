@@ -1,0 +1,65 @@
+{
+  "status": "PARTIAL_PENDING_TARGET6_SEGMENTATION",
+  "checkpoint_sha256": "2eb83d98a12779bd763a99d632043f92f09c1d79c929cd8ad7211b90aba530fe",
+  "metrics": [
+    {
+      "metric": "Target6 absrel",
+      "result": 0.05705920218683672,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Target6 rmse",
+      "result": 0.16940676128211363,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Target6 psnr",
+      "result": 24.797241209997498,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Target6 ssim",
+      "result": 0.7873729516508385,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Target6 lpips",
+      "result": 0.27909434871901645,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Context2 miou",
+      "result": 0.591309767961502,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Context2 map",
+      "result": 0.26827457547187805,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Context2 pq",
+      "result": 0.6868370292136436,
+      "status": "COMPLETE"
+    },
+    {
+      "metric": "Target6 miou",
+      "result": null,
+      "status": "PENDING_TARGET6_SCORING"
+    },
+    {
+      "metric": "Target6 map",
+      "result": null,
+      "status": "PENDING_TARGET6_SCORING"
+    },
+    {
+      "metric": "Target6 pq",
+      "result": null,
+      "status": "PENDING_TARGET6_SCORING"
+    }
+  ],
+  "reconstruction_aggregation": "Exact per-image means over6=Context2/3+Novel4*2/3; no averaging segmentation metrics",
+  "segmentation_scale": "0 to1 as paper",
+  "target_views": "Context2 canonical viewpoints rendered through3D plus4 additional viewpoints",
+  "no_training_or_new_inference": true
+}

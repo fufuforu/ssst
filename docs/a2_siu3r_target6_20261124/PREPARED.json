@@ -1,0 +1,12 @@
+{
+  "status": "SEALED",
+  "windows": 1860,
+  "context": 2,
+  "target": 6,
+  "extra": 4,
+  "source_export": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a2_next_20261124_v1/baseline256_fresh4/B1/siu3r/evaluation",
+  "training": false,
+  "new_model_forward": false,
+  "device": "cpu",
+  "official_evaluator": "8ea80166be76854f938e90521f1a5b688b755c87"
+}
