@@ -75,7 +75,9 @@ def prepare(kind,old):
             assert assets[source]['sha256']==digest;assets[source]['modes']=sorted(set(assets[source]['modes'])|set(modes));return
         assets[source]=dict(source=source,sha256=digest,modes=list(modes))
         if packs_root:assets[source]['packs_root']=str(packs_root)
-    for record in cfg['pinned_files']:asset(record['path'],record['sha256'])
+    for record in cfg['pinned_files']:
+        modes=gpu_modes+['score','disabled_score'] if Path(record['path']).name=='vgg16-397923af.pth' else gpu_modes
+        asset(record['path'],record['sha256'],modes)
     asset(cfg['source_checkpoint'],cfg['source_sha256'],['smoke','train'])
     asset(cfg['manifest'],cfg['manifest_sha256']);asset('/space/mawb/ssst/group_plus/vggt_understanding_bottleneck_v1/representative128_cohort_20261014.json',cfg['heldout_sha256'])
     asset(cfg['cohort'],cfg['cohort_sha256']);asset(cfg['sam_cache_manifest'],cfg['sam_cache_manifest_sha256'])
