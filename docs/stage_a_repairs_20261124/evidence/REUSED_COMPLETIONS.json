@@ -1,0 +1,5 @@
+{
+  "regions": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_token_gain_mechanisms_20261124_v1/regions_full/ANALYSIS_COMPLETE.json",
+  "baseline_report": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_repairs_20261124_v1/reports/baseline/COMPLETE.json",
+  "failed_GPU_directory_unchanged": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "SEALED",
+  "report_bug": "extract nested AP[map] before finite check/comparison",
+  "baseline_report_already_complete": "FORMAL_RECONSTRUCTION_AND_UNDERSTANDING_COMPLETE",
+  "gain_runtime": "fresh original A0 factory; official A1/A2 saved16 states reused; new32 per arm inferred",
+  "no_training_submitted": true,
+  "source_files": 56,
+  "external_files": 21
+}

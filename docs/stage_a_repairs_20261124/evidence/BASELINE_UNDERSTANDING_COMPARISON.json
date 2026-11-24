@@ -1,0 +1,27 @@
+{
+  "current": {
+    "context_miou": 0.591309767961502,
+    "target_miou": 0.5886303767561912,
+    "context_pq": 0.6868370292136436,
+    "target_pq": 0.6768937926737363,
+    "context_map": 0.26827457547187805,
+    "target_map": 0.26372718811035156
+  },
+  "baseline": {
+    "context_miou": 0.591309767961502,
+    "target_miou": 0.5886303767561912,
+    "context_pq": 0.6868370292136436,
+    "target_pq": 0.6768937926737363,
+    "context_map": 0.26827457547187805,
+    "target_map": 0.26372718811035156
+  },
+  "difference": {
+    "context_miou": 0.0,
+    "target_miou": 0.0,
+    "context_pq": 0.0,
+    "target_pq": 0.0,
+    "context_map": 0.0,
+    "target_map": 0.0
+  },
+  "note": "Official dataset-level scores; no invented per-room CI"
+}
