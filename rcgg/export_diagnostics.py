@@ -28,6 +28,12 @@ def capture(model,pred,batch,render,index,name,root):
     obs_error=torch.as_tensor(pointmap_error,device=g.device,dtype=torch.float32)
     weight=s['effective_weights'];assigned=torch.zeros(len(g[0]),device=g.device).index_add_(0,s['indices'].flatten(),(weight*obs_error[:,None]).flatten())/s['mass'].flatten().clamp_min(1e-8)
     aux['assigned_pointmap_error_m']=assigned.cpu().numpy()
+    from scipy.stats import spearmanr
+    valid=s['valid'].flatten().cpu().numpy();err=assigned.cpu().numpy()
+    for key,values in [('position',s['position_delta'].norm(dim=-1).cpu().numpy()),('scale',s['scale_log_delta'].abs().mean(-1).cpu().numpy()),('opacity',s['opacity_delta'].abs().flatten().cpu().numpy()),('GS_surface_distance',aux['gs_surface_distance_m'])]:
+        corr=float(spearmanr(err[valid],values[valid]).statistic) if valid.sum()>2 and np.std(err[valid])>0 and np.std(values[valid])>0 else float('nan')
+        metric['pointmap_error_vs_'+key+'_spearman']=corr if np.isfinite(corr) else None
+
     from tokengs.options import config_defaults
     renderer=SH1Renderer(config_defaults['train_siu3r_unified_query_v1'].evolve(num_input_views=2,num_views=6,znear=.015,zfar=15.))
     mass=torch.stack([contribution(renderer,g,cam[:,v:v+1],intr[:,v:v+1])[0] for v in range(6)])
