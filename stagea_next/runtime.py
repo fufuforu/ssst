@@ -55,7 +55,7 @@ def validate_completion(run,cfg):
     assert receipt['status']=='PASSED' and receipt['full_updates']==cfg['cumulative_updates']
     assert receipt['progress']==dict(epoch=cfg['cumulative_epochs'],update_in_epoch=0,full_updates=cfg['cumulative_updates'])
     assert receipt['camera_protocol']==cfg['camera_protocol']
-    for rank in range(8):
+    for rank in range(cfg.get('world_size',8)):
         audit=read(run/f'train/UPDATE_AUDIT_rank{rank:02d}.json');frozen=read(run/f'train/FROZEN_ENDPOINT_rank{rank:02d}.json')
         assert audit['status']=='PASSED' and audit['DDP_replicas_equal'] and audit['frozen_versions_equal'] and all(audit['required_changed'].values())
         assert frozen['status']=='PASSED' and frozen['contents_equal']

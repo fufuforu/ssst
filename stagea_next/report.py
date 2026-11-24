@@ -30,7 +30,7 @@ def main():
     ub=read(fullbaseline)['novel'] if fullbaseline.exists() else None
     if ub:write(doc/'UNDERSTANDING_COMPARISON.json',dict(current=understanding,baseline={k:ub[k] for k in understanding},difference={k:float(v)-float(ub[k]) for k,v in understanding.items()},note='Official dataset-level scores; no invented per-room CI'))
     costs=[]
-    for rank in range(8):
+    for rank in range(cfg.get('world_size',8)):
         rr=[json.loads(line) for line in (run/f'B1/train/updates_rank{rank:02d}.jsonl').read_text().splitlines()];assert len(rr)==4172;costs+=rr
     write(doc/'COSTS.json',dict(max_peak_allocated_bytes=max(v['peak_allocated_bytes'] for v in costs),mean_step_seconds=float(np.mean([v['seconds'] for v in costs])),trainable_parameters=read(run/'B1/train/INITIALIZATION_IDENTITY.json')['common_trainable_parameter_count']))
     text=['# A2 后续正式评测',cfg['experiment_id'],f"重建4096×16=65536GS；理解宽度{cfg['understanding_width']}，读取{cfg['understanding_variant']}；累计{cfg['cumulative_epochs']}epoch，新增训练{0 if cfg.get('eval_only') else 4}epoch。",'|配置|Novel PSNR|SSIM|LPIPS|对齐AbsRel|对齐RMSE|','|---|---:|---:|---:|---:|---:|']

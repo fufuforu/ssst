@@ -1,0 +1,6 @@
+{
+  "observation": "Slurm before submission: node15 eight A6000, allocated2/free6; CPU16/128 and80GiB/500GiB allocated",
+  "requested": "4A6000,16CPU,192GiB, node15, accumulation2/global8",
+  "other_users_jobs_modified": false,
+  "gpu_forward_backward_verified": false
+}

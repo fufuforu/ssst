@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "sbatch: Job 87359 to start at 2026-11-24T14:38:53 using 16 processors on nodes 3dimage-15 in partition a6000\n"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_NOT_SUBMITTED",
+  "world_size": 4,
+  "accumulation": 2,
+  "global_batch": 8,
+  "node": "3dimage-15",
+  "partition": "a6000",
+  "gpus": 4,
+  "epochs": 4,
+  "updates": 4172,
+  "model_implementation_unchanged": true,
+  "initialization_factory_unchanged": true,
+  "source_checkpoint": "/space/mawb/ssst/group_plus/semantic_resolution_v1/v4init_isolated_noca_v4recipe_20261022_v1/train/checkpoint_untrained_initial.pt",
+  "source_sha256": "bf5b5325adcc8346eb89ebdceac36149c510402d18e8c7dd0c8fe8046f245397",
+  "failed_attempt_modified": false,
+  "gpu_smoke": "PENDING"
+}
