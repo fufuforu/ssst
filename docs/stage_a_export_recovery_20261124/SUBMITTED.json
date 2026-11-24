@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-24T08:43:02.080619+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "A1": {
+      "export": "87332",
+      "score": "87333",
+      "report": "87334"
+    },
+    "A2": {
+      "export": "87335",
+      "score": "87336",
+      "report": "87337"
+    }
+  },
+  "resources": {
+    "export": "4GPU/128G/18h limit",
+    "score": "1GPU/48G/12h limit",
+    "report": "CPU/48G/2h limit"
+  },
+  "training_repeated": false,
+  "polling_stopped": true,
+  "single_scheduler_check": [
+    "87332|StageA_A1_export_fix|RUNNING|3090|3dimage-11|gres/gpu:4|3dimage-11",
+    "87335|StageA_A2_export_fix|RUNNING|3090|3dimage-11|gres/gpu:4|3dimage-11",
+    "87337|StageA_A2_report_fix|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87336|StageA_A2_score_fix|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87334|StageA_A1_report_fix|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87333|StageA_A1_score_fix|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)"
+  ]
+}

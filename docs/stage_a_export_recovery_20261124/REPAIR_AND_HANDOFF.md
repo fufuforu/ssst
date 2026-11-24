@@ -11,3 +11,41 @@
 新目录为空才可创建；不对旧B1/siu3r/evaluation再次mkdir，不覆盖或删除历史失败证据。重复prepare或重复submit均拒绝。复现准备：python -m stagea.export_recovery --destination <新的空目录>；提交：同命令加--submit。当前具体作业号以SUBMITTED.json为准。
 
 遵守/space/mawb/AGENTS.md：提交后只核对一次调度接收状态，然后结束，不等待GPU首步或持续监控。GPU前后向及全量导出、评分、报告的实际成功待用户通知后核对完成收据。结构A2的共享条件独立优化轨迹差异不由本次导出作用域修复解决，也不因评测恢复而升级其因果结论。
+
+## 实际提交与唯一状态核对
+
+```json
+{
+  "time": "2026-11-24T08:43:02.080619+08:00",
+  "status": "ACCEPTED_GPU_UNVERIFIED",
+  "jobs": {
+    "A1": {
+      "export": "87332",
+      "score": "87333",
+      "report": "87334"
+    },
+    "A2": {
+      "export": "87335",
+      "score": "87336",
+      "report": "87337"
+    }
+  },
+  "resources": {
+    "export": "4GPU/128G/18h limit",
+    "score": "1GPU/48G/12h limit",
+    "report": "CPU/48G/2h limit"
+  },
+  "training_repeated": false,
+  "polling_stopped": true,
+  "single_scheduler_check": [
+    "87332|StageA_A1_export_fix|RUNNING|3090|3dimage-11|gres/gpu:4|3dimage-11",
+    "87335|StageA_A2_export_fix|RUNNING|3090|3dimage-11|gres/gpu:4|3dimage-11",
+    "87337|StageA_A2_report_fix|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87336|StageA_A2_score_fix|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)",
+    "87334|StageA_A1_report_fix|PENDING|3090,4090,a6000||N/A|(Dependency)",
+    "87333|StageA_A1_score_fix|PENDING|3090,4090,a6000||gres/gpu:1|(Dependency)"
+  ]
+}
+```
+
+修复提交cb6e296；两组导出均在3dimage-11各占4GPU，后续评分/汇总等待依赖。RUNNING只表示调度接收，尚未核实GPU前向或正式导出成功。已停止轮询，等用户通知完成后再核对。原87011/87015训练及旧失败日志保留。
