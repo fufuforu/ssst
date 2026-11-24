@@ -1,0 +1,56 @@
+{
+  "status": "PASSED",
+  "arms": {
+    "continue256_epoch8": {
+      "source_progress": {
+        "epoch": 4,
+        "update_in_epoch": 0,
+        "full_updates": 4172
+      },
+      "task_tensor_count": 802,
+      "source_metadata_validated": true,
+      "trained_decoder_transfer": true,
+      "new_optimizer": true,
+      "note": "CPU source validation only; exact destination copy and full forward/backward verified in GPU smoke",
+      "data_epochs": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "global_batches": 4172,
+      "all_epoch_order_lengths": [
+        8344,
+        8344,
+        8344,
+        8344
+      ]
+    },
+    "anchor1024_fresh4": {
+      "source_progress": {
+        "epoch": 0,
+        "update_in_epoch": 0,
+        "full_updates": 0
+      },
+      "task_tensor_count": 664,
+      "source_metadata_validated": true,
+      "trained_decoder_transfer": false,
+      "new_optimizer": true,
+      "note": "CPU source validation only; exact destination copy and full forward/backward verified in GPU smoke",
+      "data_epochs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "global_batches": 4172,
+      "all_epoch_order_lengths": [
+        8344,
+        8344,
+        8344,
+        8344
+      ]
+    }
+  },
+  "gpu_smoke": "PENDING"
+}

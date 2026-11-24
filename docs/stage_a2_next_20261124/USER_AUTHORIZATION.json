@@ -1,0 +1,9 @@
+{
+  "user_requested": [
+    "A2 4096x16: continue4epochs with previous fine-tuning recipe, then evaluate",
+    "1024-wide understanding reading reconstruction anchor tokens as a control"
+  ],
+  "clarification": "Second group must start a separate fresh4-epoch training, not continue the epoch4 checkpoint",
+  "baseline_evaluation": "Necessary shared semantic256 fresh4 understanding evaluation; no baseline retraining",
+  "extra_training_arms": false
+}

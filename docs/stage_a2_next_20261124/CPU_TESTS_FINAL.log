@@ -1,0 +1,10 @@
+test_queries_read_anchors_not_image_and_detach_native (tests.test_stagea_next.WideTests.test_queries_read_anchors_not_image_and_detach_native) ... /space/mawb/anaconda3/envs/tokengs/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_recipe_transforms_preserve_data_and_epoch_offset (tests.test_stagea_next.WideTests.test_recipe_transforms_preserve_data_and_epoch_offset) ... ok
+test_wide_heads_keep_16_children_and_unbounded_query_count (tests.test_stagea_next.WideTests.test_wide_heads_keep_16_children_and_unbounded_query_count) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.229s
+
+OK

@@ -1,0 +1,7 @@
+test_rgb_subset_preserves_novel_segmentation_without_context_leakage (tests.test_stagea_next_protocol.ProtocolTests) ... ok
+test_score_uses_segmentation_for_novel_and_cumulative_epoch8 (tests.test_stagea_next_protocol.ProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.023s
+
+OK
