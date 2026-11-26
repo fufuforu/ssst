@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.zip
+*.b64
+data_cache/
+runtime/
+logs/
+tensorboard/
+formal/
+short/
+preflight/
+preflight_worst_case/
+sequence_manifest*.json
+SOURCE_SHA256SUMS
+*SUBMITTED.json

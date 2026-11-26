@@ -1,0 +1,21 @@
+{
+  "status": "IMPLEMENTED_PENDING_GPU_VALIDATION",
+  "server_blocker": "/space/mawb writable capacity 1.5 TB used 100%, available 0; underlying /space has 39 TB free; exact quota mechanism unconfirmed; partial server upload unusable",
+  "production_training_submitted": false,
+  "gpu_preflight_passed": false,
+  "short_convergence_passed": false,
+  "cpu_tests": 20,
+  "factory_cpu": "PASSED",
+  "single_frame_initializer": "PASSED synthetic CPU, 4096 unique source pixels and centers",
+  "trainable_parameters": 1117493016,
+  "frozen_parameters": 1237554777,
+  "pending": [
+    "restore disk space and verify upload",
+    "real samples threshold calibration",
+    "full-width GPU forward/backward and max16384token stress",
+    "four-GPU optimizer and resume checks",
+    "128-step convergence and TensorBoard verification",
+    "formal four-epoch submission"
+  ],
+  "historical_experiments_modified": false
+}

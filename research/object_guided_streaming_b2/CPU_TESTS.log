@@ -1,0 +1,27 @@
+test_existing_instances_do_not_reject_due_to_other_object (tests.test_admission.Admission.test_existing_instances_do_not_reject_due_to_other_object) ... ok
+test_first_frame_all_4096_tokens (tests.test_admission.Admission.test_first_frame_all_4096_tokens) ... ok
+test_huge_historical_scale_cannot_cover_distant_new_geometry (tests.test_admission.Admission.test_huge_historical_scale_cannot_cover_distant_new_geometry) ... ok
+test_invisible_candidate_has_no_render_contribution (tests.test_admission.Admission.test_invisible_candidate_has_no_render_contribution) ... ok
+test_mixed_parent_keeps_small_contributing_novel_child (tests.test_admission.Admission.test_mixed_parent_keeps_small_contributing_novel_child) ... ok
+test_new_object_still_checks_global_overlap (tests.test_admission.Admission.test_new_object_still_checks_global_overlap) ... ok
+test_causality_and_state_restoration (tests.test_model.Pipeline.test_causality_and_state_restoration) ... ok
+test_full_bptt_rejected_solo_gradient_and_parent_indices (tests.test_model.Pipeline.test_full_bptt_rejected_solo_gradient_and_parent_indices) ... /space/mawb/anaconda3/envs/tokengs/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_rejected_candidates_receive_solo_gradient (tests.test_model.Pipeline.test_rejected_candidates_receive_solo_gradient) ... ok
+test_empty_candidates_preserve_invisible_history_exactly (tests.test_objects.Objects.test_empty_candidates_preserve_invisible_history_exactly) ... ok
+test_full_slots_never_overwrite_persistent_ids (tests.test_objects.Objects.test_full_slots_never_overwrite_persistent_ids) ... ok
+test_matching_and_fusion_gradients_without_new_tokens (tests.test_objects.Objects.test_matching_and_fusion_gradients_without_new_tokens) ... ok
+test_missing_history_is_not_supervised_as_new (tests.test_objects.Objects.test_missing_history_is_not_supervised_as_new) ... ok
+test_unreliable_query_is_not_a_positive_new_object (tests.test_objects.Objects.test_unreliable_query_is_not_a_positive_new_object) ... ok
+test_empty_proposals_still_supervise_stuff_and_reconstruction (tests.test_supervision.Supervision.test_empty_proposals_still_supervise_stuff_and_reconstruction) ... ok
+test_joint_loss_full_bptt_without_gt_in_forward (tests.test_supervision.Supervision.test_joint_loss_full_bptt_without_gt_in_forward) ... ok
+test_overlap_uses_geometry_not_temporal_order (tests.test_supervision.Supervision.test_overlap_uses_geometry_not_temporal_order) ... ok
+test_prefix_has_no_future_or_step1_novel (tests.test_supervision.Supervision.test_prefix_has_no_future_or_step1_novel) ... ok
+test_adamw_groups_and_a2_style_schedule (tests.test_training.Training.test_adamw_groups_and_a2_style_schedule) ... ok
+test_different_rank_graphs_and_missing_metrics (tests.test_training.Training.test_different_rank_graphs_and_missing_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 15.697s
+
+OK

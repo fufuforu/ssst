@@ -1,0 +1,6 @@
+{
+  "tests_run": 20,
+  "status": "PASSED",
+  "scope": "In-memory CPU tests including two-process Gloo; compact model fixtures, actual admission/objects/loss/state code; production CUDA unverified",
+  "returncode": 0
+}
