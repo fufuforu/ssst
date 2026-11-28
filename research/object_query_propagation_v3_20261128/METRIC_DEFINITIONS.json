@@ -1,0 +1,12 @@
+{
+  "discovery": "Novel-birth score positive proposals; unique SAM-supported GT IDs count as TP; denominator contains all predicted discovery proposals. GT set excludes only active, supervision-bound historical objects.",
+  "birth": "Only admitted proposals, with unique SAM-supported newborn GT IDs as TP; duplicates remain in prediction denominator.",
+  "duplicate_births": "Admitted proposals whose supported GT already belongs to a valid historical binding or an earlier admitted proposal in the same frame; supervision audit only.",
+  "slot_identity_consistency": "Number of inherited active slots retaining their original persistent ID / number of inherited active slots. Empty history contributes 0/0, never success.",
+  "identity_consistency": "Among bound historical objects visible in GT, whether the dominant GT instance under the rendered query mask agrees with the fixed supervision binding; absent prediction counts as incorrect.",
+  "history_update_norm": "Per-query L2 residual update averaged over inherited-query observations; evaluation aggregates with query-count weights.",
+  "history_update_max": "Maximum per-query residual norm across evaluated frames.",
+  "active_query_count": "Mean final-frame active object count per evaluated window.",
+  "visibility_gate_mean": "Mean predicted visibility gate over inherited-query observations, including zero gates outside predicted frustum.",
+  "quality_gate": false
+}

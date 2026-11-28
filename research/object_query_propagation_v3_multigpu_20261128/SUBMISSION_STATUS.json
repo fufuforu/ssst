@@ -1,0 +1,17 @@
+{
+  "job_id": "88270",
+  "gpus": 8,
+  "partitions": [
+    "3090",
+    "4090"
+  ],
+  "global_batch": 8,
+  "optimizer_updates": 2,
+  "kind": "multigpu memory and sync probe",
+  "formal_submitted": false,
+  "checked_at": "2026-11-28T16:06:07.527751+08:00",
+  "GPU_updates_verified": false,
+  "JobState": "PENDING",
+  "NodeList": "",
+  "Reason": "Priority"
+}

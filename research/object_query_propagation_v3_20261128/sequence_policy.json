@@ -1,0 +1,13 @@
+{
+  "geometry_selection": "soft_preference_only_no_context_hard_threshold",
+  "context_overlap_min": 0.15,
+  "context_novel_fraction_min": 0.01,
+  "target_prefix_overlap_min": 0.30,
+  "depth_tolerance_m": 0.10,
+  "projection_stride": 16,
+  "min_valid_depth_fraction": 0.20,
+  "min_valid_semantic_fraction": 0.20,
+  "candidate_offsets": [-1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5],
+  "target_fractions": [0.5, 0.3333333333, 0.6666666667],
+  "workers": 16
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASSED",
+  "tests": 28,
+  "includes_two_rank_CPU_gradient_and_ZeroAdamW_sync": true,
+  "GPU_eight_rank_verified": false
+}

@@ -1,0 +1,7 @@
+{
+  "failed_job": "88263",
+  "reason": "BF16 prediction assigned into FP32 persistent object confidence during Birth",
+  "fix": "FP32 calibrated probabilities; explicit destination dtype for persistent state writes",
+  "retained": "attempts/88263",
+  "quality_thresholds_changed": false
+}

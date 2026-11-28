@@ -1,0 +1,29 @@
+{
+  "job_id": "88265",
+  "state": "COMPLETED",
+  "preflight": "PASSED",
+  "hardware": {
+    "node": "3dimage-16",
+    "gpu": "NVIDIA RTX A6000",
+    "total_bytes": 51033931776
+  },
+  "optimizer_updates": 2,
+  "seconds": 199.47878004051745,
+  "peak_gpu_gib": 26.700936317443848,
+  "cpu_tests": 26,
+  "prior_attempts": [
+    "88263",
+    "88264"
+  ],
+  "repairs": [
+    "BF16 Birth state writes",
+    "Identity count and weighted metric aggregation"
+  ],
+  "GPU_receipt": "preflight/COMPLETE.json",
+  "formal_submitted": false,
+  "B2_sources_unchanged": true,
+  "tensorboard": "http://192.168.1.240:6009/#scalars",
+  "tensorboard_run": "preflight_88265",
+  "checked_at": "2026-11-28T15:32:43.224171+08:00",
+  "user_authorized_wait_and_repair": true
+}

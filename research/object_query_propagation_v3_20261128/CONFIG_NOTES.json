@@ -1,0 +1,15 @@
+{
+  "inactive_legacy_fields": [
+    "matching_weight",
+    "match_probability",
+    "match_max_distance",
+    "bootstrap_matching_weight",
+    "bootstrap_fusion_weight",
+    "bootstrap_hold_fraction",
+    "bootstrap_end_fraction",
+    "short_min_match_precision",
+    "short_min_match_recall",
+    "short_min_birth_recall"
+  ],
+  "unchanged_schedule": "B2 LR, reconstruction, LPIPS and understanding warmup; object-specific bootstrap replaced by TALA"
+}

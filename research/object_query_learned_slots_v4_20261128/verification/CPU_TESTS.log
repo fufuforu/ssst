@@ -1,0 +1,24 @@
+test_identity_mapping_equivalence_and_types (test_admission.SharedAdmission.test_identity_mapping_equivalence_and_types) ... ok
+test_objects_independent_of_spatial_selection (test_admission.SharedAdmission.test_objects_independent_of_spatial_selection) ... ok
+test_causality_and_state_restoration (test_model.Pipeline.test_causality_and_state_restoration) ... ok
+test_full_bptt_rejected_solo_gradient_and_parent_indices (test_model.Pipeline.test_full_bptt_rejected_solo_gradient_and_parent_indices) ... /space/mawb/object_guided_streaming_b2_20261126/shared_environment/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_rejected_candidates_receive_solo_gradient (test_model.Pipeline.test_rejected_candidates_receive_solo_gradient) ... ok
+test_autocast_fixed_slots_and_probability_backprop (test_slots.FixedSlots.test_autocast_fixed_slots_and_probability_backprop) ... ok
+test_full_production_sequence_objective_backward (test_slots.FixedSlots.test_full_production_sequence_objective_backward) ... ok
+test_geometry_gradient_isolation_is_explicit_and_switchable (test_slots.FixedSlots.test_geometry_gradient_isolation_is_explicit_and_switchable) ... ok
+test_gt_ledger_does_not_mutate_queries_or_occupancy (test_slots.FixedSlots.test_gt_ledger_does_not_mutate_queries_or_occupancy) ... ok
+test_inference_does_not_call_hungarian (test_slots.FixedSlots.test_inference_does_not_call_hungarian) ... ok
+test_last_frame_reaches_initial_and_first_updated_query (test_slots.FixedSlots.test_last_frame_reaches_initial_and_first_updated_query) ... ok
+test_learned_initial_queries_and_constant_identity (test_slots.FixedSlots.test_learned_initial_queries_and_constant_identity) ... ok
+test_occupied_invisible_slots_keep_query_and_geometry (test_slots.FixedSlots.test_occupied_invisible_slots_keep_query_and_geometry) ... ok
+test_production_entrypoints_import (test_slots.FixedSlots.test_production_entrypoints_import) ... ok
+test_tala_matches_only_free_queries_to_new_gt (test_slots.FixedSlots.test_tala_matches_only_free_queries_to_new_gt) ... ok
+test_token_probability_normalization_and_identical_children (test_slots.FixedSlots.test_token_probability_normalization_and_identical_children) ... ok
+test_unoccupied_slots_can_update_outside_frustum (test_slots.FixedSlots.test_unoccupied_slots_can_update_outside_frustum) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 13.678s
+
+OK

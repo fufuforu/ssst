@@ -1,0 +1,8 @@
+{
+  "parent_job": "88264",
+  "GPU_propagation_backward_and_inference_passed": true,
+  "reason": "Empty-history frames incorrectly incremented identity-consistent counter; weighted mean and maximum metrics were summed",
+  "fix": "Per-query identity counts; pooled ratios; query-weighted historical means and true maximum; GPU metric range assertions",
+  "quality_thresholds_changed": false,
+  "retained": "attempts/88264"
+}

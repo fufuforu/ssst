@@ -1,0 +1,33 @@
+{
+  "status": "PASSED",
+  "version": "object_query_propagation_v3",
+  "hardware": {
+    "node": "3dimage-16",
+    "gpu": "NVIDIA RTX A6000",
+    "total_bytes": 51033931776
+  },
+  "full_width": true,
+  "full_BPTT": true,
+  "optimizer_updates": 2,
+  "gradient_max": {
+    "decoder.blocks": 0.06183970361846251,
+    "decoder.color_blocks": 0.04031108027698897,
+    "decoder.non_rgb": 7.2502337234843335,
+    "decoder.color_head": 3.1512087243723577,
+    "recurrent": 1.3565896857115558,
+    "camera_head": 14.715420330498485,
+    "depth_adapter": 6.01536957254438,
+    "understanding.object_decoder": 279.23206504688943,
+    "understanding.birth": 30.906209031958255,
+    "understanding.detection": 73.40250592124767,
+    "understanding.visible": 4.225257429467168,
+    "understanding.semantic_update": 0.5131153684481329
+  },
+  "inference_without_GT_or_Hungarian": true,
+  "metric_and_tensorboard_smoke": "PASSED",
+  "peak_gpu_bytes": 28669912064,
+  "quality_gate": false,
+  "tensorboard_run": "preflight_88265",
+  "formal_training_submitted": false,
+  "seconds": 199.47878004051745
+}

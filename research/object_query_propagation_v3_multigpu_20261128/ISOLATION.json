@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "V3_parent_code_unchanged": true,
+  "production_files_identical_to_V3": true,
+  "new_entrypoint": "b2/multigpu_probe.py",
+  "manifest_sha256": "c6156ba196c5e8fbc3cd2880aad6a2640037125a8a003189da927e9fa08c9fbd",
+  "parent_preflight_job": "88265",
+  "global_batch": 8,
+  "same_config": true
+}

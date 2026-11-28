@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "tests": 26,
+  "production_sequence_loss_backward": true,
+  "bfloat16_birth_test": true,
+  "real_GPU_verified": false,
+  "log": "CPU_TESTS.log"
+}

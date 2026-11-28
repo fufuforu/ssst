@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "source_manifest_sha256": "d6ae9d65416cf6c8268cb5345a7d7403b0abc04cfee379383e31ee20d3433fe4",
+  "GPU_receipt_sha256": "b44e67cc4ecf369aff3f8fb2d3a749cdd4e54090a12c8fae2a764b60ac20b42f",
+  "B2_source_hashes_unchanged": true,
+  "real_GPU_preflight": true,
+  "metric_ranges_verified": true,
+  "multi_gpu_training_verified": false,
+  "training_quality_conclusion": null,
+  "formal_training_submitted": false,
+  "TensorBoard_HTTP_verified": true,
+  "TensorBoard_run": "preflight_88265",
+  "TensorBoard_identity_scalar": 1.0
+}

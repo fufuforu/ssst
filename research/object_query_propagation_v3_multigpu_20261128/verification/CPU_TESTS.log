@@ -1,0 +1,35 @@
+test_identity_mapping_equivalence_and_types (test_admission.SharedAdmission.test_identity_mapping_equivalence_and_types) ... ok
+test_objects_independent_of_spatial_selection (test_admission.SharedAdmission.test_objects_independent_of_spatial_selection) ... ok
+test_causality_and_state_restoration (test_model.Pipeline.test_causality_and_state_restoration) ... ok
+test_full_bptt_rejected_solo_gradient_and_parent_indices (test_model.Pipeline.test_full_bptt_rejected_solo_gradient_and_parent_indices) ... /space/mawb/object_guided_streaming_b2_20261126/shared_environment/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_rejected_candidates_receive_solo_gradient (test_model.Pipeline.test_rejected_candidates_receive_solo_gradient) ... ok
+test_all_slots_full_history_not_replaced (test_propagation.Propagation.test_all_slots_full_history_not_replaced) ... ok
+test_bfloat16_autocast_birth_into_float_memory (test_propagation.Propagation.test_bfloat16_autocast_birth_into_float_memory) ... ok
+test_empty_proposals_and_empty_memory (test_propagation.Propagation.test_empty_proposals_and_empty_memory) ... ok
+test_four_frame_query_bptt_and_independent_spatial_rejection (test_propagation.Propagation.test_four_frame_query_bptt_and_independent_spatial_rejection) ... ok
+test_gate_differentiable_and_cross_query_gradient (test_propagation.Propagation.test_gate_differentiable_and_cross_query_gradient) ... ok
+test_gt_does_not_mutate_routing (test_propagation.Propagation.test_gt_does_not_mutate_routing) ... ok
+test_inference_does_not_call_solver (test_propagation.Propagation.test_inference_does_not_call_solver) ... ok
+test_inherited_assignment_never_rematched (test_propagation.Propagation.test_inherited_assignment_never_rematched) ... ok
+test_no_legacy_parameters (test_propagation.Propagation.test_no_legacy_parameters) ... ok
+test_out_of_view_retained_bitwise (test_propagation.Propagation.test_out_of_view_retained_bitwise) ... ok
+test_rejected_positive_birth_gradient_and_rediscovery (test_propagation.Propagation.test_rejected_positive_birth_gradient_and_rediscovery) ... ok
+test_rejected_queries_get_understanding_gradient (test_propagation.Propagation.test_rejected_queries_get_understanding_gradient) ... ok
+test_discovery_ratios_pool_counts (test_supervision.Assignment.test_discovery_ratios_pool_counts) ... ok
+test_duplicate_birth_count_not_hidden_by_bipartite_assignment (test_supervision.Assignment.test_duplicate_birth_count_not_hidden_by_bipartite_assignment) ... ok
+test_full_loss_supervision_uses_no_global_rematching (test_supervision.Assignment.test_full_loss_supervision_uses_no_global_rematching) ... ok
+test_invisible_history_preserves_category_gradient (test_supervision.Assignment.test_invisible_history_preserves_category_gradient) ... ok
+test_missing_gt_can_be_discovered_later_not_seen_once_excluded (test_supervision.Assignment.test_missing_gt_can_be_discovered_later_not_seen_once_excluded) ... ok
+test_production_entrypoints_import (test_supervision.Assignment.test_production_entrypoints_import) ... ok
+test_four_frame_production_objective_backward (test_supervision.FullSequenceObjective.test_four_frame_production_objective_backward) ... ok
+test_identity_ratio_empty_frame_and_weighted_update (test_supervision.ObjectMetricAggregation.test_identity_ratio_empty_frame_and_weighted_update) ... ok
+test_no_history_is_not_an_identity_success (test_supervision.ObjectMetricAggregation.test_no_history_is_not_an_identity_success) ... ok
+test_adamw_groups_and_a2_style_schedule (test_training.Training.test_adamw_groups_and_a2_style_schedule) ... ok
+test_different_rank_graphs_and_missing_metrics (test_training.Training.test_different_rank_graphs_and_missing_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 10.179s
+
+OK

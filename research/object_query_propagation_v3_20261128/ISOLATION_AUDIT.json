@@ -1,0 +1,79 @@
+{
+  "status": "PASSED",
+  "original_B2_files_untouched": true,
+  "unchanged_files": [
+    "b2/data.py",
+    "b2/factory.py",
+    "b2/metrics.py",
+    "b2/source_location.py",
+    "b2/state.py",
+    "b2/__init__.py",
+    "b2/asset_verification.py",
+    "b2/candidates.py",
+    "b2/checkpoint.py",
+    "b2/decoder.py",
+    "b2/infer.py",
+    "b2/rendering.py",
+    "b2/run_policy.py",
+    "streaming_v1/data.py",
+    "streaming_v1/encoders.py",
+    "streaming_v1/evaluate.py",
+    "streaming_v1/factory.py",
+    "streaming_v1/layers.py",
+    "streaming_v1/logging_utils.py",
+    "streaming_v1/metrics.py",
+    "streaming_v1/model.py",
+    "streaming_v1/sampling.py",
+    "streaming_v1/state.py",
+    "streaming_v1/train.py",
+    "streaming_v1/__init__.py",
+    "streaming_v1/checkpointing.py",
+    "streaming_v1/config.py",
+    "streaming_v1/decoder.py",
+    "streaming_v1/infer.py",
+    "streaming_v1/losses.py",
+    "streaming_v1/objects.py",
+    "streaming_v1/rendering.py",
+    "streaming_v1/visualize.py"
+  ],
+  "modified_or_removed_files": [
+    "b2/evaluate.py",
+    "b2/memory_losses.py",
+    "b2/model.py",
+    "b2/preflight.py",
+    "b2/train.py",
+    "b2/training.py",
+    "b2/admission.py",
+    "b2/bootstrap.py",
+    "b2/config.py",
+    "b2/losses.py",
+    "b2/objects.py"
+  ],
+  "dataset_manifest_shared_readonly": true,
+  "manifest_sha256": "c6156ba196c5e8fbc3cd2880aad6a2640037125a8a003189da927e9fa08c9fbd",
+  "train_windows": 8119,
+  "val_windows": 1625,
+  "preflight_samples": [
+    {
+      "index": 0,
+      "scene": "scene0000_00",
+      "context": [
+        3506,
+        3528,
+        3551,
+        3596
+      ]
+    },
+    {
+      "index": 7,
+      "scene": "scene0000_01",
+      "context": [
+        5295,
+        5321,
+        5347,
+        5373
+      ]
+    }
+  ],
+  "source_rechecked_before_submission": true
+}

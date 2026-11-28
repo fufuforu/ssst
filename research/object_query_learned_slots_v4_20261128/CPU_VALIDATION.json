@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "tests": 17,
+  "fixed_learned_queries": true,
+  "token_child_probabilities_identical": true,
+  "full_four_frame_objective_backward": true,
+  "GPU_verified": false
+}

@@ -1,0 +1,14 @@
+{
+  "job_id": "88311",
+  "kind": "learned fixed slot V4 real-data preflight",
+  "gpus": 1,
+  "partition": "3090,4090",
+  "formal_training_submitted": false,
+  "checked_at": "2026-11-28T21:20:40.119452+08:00",
+  "GPU_result_verified": false,
+  "JobState": "PENDING",
+  "NodeList": "",
+  "Reason": "Priority",
+  "partition_changed_from": "a6000",
+  "Partition": "3090,4090"
+}
