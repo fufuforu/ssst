@@ -1,0 +1,14 @@
+{
+  "job": "88226",
+  "root": "/space/mawb/object_tracking_formal4ep_1024_20261128",
+  "gpus": 8,
+  "epochs": 4,
+  "total_updates": 4060,
+  "global_batch": 8,
+  "short_quality_gate_waived": true,
+  "initialization": "fresh; no pilot checkpoint",
+  "GPU_formal_update_verified": false,
+  "validation": "final only after final checkpoint",
+  "snapshot": "88226 3090,4090 PENDING  gres/gpu:8 (null)",
+  "polling_stopped": true
+}

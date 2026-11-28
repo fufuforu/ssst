@@ -1,0 +1,12 @@
+{
+  "job": "88225",
+  "parent_job": "88220",
+  "partition": "a6000",
+  "gpus": 1,
+  "mode": "inference only; preserve completed training capacity results",
+  "fix": "no_grad permits local semantic-lift adjoint; inference_mode did not",
+  "cpu_tests_passed": 3,
+  "GPU_execution_verified": false,
+  "snapshot": "88225 a6000 PENDING  gres/gpu:1 (null)",
+  "polling_stopped": true
+}

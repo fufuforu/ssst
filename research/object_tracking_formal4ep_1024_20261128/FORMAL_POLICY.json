@@ -1,0 +1,24 @@
+{
+  "short_quality_gate_waived": true,
+  "reason": "User requested full four-epoch learning before judging matching quality",
+  "preflight_required": true,
+  "nonfinite_loss_and_gradient_checks": true,
+  "parent_job": "88217",
+  "short_receipt": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/short_training/COMPLETE.json",
+  "short_autonomous_quality": {
+    "match_precision": 0.03305322128851541,
+    "match_recall": 0.1638888888888889,
+    "birth_recall": 0.29555555555555557
+  },
+  "initialization": "fresh task modules; frozen pretrained Omega/SAM; no pilot checkpoint",
+  "epochs": 4,
+  "updates_per_epoch": 1015,
+  "total_updates": 4060,
+  "gpus": 8,
+  "global_batch": 8,
+  "checkpoint_policy": "final only",
+  "validation_policy": "once after final checkpoint",
+  "tensorboard": "http://192.168.1.240:6008/#scalars",
+  "tensorboard_run": "formal",
+  "source_experiment": "/space/mawb/object_tracking_baselinecoverage_1024_20261128"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "tests": 44,
+  "tokens_per_frame": 1024,
+  "children": 16,
+  "max_four_frame_gaussians": 65536
+}

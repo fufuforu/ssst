@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "policy_tests": 5,
+  "python_ast": "PASSED",
+  "bash_syntax": "PASSED",
+  "sha256": "PASSED",
+  "budget": 4060
+}
