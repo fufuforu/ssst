@@ -1,0 +1,13 @@
+{
+  "diagnostic_job": 88408,
+  "status": "COMPLETED",
+  "optimizer_updates": 0,
+  "sp_query_repeat_max_abs": 1.1920928955078125e-06,
+  "decoder_fixed_inputs_exact": true,
+  "first_frame_native_same_inputs_exact": true,
+  "BF16_fixed_seed_GS_all_frames_exact": true,
+  "object_ids_and_active_masks_exact": true,
+  "raw_BF16_independent_execution_parity": false,
+  "raw_FP32_GS_all_frames_pass_original_tolerance": true,
+  "raw_FP32_membership_all_frames_pass_original_tolerance": false
+}

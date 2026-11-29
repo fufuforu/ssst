@@ -1,12 +1,19 @@
 {
-  "previous_job": 88406,
-  "completed_screen_arms": 6,
-  "updates_per_arm": 128,
-  "candidate": "b2",
-  "quality_ranking_confident": false,
-  "failure": "joint imported screen.model before load_a2/runtime bootstrap",
-  "scope": "two joint preflight updates only; no screen/cache replay",
-  "prior_joint_optimizer_updates": 0,
-  "formal_training_submitted": false,
-  "screen_source": "/space/mawb/object_query_twolevel_a2_retry2_20261129"
+  "previous_failed_joint_job": 88407,
+  "diagnosis_job": 88408,
+  "scope": "two BF16 joint preflight updates after controlled observation/API check",
+  "optimizer_updates_before_retry": 0,
+  "production_model_and_data_unchanged": true,
+  "new_tests": 7,
+  "validation_tolerance_unchanged": true,
+  "controlled_primitives": [
+    "native SP initialization",
+    "object SP initialization if present",
+    "current-frame Gaussian lifting"
+  ],
+  "primitive_input_values_order_and_call_counts_checked_exactly": true,
+  "temporally_propagated_modules_recomputed": true,
+  "fixture_use_with_autograd_forbidden": true,
+  "raw_BF16_independent_reproducibility_not_certified": true,
+  "formal_training": false
 }
