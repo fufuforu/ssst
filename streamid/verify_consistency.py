@@ -31,15 +31,19 @@ def main():
                 dest=run/f'{split}_{i}';dest.mkdir()
                 write(dest/'CLIP.json',dict(split=split,index=i,metadata=row))
                 torch.cuda.reset_peak_memory_stats();tick=time.perf_counter()
-                correctness(model,batch['inputs']['images'],dest)
-                records.append(dict(split=split,index=i,scene=row['scene'],passed=True,
+                passed=True
+                try:correctness(model,batch['inputs']['images'],dest)
+                except AssertionError:passed=False
+                records.append(dict(split=split,index=i,scene=row['scene'],passed=passed,
                     seconds=time.perf_counter()-tick,peak_allocated_bytes=torch.cuda.max_memory_allocated()))
                 write(run/'PROGRESS.json',records);del batch
                 if len(seen)==2:break
-        write(run/'COMPLETE.json',dict(passed=True,clips=records,gpu=torch.cuda.get_device_name(),
+        passed=all(row['passed'] for row in records)
+        write(run/'COMPLETE.json',dict(passed=passed,clips=records,gpu=torch.cuda.get_device_name(),
             backbone_attention_backend='MATH, FP32',training=False,optimizer_step_verified=False,
-            feature_criterion='LayerNorm interface allclose 1e-4 + raw relative L2 <= 1e-5; raw errors retained',
+            feature_criterion='Raw and LayerNorm relative L2 <= 1e-5; normalized max abs <= 1e-3; raw allclose retained',
             task_output_criterion='Original atol=rtol=1e-4; anchor source indices exact'))
+        if not passed:raise AssertionError('One or more multi-scene consistency checks failed')
     except Exception as error:
         write(run/'FAILED.json',dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc()))
         raise
