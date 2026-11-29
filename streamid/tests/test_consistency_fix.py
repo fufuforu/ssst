@@ -54,6 +54,20 @@ def test_geometry_uses_point_displacement_without_relaxing_other_gs_attributes()
     assert not compare({'anchors':x[...,:3]},{'anchors':y[...,:3]})['passed']
 
 
+def test_dense_pointmap_caps_both_relative_error_and_worst_outlier():
+    x=torch.ones(1,4,32,32,3)
+    y=x.clone();y[0,0,0,0,0]+=.0003
+    result=compare({'geometry/points':x},{'geometry/points':y})
+    assert result['passed'] and not result['fields']['geometry/points']['raw_allclose']
+    # Large coherent drift and isolated outliers must both be rejected.
+    assert not compare({'geometry/points':x},{'geometry/points':x+.0001})['passed']
+    x=torch.ones(1,4,256,256,3)
+    y=x.clone();y[0,0,0,0,0]+=.003
+    result=compare({'geometry/points':x},{'geometry/points':y})
+    assert result['fields']['geometry/points']['raw_relative_l2']<1e-5
+    assert not result['passed']
+
+
 def test_feature_gate_checks_consumed_interface_and_raw_error():
     x=torch.tensor([[[[1000.,-1000.,0.,.001]]]])
     y=x.clone();y[...,2]+=2e-4

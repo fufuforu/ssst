@@ -20,7 +20,7 @@
     },
     {
       "path": "streamid/CONSISTENCY_FIX_ZH.md",
-      "sha256": "0f541a3434cedf653d4fcdd35a09b80ca652752692df99a96f612fa2a25f9d35"
+      "sha256": "ffecc05d4974cebeb41932b5d0ade2288fe09f8a2b7643de4b4778f865ed0cb0"
     },
     {
       "path": "streamid/CPU_VALIDATION.json",
@@ -80,7 +80,7 @@
     },
     {
       "path": "streamid/gpu_preflight.py",
-      "sha256": "0653699747ec0655fa31b3ac6c5063f4d3a48b25335abbbf791e911dec4b53d2"
+      "sha256": "be984e5df31b13eda88148b93137fe751db41c481bae470985e0079e698e9e10"
     },
     {
       "path": "streamid/identity.py",
@@ -140,7 +140,7 @@
     },
     {
       "path": "streamid/tests/test_consistency_fix.py",
-      "sha256": "4ef3b56ffad6d19fea06a9efcbf1bdd75483937a7ad62e1f1df93d8b0c0f0886"
+      "sha256": "7b0334920474d6af4dd0b491898b95784429d338bc8ac92106985ae64c768bce"
     },
     {
       "path": "streamid/tests/test_core.py",
@@ -316,7 +316,7 @@
     },
     {
       "path": "streamid/verify_consistency.py",
-      "sha256": "69dd538ac21932cdef256f405e2bb2057a27f6a0886f79c2674fceb4e408fe2a"
+      "sha256": "8a051cdcaa49f7a4a35f827cdac72cadd58f0870a58b8fc60edb7517d9000c50"
     }
   ],
   "base_commit": "3af2fa2",

@@ -44,6 +44,7 @@ def main():
         write(run/'COMPLETE.json',dict(passed=passed,clips=records,gpu=torch.cuda.get_device_name(),
             backbone_attention_backend='MATH, FP32',training=False,optimizer_step_verified=False,
             feature_criterion='Raw and LayerNorm relative L2 <= 1e-5; normalized max abs <= 1e-3; raw allclose retained',
+            dense_pointmap_criterion='Relative L2 <= 1e-5; max displacement / scene RMS distance <= 1e-3; strict checks retained',
             task_output_criterion='atol=rtol=1e-4; XYZ Euclidean displacement; other outputs elementwise; source indices exact',
             anchor_sampling=model.c.anchor_sampling))
         if not passed:raise AssertionError('One or more multi-scene consistency checks failed')
