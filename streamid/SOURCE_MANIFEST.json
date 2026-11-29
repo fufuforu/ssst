@@ -1,0 +1,310 @@
+{
+  "upstream": {
+    "StreamVGGT": {
+      "repo": "wzzheng/StreamVGGT",
+      "commit": "05682bcb05683c4c71522e9cb618fc8ca349063c"
+    },
+    "MOTIP": {
+      "repo": "MCG-NJU/MOTIP",
+      "commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc"
+    },
+    "InsTok3D": {
+      "repo": "yoomimi/instok3d",
+      "commit": "d790488235f7d9ee8688c4640e7fb14fae786823"
+    }
+  },
+  "files": [
+    {
+      "path": "streamid/ARCHITECTURE_ZH.md",
+      "sha256": "71a995d8d349477287167c5c6f18208adc0e4864742ade1986fbe3c66977627c"
+    },
+    {
+      "path": "streamid/CPU_VALIDATION.json",
+      "sha256": "6032fa162154f2a3ad4eb5b6b08dbd8f570ed8b8c1bfa24a7d7d870076d2a24a"
+    },
+    {
+      "path": "streamid/LOCAL_REUSE.json",
+      "sha256": "a8cd63947f63082653ed4921ce0e8fffb3f58cb8163c5678ea61dc869410023b"
+    },
+    {
+      "path": "streamid/PREFLIGHT_CONFIG.json",
+      "sha256": "953aff28f262b6353243a72214099050782e17886b4217aadd6e3209bfa7ed64"
+    },
+    {
+      "path": "streamid/README_ZH.md",
+      "sha256": "4a6d027f4211096cc5e86c94c851d9104be48cdc0ac39b3fb63a5cc8d63d727b"
+    },
+    {
+      "path": "streamid/WEIGHT_SOURCE.json",
+      "sha256": "4e517ee7af4db0388c40de68fbd72a4601610c9614bd3ba0bab034617047ba6c"
+    },
+    {
+      "path": "streamid/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/anchors.py",
+      "sha256": "eb8c55d6c118836ba2c53cbb9334cd833818ea6c6e6f9beac3c81585cd03a76b"
+    },
+    {
+      "path": "streamid/audit_instances.py",
+      "sha256": "5b6cb65bf81cd13cfcb237fead2909d9dbd7e3abf07482b5e97098b86bbd9cb2"
+    },
+    {
+      "path": "streamid/backbone.py",
+      "sha256": "5b28a9ed495ac3c4288ea45742c707f04a11fcc609af8b7ab3f1fa051f544b63"
+    },
+    {
+      "path": "streamid/cameras.py",
+      "sha256": "3e2efe5f72ec78ce313749e26c0e15b9fc34e754ab36ca04f408eff224b219a5"
+    },
+    {
+      "path": "streamid/config.py",
+      "sha256": "90bf81f73a099c9ff814aba8d8967983a1a3b8d1651c6350215253cacf49c9d4"
+    },
+    {
+      "path": "streamid/data.py",
+      "sha256": "db0156f98c0666793bdb2500205fd3180b9ad7bc9bf0554159dd08f8368b0781"
+    },
+    {
+      "path": "streamid/evaluation.py",
+      "sha256": "3826eed49469166cc76993f2da18dcd92358abaad2fd9d2d9aa16891feefc1d3"
+    },
+    {
+      "path": "streamid/gpu_preflight.py",
+      "sha256": "c3b9ef9d24ba22a47a1cf1c1a783749447e59bdc0695912475e95a9ed28e7612"
+    },
+    {
+      "path": "streamid/identity.py",
+      "sha256": "ad31df04dde05da87b81dc972092f0390fa29ad503e12ef7340dd54d05f2832e"
+    },
+    {
+      "path": "streamid/inspect_parameters.py",
+      "sha256": "f28e4cc358a1edeaa001934468bc35c3ee9c7dd11d47740a30540253640f0abe"
+    },
+    {
+      "path": "streamid/logging.py",
+      "sha256": "abb90ee41d7e380f0d2a73582fc37451ff9c1f74f94a4ea73aa2ca12b4af3021"
+    },
+    {
+      "path": "streamid/losses.py",
+      "sha256": "c17f9dcb0eda48c975efdb245dc191c863a71b7c53e084845f44e30fc0e71819"
+    },
+    {
+      "path": "streamid/metrics.py",
+      "sha256": "46b7545548c1d9766b8b34eba4c6d7b365102af1d4be04181b424512951e7235"
+    },
+    {
+      "path": "streamid/model.py",
+      "sha256": "787fbc0e034aa17a423c497edc9fe98bf05b521bef494bc5ed6e6a5f4559a89e"
+    },
+    {
+      "path": "streamid/objects.py",
+      "sha256": "6bc3e25737117eb7b4399b6284aea2e353a36e18f09525ec1a5232e1a81d2cf0"
+    },
+    {
+      "path": "streamid/reconstruction.py",
+      "sha256": "4e97a7b219f21fefade90f2dd27b6511c6e76eb2349408d52369e5a2f49966aa"
+    },
+    {
+      "path": "streamid/rendering.py",
+      "sha256": "bbcb28220e9d5b4cfeb5c4285511e43229cd01f1d528db15e9d8a23bc7f66d37"
+    },
+    {
+      "path": "streamid/runtime.py",
+      "sha256": "4cf7eaef14e1be808e5f7f9e728abba3108f1e7bb8ee3f50a0560ceb04fdad8f"
+    },
+    {
+      "path": "streamid/serve_tensorboard.py",
+      "sha256": "2df7b01a4a741e829dbe217612b243abeb87f3c890d03eb11b7f0bfcbc360417"
+    },
+    {
+      "path": "streamid/slurm/preflight.sbatch",
+      "sha256": "d09867a573c4d4bc2e037f1da093d08f0e4a20017eeeeb37ee7cfabaa33cf9ee"
+    },
+    {
+      "path": "streamid/tests/official_motip_id_decoder.py.txt",
+      "sha256": "af053ea63839508b87523b6ddf78969fa573920cdc25f8d6bb58ce5f2ea40361"
+    },
+    {
+      "path": "streamid/tests/test_camera_conventions.py",
+      "sha256": "1144822f1b3da56f5a1f81f32f76af99dc03353f210a52d5cff0cb65d843ab5d"
+    },
+    {
+      "path": "streamid/tests/test_core.py",
+      "sha256": "9dd945fd036585c5262666179228246170f585628654f6588c559a79aa395904"
+    },
+    {
+      "path": "streamid/tests/test_integration.py",
+      "sha256": "04ed03399e69b11ff20de6dd8d1ca2e44ed748d426e82083f1335a8ccb0a8972"
+    },
+    {
+      "path": "streamid/tests/test_reference.py",
+      "sha256": "e89dc1d943ea8067e9a7b1c04117b23a42e9bca8b3a382f53301def29fde1fd8"
+    },
+    {
+      "path": "streamid/tests/test_training.py",
+      "sha256": "5e59e6ea832e14d71db1adc14b6e2921ed14c58cc29d3f86e8390843b44ba312"
+    },
+    {
+      "path": "streamid/training.py",
+      "sha256": "95cef51b3ca37bb3fae6eb627bc235405341acd5a029b73c7417877cb400c8f2"
+    },
+    {
+      "path": "streamid/vendor/MOTIP_ADAPTATION.patch",
+      "sha256": "9709a3927178ce17d5c5219c4d6ed65742bce8ba5b980a55790c114bbafa289a"
+    },
+    {
+      "path": "streamid/vendor/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/local_renderer/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/local_renderer/gs.py",
+      "sha256": "f8694faa0c37351bde935a2acb175c957e94edb35147b8dd0d3163c6ce6e908c"
+    },
+    {
+      "path": "streamid/vendor/local_renderer/sh1.py",
+      "sha256": "49552eacad0cf5c90539b9d606fcff72ea56981e8979be4a5712face46cef1a8"
+    },
+    {
+      "path": "streamid/vendor/motip/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "streamid/vendor/motip/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/motip/ffn.py",
+      "sha256": "3820cd5d83abd435a33bb2c10f8c2dfa6100d592a4b6939f57df0640b6c29421"
+    },
+    {
+      "path": "streamid/vendor/motip/id_decoder.py",
+      "sha256": "0650d7585e2f38e36e0e59efdb481df8f199150e1003bc5b7c4708810685a719"
+    },
+    {
+      "path": "streamid/vendor/motip/misc.py",
+      "sha256": "d8a5299e958cdc6b0c4e67dec2592064696f2d168ba647ee1462717f41712c63"
+    },
+    {
+      "path": "streamid/vendor/motip/trajectory_modeling.py",
+      "sha256": "79aab6a069173f52093a312de8de13a3f0a1bdcdee2eb3658a46705e08ce3b70"
+    },
+    {
+      "path": "streamid/vendor/querysplat/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "streamid/vendor/querysplat/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/querysplat/attention.py",
+      "sha256": "986a248a9b86ae54c0572f95348488efceabbbca626a299a7361e00a5b75f280"
+    },
+    {
+      "path": "streamid/vendor/querysplat/enc_dec.py",
+      "sha256": "b7eb54378d10b38a1aefb3537d9113faabf0a3a313b23ccfade8ff15aa90bc8f"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/LICENSE.txt",
+      "sha256": "172efe697a38f292c409ee8b03e181c5777f781208565ec87feb4e0291237fe3"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/heads/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/heads/camera_head.py",
+      "sha256": "9abd21c48f01755799266d7f8979c57d2167d5b98bff0e062dc69bbcc82491fc"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/heads/dpt_head.py",
+      "sha256": "1527cfcf1583f3ac3e1da4bc7643d40441ec8b792faad3aee3d828ea62433a12"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/heads/head_act.py",
+      "sha256": "5f43ccda6fabc2659086e7b3f4923c2c4eedffa9725cfb49ac2d2b1d7a8dc1fb"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/heads/utils.py",
+      "sha256": "3b3e15fcbfc6d73d4ef291cfcf7c9357f1dbd8718662d04e996aeeed6dbe0e7f"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/__init__.py",
+      "sha256": "8e4a1f7bc60b4da36f4e4c160f4d03940361c19fd4c93b580468cac4c12d3e8d"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/attention.py",
+      "sha256": "62196285614f4a67f5819094a491b227bda76cc9ac3010517f8819b9a7fad8e9"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/block.py",
+      "sha256": "4a21cd566f1a4c9bc15ea8c95c8989258d11802826a90faf79119bdfc614fa15"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/drop_path.py",
+      "sha256": "b8eb30d82fb5ca7586a368c4d10f2c0d2685b38a628ace439796d66170ac0fc9"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/layer_scale.py",
+      "sha256": "b9dd4d0ff827343e5bae7d6e696ebc25a5ef1b8c8a660fb5ecc6247fc000202d"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/mlp.py",
+      "sha256": "9120a6b740808121d41b948581b4bcc969a008f798e90e3bfc9675ecb52a2c39"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/patch_embed.py",
+      "sha256": "bddc30a50d1935488e726630d504f94ea4df19a2dd242f8d9cc7ab6137b05807"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/rope.py",
+      "sha256": "3299ac7d02d95b1f9585a903f4b3a4dcd0e95a8bdf15977b11205eeaa5803ccb"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/swiglu_ffn.py",
+      "sha256": "2d02236d50ecddb9cbd72d30332ea890475d2e9441c9f0d24510f5998682dd4e"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/layers/vision_transformer.py",
+      "sha256": "f6fdeccfe71d05d3d0f6c2ad3def45bf078ffe61b8557e834d1894122fe424e5"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/models/aggregator.py",
+      "sha256": "1a57ba926c22c1c16fff499506ae7572eb72b8172faa276f749f05969debfaa0"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/utils/geometry.py",
+      "sha256": "c0691f3c710566eaa6d6b7e9a378b00cde5a8378dcabd13fa43e477ee3a94b47"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/utils/pose_enc.py",
+      "sha256": "cc01606b046b2f3db5141f4e6512a61172d1df2913b2aef485d1adb88e18e342"
+    },
+    {
+      "path": "streamid/vendor/streamvggt/utils/rotation.py",
+      "sha256": "7fc9d4d34e93b212c79b761ea9f963baff18f8cfbb78ba9e2c24e403222c6608"
+    }
+  ],
+  "base_commit": "3af2fa2",
+  "existing_worktree_preserved": true,
+  "git_sparse_checkout_reason": "Old loose object bc61229d1f32dd198cc9b6add3e86b7455ed9d9c for group_locusgs/submit_train.sh is corrupt; avoid that historical subtree",
+  "vendor_formatting": "Trailing whitespace and surplus EOF blank lines normalized; no operation changed"
+}

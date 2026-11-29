@@ -1,0 +1,50 @@
+from dataclasses import asdict, dataclass
+
+
+@dataclass
+class Config:
+    tokens_per_frame: int = 1024
+    children: int = 16
+    object_queries: int = 100
+    feature_dim: int = 2048
+    reconstruction_dim: int = 2048
+    reconstruction_layers: int = 12
+    reconstruction_heads: int = 16
+    color_layers: int = 6
+    rgb_patch_size: int = 16
+    scale_cap: float = .075
+    sh_rest_scale: float = .1
+    object_dim: int = 256
+    object_layers: int = 4
+    object_heads: int = 8
+    object_self_attention: bool = True
+    id_slots: int = 256
+    id_dim: int = 256
+    id_layers: int = 6
+    id_head_dim: int = 32
+    id_relative_time_length: int = 4096
+    backbone_size: int = 518
+    image_size: int = 256
+    checkpoint_blocks: bool = True
+    no_object_weight: float = .1
+    class_cost: float = 2.
+    bce_cost: float = 5.
+    dice_cost: float = 5.
+    lambda_cls: float = .2
+    lambda_mask: float = .5
+    mask_bce_weight: float = 1.
+    mask_dice_weight: float = 1.
+    lambda_id: float = .1
+    novel_mask_weight: float = 1.
+    lpips_weight: float = .05
+    ssim_weight: float = .2
+    opacity_weight: float = .01
+    confidence_threshold: float = .5
+    id_threshold: float = .1
+    mask_threshold: float = .5
+    min_mask_pixels: int = 16
+    learning_rate: float = 1e-4
+    weight_decay: float = .05
+    epochs: int = 4
+    def to_dict(self):
+        return asdict(self)
