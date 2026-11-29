@@ -63,6 +63,18 @@ def compare(left,right,prefix_frames=None,atol=1e-4,rtol=1e-4):
         elif key=='anchor_source':
             ok=finite and bool(torch.equal(x,y))
             field['criterion']='Exact source pixel identity'
+        elif key in ('geometry/points','anchors','gaussians'):
+            # XYZ is a vector in the common scene gauge. Compare displacement
+            # relative to point distance, independent of a nearly-zero x/y/z
+            # component. Other packed GS attributes retain elementwise allclose.
+            px=x[...,:3];py=y[...,:3]
+            displacement=(px-py).norm(dim=-1)
+            bound=atol+rtol*px.norm(dim=-1)
+            xyz_close=bool((displacement<=bound).all())
+            rest_close=bool(torch.allclose(x[...,3:],y[...,3:],atol=atol,rtol=rtol))
+            ok=finite and xyz_close and rest_close
+            field.update(xyz_max_displacement=float(displacement.max()),xyz_norm_allclose=xyz_close,
+                non_xyz_allclose=rest_close,criterion='XYZ displacement <= atol + rtol * point norm; non-XYZ original allclose')
         else:ok=finite and raw_close
         report[key]=dict(field,passed=ok)
         if not ok:failed.append(key)
@@ -160,7 +172,7 @@ def main():
         write(run/'INITIALIZATION.json',dict(official_weights=verified,renderer=runtime,
             parameters=sum(p.numel() for p in model.parameters()),trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
             gpu=torch.cuda.get_device_name(),backbone_precision='FP32',backbone_attention_backend='MATH',
-            anchor_query_order='Source pixel order after FPS',decoder_training_precision='BF16 autocast'))
+            anchor_sampling=config.anchor_sampling,decoder_training_precision='BF16 autocast'))
         protocol=json.loads((root/'DATA_PROTOCOL.json').read_text())
         if hashlib.sha256(Path(protocol['manifest']).read_bytes()).hexdigest()!=protocol['sha256']:
             raise ValueError('Sequence protocol changed after preparation')

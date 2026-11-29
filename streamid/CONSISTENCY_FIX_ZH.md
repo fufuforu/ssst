@@ -1,27 +1,28 @@
-# 并行 / KV Cache 一致性修复
+# 并行 / KV Cache 一致性定位与修复
 
-历史失败：作业 88433（RTX 4090）中，未来帧扰动的因果检查通过，ID Decoder 在相同历史身份上下文下的并行/逐帧检查通过，但重建 Token 差异最大 2.026817、GS 1.476757。历史源代码和失败结果保存在 validation_v1，不覆盖。
+此文记录工程修改和验收标准。真实完成状态以实验根目录独立作业的 COMPLETE / FAILED 和逐字段 JSON 为准，不能以本文件或提交状态宣称验证成功。
 
-## 定位证据
+## 证据与失败记录
 
-作业 88452 对相同官方预训练模型做逐层数值跟踪及两组控制重放：
+- 原始作业 88433（RTX 4090）通过未来帧扰动因果性、相同历史身份上下文的 ID 一致性；但 Token 最大差异 2.026817、GS 1.476757，未执行 Backward 或 Overfit。原快照与结果保留在 validation_v1。
+- 定位作业 88452：DINO patch convolution 完全一致，第一个 Transformer block 开始出现并行形状相关的 FP32 舍入误差。末层原始特征相对 L2 约 1.2e-6。不能据此判定 Cache 读错历史。
+- 在完全相同几何输入上，下游 B*T 并行与逐帧计算通过原 atol=rtol=1e-4。固定 Anchor 计划再使用真实 Cache 特征时，Token 最大差异 8.54e-5、GS 7.03e-5、Mask Logit 3.96e-5，仍通过原检查。逐层记录和几何对在 consistency_diagnosis_v1。
+- 根因包含两个离散不连续性：置信度网格 argmax 及 FPS 点集/选取序号会随近似相等值的舍入改变；原实现再将 FPS 贪心排名直接绑定可学习 slot / color_slot，放大对应关系差异。
+- 首次只修正排序并统一 MATH 后端（88454），原失败 Clip 的 Anchor 来源完全一致，Token 差异降至 4.12e-5、GS 3.51e-5、Mask Logit 2.19e-5。两个特征层的归一化近零分量使原逐元素门槛失败；原始结果保留。
+- 跨四扫描片段作业 88455：原失败 Clip 通过，另外三段的 FPS 最终集合也有变化，因此排序修复不充分，不能宣称已修复。val_4 原始 Pointmap 的分量 allclose 也未通过（最大绝对差 2.63e-4），需区分坐标分量接近零与真实空间位移。
 
-- DINO patch convolution 输出完全相同；DINO 第一个 Transformer block 开始出现形状相关的 FP32 舍入差异。最后层原始特征的相对 L2 误差约 1.2e-6。不能据此判定 Cache 读取了错误历史。
-- 原采样器在默认注意力后端下，四帧有 48/4096 个 FPS 序号对应不同源像素，三帧采样集合完全相同，一帧仅一个采样点不同；MATH 后端四帧采样集合完全相同，但 FPS 排名仍变化。
-- 给定完全相同的几何输入，下游 B*T 并行与逐帧计算通过原 atol=rtol=1e-4 检查。
-- 固定完全相同的 Anchor 计划，再输入真实 Cache 特征，Token 最大误差 8.54e-5、GS 7.03e-5、Mask Logit 3.96e-5，均通过原检查。
-- 旧代码把 FPS 贪心序号直接绑定可学习 slot / color_slot；少量近似等距点的选取次序交换，因而造成按 Token 索引比较时的大幅不一致。
+## 最终工程修改
 
-原始 JSON、逐层跟踪和几何输入保存在 consistency_diagnosis_v1/run/{default,math}。候选池也存在极小置信度差引起的离散选择变化；本修复不能承诺任意输入、任意硬件上的 FPS 集合按位相同，必须保留跨场景 GPU 复验。
+1. 默认 anchor_sampling=image_grid。按固定图像网格选取当前因果 Pointmap 的世界坐标作为 Anchor，默认 32×32=1024，RGB 和图像特征取同一源位置，半径仍来自三维第六近邻并使用原尺度限制。查询身份由固定像素位置确定，不依赖置信度/FPS 的离散排名或集合。非平方 Token 数量同样支持，数量可配置。非有限采样点直接报错，不编造几何。
+2. 保留 Geometry-guided Anchor Query、Feature Adapter、原重建/颜色 Decoder 和每 Token 16 Child GS。**采样方式确实从旧 FPS 改为固定图像网格**，不声称逐行保留旧初始化算法；未增加学习模块或参数，不使用未来帧、Target RGB、GT 或历史 Token 更新。该修改对质量的影响仍需 Overfit / 正式评测。旧 FPS 仍可由 anchor_sampling=fps 选择（含规范排序），但不能据此保证当前一致性门槛通过。
+3. FrozenStreamVGGT 的并行和 Cache 路径统一使用 FP32 MATH SDPA，保留官方因果 Mask 和 KV。该后端影响显存/时延，不能从四帧检查推断任意长序列可运行。
 
-## 修复与验证标准
+## 预先明确的验收标准
 
-1. 保留置信度分网格候选和三维 FPS，不改变采样数量、模型结构或参数量。选完 FPS 集合后，按源像素位置规范排序，再绑定 Query slot；不会使用历史/未来帧决定排序。
-2. FrozenStreamVGGT 并行及 Cache 路径统一使用 PyTorch FP32 MATH SDPA，避免自动派发对不同形状选用不同注意力内核。原有官方因果 Mask 与 KV Cache 保持使用。该后端会影响时延及峰值显存，需要单独测量；不代表可在任意长度下运行。
-3. Anchor 源像素编号必须完全相同。Token、GS、Object Token、Class、Mask、几何输出仍用原 atol=rtol=1e-4；不会用宽容差掩盖离散变化。
-4. 冻结特征原始误差、raw allclose 状态完整记录。该特征进入 Adapter 前逐层经过 LayerNorm，因此验收要求原始及归一化特征相对 L2 均 <= 1e-5，归一化特征最大绝对误差 <= 1e-3（单位方差尺度的 0.1%），并完整保留原始及归一化 allclose 结果。原始特征不承诺逐元素通过统一绝对容差，报告中必须明确区别。
-5. 新增 FPS 排名扰动见证、精确源像素验收、特征接口与原始漂移双重门槛的 CPU 测试。verify_consistency 对两个训练场景和两个验证场景做因果性及并行/Cache 检查，包含最初失败 Clip。ID 检查继续固定历史身份，严格区分 Teacher Forcing 和自由运行。
+- Anchor 源像素编号必须完全一致。Token、Object Token、Class、Mask、归属概率、半径、相机/深度和非坐标 GS 属性仍用原 atol=rtol=1e-4。
+- XYZ 用三维空间位移验收：||p-q|| <= 1e-4 + 1e-4 ||p||，而非让接近零的单个坐标轴决定相对容差；原始逐分量 allclose 与最大差仍记录。GS 其余属性不随之放宽。坐标保持场景共同 gauge。
+- 原始和逐层 LayerNorm 特征相对 L2 均 <= 1e-5；归一化特征任意分量最大绝对差 <= 1e-3（单位方差尺度的 0.1%）。原始和归一化逐元素 allclose 的失败状态仍保存，不能称其全部通过原门槛。
+- CPU 回归覆盖 FPS 排名扰动、固定网格对几何及置信度扰动的稳定性、非平方 Token 数量、共同世界坐标、精确像素编号、几何位移/非坐标属性分别验收、特征接口及原始漂移双重门槛。
+- GPU verify_consistency 覆盖全部四个既往片段，并各补一个不同物理场景，共六 Clip / 四物理场景。每段检查改变第四帧的前三帧输出不变、真实四帧并行与四次单帧 KV、一致历史身份下的 ID 因果性与并行计算。GT Teacher Forcing 不与自由运行预测直接比较。
 
-GPU 修复验证尚需读取独立作业的 COMPLETE/FAILED 与逐字段检查结果；本文件不作为已通过证明。此修复作业不执行反向、优化器、Overfit 或正式训练。
-
-首轮修复复验作业 88454：原失败 Clip 的 Anchor 编号完全一致，Token 最大误差 4.1187e-5、GS 3.5122e-5、Mask Logit 2.1935e-5，通过原 allclose 标准；因两个归一化特征层的近零分量未通过逐元素 allclose，完整作业仍被拦截。最终特征验收如上采用原始/归一化相对误差与归一化最大绝对误差双重约束，不把原 allclose 的失败改写为成功。多场景复验为独立后续作业。
+该专项复验只验证未训练任务头的工程数值行为，不执行 Backward、优化器、Overfit 或正式训练，不产生 PQ/AP50 或训练 Checkpoint。

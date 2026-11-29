@@ -49,10 +49,11 @@ class Reconstruction(nn.Module):
         features = sum(weight*norm(x.float()) for weight,norm,x in
             zip(self.layer_logits.softmax(0), self.layer_norms, geometry['features']))
         context = self.feature_adapter(features.flatten(0,1))
-        # Discrete FPS selection reuses the mature seed_anchors implementation.
+        # Fixed image sites avoid discrete FPS rank/set jumps between parallel
+        # and cached FP32 execution; XYZ/radii remain geometry-guided.
         mu,radius,color,source = seed_anchors(points.reshape(b*t,1,h,w,3),
             geometry['confidence'].reshape(b*t,1,h,w), geometry['rgb'].reshape(b*t,1,3,h,w),
-            c.tokens_per_frame, return_source_indices=True)
+            c.tokens_per_frame, return_source_indices=True, sampling=c.anchor_sampling)
         gh,gw = geometry['grid']
         xy = torch.stack(((source%w+.5)*2/w-1,(source//w+.5)*2/h-1),-1)
         spatial = context.transpose(1,2).reshape(b*t,-1,gh,gw)

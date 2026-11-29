@@ -14,7 +14,7 @@ def unproject(depth, k, c2w):
 
 
 @torch.no_grad()
-def seed_anchors(points, confidence, rgb, count=1024, candidate_side=48, return_source_indices=False):
+def seed_anchors(points, confidence, rgb, count=1024, candidate_side=48, return_source_indices=False, sampling='fps'):
     """Per-view image-grid coverage, confidence filtering, deterministic 3D FPS.
 
     Keep top confidence point per grid cell before FPS (not global top-k).
@@ -24,11 +24,30 @@ def seed_anchors(points, confidence, rgb, count=1024, candidate_side=48, return_
     Returns scene coordinates, kNN support radius and RGB content, no GT input.
     """
     if count<2: raise ValueError("At least two reconstruction anchors required")
+    if sampling not in ('fps','image_grid'):raise ValueError('Unknown anchor sampling: '+sampling)
     b,v,h,w,_ = points.shape
     if confidence.ndim==5: confidence=confidence.squeeze(2)
     colors=F.interpolate(rgb.flatten(0,1),size=(h,w),mode='bilinear',align_corners=False).reshape(b,v,3,h,w).permute(0,1,3,4,2)
     outputs=[]
     for bi in range(b):
+        if sampling=='image_grid':
+            # Static image sites provide stable query identities. Their XYZ is
+            # still the causal pointmap prediction in the common scene gauge.
+            # No confidence argmax, distance argmax, or data-dependent ordering.
+            if v!=1:raise ValueError('Image-grid anchors expect one view per flattened frame')
+            cols=min(w,int(count**.5+.999999));rows=(count+cols-1)//cols
+            if rows>h:raise ValueError('More anchors requested than available source pixels')
+            yy=((torch.arange(rows,device=points.device)+.5)*h/rows).long()
+            xx=((torch.arange(cols,device=points.device)+.5)*w/cols).long()
+            ids=(yy[:,None]*w+xx[None,:]).flatten()[:count]
+            mu=points[bi].reshape(-1,3)[ids]
+            col=colors[bi].reshape(-1,3)[ids]
+            if not torch.isfinite(mu).all():
+                raise ValueError('Nonfinite causal pointmap at image-grid anchor; refusing fabricated geometry')
+            d=torch.cdist(mu,mu);d.fill_diagonal_(torch.inf)
+            ell=(mu-mu.mean(0)).square().sum(-1).mean().sqrt().clamp_min(.05)
+            radius=d.topk(min(6,count-1),largest=False).values[:,-1].clamp(min=.01*ell,max=.3*ell)
+            outputs.append((mu,radius,col,ids));continue
         valid=torch.isfinite(points[bi]).all(-1)&torch.isfinite(confidence[bi])
         ids=[]
         for vi in range(v):
