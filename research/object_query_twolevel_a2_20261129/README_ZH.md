@@ -1,3 +1,7 @@
+# 88403 启动故障修复重试
+
+仅修改 screen/cache.py 的依赖导入顺序：load_a2 完成 bootstrap 后再导入 native_scannet 和 lpips。原作业18秒内退出，无缓存/训练更新可恢复，模型、数据、种子和预算不变。原失败目录完整保留。
+
 # A2 原生重建与两级持久场景表征
 
 基础：88398 对应 GitHub commit `125128889ee4c61d4d2d45c32e5e61f64d3c613b`。

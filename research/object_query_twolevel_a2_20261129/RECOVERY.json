@@ -1,0 +1,13 @@
+{
+  "failed_job": 88403,
+  "failed_after_seconds": 18,
+  "cause": "native_scannet imported before load_a2/bootstrap installs A2 paths",
+  "recovery": "isolated retry; dependency imports moved after load_a2",
+  "previous_root": "/space/mawb/object_query_twolevel_a2_20261129",
+  "retry_root": "/space/mawb/object_query_twolevel_a2_retry1_20261129",
+  "cached_windows": 0,
+  "training_updates": 0,
+  "training_budget_unchanged": true,
+  "model_code_unchanged": true,
+  "formal_training": false
+}

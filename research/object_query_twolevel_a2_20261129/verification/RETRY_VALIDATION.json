@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "existing_model_checks": 39,
+  "new_startup_regression_checks": 1,
+  "all_other_model_sources_byte_identical": true,
+  "identical_sources": 74,
+  "data_and_budget_unchanged": true,
+  "new_test": "tests/test_cache_startup.py",
+  "existing_model_validation": "/space/mawb/object_query_twolevel_a2_20261129/reports/CPU_VALIDATION.json"
+}

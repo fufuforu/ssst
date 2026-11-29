@@ -19,10 +19,12 @@ def atomic_save(value,path):
 def work(rank,world):
     from b2.config import Config
     from b2.data import Dataset,move_batch,scopes
+    torch.cuda.set_device(rank);torch.set_num_threads(4)
+    out=ROOT/'cache';start=time.monotonic();model,identity=load_a2()
+    # load_a2 installs pinned A2 paths and renderer before dependency imports.
     from native_scannet.core import ssim_loss
     import lpips
-    torch.cuda.set_device(rank);torch.set_num_threads(4)
-    out=ROOT/'cache';start=time.monotonic();model,identity=load_a2();provider=Provider(model)
+    provider=Provider(model)
     reconstruction=LiveReconstruction(model).eval().requires_grad_(False)
     perceptual=lpips.LPIPS(net='vgg',verbose=False).cuda().eval().requires_grad_(False)
     config=Config(**json.loads((ROOT/'variants/b2/config.json').read_text()))
