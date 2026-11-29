@@ -38,8 +38,26 @@ def compare(left,right,prefix_frames=None,atol=1e-4,rtol=1e-4):
         y=right[key]
         if prefix_frames is not None:x=x[:,:prefix_frames];y=y[:,:prefix_frames]
         error=float((x-y).abs().max()) if x.numel() else 0
-        ok=bool(torch.isfinite(x).all() and torch.isfinite(y).all() and torch.allclose(x,y,atol=atol,rtol=rtol))
-        report[key]=dict(max_absolute_error=error,passed=ok)
+        finite=bool(torch.isfinite(x).all() and torch.isfinite(y).all())
+        raw_close=bool(torch.allclose(x,y,atol=atol,rtol=rtol))
+        field=dict(max_absolute_error=error,raw_allclose=raw_close)
+        if key.startswith('geometry/features/'):
+            # Raw frozen features have outliers (~1e3) and enter the trainable
+            # adapter only through per-tap LayerNorm. Check that actual
+            # interface at the original tolerance AND bound raw relative L2.
+            xn=torch.nn.functional.layer_norm(x,(x.shape[-1],))
+            yn=torch.nn.functional.layer_norm(y,(y.shape[-1],))
+            relative=float((x-y).double().norm()/x.double().norm().clamp_min(1e-30))
+            interface_close=bool(torch.allclose(xn,yn,atol=atol,rtol=rtol))
+            ok=finite and interface_close and relative<=1e-5
+            field.update(normalized_allclose=interface_close,normalized_max_absolute_error=float((xn-yn).abs().max()),
+                raw_relative_l2=relative,raw_relative_l2_limit=1e-5,
+                criterion='Adapter input LayerNorm allclose AND raw relative L2 <= 1e-5')
+        elif key=='anchor_source':
+            ok=finite and bool(torch.equal(x,y))
+            field['criterion']='Exact source pixel identity'
+        else:ok=finite and raw_close
+        report[key]=dict(field,passed=ok)
         if not ok:failed.append(key)
     return dict(passed=not failed,atol=atol,rtol=rtol,failed=failed,fields=report)
 

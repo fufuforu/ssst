@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.nn.attention import sdpa_kernel, SDPBackend
 from .vendor.streamvggt.models.aggregator import Aggregator
 from .vendor.streamvggt.heads.camera_head import CameraHead, modulate
 from .vendor.streamvggt.heads.dpt_head import DPTHead
@@ -94,6 +95,14 @@ class FrozenStreamVGGT(nn.Module):
 
     @torch.no_grad()
     def forward(self, images, streaming=False):
+        # Keep the same attention implementation for rectangular cached and
+        # square parallel attention. Automatic dispatch otherwise changes
+        # kernels across the two modes. FP32 roundoff is still measured by
+        # the consistency gate; this does not imply bitwise equality.
+        with sdpa_kernel(SDPBackend.MATH):
+            return self._forward(images, streaming)
+
+    def _forward(self, images, streaming=False):
         if images.ndim != 5 or images.shape[2] != 3:
             raise ValueError('Expected [B,T,3,H,W] RGB only')
         b, t = images.shape[:2]

@@ -19,6 +19,10 @@
       "sha256": "71a995d8d349477287167c5c6f18208adc0e4864742ade1986fbe3c66977627c"
     },
     {
+      "path": "streamid/CONSISTENCY_FIX_ZH.md",
+      "sha256": "8f71f6cf15a01051612e247424ab2f65774b42838fdce567d795a56a68640bd1"
+    },
+    {
       "path": "streamid/CPU_VALIDATION.json",
       "sha256": "6032fa162154f2a3ad4eb5b6b08dbd8f570ed8b8c1bfa24a7d7d870076d2a24a"
     },
@@ -44,7 +48,7 @@
     },
     {
       "path": "streamid/anchors.py",
-      "sha256": "eb8c55d6c118836ba2c53cbb9334cd833818ea6c6e6f9beac3c81585cd03a76b"
+      "sha256": "99603f77b06addad8ef7fc8286e1d553ae42d5266e84eedb12b8e27ab0e78d3f"
     },
     {
       "path": "streamid/audit_instances.py",
@@ -52,7 +56,7 @@
     },
     {
       "path": "streamid/backbone.py",
-      "sha256": "5b28a9ed495ac3c4288ea45742c707f04a11fcc609af8b7ab3f1fa051f544b63"
+      "sha256": "6a49f1e9b40af0d4817d61aacc0cabcf21ab736e5382f74fd2f9dc4aff32805b"
     },
     {
       "path": "streamid/cameras.py",
@@ -67,12 +71,16 @@
       "sha256": "db0156f98c0666793bdb2500205fd3180b9ad7bc9bf0554159dd08f8368b0781"
     },
     {
+      "path": "streamid/diagnose_consistency.py",
+      "sha256": "0cf6b3867e58706f89be3f2ef494f2c055955677e936415bbeafb809258fbecb"
+    },
+    {
       "path": "streamid/evaluation.py",
       "sha256": "3826eed49469166cc76993f2da18dcd92358abaad2fd9d2d9aa16891feefc1d3"
     },
     {
       "path": "streamid/gpu_preflight.py",
-      "sha256": "c3b9ef9d24ba22a47a1cf1c1a783749447e59bdc0695912475e95a9ed28e7612"
+      "sha256": "b1b3c85c849f9afd77f26715e77b7ebf6b11599a8aa824519febbddd312dc3fe"
     },
     {
       "path": "streamid/identity.py",
@@ -129,6 +137,10 @@
     {
       "path": "streamid/tests/test_camera_conventions.py",
       "sha256": "1144822f1b3da56f5a1f81f32f76af99dc03353f210a52d5cff0cb65d843ab5d"
+    },
+    {
+      "path": "streamid/tests/test_consistency_fix.py",
+      "sha256": "5655ebacc5903f13074bc80fc598e305a354a74de20faf3db9cd72882f9b5ff4"
     },
     {
       "path": "streamid/tests/test_core.py",
@@ -301,6 +313,10 @@
     {
       "path": "streamid/vendor/streamvggt/utils/rotation.py",
       "sha256": "7fc9d4d34e93b212c79b761ea9f963baff18f8cfbb78ba9e2c24e403222c6608"
+    },
+    {
+      "path": "streamid/verify_consistency.py",
+      "sha256": "1251acfc10ba8dd662179cfbac91f115f544911d7e893875b3d11ea6e74a0726"
     }
   ],
   "base_commit": "3af2fa2",
