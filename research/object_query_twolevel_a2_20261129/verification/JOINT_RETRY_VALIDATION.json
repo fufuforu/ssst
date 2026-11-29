@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "new_startup_regression_checks": 1,
+  "other_model_source_files_byte_identical": 74,
+  "data_and_protocol_identical": true,
+  "screen_arms_reused": 6,
+  "updates_per_screen_arm": 128,
+  "candidate": "b2",
+  "ranking_confident": false,
+  "scope": "only two original joint preflight optimizer updates",
+  "GPU_preflight_status": "NOT YET VERIFIED"
+}

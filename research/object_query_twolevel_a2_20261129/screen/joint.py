@@ -87,9 +87,11 @@ def run():
     out=ROOT/'joint_preflight';out.mkdir(exist_ok=True);start=time.monotonic()
     try:
         dist.init_process_group('nccl',timeout=datetime.timedelta(minutes=30))
+        # Install the pinned A2 runtime before importing understanding modules.
+        baseline,identity=load_a2()
         from .model import QueryModel,FeatureRenderer,make_config,screen_loss
         from b2.training import average_gradients,aggregate_scalars,family_gradient_norms
-        baseline,identity=load_a2();reconstruction=LiveReconstruction(baseline,variant)
+        reconstruction=LiveReconstruction(baseline,variant)
         baseline.core.reconstruction.requires_grad_(True).train()
         c=make_config(ROOT,variant);c.global_batch=8;torch.manual_seed(42)
         query=QueryModel(c,variant,FeatureRenderer(baseline.metric_gs)).cuda().train()

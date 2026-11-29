@@ -1,49 +1,24 @@
 {
-  "job_id": 88406,
-  "job_name": "A2_TwoLevel_Screen",
-  "submission_time": "2026-11-29T16:28:17+08:00",
+  "job_id": 88407,
+  "previous_job": 88406,
+  "submission_time": "2026-11-29T16:46:14+08:00",
   "initial_scheduler_state": "RUNNING",
   "node": "3dimage-12",
   "partition": "3090",
   "gpus": 8,
   "gpu_type": "RTX3090",
-  "cpu": 32,
-  "memory": "240G",
-  "walltime": "04:00:00",
-  "root": "/space/mawb/object_query_twolevel_a2_retry2_20261129",
-  "base_commit": "125128889ee4c61d4d2d45c32e5e61f64d3c613b",
-  "GPU_validation": "new guard,remaining training and joint preflight NOT YET VERIFIED",
-  "protocol": "/space/mawb/object_query_twolevel_a2_retry2_20261129/protocol.json",
-  "tensorboard": "/space/mawb/object_query_twolevel_a2_retry2_20261129/tensorboard",
-  "tensorboard_server_port": 6009,
-  "tensorboard_alias": "a2_twolevel_screen",
-  "stages": [
-    "shared frozen A2 streaming reconstruction cache",
-    "B2/V3/V4 understanding screen:2seeds*128updates",
-    "original selection rule",
-    "selected 8GPU 2update joint preflight"
-  ],
+  "root": "/space/mawb/object_query_twolevel_a2_joint_retry1_20261129",
+  "scope": "two joint preflight optimizer updates only",
+  "screen_complete_arms": 6,
+  "screen_updates_per_arm": 128,
+  "candidate": "b2",
+  "quality_ranking_confident": false,
+  "checkpoint": "/space/mawb/object_query_twolevel_a2_retry2_20261129/runs/b2_seed42/understanding_128.pt",
+  "new_startup_regression": "PASSED",
+  "GPU_preflight": "NOT_YET_VERIFIED",
+  "tensorboard": "/space/mawb/object_query_twolevel_a2_joint_retry1_20261129/tensorboard",
+  "tensorboard_port": 6009,
+  "tensorboard_alias": "a2_twolevel_joint_preflight",
   "formal_training_submitted": false,
-  "polling_stopped": true,
-  "trainable_understanding_parameters": {
-    "b2": 4474520,
-    "v3": 5901143,
-    "v4": 3148628
-  },
-  "previous_failed_job": 88404,
-  "CPU_model_checks_reused": 39,
-  "CPU_startup_regression_checks": 1,
-  "new_CPU_regression_checks": 6,
-  "reused_cache_windows": 88,
-  "reused_completed_arms": [
-    "b2_seed43",
-    "v3_seed43"
-  ],
-  "additional_training_arms": [
-    "b2_seed42",
-    "v3_seed42",
-    "v4_seed42",
-    "v4_seed43"
-  ],
-  "completed_arms_additional_optimizer_updates": 0
+  "polling_stopped": true
 }

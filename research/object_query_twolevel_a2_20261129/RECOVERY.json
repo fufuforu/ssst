@@ -1,29 +1,12 @@
 {
-  "source_job": 88404,
-  "source": "/space/mawb/object_query_twolevel_a2_retry1_20261129",
-  "status_88404": "FAILED after 21m10s",
-  "completed_cache_windows": 88,
-  "completed_training_arms": [
-    "b2_seed43",
-    "v3_seed43"
-  ],
-  "reused_optimizer_updates_per_completed_arm": 128,
-  "pending_training_arms": [
-    "b2_seed42",
-    "v3_seed42",
-    "v4_seed42",
-    "v4_seed43"
-  ],
-  "reused_arms_new_optimizer_updates": 0,
-  "model_architecture_and_training_policy_unchanged": true,
-  "native_source_and_data_protocol_byte_identical": true,
-  "existing_native_first_frame_GPU_parity": true,
-  "verification": "6 new CPU regressions passed; new GPU boundary guard and remaining training pending",
-  "changes": [
-    "stuff GT masks ignore instance ID",
-    "undefined metrics return null",
-    "single-render exact assembly-boundary invariance and one real backward replaces independent-run gradient comparison",
-    "reuse completed cache and training; reevaluate all checkpoints with corrected metrics"
-  ],
-  "formal_training": false
+  "previous_job": 88406,
+  "completed_screen_arms": 6,
+  "updates_per_arm": 128,
+  "candidate": "b2",
+  "quality_ranking_confident": false,
+  "failure": "joint imported screen.model before load_a2/runtime bootstrap",
+  "scope": "two joint preflight updates only; no screen/cache replay",
+  "prior_joint_optimizer_updates": 0,
+  "formal_training_submitted": false,
+  "screen_source": "/space/mawb/object_query_twolevel_a2_retry2_20261129"
 }
