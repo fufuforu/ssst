@@ -71,7 +71,10 @@ class Identity(nn.Module):
             mask=history_valid & (history_times<times[row,0])
             allowed[row,history_ids[mask].unique()]=True
         result=result.masked_fill(~allowed[:,None,:],-1e4)
-        return logits.index_copy(0,selected,result)
+        # Autocast can produce BF16 decoder output from FP32 object features.
+        # index_copy requires identical source/buffer dtypes; the differentiable
+        # cast preserves the buffer's public dtype and all decoder gradients.
+        return logits.index_copy(0,selected,result.to(dtype=logits.dtype))
 
     def training_clip(self,features,gt_ids,valid,generator=None):
         if features.shape[:2]!=gt_ids.shape or valid.shape!=gt_ids.shape:

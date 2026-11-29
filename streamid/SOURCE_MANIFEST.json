@@ -15,6 +15,10 @@
   },
   "files": [
     {
+      "path": "streamid/AMP_SCATTER_FIX_ZH.md",
+      "sha256": "728041b4f11f457bb3718b643e2e581cb23dc249ca519824f3c0f9891e90bd4b"
+    },
+    {
       "path": "streamid/ARCHITECTURE_ZH.md",
       "sha256": "f1a595b3484280e60cbf3e173281a6cf5cc05fb5d08212992100a8f011c4d9a4"
     },
@@ -24,7 +28,7 @@
     },
     {
       "path": "streamid/CPU_VALIDATION.json",
-      "sha256": "0dd815f220fcdb725b9e7c629b22ead5f20f0ee91d9817207e6a8d171601e0d6"
+      "sha256": "224b2e870b5a1b4662959c0f2adff5d58600de4a355865113d4264c0f9ddf987"
     },
     {
       "path": "streamid/FPS_OVERFIT_ZH.md",
@@ -40,7 +44,7 @@
     },
     {
       "path": "streamid/README_ZH.md",
-      "sha256": "9b995858b83c0d4289e818103ab1612649caef8187bcf2e73a64a53be3a0f98c"
+      "sha256": "403bdc23c25945d9b54edbff556c3f249cf963d1901077652cf953e1b83067d4"
     },
     {
       "path": "streamid/WEIGHT_SOURCE.json",
@@ -92,7 +96,7 @@
     },
     {
       "path": "streamid/identity.py",
-      "sha256": "ad31df04dde05da87b81dc972092f0390fa29ad503e12ef7340dd54d05f2832e"
+      "sha256": "f28b28e237a7e3686fad4f9991eb99952ff1f3ce8e85f00f83bb94c0fb08150a"
     },
     {
       "path": "streamid/inspect_parameters.py",
@@ -161,6 +165,10 @@
     {
       "path": "streamid/tests/test_fps_validation.py",
       "sha256": "49316a591b4902187189c72155c0167d63c1e8a93f8d94c430ffb06c4f46a9ee"
+    },
+    {
+      "path": "streamid/tests/test_identity_autocast.py",
+      "sha256": "14a916942b2f400e265d879cdde887ad9fb3b4fd5a384f284c1e5398bf96ce4c"
     },
     {
       "path": "streamid/tests/test_integration.py",

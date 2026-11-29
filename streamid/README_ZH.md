@@ -1,3 +1,5 @@
+最新训练首步状态：88458 的两场景 FPS/渲染初始检查通过，但首步 ID BF16/FP32 scatter 报错，更新0次、无 Checkpoint。已做最小 dtype 修复并通过33项CPU测试；新 GPU 复验以 fps_overfit_v2 收据为准。说明见 [AMP_SCATTER_FIX_ZH.md](AMP_SCATTER_FIX_ZH.md)。
+
 # 当前更新：恢复 FPS 并验证学习
 
 默认已恢复 A2 来源的原始 FPS 顺序及 Query 绑定，当前分支 research/streamvggt-motip-fps-overfit-20261129。固定网格仅可选保留。最新计划与数值验收见 [FPS_OVERFIT_ZH.md](FPS_OVERFIT_ZH.md)。先前固定网格 88457 的通过记录是历史配置结果，不代表当前 FPS 已完成 GPU 或 Overfit 验证。当前 29 项 CPU 测试通过，实际进度以实验根目录最新 STATUS/HANDOFF 和 fps_overfit_v1 收据为准。
