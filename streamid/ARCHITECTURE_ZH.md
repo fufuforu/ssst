@@ -55,3 +55,7 @@ CPU 测试只证明小尺寸官方模块/结构性质，不能证明真实重建
 preflight 的 overfit gate 要求 reconstruction/classification/BCE/Dice/ID 五项均下降，Context predicted-ID PQ/AP50 均>.1，local matched mask Dice>.5；这只是可审查的门槛，还必须检查身份和图像。GPU 验证/overfit 未完成前不提交正式训练。正式 4 epochs、global batch8、warmup5% 和 Cosine LR 应在通过后按稳定配置接入；当前不声称正式训练器、多卡恢复或长序列指标已完成。
 
 执行 `python -m pytest streamid/tests -q` 运行 CPU 测试；`python -m streamid.gpu_preflight --root EXP_ROOT --run ATTEMPT_ROOT` 是独立验证入口。TensorBoard、checkpoint、逐项收据均位于新的 ATTEMPT_ROOT。按照 `/space/mawb/AGENTS.md`，提交后只核对一次 Slurm 接收状态并停止轮询；需要后续通知检查结果。
+
+## 并行 / Cache 一致性修复更新
+
+默认 Anchor 初始化现为固定图像网格的因果 Pointmap 采样（1024 时为 32×32），避免置信度 argmax 和 FPS 集合/排名在微小舍入下跳变。仍使用场景共同坐标、原几何支持半径、原 Anchor Query 重建/颜色 Decoder，每 Token 16 GS。旧 FPS 可配置保留；其选择集合的数值不连续性不能只靠排序消除。Frozen StreamVGGT 统一 FP32 MATH SDPA。原因、失败证据、数值验收和采样质量待验证项以 CONSISTENCY_FIX_ZH.md 为准；未增加对象/身份模块。

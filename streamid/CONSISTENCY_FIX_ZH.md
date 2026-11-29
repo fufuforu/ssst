@@ -28,3 +28,11 @@
 该专项复验只验证未训练任务头的工程数值行为，不执行 Backward、优化器、Overfit 或正式训练，不产生 PQ/AP50 或训练 Checkpoint。
 
 作业 88456（固定网格版本）：六段数据的 Anchor 来源、重建/对象/Class/Mask 输出、因果与受控 ID 检查均通过；仅 scene0011_01 的稠密 Pointmap 严格位移检查未过，最大位移 2.6998e-4，程序仍标记失败。该片段实际采样 Anchor 和 GS 均通过原任务输出门槛。后续将按上面的稠密中间量双重界限复验，严格检查失败状态继续保留。
+
+## 最终复验已完成
+
+作业 **88457**（RTX 4090，3dimage-17，COMPLETED / 0:0，2分51秒），六片段 / 四物理场景全部通过上述验收。26 项 CPU 测试通过。24576 个 Anchor 来源编号完全一致；所有实际任务输出还全部通过原始逐元素 atol=rtol=1e-4。未来帧扰动的前三帧差异为零，受控身份上下文 ID 最大差异 2.295e-6。原失败 Clip 的 Token / GS 最大差异降至 3.815e-5 / 3.029e-5。
+
+冻结中间量原始 allclose 仍有失败：feature taps 2/3，以及一个稠密 Pointmap；这些失败均保留并通过明确的双重误差界限验收。实测特征最大相对 L2 4.096e-6、归一化最大绝对差 9.155e-4；Pointmap 最大相对 L2 2.549e-6、最大空间位移 / 场景 RMS 距离 2.792e-4。不能称所有原始特征通过原逐元素标准。
+
+完整结果：实验根目录 consistency_fix_v4/RESULT_CHECK_ZH.md / RESULT_CHECK.json、run/*/PARALLEL_STREAMING.json 等；GPU 测试 Commit 795321b，所有 Python 源码与后续文档提交保持字节一致，TESTED_CODE_MATCH.json 已核对。前向检查峰值 14.05 GiB，不含 Backward/优化器；未执行 Overfit 或正式训练，没有新 Checkpoint 或质量指标。

@@ -16,15 +16,15 @@
   "files": [
     {
       "path": "streamid/ARCHITECTURE_ZH.md",
-      "sha256": "71a995d8d349477287167c5c6f18208adc0e4864742ade1986fbe3c66977627c"
+      "sha256": "f1a595b3484280e60cbf3e173281a6cf5cc05fb5d08212992100a8f011c4d9a4"
     },
     {
       "path": "streamid/CONSISTENCY_FIX_ZH.md",
-      "sha256": "ffecc05d4974cebeb41932b5d0ade2288fe09f8a2b7643de4b4778f865ed0cb0"
+      "sha256": "f31d1535021f3722b4696ae7fe4869badb43ad8f11952154a6b99014d9d562d3"
     },
     {
       "path": "streamid/CPU_VALIDATION.json",
-      "sha256": "6032fa162154f2a3ad4eb5b6b08dbd8f570ed8b8c1bfa24a7d7d870076d2a24a"
+      "sha256": "4f25fc6d8e92f7c414cfa2595ba24bd7cc33286bf2edc9a80b15bbf0be9b0357"
     },
     {
       "path": "streamid/LOCAL_REUSE.json",
@@ -36,7 +36,7 @@
     },
     {
       "path": "streamid/README_ZH.md",
-      "sha256": "4a6d027f4211096cc5e86c94c851d9104be48cdc0ac39b3fb63a5cc8d63d727b"
+      "sha256": "83b70247496edd5701376bf259aee9a26d31dc81f82af122f27a1454c39e73fa"
     },
     {
       "path": "streamid/WEIGHT_SOURCE.json",

@@ -1,17 +1,17 @@
 {
-  "tests": 18,
+  "tests": 26,
   "failures": 0,
   "errors": 0,
-  "seconds": 31.462,
+  "seconds": 42.33,
   "scope": "CPU official small modules, original MOTIP parity, joint differentiable fixture and predicted/Oracle evaluation adapter; no real GPU or ScanNet overfit claim",
   "pretrained_weight_shape_contract": true,
-  "gpu_causality": "not_run",
-  "gpu_parallel_streaming": "not_run",
+  "gpu_causality": "See consistency_fix_v4/run per-clip receipts",
+  "gpu_parallel_streaming": "See consistency_fix_v4/run per-clip receipts",
   "scannet_overfit": "not_run",
   "full_gpu_backward_optimizer": "not_run",
-  "primary_suite_tests": 18,
+  "primary_suite_tests": 26,
   "supplementary_camera_convention_tests": "Included in consolidated suite",
-  "total_distinct_tests": 18,
+  "total_distinct_tests": 26,
   "targeted_ignore_and_evaluation_checks": "3 passed (existing cases rerun after Ignore handling)",
   "final_joint_gradient_and_predicted_oracle_adapter_check": "1 passed; all three families have nonzero task gradients",
   "actual_pretrained_cpu_load_passed": true,
@@ -21,7 +21,8 @@
     "Native reconstruction/grouping/loss gradients with a CPU differentiable fixture",
     "Free predicted-ID/Oracle-ID evaluation adapter and Ignore handling",
     "OpenCV pose XYZW and renderer transpose conventions",
-    "One global identity has one consensus semantic class"
+    "One global identity has one consensus semantic class",
+    "Anchor rank/grid continuity and bounded feature/pointmap/geometric consistency criteria"
   ],
   "actual_pretrained_cpu_load": {
     "passed": true,
@@ -33,5 +34,6 @@
     "training": false,
     "seconds": 110.61847557872534,
     "scope": "Actual complete pretrained backbone loaded on CPU; no GPU or pretrained forward equivalence claim"
-  }
+  },
+  "latest_receipt": "/space/mawb/streamvggt_motip_v1_20261129/consistency_fix_v4/FIX_CPU_TESTS_V4.xml"
 }
