@@ -1,0 +1,4054 @@
+{
+  "train": [
+    {
+      "index": 4691,
+      "record": {
+        "scene": "scene0388_01",
+        "split": "train",
+        "context": [
+          2,
+          29,
+          57,
+          139
+        ],
+        "target": [
+          20,
+          48,
+          84
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0388_01",
+        "baseline_source_index": 4841,
+        "baseline_context": [
+          2,
+          57
+        ],
+        "context_overlap": [
+          0.6995708154506438,
+          0.6565217391304348,
+          0.5511811023622047
+        ],
+        "context_novel_fraction": [
+          0.3004291845493562,
+          0.30000000000000004,
+          0.40157480314960625
+        ],
+        "target_overlap": [
+          0.9462809917355371,
+          0.9782608695652174,
+          0.8991228070175439
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0388_01.json"
+      }
+    },
+    {
+      "index": 372,
+      "record": {
+        "scene": "scene0032_01",
+        "split": "train",
+        "context": [
+          134,
+          154,
+          174,
+          204
+        ],
+        "target": [
+          147,
+          167,
+          189
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0032_01",
+        "baseline_source_index": 410,
+        "baseline_context": [
+          154,
+          174
+        ],
+        "context_overlap": [
+          0.4326923076923077,
+          0.6359447004608295,
+          0.7166666666666667
+        ],
+        "context_novel_fraction": [
+          0.5673076923076923,
+          0.3640552995391705,
+          0.2833333333333333
+        ],
+        "target_overlap": [
+          0.9543147208121827,
+          0.9954337899543378,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0032_01.json"
+      }
+    },
+    {
+      "index": 5559,
+      "record": {
+        "scene": "scene0459_01",
+        "split": "train",
+        "context": [
+          273,
+          284,
+          295,
+          311
+        ],
+        "target": [
+          280,
+          288,
+          303
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0459_01",
+        "baseline_source_index": 5719,
+        "baseline_context": [
+          284,
+          295
+        ],
+        "context_overlap": [
+          0.8704453441295547,
+          0.6963562753036437,
+          0.5896414342629482
+        ],
+        "context_novel_fraction": [
+          0.12955465587044535,
+          0.29554655870445345,
+          0.40637450199203184
+        ],
+        "target_overlap": [
+          0.9918032786885246,
+          0.9879032258064516,
+          0.97165991902834
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0459_01.json"
+      }
+    },
+    {
+      "index": 7223,
+      "record": {
+        "scene": "scene0604_02",
+        "split": "train",
+        "context": [
+          374,
+          392,
+          428,
+          464
+        ],
+        "target": [
+          386,
+          404,
+          452
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0604_02",
+        "baseline_source_index": 7416,
+        "baseline_context": [
+          392,
+          428
+        ],
+        "context_overlap": [
+          0.44537815126050423,
+          0.40611353711790393,
+          0.3244444444444444
+        ],
+        "context_novel_fraction": [
+          0.5546218487394958,
+          0.5938864628820961,
+          0.6755555555555556
+        ],
+        "target_overlap": [
+          0.9782608695652174,
+          0.9831932773109243,
+          0.948051948051948
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0604_02.json"
+      }
+    },
+    {
+      "index": 6568,
+      "record": {
+        "scene": "scene0543_01",
+        "split": "train",
+        "context": [
+          0,
+          19,
+          53,
+          70
+        ],
+        "target": [
+          6,
+          42,
+          64
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0543_01",
+        "baseline_source_index": 6743,
+        "baseline_context": [
+          19,
+          53
+        ],
+        "context_overlap": [
+          0.5826771653543307,
+          0.3360655737704918,
+          0.5311203319502075
+        ],
+        "context_novel_fraction": [
+          0.4173228346456693,
+          0.6639344262295082,
+          0.46887966804979253
+        ],
+        "target_overlap": [
+          0.9830508474576272,
+          0.9711934156378601,
+          0.9793388429752066
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0543_01.json"
+      }
+    },
+    {
+      "index": 6451,
+      "record": {
+        "scene": "scene0534_01",
+        "split": "train",
+        "context": [
+          244,
+          256,
+          268,
+          272
+        ],
+        "target": [
+          248,
+          260,
+          270
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0534_01",
+        "baseline_source_index": 6625,
+        "baseline_context": [
+          256,
+          268
+        ],
+        "context_overlap": [
+          0.65234375,
+          0.5952380952380952,
+          0.857707509881423
+        ],
+        "context_novel_fraction": [
+          0.34765625,
+          0.34523809523809523,
+          0.13833992094861658
+        ],
+        "target_overlap": [
+          0.9882352941176471,
+          0.9921568627450981,
+          0.996078431372549
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0534_01.json"
+      }
+    },
+    {
+      "index": 3465,
+      "record": {
+        "scene": "scene0282_02",
+        "split": "train",
+        "context": [
+          286,
+          306,
+          326,
+          356
+        ],
+        "target": [
+          299,
+          316,
+          336
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0282_02",
+        "baseline_source_index": 3584,
+        "baseline_context": [
+          306,
+          326
+        ],
+        "context_overlap": [
+          0.6896551724137931,
+          0.7669491525423728,
+          0.49377593360995853
+        ],
+        "context_novel_fraction": [
+          0.31034482758620685,
+          0.211864406779661,
+          0.4813278008298755
+        ],
+        "target_overlap": [
+          0.9563318777292577,
+          0.9915254237288136,
+          0.9745762711864406
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0282_02.json"
+      }
+    },
+    {
+      "index": 5215,
+      "record": {
+        "scene": "scene0433_00",
+        "split": "train",
+        "context": [
+          190,
+          207,
+          224,
+          249
+        ],
+        "target": [
+          196,
+          218,
+          241
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0433_00",
+        "baseline_source_index": 5374,
+        "baseline_context": [
+          207,
+          224
+        ],
+        "context_overlap": [
+          0.74235807860262,
+          0.8078602620087336,
+          0.5650224215246636
+        ],
+        "context_novel_fraction": [
+          0.25764192139737996,
+          0.16593886462882101,
+          0.3721973094170403
+        ],
+        "target_overlap": [
+          0.9264069264069265,
+          0.9680365296803652,
+          0.9626168224299065
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0433_00.json"
+      }
+    },
+    {
+      "index": 2261,
+      "record": {
+        "scene": "scene0181_00",
+        "split": "train",
+        "context": [
+          498,
+          534,
+          570,
+          588
+        ],
+        "target": [
+          522,
+          558,
+          582
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0181_00",
+        "baseline_source_index": 2343,
+        "baseline_context": [
+          498,
+          534
+        ],
+        "context_overlap": [
+          0.6639676113360324,
+          0.36401673640167365,
+          0.5975103734439834
+        ],
+        "context_novel_fraction": [
+          0.33603238866396756,
+          0.602510460251046,
+          0.39834024896265563
+        ],
+        "target_overlap": [
+          0.9585062240663901,
+          0.9753086419753086,
+          0.9836065573770492
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0181_00.json"
+      }
+    },
+    {
+      "index": 4724,
+      "record": {
+        "scene": "scene0392_02",
+        "split": "train",
+        "context": [
+          179,
+          187,
+          195,
+          211
+        ],
+        "target": [
+          182,
+          192,
+          200
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0392_02",
+        "baseline_source_index": 4875,
+        "baseline_context": [
+          179,
+          195
+        ],
+        "context_overlap": [
+          0.6771653543307087,
+          0.796078431372549,
+          0.7905138339920948
+        ],
+        "context_novel_fraction": [
+          0.3228346456692913,
+          0.196078431372549,
+          0.18577075098814233
+        ],
+        "target_overlap": [
+          0.9918367346938776,
+          1.0,
+          0.9725490196078431
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0392_02.json"
+      }
+    },
+    {
+      "index": 7957,
+      "record": {
+        "scene": "scene0679_01",
+        "split": "train",
+        "context": [
+          1208,
+          1250,
+          1293,
+          1378
+        ],
+        "target": [
+          1236,
+          1264,
+          1321
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0679_01",
+        "baseline_source_index": 8172,
+        "baseline_context": [
+          1208,
+          1293
+        ],
+        "context_overlap": [
+          0.6124401913875598,
+          0.2818181818181818,
+          0.31932773109243695
+        ],
+        "context_novel_fraction": [
+          0.3875598086124402,
+          0.5045454545454545,
+          0.5126050420168067
+        ],
+        "target_overlap": [
+          0.9678899082568807,
+          0.9631578947368421,
+          0.9342105263157895
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0679_01.json"
+      }
+    },
+    {
+      "index": 5123,
+      "record": {
+        "scene": "scene0421_00",
+        "split": "train",
+        "context": [
+          990,
+          1021,
+          1052,
+          1083
+        ],
+        "target": [
+          1000,
+          1042,
+          1062
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0421_00",
+        "baseline_source_index": 5281,
+        "baseline_context": [
+          1021,
+          1083
+        ],
+        "context_overlap": [
+          0.5631067961165048,
+          0.5219512195121951,
+          0.5165876777251185
+        ],
+        "context_novel_fraction": [
+          0.4368932038834952,
+          0.4439024390243902,
+          0.4549763033175356
+        ],
+        "target_overlap": [
+          0.9675925925925926,
+          0.9656862745098039,
+          0.98
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0421_00.json"
+      }
+    },
+    {
+      "index": 2131,
+      "record": {
+        "scene": "scene0170_01",
+        "split": "train",
+        "context": [
+          334,
+          374,
+          384,
+          434
+        ],
+        "target": [
+          347,
+          377,
+          409
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0170_01",
+        "baseline_source_index": 2211,
+        "baseline_context": [
+          334,
+          374
+        ],
+        "context_overlap": [
+          0.6980392156862745,
+          0.7559055118110236,
+          0.6
+        ],
+        "context_novel_fraction": [
+          0.3019607843137255,
+          0.24015748031496065,
+          0.4
+        ],
+        "target_overlap": [
+          0.8612244897959184,
+          0.99609375,
+          0.934156378600823
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0170_01.json"
+      }
+    },
+    {
+      "index": 6271,
+      "record": {
+        "scene": "scene0519_00",
+        "split": "train",
+        "context": [
+          728,
+          744,
+          760,
+          784
+        ],
+        "target": [
+          736,
+          749,
+          776
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0519_00",
+        "baseline_source_index": 6445,
+        "baseline_context": [
+          744,
+          760
+        ],
+        "context_overlap": [
+          0.7478991596638656,
+          0.6733870967741935,
+          0.5542168674698795
+        ],
+        "context_novel_fraction": [
+          0.25210084033613445,
+          0.25,
+          0.42168674698795183
+        ],
+        "target_overlap": [
+          0.9673469387755103,
+          0.9253112033195021,
+          0.984251968503937
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0519_00.json"
+      }
+    },
+    {
+      "index": 5017,
+      "record": {
+        "scene": "scene0416_00",
+        "split": "train",
+        "context": [
+          1804,
+          1833,
+          1862,
+          1920
+        ],
+        "target": [
+          1818,
+          1852,
+          1891
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0416_00",
+        "baseline_source_index": 5175,
+        "baseline_context": [
+          1862,
+          1920
+        ],
+        "context_overlap": [
+          0.1752988047808765,
+          0.7738095238095238,
+          0.6953125
+        ],
+        "context_novel_fraction": [
+          0.8247011952191234,
+          0.22619047619047616,
+          0.23046875
+        ],
+        "target_overlap": [
+          0.9285714285714286,
+          0.9333333333333333,
+          0.9568627450980393
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0416_00.json"
+      }
+    },
+    {
+      "index": 250,
+      "record": {
+        "scene": "scene0020_01",
+        "split": "train",
+        "context": [
+          808,
+          822,
+          826,
+          835
+        ],
+        "target": [
+          817,
+          823,
+          832
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0020_01",
+        "baseline_source_index": 271,
+        "baseline_context": [
+          808,
+          826
+        ],
+        "context_overlap": [
+          0.585,
+          0.6230366492146597,
+          0.5384615384615384
+        ],
+        "context_novel_fraction": [
+          0.41500000000000004,
+          0.3664921465968587,
+          0.46153846153846156
+        ],
+        "target_overlap": [
+          0.8792270531400966,
+          0.9948186528497409,
+          0.9672131147540983
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0020_01.json"
+      }
+    },
+    {
+      "index": 1830,
+      "record": {
+        "scene": "scene0147_00",
+        "split": "train",
+        "context": [
+          1660,
+          1698,
+          1736,
+          1793
+        ],
+        "target": [
+          1673,
+          1723,
+          1774
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0147_00",
+        "baseline_source_index": 1907,
+        "baseline_context": [
+          1698,
+          1736
+        ],
+        "context_overlap": [
+          0.6125,
+          0.7477477477477478,
+          0.5826086956521739
+        ],
+        "context_novel_fraction": [
+          0.38749999999999996,
+          0.21621621621621623,
+          0.35652173913043483
+        ],
+        "target_overlap": [
+          0.9669421487603306,
+          0.9869565217391304,
+          0.9644444444444444
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0147_00.json"
+      }
+    },
+    {
+      "index": 4331,
+      "record": {
+        "scene": "scene0362_00",
+        "split": "train",
+        "context": [
+          1523,
+          1572,
+          1622,
+          1721
+        ],
+        "target": [
+          1556,
+          1605,
+          1655
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0362_00",
+        "baseline_source_index": 4476,
+        "baseline_context": [
+          1622,
+          1721
+        ],
+        "context_overlap": [
+          0.3359375,
+          0.2440944881889764,
+          0.7834645669291339
+        ],
+        "context_novel_fraction": [
+          0.6640625,
+          0.7559055118110236,
+          0.08267716535433067
+        ],
+        "target_overlap": [
+          0.9765625,
+          0.90234375,
+          0.92578125
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0362_00.json"
+      }
+    },
+    {
+      "index": 4214,
+      "record": {
+        "scene": "scene0349_00",
+        "split": "train",
+        "context": [
+          258,
+          299,
+          313,
+          327
+        ],
+        "target": [
+          285,
+          306,
+          320
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0349_00",
+        "baseline_source_index": 4359,
+        "baseline_context": [
+          258,
+          313
+        ],
+        "context_overlap": [
+          0.4180327868852459,
+          0.6126482213438735,
+          0.6
+        ],
+        "context_novel_fraction": [
+          0.5819672131147541,
+          0.383399209486166,
+          0.396
+        ],
+        "target_overlap": [
+          0.9148936170212766,
+          0.9960159362549801,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0349_00.json"
+      }
+    },
+    {
+      "index": 1030,
+      "record": {
+        "scene": "scene0087_02",
+        "split": "train",
+        "context": [
+          32,
+          47,
+          76,
+          119
+        ],
+        "target": [
+          37,
+          57,
+          105
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0087_02",
+        "baseline_source_index": 1092,
+        "baseline_context": [
+          47,
+          76
+        ],
+        "context_overlap": [
+          0.678714859437751,
+          0.44129554655870445,
+          0.4385245901639344
+        ],
+        "context_novel_fraction": [
+          0.321285140562249,
+          0.44534412955465585,
+          0.45491803278688525
+        ],
+        "target_overlap": [
+          0.996,
+          0.9880478087649402,
+          0.9128630705394191
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0087_02.json"
+      }
+    },
+    {
+      "index": 6615,
+      "record": {
+        "scene": "scene0547_00",
+        "split": "train",
+        "context": [
+          1430,
+          1456,
+          1469,
+          1482
+        ],
+        "target": [
+          1447,
+          1465,
+          1473
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0547_00",
+        "baseline_source_index": 6790,
+        "baseline_context": [
+          1430,
+          1456
+        ],
+        "context_overlap": [
+          0.782258064516129,
+          0.574468085106383,
+          0.4495798319327731
+        ],
+        "context_novel_fraction": [
+          0.217741935483871,
+          0.4170212765957447,
+          0.5294117647058824
+        ],
+        "target_overlap": [
+          0.8483606557377049,
+          0.9958333333333333,
+          0.9658119658119658
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0547_00.json"
+      }
+    },
+    {
+      "index": 7426,
+      "record": {
+        "scene": "scene0626_01",
+        "split": "train",
+        "context": [
+          282,
+          299,
+          316,
+          341
+        ],
+        "target": [
+          290,
+          305,
+          324
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0626_01",
+        "baseline_source_index": 7623,
+        "baseline_context": [
+          299,
+          316
+        ],
+        "context_overlap": [
+          0.8304347826086956,
+          0.8348214285714286,
+          0.5236051502145923
+        ],
+        "context_novel_fraction": [
+          0.16956521739130437,
+          0.15625,
+          0.4721030042918455
+        ],
+        "target_overlap": [
+          0.9954954954954955,
+          1.0,
+          0.9824561403508771
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0626_01.json"
+      }
+    },
+    {
+      "index": 6215,
+      "record": {
+        "scene": "scene0515_00",
+        "split": "train",
+        "context": [
+          2037,
+          2049,
+          2061,
+          2079
+        ],
+        "target": [
+          2043,
+          2057,
+          2070
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0515_00",
+        "baseline_source_index": 6389,
+        "baseline_context": [
+          2049,
+          2061
+        ],
+        "context_overlap": [
+          0.5659574468085107,
+          0.5625,
+          0.559322033898305
+        ],
+        "context_novel_fraction": [
+          0.4340425531914893,
+          0.4375,
+          0.44067796610169496
+        ],
+        "target_overlap": [
+          1.0,
+          0.99581589958159,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0515_00.json"
+      }
+    },
+    {
+      "index": 1050,
+      "record": {
+        "scene": "scene0089_01",
+        "split": "train",
+        "context": [
+          958,
+          1002,
+          1046,
+          1090
+        ],
+        "target": [
+          987,
+          1031,
+          1061
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0089_01",
+        "baseline_source_index": 1112,
+        "baseline_context": [
+          1002,
+          1046
+        ],
+        "context_overlap": [
+          0.3148936170212766,
+          0.49344978165938863,
+          0.5050505050505051
+        ],
+        "context_novel_fraction": [
+          0.6851063829787234,
+          0.5065502183406114,
+          0.48484848484848486
+        ],
+        "target_overlap": [
+          0.9758064516129032,
+          0.9264069264069265,
+          0.935064935064935
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0089_01.json"
+      }
+    },
+    {
+      "index": 3249,
+      "record": {
+        "scene": "scene0266_01",
+        "split": "train",
+        "context": [
+          183,
+          203,
+          265,
+          306
+        ],
+        "target": [
+          193,
+          224,
+          293
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0266_01",
+        "baseline_source_index": 3362,
+        "baseline_context": [
+          183,
+          265
+        ],
+        "context_overlap": [
+          0.576,
+          0.5833333333333334,
+          0.398406374501992
+        ],
+        "context_novel_fraction": [
+          0.42400000000000004,
+          0.4007936507936508,
+          0.5816733067729083
+        ],
+        "target_overlap": [
+          0.9759036144578314,
+          0.676,
+          0.9960159362549801
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0266_01.json"
+      }
+    },
+    {
+      "index": 1892,
+      "record": {
+        "scene": "scene0152_01",
+        "split": "train",
+        "context": [
+          1834,
+          1880,
+          1926,
+          1995
+        ],
+        "target": [
+          1857,
+          1903,
+          1949
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0152_01",
+        "baseline_source_index": 1970,
+        "baseline_context": [
+          1880,
+          1926
+        ],
+        "context_overlap": [
+          0.5435684647302904,
+          0.6991525423728814,
+          0.37142857142857144
+        ],
+        "context_novel_fraction": [
+          0.4564315352697096,
+          0.25,
+          0.33061224489795915
+        ],
+        "target_overlap": [
+          0.9428571428571428,
+          0.9628099173553719,
+          0.9264069264069265
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0152_01.json"
+      }
+    },
+    {
+      "index": 4144,
+      "record": {
+        "scene": "scene0345_00",
+        "split": "train",
+        "context": [
+          289,
+          299,
+          310,
+          331
+        ],
+        "target": [
+          292,
+          306,
+          324
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0345_00",
+        "baseline_source_index": 4285,
+        "baseline_context": [
+          289,
+          310
+        ],
+        "context_overlap": [
+          0.435,
+          0.5813953488372093,
+          0.48148148148148145
+        ],
+        "context_novel_fraction": [
+          0.565,
+          0.413953488372093,
+          0.5092592592592593
+        ],
+        "target_overlap": [
+          0.9269662921348315,
+          0.9483568075117371,
+          0.908675799086758
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0345_00.json"
+      }
+    },
+    {
+      "index": 1693,
+      "record": {
+        "scene": "scene0134_02",
+        "split": "train",
+        "context": [
+          101,
+          116,
+          131,
+          146
+        ],
+        "target": [
+          108,
+          121,
+          138
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0134_02",
+        "baseline_source_index": 1765,
+        "baseline_context": [
+          116,
+          131
+        ],
+        "context_overlap": [
+          0.46218487394957986,
+          0.5555555555555556,
+          0.49411764705882355
+        ],
+        "context_novel_fraction": [
+          0.5378151260504201,
+          0.4365079365079365,
+          0.5058823529411764
+        ],
+        "target_overlap": [
+          0.9451476793248945,
+          0.97165991902834,
+          0.98828125
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0134_02.json"
+      }
+    },
+    {
+      "index": 5592,
+      "record": {
+        "scene": "scene0464_00",
+        "split": "train",
+        "context": [
+          897,
+          907,
+          918,
+          939
+        ],
+        "target": [
+          900,
+          911,
+          928
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0464_00",
+        "baseline_source_index": 5753,
+        "baseline_context": [
+          897,
+          918
+        ],
+        "context_overlap": [
+          0.572,
+          0.6175298804780877,
+          0.43700787401574803
+        ],
+        "context_novel_fraction": [
+          0.42800000000000005,
+          0.3745019920318725,
+          0.5551181102362205
+        ],
+        "target_overlap": [
+          0.975609756097561,
+          0.9634146341463414,
+          0.9757085020242915
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0464_00.json"
+      }
+    },
+    {
+      "index": 4844,
+      "record": {
+        "scene": "scene0400_00",
+        "split": "train",
+        "context": [
+          90,
+          102,
+          124,
+          135
+        ],
+        "target": [
+          94,
+          109,
+          128
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0400_00",
+        "baseline_source_index": 4999,
+        "baseline_context": [
+          102,
+          124
+        ],
+        "context_overlap": [
+          0.603448275862069,
+          0.5304347826086957,
+          0.7555555555555555
+        ],
+        "context_novel_fraction": [
+          0.39655172413793105,
+          0.4695652173913043,
+          0.22666666666666668
+        ],
+        "target_overlap": [
+          0.8504273504273504,
+          0.9911504424778761,
+          0.974025974025974
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0400_00.json"
+      }
+    },
+    {
+      "index": 2532,
+      "record": {
+        "scene": "scene0205_01",
+        "split": "train",
+        "context": [
+          493,
+          534,
+          554,
+          575
+        ],
+        "target": [
+          520,
+          541,
+          568
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0205_01",
+        "baseline_source_index": 2627,
+        "baseline_context": [
+          493,
+          534
+        ],
+        "context_overlap": [
+          0.47265625,
+          0.38671875,
+          0.46484375
+        ],
+        "context_novel_fraction": [
+          0.52734375,
+          0.55078125,
+          0.53515625
+        ],
+        "target_overlap": [
+          0.8740157480314961,
+          0.9609375,
+          0.9765625
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0205_01.json"
+      }
+    },
+    {
+      "index": 7986,
+      "record": {
+        "scene": "scene0682_00",
+        "split": "train",
+        "context": [
+          1067,
+          1095,
+          1123,
+          1165
+        ],
+        "target": [
+          1081,
+          1104,
+          1137
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0682_00",
+        "baseline_source_index": 8201,
+        "baseline_context": [
+          1095,
+          1123
+        ],
+        "context_overlap": [
+          0.7268518518518519,
+          0.5397489539748954,
+          0.49193548387096775
+        ],
+        "context_novel_fraction": [
+          0.27314814814814814,
+          0.37656903765690375,
+          0.5040322580645161
+        ],
+        "target_overlap": [
+          0.9271844660194175,
+          0.9766355140186916,
+          0.9743589743589743
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0682_00.json"
+      }
+    },
+    {
+      "index": 2561,
+      "record": {
+        "scene": "scene0206_02",
+        "split": "train",
+        "context": [
+          404,
+          442,
+          461,
+          480
+        ],
+        "target": [
+          423,
+          448,
+          467
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0206_02",
+        "baseline_source_index": 2657,
+        "baseline_context": [
+          442,
+          480
+        ],
+        "context_overlap": [
+          0.5867768595041323,
+          0.7110091743119266,
+          0.583710407239819
+        ],
+        "context_novel_fraction": [
+          0.4132231404958677,
+          0.2844036697247706,
+          0.3981900452488688
+        ],
+        "target_overlap": [
+          0.8780487804878049,
+          0.9826839826839827,
+          0.9778761061946902
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0206_02.json"
+      }
+    },
+    {
+      "index": 7635,
+      "record": {
+        "scene": "scene0642_03",
+        "split": "train",
+        "context": [
+          1422,
+          1520,
+          1544,
+          1569
+        ],
+        "target": [
+          1487,
+          1528,
+          1556
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0642_03",
+        "baseline_source_index": 7843,
+        "baseline_context": [
+          1422,
+          1520
+        ],
+        "context_overlap": [
+          0.7862903225806451,
+          0.4122448979591837,
+          0.50390625
+        ],
+        "context_novel_fraction": [
+          0.21370967741935487,
+          0.5877551020408163,
+          0.38671875
+        ],
+        "target_overlap": [
+          0.8984375,
+          0.9462809917355371,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0642_03.json"
+      }
+    },
+    {
+      "index": 4369,
+      "record": {
+        "scene": "scene0364_00",
+        "split": "train",
+        "context": [
+          47,
+          84,
+          157,
+          230
+        ],
+        "target": [
+          72,
+          133,
+          193
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0364_00",
+        "baseline_source_index": 4514,
+        "baseline_context": [
+          84,
+          157
+        ],
+        "context_overlap": [
+          0.6495327102803738,
+          0.4732510288065844,
+          0.5147679324894515
+        ],
+        "context_novel_fraction": [
+          0.35046728971962615,
+          0.5102880658436214,
+          0.42194092827004215
+        ],
+        "target_overlap": [
+          0.9223744292237442,
+          0.8382978723404255,
+          0.8688524590163934
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0364_00.json"
+      }
+    },
+    {
+      "index": 7692,
+      "record": {
+        "scene": "scene0654_01",
+        "split": "train",
+        "context": [
+          182,
+          251,
+          285,
+          320
+        ],
+        "target": [
+          228,
+          274,
+          308
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0654_01",
+        "baseline_source_index": 7901,
+        "baseline_context": [
+          251,
+          320
+        ],
+        "context_overlap": [
+          0.5643564356435643,
+          0.5392156862745098,
+          0.20600858369098712
+        ],
+        "context_novel_fraction": [
+          0.4356435643564357,
+          0.4607843137254902,
+          0.6266094420600858
+        ],
+        "target_overlap": [
+          0.8590308370044053,
+          0.9949748743718593,
+          0.9728506787330317
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0654_01.json"
+      }
+    },
+    {
+      "index": 284,
+      "record": {
+        "scene": "scene0024_00",
+        "split": "train",
+        "context": [
+          461,
+          485,
+          510,
+          559
+        ],
+        "target": [
+          477,
+          502,
+          543
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0024_00",
+        "baseline_source_index": 305,
+        "baseline_context": [
+          510,
+          559
+        ],
+        "context_overlap": [
+          0.6326530612244898,
+          0.4461538461538462,
+          0.8307692307692308
+        ],
+        "context_novel_fraction": [
+          0.36734693877551017,
+          0.5487179487179488,
+          0.14358974358974363
+        ],
+        "target_overlap": [
+          0.8928571428571429,
+          0.9375,
+          0.8980582524271845
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0024_00.json"
+      }
+    },
+    {
+      "index": 5357,
+      "record": {
+        "scene": "scene0447_00",
+        "split": "train",
+        "context": [
+          606,
+          645,
+          684,
+          723
+        ],
+        "target": [
+          625,
+          658,
+          697
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0447_00",
+        "baseline_source_index": 5516,
+        "baseline_context": [
+          645,
+          684
+        ],
+        "context_overlap": [
+          0.5020408163265306,
+          0.5158730158730159,
+          0.5211864406779662
+        ],
+        "context_novel_fraction": [
+          0.49795918367346936,
+          0.4801587301587301,
+          0.4576271186440678
+        ],
+        "target_overlap": [
+          0.9793388429752066,
+          0.9518072289156626,
+          0.9879032258064516
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0447_00.json"
+      }
+    },
+    {
+      "index": 7975,
+      "record": {
+        "scene": "scene0681_00",
+        "split": "train",
+        "context": [
+          524,
+          541,
+          558,
+          575
+        ],
+        "target": [
+          532,
+          549,
+          564
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0681_00",
+        "baseline_source_index": 8190,
+        "baseline_context": [
+          541,
+          558
+        ],
+        "context_overlap": [
+          0.7272727272727273,
+          0.7734806629834254,
+          0.7525773195876289
+        ],
+        "context_novel_fraction": [
+          0.2727272727272727,
+          0.2099447513812155,
+          0.24742268041237114
+        ],
+        "target_overlap": [
+          0.9679144385026738,
+          0.9880239520958084,
+          0.994475138121547
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0681_00.json"
+      }
+    },
+    {
+      "index": 4326,
+      "record": {
+        "scene": "scene0361_02",
+        "split": "train",
+        "context": [
+          744,
+          776,
+          809,
+          825
+        ],
+        "target": [
+          755,
+          798,
+          814
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0361_02",
+        "baseline_source_index": 4471,
+        "baseline_context": [
+          744,
+          809
+        ],
+        "context_overlap": [
+          0.5686274509803921,
+          0.4354066985645933,
+          0.6282722513089005
+        ],
+        "context_novel_fraction": [
+          0.43137254901960786,
+          0.5311004784688995,
+          0.3717277486910995
+        ],
+        "target_overlap": [
+          0.8656126482213439,
+          0.7982456140350878,
+          0.9393939393939394
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0361_02.json"
+      }
+    },
+    {
+      "index": 4950,
+      "record": {
+        "scene": "scene0409_01",
+        "split": "train",
+        "context": [
+          55,
+          72,
+          89,
+          114
+        ],
+        "target": [
+          63,
+          83,
+          106
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0409_01",
+        "baseline_source_index": 5108,
+        "baseline_context": [
+          72,
+          89
+        ],
+        "context_overlap": [
+          0.588,
+          0.696,
+          0.7035573122529645
+        ],
+        "context_novel_fraction": [
+          0.41200000000000003,
+          0.29600000000000004,
+          0.2964426877470355
+        ],
+        "target_overlap": [
+          0.9839357429718876,
+          0.996,
+          0.9759036144578314
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0409_01.json"
+      }
+    },
+    {
+      "index": 6945,
+      "record": {
+        "scene": "scene0582_02",
+        "split": "train",
+        "context": [
+          301,
+          314,
+          327,
+          340
+        ],
+        "target": [
+          310,
+          320,
+          333
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0582_02",
+        "baseline_source_index": 7131,
+        "baseline_context": [
+          314,
+          327
+        ],
+        "context_overlap": [
+          0.7046979865771812,
+          0.6933333333333334,
+          0.7985611510791367
+        ],
+        "context_novel_fraction": [
+          0.2953020134228188,
+          0.2866666666666666,
+          0.17266187050359716
+        ],
+        "target_overlap": [
+          0.9617834394904459,
+          0.9864864864864865,
+          0.9871794871794872
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0582_02.json"
+      }
+    },
+    {
+      "index": 5268,
+      "record": {
+        "scene": "scene0439_00",
+        "split": "train",
+        "context": [
+          1020,
+          1052,
+          1068,
+          1100
+        ],
+        "target": [
+          1036,
+          1057,
+          1079
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0439_00",
+        "baseline_source_index": 5427,
+        "baseline_context": [
+          1020,
+          1052
+        ],
+        "context_overlap": [
+          0.8708333333333333,
+          0.5887445887445888,
+          0.48034934497816595
+        ],
+        "context_novel_fraction": [
+          0.12916666666666665,
+          0.3939393939393939,
+          0.519650655021834
+        ],
+        "target_overlap": [
+          0.9741379310344828,
+          0.9578059071729957,
+          0.9483568075117371
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0439_00.json"
+      }
+    },
+    {
+      "index": 2704,
+      "record": {
+        "scene": "scene0218_01",
+        "split": "train",
+        "context": [
+          671,
+          685,
+          699,
+          727
+        ],
+        "target": [
+          678,
+          692,
+          708
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0218_01",
+        "baseline_source_index": 2804,
+        "baseline_context": [
+          699,
+          727
+        ],
+        "context_overlap": [
+          0.678391959798995,
+          0.6381909547738693,
+          0.7013574660633484
+        ],
+        "context_novel_fraction": [
+          0.321608040201005,
+          0.3467336683417085,
+          0.28054298642533937
+        ],
+        "target_overlap": [
+          0.9123711340206185,
+          0.9343434343434344,
+          0.9540816326530612
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0218_01.json"
+      }
+    },
+    {
+      "index": 3514,
+      "record": {
+        "scene": "scene0286_03",
+        "split": "train",
+        "context": [
+          242,
+          272,
+          302,
+          362
+        ],
+        "target": [
+          252,
+          292,
+          322
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0286_03",
+        "baseline_source_index": 3635,
+        "baseline_context": [
+          302,
+          362
+        ],
+        "context_overlap": [
+          0.5527426160337553,
+          0.5108225108225108,
+          0.4166666666666667
+        ],
+        "context_novel_fraction": [
+          0.4472573839662447,
+          0.4112554112554112,
+          0.5791666666666666
+        ],
+        "target_overlap": [
+          0.9581589958158996,
+          0.9662447257383966,
+          0.8083333333333333
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0286_03.json"
+      }
+    },
+    {
+      "index": 7096,
+      "record": {
+        "scene": "scene0592_01",
+        "split": "train",
+        "context": [
+          456,
+          470,
+          484,
+          505
+        ],
+        "target": [
+          461,
+          477,
+          494
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0592_01",
+        "baseline_source_index": 7287,
+        "baseline_context": [
+          470,
+          484
+        ],
+        "context_overlap": [
+          0.7991452991452992,
+          0.8135593220338984,
+          0.8111587982832618
+        ],
+        "context_novel_fraction": [
+          0.2008547008547008,
+          0.11864406779661019,
+          0.1802575107296137
+        ],
+        "target_overlap": [
+          0.9781659388646288,
+          1.0,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0592_01.json"
+      }
+    },
+    {
+      "index": 2942,
+      "record": {
+        "scene": "scene0241_01",
+        "split": "train",
+        "context": [
+          1328,
+          1349,
+          1391,
+          1454
+        ],
+        "target": [
+          1342,
+          1363,
+          1422
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0241_01",
+        "baseline_source_index": 3047,
+        "baseline_context": [
+          1349,
+          1391
+        ],
+        "context_overlap": [
+          0.5872340425531914,
+          0.7510729613733905,
+          0.4557522123893805
+        ],
+        "context_novel_fraction": [
+          0.41276595744680855,
+          0.18884120171673824,
+          0.331858407079646
+        ],
+        "target_overlap": [
+          0.9695652173913043,
+          0.9868421052631579,
+          0.9644444444444444
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0241_01.json"
+      }
+    },
+    {
+      "index": 6367,
+      "record": {
+        "scene": "scene0526_01",
+        "split": "train",
+        "context": [
+          39,
+          67,
+          76,
+          94
+        ],
+        "target": [
+          48,
+          70,
+          88
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0526_01",
+        "baseline_source_index": 6541,
+        "baseline_context": [
+          39,
+          76
+        ],
+        "context_overlap": [
+          0.6254980079681275,
+          0.6877470355731226,
+          0.594017094017094
+        ],
+        "context_novel_fraction": [
+          0.3745019920318725,
+          0.31225296442687744,
+          0.405982905982906
+        ],
+        "target_overlap": [
+          0.9676113360323887,
+          0.9879518072289156,
+          0.9535864978902954
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0526_01.json"
+      }
+    },
+    {
+      "index": 1096,
+      "record": {
+        "scene": "scene0092_03",
+        "split": "train",
+        "context": [
+          646,
+          663,
+          697,
+          714
+        ],
+        "target": [
+          657,
+          674,
+          708
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0092_03",
+        "baseline_source_index": 1158,
+        "baseline_context": [
+          663,
+          697
+        ],
+        "context_overlap": [
+          0.7428571428571429,
+          0.5659340659340659,
+          0.6298076923076923
+        ],
+        "context_novel_fraction": [
+          0.2571428571428571,
+          0.39560439560439564,
+          0.3653846153846154
+        ],
+        "target_overlap": [
+          0.9545454545454546,
+          0.9408602150537635,
+          0.9620853080568721
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0092_03.json"
+      }
+    },
+    {
+      "index": 6045,
+      "record": {
+        "scene": "scene0503_00",
+        "split": "train",
+        "context": [
+          839,
+          918,
+          957,
+          985
+        ],
+        "target": [
+          892,
+          944,
+          976
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0503_00",
+        "baseline_source_index": 6217,
+        "baseline_context": [
+          839,
+          918
+        ],
+        "context_overlap": [
+          0.6733067729083665,
+          0.22924901185770752,
+          0.6587301587301587
+        ],
+        "context_novel_fraction": [
+          0.3266932270916335,
+          0.6758893280632411,
+          0.3412698412698413
+        ],
+        "target_overlap": [
+          0.5423728813559322,
+          0.9960159362549801,
+          0.964
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0503_00.json"
+      }
+    },
+    {
+      "index": 6684,
+      "record": {
+        "scene": "scene0556_00",
+        "split": "train",
+        "context": [
+          1889,
+          1905,
+          1922,
+          1955
+        ],
+        "target": [
+          1894,
+          1916,
+          1938
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0556_00",
+        "baseline_source_index": 6860,
+        "baseline_context": [
+          1922,
+          1955
+        ],
+        "context_overlap": [
+          0.5645161290322581,
+          0.4959016393442623,
+          0.5341880341880342
+        ],
+        "context_novel_fraction": [
+          0.4354838709677419,
+          0.5040983606557377,
+          0.4658119658119658
+        ],
+        "target_overlap": [
+          0.9641255605381166,
+          0.9717741935483871,
+          0.9057377049180327
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0556_00.json"
+      }
+    },
+    {
+      "index": 3092,
+      "record": {
+        "scene": "scene0255_01",
+        "split": "train",
+        "context": [
+          107,
+          127,
+          147,
+          167
+        ],
+        "target": [
+          120,
+          137,
+          160
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0255_01",
+        "baseline_source_index": 3201,
+        "baseline_context": [
+          127,
+          147
+        ],
+        "context_overlap": [
+          0.5208333333333334,
+          0.5532786885245902,
+          0.5394190871369294
+        ],
+        "context_novel_fraction": [
+          0.47916666666666663,
+          0.44672131147540983,
+          0.4564315352697096
+        ],
+        "target_overlap": [
+          0.9914529914529915,
+          0.9793388429752066,
+          0.9796747967479674
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0255_01.json"
+      }
+    },
+    {
+      "index": 6159,
+      "record": {
+        "scene": "scene0510_01",
+        "split": "train",
+        "context": [
+          739,
+          769,
+          799,
+          829
+        ],
+        "target": [
+          754,
+          789,
+          814
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0510_01",
+        "baseline_source_index": 6333,
+        "baseline_context": [
+          769,
+          799
+        ],
+        "context_overlap": [
+          0.6336206896551724,
+          0.5758928571428571,
+          0.5932203389830508
+        ],
+        "context_novel_fraction": [
+          0.3663793103448276,
+          0.4107142857142857,
+          0.39406779661016944
+        ],
+        "target_overlap": [
+          0.9956331877729258,
+          0.9911504424778761,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0510_01.json"
+      }
+    },
+    {
+      "index": 5072,
+      "record": {
+        "scene": "scene0418_02",
+        "split": "train",
+        "context": [
+          1939,
+          1965,
+          1991,
+          2030
+        ],
+        "target": [
+          1956,
+          1982,
+          2010
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0418_02",
+        "baseline_source_index": 5230,
+        "baseline_context": [
+          1965,
+          1991
+        ],
+        "context_overlap": [
+          0.7372549019607844,
+          0.703125,
+          0.796875
+        ],
+        "context_novel_fraction": [
+          0.26274509803921564,
+          0.296875,
+          0.1796875
+        ],
+        "target_overlap": [
+          0.9609375,
+          0.984375,
+          1.0
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0418_02.json"
+      }
+    },
+    {
+      "index": 3637,
+      "record": {
+        "scene": "scene0295_00",
+        "split": "train",
+        "context": [
+          28,
+          44,
+          60,
+          84
+        ],
+        "target": [
+          33,
+          52,
+          68
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0295_00",
+        "baseline_source_index": 3762,
+        "baseline_context": [
+          44,
+          60
+        ],
+        "context_overlap": [
+          0.8806584362139918,
+          0.7689075630252101,
+          0.5132743362831859
+        ],
+        "context_novel_fraction": [
+          0.11934156378600824,
+          0.23109243697478987,
+          0.4823008849557522
+        ],
+        "target_overlap": [
+          1.0,
+          0.9795918367346939,
+          0.9955357142857143
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0295_00.json"
+      }
+    },
+    {
+      "index": 6966,
+      "record": {
+        "scene": "scene0584_02",
+        "split": "train",
+        "context": [
+          256,
+          269,
+          282,
+          301
+        ],
+        "target": [
+          260,
+          273,
+          295
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0584_02",
+        "baseline_source_index": 7152,
+        "baseline_context": [
+          269,
+          282
+        ],
+        "context_overlap": [
+          0.49710982658959535,
+          0.5282051282051282,
+          0.5207373271889401
+        ],
+        "context_novel_fraction": [
+          0.5028901734104047,
+          0.46153846153846156,
+          0.43317972350230416
+        ],
+        "target_overlap": [
+          0.9529411764705882,
+          0.9308510638297872,
+          0.9356435643564357
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0584_02.json"
+      }
+    },
+    {
+      "index": 1802,
+      "record": {
+        "scene": "scene0143_00",
+        "split": "train",
+        "context": [
+          43,
+          136,
+          159,
+          239
+        ],
+        "target": [
+          105,
+          144,
+          186
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0143_00",
+        "baseline_source_index": 1879,
+        "baseline_context": [
+          43,
+          136
+        ],
+        "context_overlap": [
+          0.763265306122449,
+          0.5060728744939271,
+          0.444
+        ],
+        "context_novel_fraction": [
+          0.23673469387755097,
+          0.4412955465587044,
+          0.46799999999999997
+        ],
+        "target_overlap": [
+          0.7254098360655737,
+          1.0,
+          0.25296442687747034
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          false
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0143_00.json"
+      }
+    },
+    {
+      "index": 2718,
+      "record": {
+        "scene": "scene0220_01",
+        "split": "train",
+        "context": [
+          664,
+          680,
+          697,
+          730
+        ],
+        "target": [
+          672,
+          688,
+          708
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0220_01",
+        "baseline_source_index": 2818,
+        "baseline_context": [
+          697,
+          730
+        ],
+        "context_overlap": [
+          0.44206008583690987,
+          0.6666666666666666,
+          0.5277777777777778
+        ],
+        "context_novel_fraction": [
+          0.5579399141630901,
+          0.32098765432098764,
+          0.3214285714285714
+        ],
+        "target_overlap": [
+          0.9527896995708155,
+          1.0,
+          0.9153225806451613
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0220_01.json"
+      }
+    },
+    {
+      "index": 4405,
+      "record": {
+        "scene": "scene0367_00",
+        "split": "train",
+        "context": [
+          316,
+          345,
+          374,
+          403
+        ],
+        "target": [
+          326,
+          359,
+          393
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0367_00",
+        "baseline_source_index": 4551,
+        "baseline_context": [
+          345,
+          374
+        ],
+        "context_overlap": [
+          0.6558704453441295,
+          0.5183673469387755,
+          0.4505928853754941
+        ],
+        "context_novel_fraction": [
+          0.3441295546558705,
+          0.47346938775510206,
+          0.5296442687747036
+        ],
+        "target_overlap": [
+          0.9762845849802372,
+          0.9873949579831933,
+          0.944
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0367_00.json"
+      }
+    },
+    {
+      "index": 3156,
+      "record": {
+        "scene": "scene0261_01",
+        "split": "train",
+        "context": [
+          1858,
+          1910,
+          1936,
+          1962
+        ],
+        "target": [
+          1875,
+          1919,
+          1953
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0261_01",
+        "baseline_source_index": 3266,
+        "baseline_context": [
+          1858,
+          1910
+        ],
+        "context_overlap": [
+          0.9007936507936508,
+          0.4189723320158103,
+          0.552
+        ],
+        "context_novel_fraction": [
+          0.09920634920634919,
+          0.4347826086956522,
+          0.40800000000000003
+        ],
+        "target_overlap": [
+          0.9516129032258065,
+          0.9960629921259843,
+          0.9404761904761905
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0261_01.json"
+      }
+    },
+    {
+      "index": 3886,
+      "record": {
+        "scene": "scene0317_01",
+        "split": "train",
+        "context": [
+          758,
+          777,
+          796,
+          824
+        ],
+        "target": [
+          771,
+          786,
+          805
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0317_01",
+        "baseline_source_index": 4021,
+        "baseline_context": [
+          777,
+          796
+        ],
+        "context_overlap": [
+          0.4344262295081967,
+          0.7377049180327869,
+          0.5802469135802469
+        ],
+        "context_novel_fraction": [
+          0.5655737704918034,
+          0.2622950819672131,
+          0.41975308641975306
+        ],
+        "target_overlap": [
+          0.9836065573770492,
+          0.9918367346938776,
+          0.91701244813278
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0317_01.json"
+      }
+    },
+    {
+      "index": 4462,
+      "record": {
+        "scene": "scene0370_01",
+        "split": "train",
+        "context": [
+          1072,
+          1083,
+          1094,
+          1110
+        ],
+        "target": [
+          1076,
+          1087,
+          1099
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0370_01",
+        "baseline_source_index": 4608,
+        "baseline_context": [
+          1083,
+          1094
+        ],
+        "context_overlap": [
+          0.7740112994350282,
+          0.7544910179640718,
+          0.63125
+        ],
+        "context_novel_fraction": [
+          0.22598870056497178,
+          0.22155688622754488,
+          0.29374999999999996
+        ],
+        "target_overlap": [
+          0.9466666666666667,
+          0.9506172839506173,
+          0.95625
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0370_01.json"
+      }
+    },
+    {
+      "index": 7770,
+      "record": {
+        "scene": "scene0666_00",
+        "split": "train",
+        "context": [
+          667,
+          689,
+          732,
+          775
+        ],
+        "target": [
+          674,
+          718,
+          746
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0666_00",
+        "baseline_source_index": 7980,
+        "baseline_context": [
+          689,
+          732
+        ],
+        "context_overlap": [
+          0.6078431372549019,
+          0.4094488188976378,
+          0.5691699604743083
+        ],
+        "context_novel_fraction": [
+          0.3921568627450981,
+          0.5314960629921259,
+          0.43083003952569165
+        ],
+        "target_overlap": [
+          0.9352226720647774,
+          0.97265625,
+          0.97265625
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0666_00.json"
+      }
+    },
+    {
+      "index": 444,
+      "record": {
+        "scene": "scene0038_01",
+        "split": "train",
+        "context": [
+          1068,
+          1077,
+          1086,
+          1104
+        ],
+        "target": [
+          1071,
+          1081,
+          1098
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0038_01",
+        "baseline_source_index": 484,
+        "baseline_context": [
+          1086,
+          1104
+        ],
+        "context_overlap": [
+          0.6297872340425532,
+          0.7298387096774194,
+          0.8442622950819673
+        ],
+        "context_novel_fraction": [
+          0.3702127659574468,
+          0.25806451612903225,
+          0.14754098360655743
+        ],
+        "target_overlap": [
+          0.9344978165938864,
+          0.9662447257383966,
+          0.9713114754098361
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/train_scene0038_01.json"
+      }
+    }
+  ],
+  "val": [
+    {
+      "index": 1199,
+      "record": {
+        "scene": "scene0616_01",
+        "split": "val",
+        "context": [
+          1300,
+          1317,
+          1334,
+          1359
+        ],
+        "target": [
+          1311,
+          1323,
+          1351
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0616_01",
+        "baseline_source_index": 4382,
+        "baseline_context": [
+          1317,
+          1334
+        ],
+        "context_overlap": [
+          0.6260504201680672,
+          0.5685483870967742,
+          0.3877551020408163
+        ],
+        "context_novel_fraction": [
+          0.3739495798319328,
+          0.3911290322580645,
+          0.4816326530612245
+        ],
+        "target_overlap": [
+          1.0,
+          0.9956709956709957,
+          0.902834008097166
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0616_01.json"
+      }
+    },
+    {
+      "index": 37,
+      "record": {
+        "scene": "scene0025_02",
+        "split": "val",
+        "context": [
+          654,
+          668,
+          682,
+          703
+        ],
+        "target": [
+          661,
+          677,
+          696
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0025_02",
+        "baseline_source_index": 3199,
+        "baseline_context": [
+          668,
+          682
+        ],
+        "context_overlap": [
+          0.6666666666666666,
+          0.7587719298245614,
+          0.8245614035087719
+        ],
+        "context_novel_fraction": [
+          0.33333333333333337,
+          0.23245614035087714,
+          0.14035087719298245
+        ],
+        "target_overlap": [
+          0.9826086956521739,
+          0.9594594594594594,
+          0.9909502262443439
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0025_02.json"
+      }
+    },
+    {
+      "index": 714,
+      "record": {
+        "scene": "scene0423_00",
+        "split": "val",
+        "context": [
+          130,
+          146,
+          162,
+          178
+        ],
+        "target": [
+          138,
+          157,
+          167
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0423_00",
+        "baseline_source_index": 3886,
+        "baseline_context": [
+          146,
+          162
+        ],
+        "context_overlap": [
+          0.7511111111111111,
+          0.8346774193548387,
+          0.7883817427385892
+        ],
+        "context_novel_fraction": [
+          0.24888888888888894,
+          0.092741935483871,
+          0.09958506224066388
+        ],
+        "target_overlap": [
+          0.9508928571428571,
+          0.9669421487603306,
+          0.9959839357429718
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0423_00.json"
+      }
+    },
+    {
+      "index": 1093,
+      "record": {
+        "scene": "scene0598_00",
+        "split": "val",
+        "context": [
+          359,
+          373,
+          387,
+          408
+        ],
+        "target": [
+          364,
+          378,
+          397
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0598_00",
+        "baseline_source_index": 4276,
+        "baseline_context": [
+          373,
+          387
+        ],
+        "context_overlap": [
+          0.7975206611570248,
+          0.6794871794871795,
+          0.7800829875518672
+        ],
+        "context_novel_fraction": [
+          0.2024793388429752,
+          0.3076923076923077,
+          0.1659751037344398
+        ],
+        "target_overlap": [
+          0.9835390946502057,
+          0.9877049180327869,
+          0.9916666666666667
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0598_00.json"
+      }
+    },
+    {
+      "index": 1202,
+      "record": {
+        "scene": "scene0618_00",
+        "split": "val",
+        "context": [
+          63,
+          85,
+          107,
+          140
+        ],
+        "target": [
+          74,
+          96,
+          129
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0618_00",
+        "baseline_source_index": 4385,
+        "baseline_context": [
+          85,
+          107
+        ],
+        "context_overlap": [
+          0.8700787401574803,
+          0.8352941176470589,
+          0.6370967741935484
+        ],
+        "context_novel_fraction": [
+          0.12992125984251968,
+          0.14509803921568631,
+          0.342741935483871
+        ],
+        "target_overlap": [
+          0.984251968503937,
+          0.996078431372549,
+          0.9721115537848606
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0618_00.json"
+      }
+    },
+    {
+      "index": 703,
+      "record": {
+        "scene": "scene0412_01",
+        "split": "val",
+        "context": [
+          428,
+          447,
+          456,
+          475
+        ],
+        "target": [
+          441,
+          451,
+          465
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0412_01",
+        "baseline_source_index": 3875,
+        "baseline_context": [
+          428,
+          447
+        ],
+        "context_overlap": [
+          0.7418032786885246,
+          0.6569037656903766,
+          0.5863636363636363
+        ],
+        "context_novel_fraction": [
+          0.2581967213114754,
+          0.3138075313807531,
+          0.34545454545454546
+        ],
+        "target_overlap": [
+          0.9873949579831933,
+          0.9629629629629629,
+          0.9734513274336283
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0412_01.json"
+      }
+    },
+    {
+      "index": 1616,
+      "record": {
+        "scene": "scene0704_00",
+        "split": "val",
+        "context": [
+          42,
+          96,
+          123,
+          150
+        ],
+        "target": [
+          60,
+          105,
+          141
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0704_00",
+        "baseline_source_index": 4804,
+        "baseline_context": [
+          42,
+          96
+        ],
+        "context_overlap": [
+          0.7704918032786885,
+          0.5761316872427984,
+          0.5897435897435898
+        ],
+        "context_novel_fraction": [
+          0.2295081967213115,
+          0.39094650205761317,
+          0.38888888888888884
+        ],
+        "target_overlap": [
+          0.659919028340081,
+          0.9878542510121457,
+          0.9957805907172996
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0704_00.json"
+      }
+    },
+    {
+      "index": 1500,
+      "record": {
+        "scene": "scene0695_00",
+        "split": "val",
+        "context": [
+          479,
+          493,
+          507,
+          528
+        ],
+        "target": [
+          484,
+          500,
+          521
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0695_00",
+        "baseline_source_index": 4686,
+        "baseline_context": [
+          493,
+          507
+        ],
+        "context_overlap": [
+          0.5362903225806451,
+          0.6451612903225806,
+          0.4881889763779528
+        ],
+        "context_novel_fraction": [
+          0.46370967741935487,
+          0.35080645161290325,
+          0.5039370078740157
+        ],
+        "target_overlap": [
+          0.9525691699604744,
+          0.9759036144578314,
+          0.9477911646586346
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0695_00.json"
+      }
+    },
+    {
+      "index": 1544,
+      "record": {
+        "scene": "scene0697_00",
+        "split": "val",
+        "context": [
+          1235,
+          1300,
+          1332,
+          1397
+        ],
+        "target": [
+          1257,
+          1316,
+          1364
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0697_00",
+        "baseline_source_index": 4731,
+        "baseline_context": [
+          1235,
+          1300
+        ],
+        "context_overlap": [
+          0.7598425196850394,
+          0.49206349206349204,
+          0.26200873362445415
+        ],
+        "context_novel_fraction": [
+          0.24015748031496065,
+          0.5079365079365079,
+          0.7379912663755459
+        ],
+        "target_overlap": [
+          0.5952380952380952,
+          0.9802371541501976,
+          0.9741379310344828
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0697_00.json"
+      }
+    },
+    {
+      "index": 1350,
+      "record": {
+        "scene": "scene0663_01",
+        "split": "val",
+        "context": [
+          3290,
+          3302,
+          3308,
+          3314
+        ],
+        "target": [
+          3294,
+          3304,
+          3312
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0663_01",
+        "baseline_source_index": 4535,
+        "baseline_context": [
+          3290,
+          3302
+        ],
+        "context_overlap": [
+          0.6653386454183267,
+          0.6561264822134387,
+          0.532520325203252
+        ],
+        "context_novel_fraction": [
+          0.33466135458167334,
+          0.3438735177865613,
+          0.4390243902439024
+        ],
+        "target_overlap": [
+          1.0,
+          0.996,
+          0.96
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0663_01.json"
+      }
+    },
+    {
+      "index": 197,
+      "record": {
+        "scene": "scene0100_01",
+        "split": "val",
+        "context": [
+          30,
+          51,
+          72,
+          93
+        ],
+        "target": [
+          40,
+          58,
+          82
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0100_01",
+        "baseline_source_index": 3359,
+        "baseline_context": [
+          51,
+          72
+        ],
+        "context_overlap": [
+          0.6484375,
+          0.640625,
+          0.6784313725490196
+        ],
+        "context_novel_fraction": [
+          0.3515625,
+          0.35546875,
+          0.32156862745098036
+        ],
+        "target_overlap": [
+          0.9761904761904762,
+          0.9803921568627451,
+          0.9762845849802372
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0100_01.json"
+      }
+    },
+    {
+      "index": 1134,
+      "record": {
+        "scene": "scene0606_02",
+        "split": "val",
+        "context": [
+          58,
+          86,
+          113,
+          141
+        ],
+        "target": [
+          72,
+          95,
+          122
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0606_02",
+        "baseline_source_index": 4317,
+        "baseline_context": [
+          86,
+          141
+        ],
+        "context_overlap": [
+          0.468,
+          0.5748031496062992,
+          0.5555555555555556
+        ],
+        "context_novel_fraction": [
+          0.532,
+          0.4251968503937008,
+          0.23412698412698407
+        ],
+        "target_overlap": [
+          0.9879518072289156,
+          0.9525691699604744,
+          0.9762845849802372
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0606_02.json"
+      }
+    },
+    {
+      "index": 1592,
+      "record": {
+        "scene": "scene0701_01",
+        "split": "val",
+        "context": [
+          321,
+          330,
+          339,
+          352
+        ],
+        "target": [
+          324,
+          333,
+          343
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0701_01",
+        "baseline_source_index": 4780,
+        "baseline_context": [
+          330,
+          339
+        ],
+        "context_overlap": [
+          0.7327935222672065,
+          0.642570281124498,
+          0.6208333333333333
+        ],
+        "context_novel_fraction": [
+          0.2672064777327935,
+          0.35341365461847385,
+          0.37083333333333335
+        ],
+        "target_overlap": [
+          0.9795081967213115,
+          0.976,
+          0.9591836734693877
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0701_01.json"
+      }
+    },
+    {
+      "index": 909,
+      "record": {
+        "scene": "scene0549_01",
+        "split": "val",
+        "context": [
+          687,
+          696,
+          705,
+          718
+        ],
+        "target": [
+          690,
+          699,
+          714
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0549_01",
+        "baseline_source_index": 4086,
+        "baseline_context": [
+          696,
+          705
+        ],
+        "context_overlap": [
+          0.8702928870292888,
+          0.8451882845188284,
+          0.7892561983471075
+        ],
+        "context_novel_fraction": [
+          0.12970711297071125,
+          0.10460251046025104,
+          0.18181818181818177
+        ],
+        "target_overlap": [
+          1.0,
+          0.9958677685950413,
+          0.9917355371900827
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0549_01.json"
+      }
+    },
+    {
+      "index": 1389,
+      "record": {
+        "scene": "scene0670_01",
+        "split": "val",
+        "context": [
+          431,
+          479,
+          574,
+          669
+        ],
+        "target": [
+          447,
+          511,
+          606
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0670_01",
+        "baseline_source_index": 4574,
+        "baseline_context": [
+          479,
+          574
+        ],
+        "context_overlap": [
+          0.489010989010989,
+          0.4413145539906103,
+          0.46473029045643155
+        ],
+        "context_novel_fraction": [
+          0.510989010989011,
+          0.5446009389671361,
+          0.5352697095435685
+        ],
+        "target_overlap": [
+          0.9509803921568627,
+          0.9930555555555556,
+          0.7341772151898734
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0670_01.json"
+      }
+    },
+    {
+      "index": 11,
+      "record": {
+        "scene": "scene0015_00",
+        "split": "val",
+        "context": [
+          260,
+          284,
+          308,
+          356
+        ],
+        "target": [
+          268,
+          300,
+          324
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0015_00",
+        "baseline_source_index": 3173,
+        "baseline_context": [
+          308,
+          356
+        ],
+        "context_overlap": [
+          0.462882096069869,
+          0.45867768595041325,
+          0.5060728744939271
+        ],
+        "context_novel_fraction": [
+          0.537117903930131,
+          0.5041322314049587,
+          0.4939271255060729
+        ],
+        "target_overlap": [
+          0.9218106995884774,
+          0.9353448275862069,
+          0.9146341463414634
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0015_00.json"
+      }
+    },
+    {
+      "index": 462,
+      "record": {
+        "scene": "scene0277_02",
+        "split": "val",
+        "context": [
+          530,
+          562,
+          594,
+          610
+        ],
+        "target": [
+          546,
+          573,
+          599
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0277_02",
+        "baseline_source_index": 3626,
+        "baseline_context": [
+          530,
+          562
+        ],
+        "context_overlap": [
+          0.6531531531531531,
+          0.5154185022026432,
+          0.6163793103448276
+        ],
+        "context_novel_fraction": [
+          0.34684684684684686,
+          0.45374449339207046,
+          0.3793103448275862
+        ],
+        "target_overlap": [
+          0.991304347826087,
+          0.9627906976744186,
+          0.9411764705882353
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0277_02.json"
+      }
+    },
+    {
+      "index": 1279,
+      "record": {
+        "scene": "scene0648_01",
+        "split": "val",
+        "context": [
+          151,
+          160,
+          170,
+          189
+        ],
+        "target": [
+          155,
+          163,
+          176
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0648_01",
+        "baseline_source_index": 4462,
+        "baseline_context": [
+          170,
+          189
+        ],
+        "context_overlap": [
+          0.7028112449799196,
+          0.6514522821576764,
+          0.6077586206896551
+        ],
+        "context_novel_fraction": [
+          0.29718875502008035,
+          0.34024896265560167,
+          0.3879310344827587
+        ],
+        "target_overlap": [
+          0.9752066115702479,
+          0.9642857142857143,
+          0.9793388429752066
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0648_01.json"
+      }
+    },
+    {
+      "index": 257,
+      "record": {
+        "scene": "scene0153_00",
+        "split": "val",
+        "context": [
+          15,
+          29,
+          43,
+          71
+        ],
+        "target": [
+          20,
+          38,
+          62
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0153_00",
+        "baseline_source_index": 3420,
+        "baseline_context": [
+          43,
+          71
+        ],
+        "context_overlap": [
+          0.625,
+          0.4609375,
+          0.5234375
+        ],
+        "context_novel_fraction": [
+          0.375,
+          0.51171875,
+          0.46875
+        ],
+        "target_overlap": [
+          0.96875,
+          0.99609375,
+          0.98828125
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0153_00.json"
+      }
+    },
+    {
+      "index": 187,
+      "record": {
+        "scene": "scene0095_01",
+        "split": "val",
+        "context": [
+          49,
+          73,
+          85,
+          109
+        ],
+        "target": [
+          65,
+          81,
+          97
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0095_01",
+        "baseline_source_index": 3349,
+        "baseline_context": [
+          49,
+          73
+        ],
+        "context_overlap": [
+          0.68359375,
+          0.6509803921568628,
+          0.5859375
+        ],
+        "context_novel_fraction": [
+          0.31640625,
+          0.34901960784313724,
+          0.4140625
+        ],
+        "target_overlap": [
+          0.99609375,
+          0.9803921568627451,
+          0.98046875
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0095_01.json"
+      }
+    },
+    {
+      "index": 299,
+      "record": {
+        "scene": "scene0169_01",
+        "split": "val",
+        "context": [
+          575,
+          585,
+          595,
+          610
+        ],
+        "target": [
+          578,
+          592,
+          600
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0169_01",
+        "baseline_source_index": 3462,
+        "baseline_context": [
+          585,
+          595
+        ],
+        "context_overlap": [
+          0.8547008547008547,
+          0.9188034188034188,
+          0.7488584474885844
+        ],
+        "context_novel_fraction": [
+          0.14529914529914534,
+          0.07264957264957261,
+          0.19634703196347036
+        ],
+        "target_overlap": [
+          1.0,
+          0.9791666666666666,
+          0.9869565217391304
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0169_01.json"
+      }
+    },
+    {
+      "index": 147,
+      "record": {
+        "scene": "scene0084_02",
+        "split": "val",
+        "context": [
+          371,
+          390,
+          409,
+          437
+        ],
+        "target": [
+          380,
+          399,
+          428
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0084_02",
+        "baseline_source_index": 3309,
+        "baseline_context": [
+          390,
+          409
+        ],
+        "context_overlap": [
+          0.7489361702127659,
+          0.8109243697478992,
+          0.7333333333333333
+        ],
+        "context_novel_fraction": [
+          0.25106382978723407,
+          0.17647058823529416,
+          0.1333333333333333
+        ],
+        "target_overlap": [
+          1.0,
+          0.9915254237288136,
+          0.99581589958159
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0084_02.json"
+      }
+    },
+    {
+      "index": 1324,
+      "record": {
+        "scene": "scene0655_02",
+        "split": "val",
+        "context": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "target": [
+          15,
+          23,
+          35
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0655_02",
+        "baseline_source_index": 4509,
+        "baseline_context": [
+          20,
+          30
+        ],
+        "context_overlap": [
+          0.6371681415929203,
+          0.6277056277056277,
+          0.5777777777777777
+        ],
+        "context_novel_fraction": [
+          0.36283185840707965,
+          0.36796536796536794,
+          0.39555555555555555
+        ],
+        "target_overlap": [
+          0.978448275862069,
+          1.0,
+          0.9826086956521739
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0655_02.json"
+      }
+    },
+    {
+      "index": 101,
+      "record": {
+        "scene": "scene0064_00",
+        "split": "val",
+        "context": [
+          948,
+          977,
+          1006,
+          1020
+        ],
+        "target": [
+          958,
+          987,
+          1013
+        ],
+        "scene_root": "/space/mawb/SIU3R/data/scannet/val/scene0064_00",
+        "baseline_source_index": 3263,
+        "baseline_context": [
+          948,
+          977
+        ],
+        "context_overlap": [
+          0.6896551724137931,
+          0.38974358974358975,
+          0.45454545454545453
+        ],
+        "context_novel_fraction": [
+          0.31034482758620685,
+          0.5282051282051282,
+          0.5454545454545454
+        ],
+        "target_overlap": [
+          0.9119170984455959,
+          0.9757575757575757,
+          0.861878453038674
+        ],
+        "novel_eligible": [
+          true,
+          true,
+          true
+        ],
+        "geometry_policy": "soft-preference-depth-support-v2",
+        "data_audit": "/space/mawb/object_tracking_baselinecoverage_1024_20261128/data_audit/val_scene0064_00.json"
+      }
+    }
+  ]
+}

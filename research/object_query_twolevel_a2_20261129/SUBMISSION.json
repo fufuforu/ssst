@@ -1,0 +1,34 @@
+{
+  "job_id": 88403,
+  "job_name": "A2_TwoLevel_Screen",
+  "submission_time": "2026-11-29T15:41:38+08:00",
+  "initial_scheduler_state": "RUNNING",
+  "node": "3dimage-12",
+  "partition": "3090",
+  "gpus": 8,
+  "gpu_type": "RTX3090",
+  "cpu": 32,
+  "memory": "240G",
+  "walltime": "04:00:00",
+  "root": "/space/mawb/object_query_twolevel_a2_20261129",
+  "base_commit": "125128889ee4c61d4d2d45c32e5e61f64d3c613b",
+  "CPU_tests_passed": 39,
+  "GPU_validation": "NOT_YET_VERIFIED",
+  "protocol": "/space/mawb/object_query_twolevel_a2_20261129/protocol.json",
+  "tensorboard": "/space/mawb/object_query_twolevel_a2_20261129/tensorboard",
+  "tensorboard_server_port": 6009,
+  "tensorboard_alias": "a2_twolevel_screen",
+  "stages": [
+    "shared frozen A2 streaming reconstruction cache",
+    "B2/V3/V4 understanding screen:2seeds*128updates",
+    "original selection rule",
+    "selected 8GPU 2update joint preflight"
+  ],
+  "formal_training_submitted": false,
+  "polling_stopped": true,
+  "trainable_understanding_parameters": {
+    "b2": 4474520,
+    "v3": 5901143,
+    "v4": 3148628
+  }
+}

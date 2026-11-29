@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "b2",
+    "seed": 42,
+    "common_heads_sha256": "9d0540b06ee37eb2feb519dc44b0a17f0eeb8bf4a10d1c801441d9519926bb65",
+    "parameters": 4474520,
+    "understanding_initialization": "fresh; A2-compatible architecture, no pretrained understanding weights",
+    "restored_A2_understanding_tensors": [],
+    "proposal_local_sha256": "90e00d2bd1984d9b89b2c06658880aab982a738165962e58f2f465c0c68189bc",
+    "persistent_semantic_parameters": 0
+  },
+  {
+    "variant": "b2",
+    "seed": 43,
+    "common_heads_sha256": "f920b9611c94af3a1bb31bfb16ac5a87ae296878b2c30bc11662e9945155230b",
+    "parameters": 4474520,
+    "understanding_initialization": "fresh; A2-compatible architecture, no pretrained understanding weights",
+    "restored_A2_understanding_tensors": [],
+    "proposal_local_sha256": "f2269147b8a5dbfce7421a2e5f8ae9b036699511ac742b65825aa0d27ec6a0dc",
+    "persistent_semantic_parameters": 0
+  }
+]

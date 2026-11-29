@@ -1,0 +1,7 @@
+{
+  "base_commit": "125128889ee4c61d4d2d45c32e5e61f64d3c613b",
+  "base_directory": "/space/mawb/object_query_a2_screen_20261129",
+  "preserved": true,
+  "changes": "remove persistent semantic memory; restore A2 per-GS understanding; causal RGB pair unchanged",
+  "singleframe": "/space/mawb/object_query_a2_singleframe_20261129"
+}
