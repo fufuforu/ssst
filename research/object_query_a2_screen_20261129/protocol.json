@@ -1,0 +1,27 @@
+{
+  "train_windows": 64,
+  "val_windows": 24,
+  "seeds": [
+    42,
+    43
+  ],
+  "optimizer_updates": 128,
+  "global_batch": 1,
+  "frames": 4,
+  "tokens_per_frame": 1024,
+  "children": 16,
+  "max_objects": 100,
+  "A2_frozen": true,
+  "admission": false,
+  "primary": "mean novel PQ; then novel AP50; then current PQ",
+  "manifest": "/space/mawb/object_tracking_formal4ep_1024_20261128/sequence_manifest.json",
+  "A2_source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A2/B1/train/checkpoint_final_live.pt",
+  "formal_training": false,
+  "spatial_dim": 2048,
+  "understanding_dim": 256,
+  "joint_preflight_global_batch": 8,
+  "joint_preflight_updates": 2,
+  "all_spatial_tokens_retained": true,
+  "common_initialization_verified_before_submission": true,
+  "version": "A2Native-NoAdmission-v1"
+}

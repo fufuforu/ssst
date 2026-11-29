@@ -1,0 +1,26 @@
+{
+  "job_id": "88398",
+  "submitted_at": "2026-11-29T11:29:49.584592+08:00",
+  "scheduler_check": "88398|PENDING|3090,4090||(Resources)",
+  "resources": "8x3090/4090, 32CPU, 240G host RAM, 4h limit",
+  "stages": [
+    "88 windows shared frozen A2 cache",
+    "3 variants x2 seeds x128 understanding-only updates",
+    "heldout scene-paired selection",
+    "candidate8GPU two-update native-A2/no-admission joint preflight"
+  ],
+  "train_windows": 64,
+  "val_windows": 24,
+  "frames": 4,
+  "tokens_per_frame": 1024,
+  "children": 16,
+  "object_slots": 100,
+  "native_spatial_dim": 2048,
+  "understanding_dim": 256,
+  "admission": false,
+  "CPU_verified": true,
+  "GPU_result_verified": false,
+  "old_B2_cancelled": "88226",
+  "formal_training_submitted": false,
+  "polling_stopped": true
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "b2",
+    "seed": 42,
+    "common_heads_sha256": "0f0dab4d34b18c68029cf15545208468e027016a81f153766e62e978ecba7764",
+    "parameters": 2429591
+  },
+  {
+    "variant": "b2",
+    "seed": 43,
+    "common_heads_sha256": "2d6bec5dbd69000a227667ed7fed741ead56a5c7593894138c87bde873e79e93",
+    "parameters": 2429591
+  }
+]
