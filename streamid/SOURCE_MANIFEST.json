@@ -24,7 +24,11 @@
     },
     {
       "path": "streamid/CPU_VALIDATION.json",
-      "sha256": "4f25fc6d8e92f7c414cfa2595ba24bd7cc33286bf2edc9a80b15bbf0be9b0357"
+      "sha256": "0dd815f220fcdb725b9e7c629b22ead5f20f0ee91d9817207e6a8d171601e0d6"
+    },
+    {
+      "path": "streamid/FPS_OVERFIT_ZH.md",
+      "sha256": "d9d0fdba9a1d080244bb7c37bc5b63d2a7ef769a12c794dcc43c032d17997a95"
     },
     {
       "path": "streamid/LOCAL_REUSE.json",
@@ -36,7 +40,7 @@
     },
     {
       "path": "streamid/README_ZH.md",
-      "sha256": "83b70247496edd5701376bf259aee9a26d31dc81f82af122f27a1454c39e73fa"
+      "sha256": "9b995858b83c0d4289e818103ab1612649caef8187bcf2e73a64a53be3a0f98c"
     },
     {
       "path": "streamid/WEIGHT_SOURCE.json",
@@ -48,7 +52,7 @@
     },
     {
       "path": "streamid/anchors.py",
-      "sha256": "86bc2f230eb31f948b739732d68e6c3d92eb1d96dc3f1e3497ea37867b2cba12"
+      "sha256": "ff20ee8fb869cf7ead9da9bbd4ad4f79e29914008800c92f05a8d8d49dde8075"
     },
     {
       "path": "streamid/audit_instances.py",
@@ -64,7 +68,7 @@
     },
     {
       "path": "streamid/config.py",
-      "sha256": "adeb8b4ca4c23a5bb110a2c0f06b2dd872ca0b8dd03c622d2dcc01a9921e2d99"
+      "sha256": "8605b142ea2ac83df4853c352a3443bfb2cdcdef49d845943daf30b88ce5d440"
     },
     {
       "path": "streamid/data.py",
@@ -79,8 +83,12 @@
       "sha256": "3826eed49469166cc76993f2da18dcd92358abaad2fd9d2d9aa16891feefc1d3"
     },
     {
+      "path": "streamid/fps_validation.py",
+      "sha256": "037e791ad629e5b913b36d63c0c94b5a7683af2f122df48db063fae1aa1c62e2"
+    },
+    {
       "path": "streamid/gpu_preflight.py",
-      "sha256": "be984e5df31b13eda88148b93137fe751db41c481bae470985e0079e698e9e10"
+      "sha256": "787694809b53e79f90469e735d548c40e5081e7bc35faa7124ac05dde7e10e6d"
     },
     {
       "path": "streamid/identity.py",
@@ -112,7 +120,7 @@
     },
     {
       "path": "streamid/reconstruction.py",
-      "sha256": "4cbabd3b3ea04302b2eb230cc9337c17d334d650f4d2dec5ff916655b9ea43f4"
+      "sha256": "c370e0286f5558ca9f2a631406b02f749bda427120fd0d1b2f8b46960481a27c"
     },
     {
       "path": "streamid/rendering.py",
@@ -131,6 +139,10 @@
       "sha256": "d09867a573c4d4bc2e037f1da093d08f0e4a20017eeeeb37ee7cfabaa33cf9ee"
     },
     {
+      "path": "streamid/tests/a2_seed_anchors.py.txt",
+      "sha256": "65de635000cf7a71cff9edb2db6ed929be55f9a80e0f16b645fa53cc91a8a4e9"
+    },
+    {
       "path": "streamid/tests/official_motip_id_decoder.py.txt",
       "sha256": "af053ea63839508b87523b6ddf78969fa573920cdc25f8d6bb58ce5f2ea40361"
     },
@@ -140,11 +152,15 @@
     },
     {
       "path": "streamid/tests/test_consistency_fix.py",
-      "sha256": "7b0334920474d6af4dd0b491898b95784429d338bc8ac92106985ae64c768bce"
+      "sha256": "8cd903d72019bab2202176a06042cea42c86189a4edb235e85af7816f180d350"
     },
     {
       "path": "streamid/tests/test_core.py",
       "sha256": "9dd945fd036585c5262666179228246170f585628654f6588c559a79aa395904"
+    },
+    {
+      "path": "streamid/tests/test_fps_validation.py",
+      "sha256": "49316a591b4902187189c72155c0167d63c1e8a93f8d94c430ffb06c4f46a9ee"
     },
     {
       "path": "streamid/tests/test_integration.py",

@@ -1,17 +1,17 @@
 {
-  "tests": 26,
+  "tests": 29,
   "failures": 0,
   "errors": 0,
-  "seconds": 42.33,
+  "seconds": 28.48,
   "scope": "CPU official small modules, original MOTIP parity, joint differentiable fixture and predicted/Oracle evaluation adapter; no real GPU or ScanNet overfit claim",
   "pretrained_weight_shape_contract": true,
-  "gpu_causality": "See consistency_fix_v4/run per-clip receipts",
-  "gpu_parallel_streaming": "See consistency_fix_v4/run per-clip receipts",
+  "gpu_causality": "Current FPS configuration pending GPU receipts",
+  "gpu_parallel_streaming": "Current FPS configuration pending spatial/rendered receipts",
   "scannet_overfit": "not_run",
   "full_gpu_backward_optimizer": "not_run",
-  "primary_suite_tests": 26,
+  "primary_suite_tests": 29,
   "supplementary_camera_convention_tests": "Included in consolidated suite",
-  "total_distinct_tests": 26,
+  "total_distinct_tests": 29,
   "targeted_ignore_and_evaluation_checks": "3 passed (existing cases rerun after Ignore handling)",
   "final_joint_gradient_and_predicted_oracle_adapter_check": "1 passed; all three families have nonzero task gradients",
   "actual_pretrained_cpu_load_passed": true,
@@ -22,7 +22,8 @@
     "Free predicted-ID/Oracle-ID evaluation adapter and Ignore handling",
     "OpenCV pose XYZW and renderer transpose conventions",
     "One global identity has one consensus semantic class",
-    "Anchor rank/grid continuity and bounded feature/pointmap/geometric consistency criteria"
+    "Anchor rank/grid continuity and bounded feature/pointmap/geometric consistency criteria",
+    "Original A2-source FPS exact parity including greedy order; spatial/rendered error gates and rejection of empty renders"
   ],
   "actual_pretrained_cpu_load": {
     "passed": true,
@@ -35,5 +36,5 @@
     "seconds": 110.61847557872534,
     "scope": "Actual complete pretrained backbone loaded on CPU; no GPU or pretrained forward equivalence claim"
   },
-  "latest_receipt": "/space/mawb/streamvggt_motip_v1_20261129/consistency_fix_v4/FIX_CPU_TESTS_V4.xml"
+  "latest_receipt": "/space/mawb/streamvggt_motip_v1_20261129/FPS_RESTORE_CPU_TESTS.xml"
 }

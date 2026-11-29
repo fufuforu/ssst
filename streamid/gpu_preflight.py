@@ -120,6 +120,9 @@ def correctness(model,images,run):
     streamed={key:torch.cat([row[key] for row in frames],1) for key in frames[0]}
     consistency=compare(full,streamed)
     write(run/'PARALLEL_STREAMING.json',consistency)
+    if model.c.anchor_sampling.startswith('fps'):
+        from .fps_validation import validate_fps_scene
+        consistency=validate_fps_scene(model,full,streamed,run,compare)
     model.reset();del full,frames,streamed
     if not all(row['passed'] for row in (causal,consistency,id_causal,id_consistency)):
         raise AssertionError('Causal/cache checks failed; refusing to start overfit')
@@ -160,6 +163,7 @@ def length_smoke(model,record,run):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--run',required=True)
     parser.add_argument('--overfit-steps',type=int,default=256);parser.add_argument('--scenes',type=int,default=2)
+    parser.add_argument('--skip-length-smoke',action='store_true')
     args=parser.parse_args();root=Path(args.root);run=Path(args.run)
     run.mkdir(parents=True,exist_ok=True)
     if (run/'STARTED.json').exists():raise RuntimeError('Use a new validation attempt directory')
@@ -191,13 +195,18 @@ def main():
             '/space/mawb/object_guided_streaming_b2_20261126/data_cache')
         selected=[];seen=set()
         for i,row in enumerate(data.records):
-            if row['scene'] in seen:continue
-            seen.add(row['scene']);selected.append(i)
+            physical_scene=row['scene'].rsplit('_',1)[0]
+            if physical_scene in seen:continue
+            seen.add(physical_scene);selected.append(i)
             if len(selected)==args.scenes:break
         clips=[move_batch(data[i],'cuda') for i in selected]
         write(run/'CLIPS.json',[dict(index=i,metadata=data.records[i]) for i in selected])
-        correctness(model,clips[0]['inputs']['images'],run)
-        length_smoke(model,data.records[selected[0]],run)
+        for j,clip in enumerate(clips):
+            checks=run/'initial_consistency'/f'clip{j}';checks.mkdir(parents=True)
+            correctness(model,clip['inputs']['images'],checks)
+        if args.skip_length_smoke:
+            write(run/'LENGTH_SMOKE_NOT_RUN.json',dict(reason='Four-frame learning preflight first; 8/16-frame resource validation remains pending'))
+        else:length_smoke(model,data.records[selected[0]],run)
         import lpips
         perceptual=lpips.LPIPS(net='vgg').cuda().requires_grad_(False).eval()
         optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=config.learning_rate,
@@ -256,6 +265,10 @@ def main():
             formal_training_submitted=False,checkpoint=str(run/'checkpoint_latest.pt'),tensorboard=str(run/'tensorboard'),
             limitations=['Fixed training-scene overfit, not validation/test results',
                         'Inspect saved masks and free-running identity consistency before formal training'])
+        for j,clip in enumerate(clips):
+            checks=run/'trained_consistency'/f'clip{j}';checks.mkdir(parents=True)
+            correctness(model,clip['inputs']['images'],checks)
+        report['trained_consistency_passed']=True
         write(run/'COMPLETE.json',report)
     except Exception as error:
         write(run/'FAILED.json',dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc(),formal_training_submitted=False))

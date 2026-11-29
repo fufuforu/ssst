@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 @dataclass
 class Config:
     tokens_per_frame: int = 1024
-    anchor_sampling: str = 'image_grid'
+    anchor_sampling: str = 'fps'
     children: int = 16
     object_queries: int = 100
     feature_dim: int = 2048

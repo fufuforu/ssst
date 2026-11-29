@@ -1,3 +1,9 @@
+# 当前更新：恢复 FPS 并验证学习
+
+默认已恢复 A2 来源的原始 FPS 顺序及 Query 绑定，当前分支 research/streamvggt-motip-fps-overfit-20261129。固定网格仅可选保留。最新计划与数值验收见 [FPS_OVERFIT_ZH.md](FPS_OVERFIT_ZH.md)。先前固定网格 88457 的通过记录是历史配置结果，不代表当前 FPS 已完成 GPU 或 Overfit 验证。当前 29 项 CPU 测试通过，实际进度以实验根目录最新 STATUS/HANDOFF 和 fps_overfit_v1 收据为准。
+
+---
+
 # 独立 StreamVGGT–MOTIP 基线
 
 完整架构、来源和已知接口差异见 [ARCHITECTURE_ZH.md](ARCHITECTURE_ZH.md)。并行/Cache 故障定位、采样方式修改和数值验收标准见 [CONSISTENCY_FIX_ZH.md](CONSISTENCY_FIX_ZH.md)。默认初始化现为固定图像网格的因果 Pointmap 采样，保留几何 Anchor Query 重建；旧 FPS 可配置但存在离散跳变。此版本目前处于**预训练权重接入及 GPU 正确性 / Overfit 验证阶段**，不是已完成正式训练的结果。

@@ -28,8 +28,8 @@ def test_fps_rank_swap_does_not_rebind_query_slots():
     points=torch.stack((x,y,torch.ones_like(x)),-1).float()[None,None]
     changed=points.clone();changed[0,0,3,3,0]+=1e-5
     confidence=torch.ones(1,1,4,4);rgb=torch.zeros(1,1,3,4,4)
-    a=seed_anchors(points,confidence,rgb,8,return_source_indices=True)
-    b=seed_anchors(changed,confidence,rgb,8,return_source_indices=True)
+    a=seed_anchors(points,confidence,rgb,8,return_source_indices=True,sampling='fps_sorted')
+    b=seed_anchors(changed,confidence,rgb,8,return_source_indices=True,sampling='fps_sorted')
     assert torch.equal(a[3],b[3])
     assert torch.equal(a[3],a[3].sort().values)
     torch.testing.assert_close(a[0],b[0],atol=2e-5,rtol=0)

@@ -18,13 +18,12 @@ def seed_anchors(points, confidence, rgb, count=1024, candidate_side=48, return_
     """Per-view image-grid coverage, confidence filtering, deterministic 3D FPS.
 
     Keep top confidence point per grid cell before FPS (not global top-k).
-    FPS chooses a set, not a query identity: order the selected sites by source
-    pixel before binding learnable slot embeddings. Near-tied FPS distances can
-    swap greedy ranks under harmless parallel/cache floating-point roundoff.
+    Default FPS preserves the mature A2 greedy order and its query-slot binding.
+    fps_sorted and image_grid are retained as explicit experimental options.
     Returns scene coordinates, kNN support radius and RGB content, no GT input.
     """
     if count<2: raise ValueError("At least two reconstruction anchors required")
-    if sampling not in ('fps','image_grid'):raise ValueError('Unknown anchor sampling: '+sampling)
+    if sampling not in ('fps','fps_sorted','image_grid'):raise ValueError('Unknown anchor sampling: '+sampling)
     b,v,h,w,_ = points.shape
     if confidence.ndim==5: confidence=confidence.squeeze(2)
     colors=F.interpolate(rgb.flatten(0,1),size=(h,w),mode='bilinear',align_corners=False).reshape(b,v,3,h,w).permute(0,1,3,4,2)
@@ -68,7 +67,7 @@ def seed_anchors(points, confidence, rgb, count=1024, candidate_side=48, return_
             chosen.append(far); dist=torch.minimum(dist,(p-p[far]).square().sum(-1)); dist[torch.stack(chosen)]=-1
             far=dist.argmax()
         ix=torch.stack(chosen)
-        ix=ix[ids[ix].argsort()]
+        if sampling=='fps_sorted':ix=ix[ids[ix].argsort()]
         if len(ix)<count: ix=ix.repeat((count+len(ix)-1)//len(ix))[:count]
         mu=p[ix]
         d=torch.cdist(mu,mu); d.fill_diagonal_(torch.inf)
