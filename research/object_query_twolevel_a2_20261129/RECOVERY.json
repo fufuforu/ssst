@@ -1,13 +1,29 @@
 {
-  "failed_job": 88403,
-  "failed_after_seconds": 18,
-  "cause": "native_scannet imported before load_a2/bootstrap installs A2 paths",
-  "recovery": "isolated retry; dependency imports moved after load_a2",
-  "previous_root": "/space/mawb/object_query_twolevel_a2_20261129",
-  "retry_root": "/space/mawb/object_query_twolevel_a2_retry1_20261129",
-  "cached_windows": 0,
-  "training_updates": 0,
-  "training_budget_unchanged": true,
-  "model_code_unchanged": true,
+  "source_job": 88404,
+  "source": "/space/mawb/object_query_twolevel_a2_retry1_20261129",
+  "status_88404": "FAILED after 21m10s",
+  "completed_cache_windows": 88,
+  "completed_training_arms": [
+    "b2_seed43",
+    "v3_seed43"
+  ],
+  "reused_optimizer_updates_per_completed_arm": 128,
+  "pending_training_arms": [
+    "b2_seed42",
+    "v3_seed42",
+    "v4_seed42",
+    "v4_seed43"
+  ],
+  "reused_arms_new_optimizer_updates": 0,
+  "model_architecture_and_training_policy_unchanged": true,
+  "native_source_and_data_protocol_byte_identical": true,
+  "existing_native_first_frame_GPU_parity": true,
+  "verification": "6 new CPU regressions passed; new GPU boundary guard and remaining training pending",
+  "changes": [
+    "stuff GT masks ignore instance ID",
+    "undefined metrics return null",
+    "single-render exact assembly-boundary invariance and one real backward replaces independent-run gradient comparison",
+    "reuse completed cache and training; reevaluate all checkpoints with corrected metrics"
+  ],
   "formal_training": false
 }

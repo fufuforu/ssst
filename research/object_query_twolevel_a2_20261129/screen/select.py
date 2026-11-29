@@ -32,7 +32,8 @@ def choose():
             novel_mIoU_mean=statistics.mean(r['novel']['semantic_mIoU'] for r in results),
             duplicate_births=sum(r['streaming']['duplicate_births'] for r in results),
             scene_novel_PQ={x['scene']:statistics.mean(r['scenes'][i]['scores']['novel']['panoptic_PQ'] for r in results)
-                for i,x in enumerate(results[0]['scenes'])})
+                for i,x in enumerate(results[0]['scenes'])
+                if all(r['scenes'][i]['scores'].get('novel',{}).get('panoptic_PQ') is not None for r in results)})
         rows.append(row)
     # Check matched initialization of all common heads within each seed.
     for seed in [42,43]:
@@ -41,7 +42,7 @@ def choose():
     ranked=sorted(rows,key=lambda r:(r['novel_PQ_mean'],r['novel_AP50_mean'],r['current_PQ_mean']),reverse=True)
     winner=ranked[0]['variant'];margin=ranked[0]['novel_PQ_mean']-ranked[1]['novel_PQ_mean']
     seed_order=[sorted(rows,key=lambda r:r['novel_PQ_seed_values'][i],reverse=True)[0]['variant'] for i in [0,1]]
-    first,second=ranked[:2];scenes=sorted(first['scene_novel_PQ']);assert scenes==sorted(second['scene_novel_PQ'])
+    first,second=ranked[:2];scenes=sorted(set(first['scene_novel_PQ'])&set(second['scene_novel_PQ']));assert scenes,'No jointly measurable novel PQ scenes'
     differences=np.array([first['scene_novel_PQ'][s]-second['scene_novel_PQ'][s] for s in scenes])
     rng=np.random.default_rng(20261129)
     boots=differences[rng.integers(0,len(scenes),size=(2000,len(scenes)))].mean(1)

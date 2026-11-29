@@ -18,7 +18,12 @@ def main():
     for seed in [42,43]:
         rows=[json.loads((ROOT/'reports'/f'CPU_INITIALIZATION_{v}.json').read_text()) for v in ['b2','v3']]
         assert len({next(x['proposal_local_sha256'] for x in row if x['seed']==seed) for row in rows})==1
-    subprocess.run([sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=8','-m','screen.cache'],env=env('b2'),check=True)
+    if (ROOT/'cache/REUSED_FROM.json').exists():
+        assert json.loads((ROOT/'cache/COMPLETE.json').read_text())['status']=='PASSED'
+        assert len(list((ROOT/'cache').glob('train_*.pt')))==64
+        assert len(list((ROOT/'cache').glob('val_*.pt')))==24
+    else:
+        subprocess.run([sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=8','-m','screen.cache'],env=env('b2'),check=True)
     receipts=[json.loads((ROOT/'cache'/f'COMPLETE_rank{i}.json').read_text()) for i in range(8)]
     assert all(r['status']=='PASSED' for r in receipts)
     assert all(r['native_first_frame_parity'] for r in receipts)

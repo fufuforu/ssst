@@ -18,8 +18,8 @@ class Segmentation:
         for cls in range(20):
             pids=[0] if cls<2 else [int(i) for i in np.unique(ins[(sem==cls)&valid]) if i>0]
             gids=[0] if cls<2 else [int(i) for i in np.unique(gi[(gs==cls)&valid]) if i>0]
-            pred=[(i,(sem==cls)&(ins==i)&valid) for i in pids]
-            truth=[(i,(gs==cls)&(gi==i)&valid) for i in gids]
+            pred=[(i,(sem==cls)&valid if cls<2 else (sem==cls)&(ins==i)&valid) for i in pids]
+            truth=[(i,(gs==cls)&valid if cls<2 else (gs==cls)&(gi==i)&valid) for i in gids]
             pred=[x for x in pred if x[1].any()];truth=[x for x in truth if x[1].any()]
             iou=np.zeros((len(pred),len(truth)))
             for i,(_,p) in enumerate(pred):
@@ -43,7 +43,7 @@ class Segmentation:
         inter=self.confusion.diagonal()[:20];union=self.confusion[:20].sum(1)+self.confusion[:,:20].sum(0)-inter
         iou=np.divide(inter,union,out=np.full(20,np.nan),where=union>0)
         den=self.pq[:,1]+.5*(self.pq[:,2]+self.pq[:,3]);pq=np.divide(self.pq[:,0],den,out=np.full(20,np.nan),where=den>0)
-        result=dict(semantic_mIoU=float(np.nanmean(iou)),panoptic_PQ=float(np.nanmean(pq)),windows=self.windows,gt_instances=int(self.gt.sum()))
+        result=dict(semantic_mIoU=float(np.nanmean(iou)) if np.isfinite(iou).any() else None,panoptic_PQ=float(np.nanmean(pq)) if np.isfinite(pq).any() else None,windows=self.windows,gt_instances=int(self.gt.sum()))
         for threshold,rows in self.ap.items():
             means=[]
             for cls in range(18):

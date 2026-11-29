@@ -23,25 +23,42 @@ class FeatureRenderer(A2Renderer):
     views need continuous maps only. This is tested against the full path on
     the SAME cached inputs, avoiding a rerun of mutable upstream extraction.
     """
-    def __init__(self,native):super().__init__(native);self.assemble_loss_views=False
+    def __init__(self,native):super().__init__(native);self.assemble_loss_views=False;self.verify_assembly=False;self.assembly_verified_calls=0
     def render_understanding(self,pred,camera,k):
         # The CUDA rasterizer returns FP32. Normalize the probability dtype at
         # this boundary, retaining gradients through the casts for BF16 heads.
         view=torch.linalg.inv(camera).transpose(-1,-2)
         feature=self.native.render_feature_channels(pred['gaussians'].detach(),pred['membership'].float(),view,k)
         return understanding_maps(feature['images_pred'],feature['alphas_pred'],dict(pred,p_class=pred['p_class'].float()))
+    def assemble_prediction(self,pred,render):
+        from scripts.export_object_locus_v3_set_official import assemble_panoptic
+        if pred['p_class'].shape[1]:
+            with torch.no_grad():
+                sem,ins,_=assemble_panoptic(dict(region_mass=render['region_mass'],alpha=render['alpha'],
+                    semantic_scores=render['semantic_scores'],p_class=pred['p_class'],instance_eligible=pred['active_mask'][0]))
+                ids=pred['object_ids'][0][(ins-1).clamp_min(0)]+1
+                ids=torch.where(ins>0,ids,torch.zeros_like(ids))
+                render.update(panoptic_semantic=sem[None],instance=ids[None],panoptic=((sem+1)*1000+ids)[None])
+        return render
     def render_scene(self,pred,camera,k,assemble=True):
         render=self.render_understanding(pred,camera,k)
-        if assemble or self.assemble_loss_views:
-            from scripts.export_object_locus_v3_set_official import assemble_panoptic
-            if pred['p_class'].shape[1]:
-                with torch.no_grad():
-                    sem,ins,_=assemble_panoptic(dict(region_mass=render['region_mass'],alpha=render['alpha'],
-                        semantic_scores=render['semantic_scores'],p_class=pred['p_class'],instance_eligible=pred['active_mask'][0]))
-                    ids=pred['object_ids'][0][(ins-1).clamp_min(0)]+1
-                    ids=torch.where(ins>0,ids,torch.zeros_like(ids))
-                    render.update(panoptic_semantic=sem[None],instance=ids[None],panoptic=((sem+1)*1000+ids)[None])
-        return render
+        if self.verify_assembly:
+            # One rasterization only. Extra discrete assembly must leave the
+            # actual continuous loss inputs AND their autograd nodes untouched.
+            keys=('region_mass','semantic_scores','alpha')
+            before={key:render[key].detach().clone() for key in keys}
+            versions={key:render[key]._version for key in keys}
+            classes=pred['p_class'].detach().clone()
+            assembled=self.assemble_prediction(pred,dict(render))
+            for key in keys:
+                assert assembled[key] is render[key],key
+                assert assembled[key].grad_fn is render[key].grad_fn,key
+                assert assembled[key]._version==versions[key],key
+                assert torch.equal(assembled[key].detach(),before[key]),key
+            assert torch.equal(pred['p_class'].detach(),classes)
+            self.assembly_verified_calls+=1
+            return assembled if assemble or self.assemble_loss_views else render
+        return self.assemble_prediction(pred,render) if assemble or self.assemble_loss_views else render
 
 
 class QueryModel(nn.Module):

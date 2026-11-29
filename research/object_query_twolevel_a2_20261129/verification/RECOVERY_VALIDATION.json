@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "new_tests": 6,
+  "variant_sources_identical": 63,
+  "QueryModel_AST_identical": true,
+  "native_and_data_protocol_identical": true,
+  "already_completed_GPU_cache_windows": 88,
+  "source_model_cpu_checks": "/space/mawb/object_query_twolevel_a2_retry1_20261129/reports/CPU_VALIDATION.json",
+  "previous_GPU_gradient_rerun_gate": "failed; no claim that previous whole-run tolerance passed",
+  "new_GPU_gate": "exact same tensors/values/grad_fn/version before and after discrete assembly; finite model backward and BPTT"
+}
