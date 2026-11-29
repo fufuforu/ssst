@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "new_tests": 3,
+  "checks": [
+    "original .015625 mismatch remains a failure at original tolerance",
+    "discrete IDs require equality",
+    "input replay context restores forward after exception"
+  ],
+  "original_model_sources_byte_identical": 75,
+  "original_joint_gate_unchanged": true,
+  "optimizer_updates": 0,
+  "GPU_results": "PENDING"
+}

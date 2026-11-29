@@ -1,0 +1,19 @@
+{
+  "job_id": 88408,
+  "previous_job": 88407,
+  "submission_time": "2026-11-29T17:04:08+08:00",
+  "initial_scheduler_state": "RUNNING",
+  "node": "3dimage-12",
+  "gpu_type": "RTX3090",
+  "gpus": 1,
+  "root": "/space/mawb/object_query_twolevel_a2_parity_diagnostic_20261129",
+  "scope": "read-only inference numeric/state diagnosis",
+  "optimizer_updates": 0,
+  "production_sources_unchanged": true,
+  "original_joint_parity_gate_unchanged": true,
+  "new_CPU_checks": 3,
+  "diagnostic_result": "PENDING",
+  "joint_preflight_passed": false,
+  "formal_training": false,
+  "polling_stopped": true
+}

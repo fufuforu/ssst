@@ -1,0 +1,14 @@
+{
+  "previous_job": 88407,
+  "previous_joint_updates": 0,
+  "failure": "whole-sequence vs streaming GS mismatch before optimizer updates",
+  "largest_abs_difference": 0.015625,
+  "diagnostic_only": true,
+  "optimizer_updates": 0,
+  "formal_training": false,
+  "production_and_original_joint_gate_unchanged": true,
+  "reused_completed_screen_arms": 6,
+  "reused_updates_per_arm": 128,
+  "new_tests": 3,
+  "unchanged_model_sources": 75
+}
