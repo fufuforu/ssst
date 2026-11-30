@@ -1,0 +1,31 @@
+{
+  "index": 6772,
+  "record": {
+    "scene": "scene0567_00",
+    "split": "train",
+    "context": [
+      445,
+      461,
+      477,
+      493
+    ],
+    "target": [
+      450,
+      466,
+      481,
+      488
+    ],
+    "scene_root": "/space/mawb/SIU3R/data/scannet/train/scene0567_00",
+    "baseline_source_index": 6944,
+    "baseline_context": [
+      461,
+      477
+    ],
+    "retained_previous_four_contexts": true,
+    "geometry_policy": "no overlap/novelty hard threshold; full final-scene supervision",
+    "data_audit": "/space/mawb/streamvggt_motip_v1_20261129/formal_a2coverage_fresh_v1/data_audit/train_scene0567_00.json"
+  },
+  "rank": 0,
+  "epoch": 0,
+  "update": 32
+}

@@ -66,7 +66,13 @@ def evaluate(model,batch,perceptual=None,visual_directory=None):
             switches.previous[iid]=pid
     oracle_render=model.renderer(scene['gaussians'],torch.cat(oracle_channels,0)[None],all_cameras,all_k)
     oracle_prediction=panoptic(oracle_render['masks'][0],oracle,c.id_slots,c.mask_threshold)
-    rows={}
+    rows={'camera/render_only_scale':float(gauge['scale']),
+            'camera/context_translation_relative_rmse':float(gauge['context_translation_relative_rmse']),
+            'camera/context_translation_rmse':float(gauge['context_translation_rmse']),
+            'camera/context_trajectory_cosine':float(gauge['context_trajectory_cosine']),
+            'camera/legacy_signed_ls_scale':float(gauge['legacy_signed_ls_scale']),
+            'camera/context_pose_direction_inconsistent':float(gauge['context_pose_direction_inconsistent']),
+            'camera/context_rotation_error_degrees_mean':float(gauge['context_rotation_error_degrees_mean'])}
     scores={word+1:float(v.max()/v.sum().clamp_min(1e-8)) for word,v in model.memory.class_votes.items()}
     oracle_scores={word+1:float(v.max()/v.sum().clamp_min(1e-8)) for word,v in oracle.class_votes.items()}
     for scope,index in [('context',slice(0,4)),('novel',slice(4,8))]:

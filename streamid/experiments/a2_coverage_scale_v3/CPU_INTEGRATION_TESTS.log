@@ -1,0 +1,12 @@
+.................................                                        [100%]
+=============================== warnings summary ===============================
+streamid/tests/test_core.py::test_grouping_child_inheritance_void_and_gradients
+  /space/mawb/object_guided_streaming_b2_20261126/shared_environment/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+
+streamid/tests/test_reference.py::test_motip_original_logits_parity
+  /space/mawb/object_guided_streaming_b2_20261126/shared_environment/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+    return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 passed, 2 warnings in 37.08s

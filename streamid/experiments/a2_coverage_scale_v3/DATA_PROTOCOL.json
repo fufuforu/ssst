@@ -1,0 +1,9 @@
+{
+  "manifest": "/space/mawb/streamvggt_motip_v1_20261129/formal_a2coverage_fresh_v1/sequence_manifest.json",
+  "sha256": "a29548681c6638c326d8fd60aaafb1b3bd312dfb4339807a1d5ffd59ab33ecd9",
+  "train_records": 8126,
+  "val_records": 1625,
+  "generation_fields": [
+    "inputs.images"
+  ]
+}

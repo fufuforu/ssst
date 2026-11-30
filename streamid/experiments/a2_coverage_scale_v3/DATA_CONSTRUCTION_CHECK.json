@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "unique_windows": true,
+  "all_A2_sources_accounted": true,
+  "four_plus_four_unique": true,
+  "original_two_anchors_retained": true,
+  "no_scene_split_leak": true,
+  "train_samples": 8126,
+  "val_samples": 1625,
+  "updates_per_epoch": 1016,
+  "total_updates": 4064
+}

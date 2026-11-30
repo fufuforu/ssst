@@ -1,0 +1,28 @@
+{
+  "status": "PASSED",
+  "tests": [
+    "exact positive Sim3 recovered, including nonidentity rotation/translation",
+    "outer BF16 calibration identical to FP32 path",
+    "reversed trajectory: positive distance scale, proper rotation, large error explicitly recorded",
+    "target-camera changes cannot affect calibration; signature has no target RGB/depth",
+    "single/stationary GT and collapsed prediction remain explicit errors",
+    "nonfinite inputs fail explicitly",
+    "real failed scene0567_00 CPU frozen-model outputs calibrate in FP32 and BF16"
+  ],
+  "real_scene_report": {
+    "scale": 6.678945541381836,
+    "scale_method": "context_pairwise_RMS_baseline_ratio",
+    "calibration_dtype": "float64_autocast_disabled",
+    "context_translation_rmse": 0.185615673661232,
+    "context_translation_relative_rmse": 1.9197286367416382,
+    "context_trajectory_cosine": -0.7910845279693604,
+    "context_rotation_error_degrees_mean": 2.6597814559936523,
+    "legacy_signed_ls_scale": -5.136809349060059,
+    "context_pose_direction_inconsistent": true,
+    "context_gt_pairwise_rms": 0.014853385277092457,
+    "context_pred_pairwise_rms": 0.09920495003461838,
+    "uses_target_rgb": false,
+    "uses_target_geometry": false,
+    "uses_context_poses_for_render_only": true
+  }
+}

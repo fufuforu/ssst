@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "final_source": "/space/mawb/streamvggt_motip_v1_20261129/formal_a2coverage_scale_v3/source/streamid/cameras.py",
+  "real_sample_index": 6772,
+  "new_scale": 6.678945541381836,
+  "old_signed_scale": -5.136809349060059,
+  "cosine": -0.7910845279693604,
+  "note": "Final deployed module tested, CPU frozen-geometry reproduction; GPU result pending"
+}

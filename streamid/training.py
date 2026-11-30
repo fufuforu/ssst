@@ -28,7 +28,7 @@ def global_mask_loss(pred,semantic,instance,mapping,slots):
     return bce/max(1,count),dice/max(1,count)
 
 
-def step(model,batch,optimizer,perceptual=None,update=True):
+def step(model,batch,optimizer,perceptual=None,update=True,gradient_sync=None):
     """Four causal observations, frame-local masks + final accumulated Novel4.
 
     GT poses are exclusively a render-camera conversion input. Generation only
@@ -48,7 +48,14 @@ def step(model,batch,optimizer,perceptual=None,update=True):
         local_truth=dict(c2w=geometry['c2w'][0],k=k[0],semantic=truth['semantic'][:4],instance=truth['instance'][:4])
         losses,diagnostic=understanding_loss(model,result,local_truth,model.renderer)
         gs,channels=teacher_forced_scene(result,diagnostic,c.id_slots)
-        target_cameras,gauge=render_camera_gauge(geometry['c2w'][0],truth['c2w'][:4],truth['c2w'][4:])
+        try:
+            target_cameras,gauge=render_camera_gauge(geometry['c2w'][0],truth['c2w'][:4],truth['c2w'][4:])
+        except ValueError as error:
+            # The caller persists this small payload without saving images or a training graph.
+            error.camera_diagnostic=dict(pred_context=geometry['c2w'][0].detach().float().cpu().tolist(),
+                gt_context=truth['c2w'][:4].detach().float().cpu().tolist(),
+                gt_render=truth['c2w'][4:].detach().float().cpu().tolist(),metadata=batch.get('metadata'))
+            raise
         target_k=torch.zeros((4,3,3),device=images.device)
         vectors=truth['intrinsics'][4:]
         target_k[:,0,0]=vectors[:,0];target_k[:,1,1]=vectors[:,1]
@@ -69,6 +76,7 @@ def step(model,batch,optimizer,perceptual=None,update=True):
     gradient_norms={}
     if update:
         total.backward()
+        if gradient_sync is not None:gradient_sync()
         for name,p in model.named_parameters():
             if p.grad is not None and not torch.isfinite(p.grad).all():raise FloatingPointError('Nonfinite gradient: '+name)
         for family in ('reconstruction','objects','identity'):
@@ -87,7 +95,13 @@ def step(model,batch,optimizer,perceptual=None,update=True):
             'memory/kv_cache_size':model.backbone.cache_bytes(),
             'runtime/peak_gpu_memory':torch.cuda.max_memory_allocated(images.device) if images.is_cuda else 0,
             'runtime/train_step_time':time.perf_counter()-tick,
-            'camera/render_only_scale':float(gauge['scale'])}
+            'camera/render_only_scale':float(gauge['scale']),
+            'camera/context_translation_relative_rmse':float(gauge['context_translation_relative_rmse']),
+            'camera/context_translation_rmse':float(gauge['context_translation_rmse']),
+            'camera/context_trajectory_cosine':float(gauge['context_trajectory_cosine']),
+            'camera/legacy_signed_ls_scale':float(gauge['legacy_signed_ls_scale']),
+            'camera/context_pose_direction_inconsistent':float(gauge['context_pose_direction_inconsistent']),
+            'camera/context_rotation_error_degrees_mean':float(gauge['context_rotation_error_degrees_mean'])}
         row.update(identity_accuracy(diagnostic['id']['logits'],diagnostic['id']['targets'],diagnostic['id']['eligible'],c.id_slots))
         row.update(gradient_norms)
     return row,dict(result=result,diagnostic=diagnostic,novel=novel,context=context,gauge=gauge)

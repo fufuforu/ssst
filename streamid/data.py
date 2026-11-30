@@ -106,7 +106,18 @@ class SequenceDataset(torch.utils.data.Dataset):
         self.cache=Path(cache)
     def __len__(self):return len(self.records)
     def __getitem__(self,index):
-        record=self.records[index];scene=stage_pack(record,self.cache)
+        record=self.records[index]
+        if 'scene_root' in record:
+            scene=Path(record['scene_root'])
+            audit=json.loads(Path(record['data_audit']).read_text())
+            if str(scene)!=audit['root']:raise ValueError('Audit scene mismatch')
+            for frame in record['context']+record['target']:
+                for folder,suffix in [('color','jpg'),('depth','png'),('panoptic','png'),('extrinsic','txt')]:
+                    relative=f'{folder}/{frame}.{suffix}';expected=audit['files'][relative];stat=(scene/relative).stat()
+                    if stat.st_size!=expected['size'] or stat.st_mtime_ns!=expected['mtime_ns']:raise ValueError('Audited frame changed: '+relative)
+            expected=audit['files']['intrinsic.txt'];stat=(scene/'intrinsic.txt').stat()
+            if stat.st_size!=expected['size'] or stat.st_mtime_ns!=expected['mtime_ns']:raise ValueError('Audited intrinsics changed')
+        else:scene=stage_pack(record,self.cache)
         context=record['context'];targets=record['target'];frames=context+targets
         if len(context)!=4 or len(targets)!=4 or set(context)&set(targets):raise ValueError('4+4 protocol')
         if context!=sorted(context) or len(set(context))!=4 or len(set(targets))!=4:
