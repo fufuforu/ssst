@@ -1,0 +1,22 @@
+{
+  "training_root": "/space/mawb/streamvggt_2view_a2causal_gsaware_20261204_v1",
+  "evaluation_root": "/space/mawb/streamvggt_2view_a2causal_gsaware_siu3r1860_eval_20261204_v1",
+  "baseline_training": 89340,
+  "baseline_evaluation": 89341,
+  "gpus_per_GPU_job": 8,
+  "comparison_GPUs": 0,
+  "partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "fresh_seed": 42,
+  "training_updates": 4172,
+  "GPU_forward_verified": false,
+  "preflight": 89351,
+  "training": 89352,
+  "evaluation": 89353,
+  "comparison": 89354,
+  "bounded_status": "89340|RUNNING|3dimage-13|gres/gpu:8|3dimage-13\n89354|PENDING||N/A|(Dependency)\n89353|PENDING||gres/gpu:8|(Dependency)\n89352|PENDING||gres/gpu:8|(Dependency)\n89351|PENDING||gres/gpu:8|(Resources)\n89341|PENDING||gres/gpu:8|(Dependency)",
+  "stop_polling": true
+}

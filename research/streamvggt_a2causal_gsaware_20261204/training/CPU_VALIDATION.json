@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "exact_A2_many_to_one_classification_mask_loss_parity": true,
+    "loss_FP32_inside_outer_autocast": true,
+    "negative_count_invariant_classification": true,
+    "independent_sigmoid_alpha_and_transparent_pixels": true,
+    "global_duplicate_max_aggregation_and_gradients": true,
+    "exact_A2_NMS_assembly_parity_and_pre_ID_deduplication": true,
+    "MOTIP_many_to_one_training_per_query_gradients_and_unique_inference_assignment": true,
+    "causal_prefix_counts_no_future_GS_and_historical_membership_gradients": true,
+    "mask_geometry_camera_intrinsics_gradient_isolation_RGB_preserved": true,
+    "actual_Object_forward_shapes_roles_sigmoid_and_no_future_features": true,
+    "actual_Model_step_deduplicates_before_MOTIP_and_renders_prefixes": true
+  },
+  "GPU_forward_verified": false
+}
