@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "actual_formal_render_function": true,
+  "scene_GS_counts": [
+    1,
+    2,
+    2
+  ],
+  "online_frame0_class_votes_do_not_use_future": true,
+  "online_RGB_prefix": true,
+  "final_scene_all6": true,
+  "novel_identical": true,
+  "GPU_forward_verified": false
+}

@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=A2causal_preflight
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:8
+#SBATCH --partition=3090,4090,a6000
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=240G
+#SBATCH --time=2:00:00
+#SBATCH --no-requeue
+#SBATCH --output=/space/mawb/streamvggt_2view_a2causal_20261204_v1/logs/A2causal_preflight-%j.out
+#SBATCH --error=/space/mawb/streamvggt_2view_a2causal_20261204_v1/logs/A2causal_preflight-%j.err
+set -euo pipefail
+cd /space/mawb/streamvggt_2view_a2causal_20261204_v1
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_HOME=/space/mawb/.cache/torch
+export TMPDIR=/space/mawb/streamvggt_2view_a2causal_20261204_v1/runtime/job_${SLURM_JOB_ID}/tmp
+export TMP=$TMPDIR TEMP=$TMPDIR XDG_CACHE_HOME=/space/mawb/streamvggt_2view_a2causal_20261204_v1/runtime/job_${SLURM_JOB_ID}/cache
+export MPLCONFIGDIR=$XDG_CACHE_HOME/mpl CUDA_CACHE_PATH=$XDG_CACHE_HOME/cuda TRITON_CACHE_DIR=$XDG_CACHE_HOME/triton TORCH_EXTENSIONS_DIR=$XDG_CACHE_HOME/torch_extensions
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+mkdir -p "$TMPDIR" "$MPLCONFIGDIR" "$CUDA_CACHE_PATH" "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR"
+unset RANK LOCAL_RANK WORLD_SIZE MASTER_ADDR MASTER_PORT PYTHONHOME LD_LIBRARY_PATH
+sha256sum --check --quiet /space/mawb/streamvggt_2view_a2causal_20261204_v1/SOURCE_SHA256SUMS
+sha256sum --check --quiet /space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/SOURCE_SHA256SUMS
+exec /usr/bin/python3 /space/mawb/streamvggt_2view_a2causal_20261204_v1/runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=8 -m streamid.train_distilled --root /space/mawb/streamvggt_2view_a2causal_20261204_v1 --run-name preflight --smoke

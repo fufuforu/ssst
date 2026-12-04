@@ -1,0 +1,178 @@
+import math,time
+import torch
+from torch.nn import functional as F
+from .cameras import render_camera_gauge
+from .losses import understanding_loss,teacher_forced_scene
+from .logging import identity_accuracy
+from .rendering import context_mask_nms,assemble
+
+
+from .recipe import ssim_loss,schedule,geometry_terms
+
+
+def global_mask_loss(pred,semantic,instance,mapping,slots):
+    seen=torch.tensor(list(mapping),device=instance.device)
+    valid=(semantic<20)&((semantic<2)|torch.isin(instance,seen))
+    bce=dice=pred.sum()*0;count=0
+    channels=[(slots+cls,(semantic==cls)) for cls in (0,1)]
+    channels += [(word,(instance==raw)&(semantic>=2)) for raw,word in mapping.items()]
+    for channel,target in channels:
+        if not (target&valid).any() or not valid.any():continue
+        p=pred[:,channel][valid].clamp(1e-6,1-1e-6);y=target[valid].float()
+        with torch.autocast(p.device.type,enabled=False):
+            bce=bce+F.binary_cross_entropy(p.float(),y.float())
+        dice=dice+1-(2*(p*y).sum()+1)/(p.sum()+y.sum()+1);count+=1
+    return bce/max(1,count),dice/max(1,count)
+
+
+
+def clip_training_gradients(model):
+    if model.c.isolate_understanding:
+        reconstruction=[p for module in (model.reconstruction,model.backbone) for p in module.parameters() if p.requires_grad]
+        understanding=[p for module in (model.objects,model.identity) for p in module.parameters() if p.requires_grad]
+        return {'clip/reconstruction_pre_norm':float(torch.nn.utils.clip_grad_norm_(reconstruction,1.)),
+                'clip/understanding_pre_norm':float(torch.nn.utils.clip_grad_norm_(understanding,1.))}
+    return {'clip/total_pre_norm':float(torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad],1.))}
+
+
+def step(model,batch,optimizer,perceptual=None,update=True,gradient_sync=None,update_index=0,total_updates=4172,rgb_gradient_audit=False):
+    """Causal prefix Context RGB/global masks, local masks, final Novel2.
+
+    GT poses are exclusively a render-camera conversion input. Generation only
+    receives batch.inputs.images. No target RGB enters the backbone.
+    """
+    c=model.c;truth=batch['supervision'];images=batch['inputs']['images'][None]
+    n=c.context_views;v=c.novel_views
+    if images.shape[1]!=n:raise ValueError('Exactly two ordered Context observations')
+    weights=schedule(update_index,total_updates)
+    if optimizer is not None:
+        for group in optimizer.param_groups:group['lr']=weights['lr']*group.get('lr_scale',1.)
+    if c.lpips_weight and perceptual is None:raise ValueError('Configured LPIPS requires verified local weights')
+    tick=time.perf_counter()
+    if optimizer is not None:optimizer.zero_grad(set_to_none=True)
+    if images.is_cuda:torch.cuda.reset_peak_memory_stats(images.device)
+    with torch.autocast(images.device.type,dtype=torch.bfloat16,enabled=images.is_cuda):
+        result=model(images)
+        # Local supervision uses the current predicted camera, without frame duplication.
+        geometry=result['geometry'];k=geometry['intrinsics'].clone()
+        k[...,:2,:]*=c.image_size/c.backbone_size
+        local_truth=dict(c2w=geometry['c2w'][0].detach(),k=k[0].detach(),semantic=truth['semantic'][:n],instance=truth['instance'][:n])
+        losses,diagnostic=understanding_loss(model,result,local_truth,model.renderer)
+        gs,channels=teacher_forced_scene(result,diagnostic,c.id_slots)
+        try:
+            target_cameras,gauge=render_camera_gauge(geometry['c2w'][0],truth['c2w'][:n],truth['c2w'][n:])
+        except ValueError as error:
+            # The caller persists this small payload without saving images or a training graph.
+            error.camera_diagnostic=dict(pred_context=geometry['c2w'][0].detach().float().cpu().tolist(),
+                gt_context=truth['c2w'][:n].detach().float().cpu().tolist(),
+                gt_render=truth['c2w'][n:].detach().float().cpu().tolist(),metadata=batch.get('metadata'))
+            raise
+        target_k=torch.zeros((v,3,3),device=images.device)
+        vectors=truth['intrinsics'][n:]
+        target_k[:,0,0]=vectors[:,0];target_k[:,1,1]=vectors[:,1]
+        target_k[:,0,2]=vectors[:,2];target_k[:,1,2]=vectors[:,3];target_k[:,2,2]=1
+        mask_options={'detach_geometry_for_masks':True} if c.isolate_understanding else {}
+        novel=model.renderer(gs,channels,target_cameras[None],target_k[None],**mask_options)
+        # Strict prefixes: frame0 never reads GS1, frame1 reads GS0+GS1.
+        contexts=[];global_context_terms=[]
+        for t in range(n):
+            prefix_gs,prefix_channels=teacher_forced_scene(result,diagnostic,c.id_slots,upto=t+1)
+            rendered=model.renderer(prefix_gs,prefix_channels,geometry['c2w'][:,t:t+1],k[:,t:t+1],**mask_options)
+            contexts.append(rendered)
+            if t>0:  # first frame global mask equals its local scene; do not duplicate
+                seen={int(i) for row in diagnostic['matches'][:t+1] for i in row['matched_ids'].tolist() if i>0}
+                prefix_map={raw:word for raw,word in diagnostic['id']['mapping'].items() if raw in seen}
+                global_context_terms.append(global_mask_loss(rendered['masks'][0],truth['semantic'][t:t+1],truth['instance'][t:t+1],prefix_map,c.id_slots))
+        context={key:torch.cat([r[key] for r in contexts],1) for key in contexts[0]}
+        gb=torch.stack([x[0] for x in global_context_terms]).mean() if global_context_terms else channels.sum()*0
+        gd=torch.stack([x[1] for x in global_context_terms]).mean() if global_context_terms else channels.sum()*0
+        rgb=torch.cat((context['rgb'],novel['rgb']),1).clamp(0,1)
+        target=truth['rgb'][None]
+        l1=(rgb-target).abs().mean();ssim=ssim_loss(rgb.flatten(0,1),target.flatten(0,1))
+        with torch.autocast(images.device.type,enabled=False):
+            lp=perceptual(rgb.flatten(0,1).float()*2-1,target.flatten(0,1).float()*2-1).mean() if perceptual is not None and weights['lpips'] else l1*0
+        opacity=F.relu(math.log(.1)-gs[...,3].clamp_min(1e-8).log()).mean()
+        chamfer,visibility=geometry_terms(gs,geometry,weights['chamfer']>0)
+        reconstruction=l1+c.ssim_weight*ssim+weights['lpips']*lp+weights['opacity']*opacity+weights['chamfer']*chamfer+visibility
+        distill_depth=geometry['distill_depth'];distill_camera=geometry['distill_camera']
+        reconstruction=reconstruction+.1*distill_depth+10.*distill_camera
+        nb,nd=global_mask_loss(novel['masks'][0],truth['semantic'][n:],truth['instance'][n:],diagnostic['id']['mapping'],c.id_slots)
+        total=reconstruction+losses['total']+c.lambda_mask*(c.novel_mask_weight*(c.mask_bce_weight*nb+c.mask_dice_weight*nd)+c.global_mask_weight*(c.mask_bce_weight*gb+c.mask_dice_weight*gd))
+    if not torch.isfinite(total):raise FloatingPointError('Nonfinite training loss')
+    rgb_gradient_metrics={}
+    if rgb_gradient_audit:
+        isolated=[p for module in (model.reconstruction,model.backbone) for p in module.parameters() if p.requires_grad]
+        understanding_total=losses['total']+c.lambda_mask*(c.novel_mask_weight*(c.mask_bce_weight*nb+c.mask_dice_weight*nd)+c.global_mask_weight*(c.mask_bce_weight*gb+c.mask_dice_weight*gd))
+        isolation_grads=torch.autograd.grad(understanding_total,isolated,retain_graph=True,allow_unused=True)
+        assert all(g is None or not bool(g.detach().abs().sum()>0) for g in isolation_grads),'Understanding gradient reached reconstruction/camera/depth'
+        rgb_gradient_metrics['audit/understanding_reconstruction_gradient_absent']=1.
+        del isolation_grads
+        mask_parameters=list(model.objects.anchor_projection.parameters())+list(model.objects.object_projection.parameters())
+        mask_grads=torch.autograd.grad(losses['mask_bce']+losses['mask_dice'],mask_parameters,retain_graph=True,allow_unused=True)
+        assert any(g is not None and bool(g.detach().abs().sum()>0) for g in mask_grads),'No membership learning gradient'
+        rgb_gradient_metrics['audit/membership_gradients_present']=1.
+        del mask_grads
+        for name in ('student_camera','student_depth'):
+            params=[p for p in getattr(model.backbone,name).parameters() if p.requires_grad]
+            grads=torch.autograd.grad(l1,params,retain_graph=True,allow_unused=True)
+            norm=sum(g.detach().float().square().sum() for g in grads if g is not None).sqrt()
+            if not torch.isfinite(norm) or norm<=0:raise RuntimeError('No finite RGB gradient to '+name)
+            rgb_gradient_metrics['audit/rgb_grad_'+name]=float(norm)
+            del grads
+    gradient_norms={};clip_metrics={}
+    if update:
+        total.backward()
+        if gradient_sync is not None:gradient_sync()
+        for name,p in model.named_parameters():
+            if p.grad is not None and not torch.isfinite(p.grad).all():raise FloatingPointError('Nonfinite gradient: '+name)
+        for family in ('reconstruction','objects','identity','backbone'):
+            norms=[p.grad.detach().float().norm() for p in getattr(model,family).parameters() if p.grad is not None]
+            gradient_norms['grad/'+family]=float(torch.stack(norms).norm()) if norms else 0.
+        clip_metrics=clip_training_gradients(model)
+        optimizer.step()
+    with torch.no_grad():
+        per_view=-10*(rgb-target).square().flatten(2).mean(-1).clamp_min(1e-12).log10()
+        row={'loss/depth_distillation':float(distill_depth),'loss/camera_distillation':float(distill_camera),'geometry/fov_min':float(geometry['camera'][...,7:].min()),'geometry/fov_max':float(geometry['camera'][...,7:].max()),'geometry/focal_min':float(geometry['intrinsics'][...,:2,:2].diagonal(dim1=-2,dim2=-1).min()),'geometry/depth_median':float(geometry['depth'].median()),'recipe/geometry_lr':weights['lr']*.1,'recipe/lr':weights['lr'],'recipe/lpips_weight':weights['lpips'],'recipe/chamfer_weight':weights['chamfer'],'loss/chamfer':float(chamfer),'loss/visibility':float(visibility),'loss/total':float(total),'loss/reconstruction':float(reconstruction),
+            **{'loss/'+key:float(value) for key,value in losses.items() if key!='total'},
+            'loss/causal_global_mask_bce_teacher_forced':float(gb),'loss/causal_global_mask_dice_teacher_forced':float(gd),'loss/novel_mask_bce_teacher_forced':float(nb),'loss/novel_mask_dice_teacher_forced':float(nd),
+            'rec/context_psnr':float(per_view[:,:n].mean()),'rec/novel_psnr':float(per_view[:,n:].mean()),
+            'memory/num_reconstruction_tokens':n*c.tokens_per_frame,'memory/num_gaussians':gs.shape[1],
+            'memory/num_historical_object_tokens':sum(int(row['thing_valid'].sum()) for row in diagnostic['matches']),
+            'memory/kv_cache_size':model.backbone.cache_bytes(),
+            'runtime/peak_gpu_memory':torch.cuda.max_memory_allocated(images.device) if images.is_cuda else 0,
+            'runtime/train_step_time':time.perf_counter()-tick,
+            'camera/render_only_scale':float(gauge['scale']),
+            'camera/context_translation_relative_rmse':float(gauge['context_translation_relative_rmse']),
+            'camera/context_translation_rmse':float(gauge['context_translation_rmse']),
+            'camera/context_trajectory_cosine':float(gauge['context_trajectory_cosine']),
+            'camera/legacy_signed_ls_scale':float(gauge['legacy_signed_ls_scale']),
+            'camera/context_pose_direction_inconsistent':float(gauge['context_pose_direction_inconsistent']),
+            'camera/context_rotation_error_degrees_mean':float(gauge['context_rotation_error_degrees_mean'])}
+        ious=[];correct=positive_count=effective=unsupported=0;void_pixels=fg_pixels=0
+        for t,match in enumerate(diagnostic['matches']):
+            pred=diagnostic['renders'][t]['masks'][0,0];a=diagnostic['renders'][t]['alpha'][0,0,0]
+            ps=result['class_logits'][0,t].softmax(-1);meta=result['query_support'][t]
+            keep,_=context_mask_nms(ps,pred,a,match['thing_query'],c.mask_nms_iou)
+            assembled=assemble(pred[None],a[None,None],ps,match['thing_query'],meta['stuff_indices'],keep)
+            effective+=int(assembled['kept'].sum());unsupported+=match['unsupported_GT_count']
+            qi=match['positive_queries'];ki=match['positive_gt_columns']
+            if len(qi):
+                pm=(pred[qi]>=.5)&(a>.05);gt=match['gt']['masks'][ki].bool();valid=match['gt']['valid']
+                ious.extend((((pm & gt)&valid).flatten(1).sum(-1)/((pm|gt)&valid).flatten(1).sum(-1).clamp_min(1)).tolist())
+                positive_count+=len(qi);correct+=int((ps[qi].argmax(-1)==match['labels'][qi]).sum())
+            fg=(truth['semantic'][t]>=2)&(truth['semantic'][t]<20)&(truth['instance'][t]>0)
+            fg_pixels+=int(fg.sum());void_pixels+=int((fg&(assembled['semantic'][0]==255)).sum())
+        row.update({'diagnostic/local_mask_iou':sum(ious)/len(ious) if ious else 0.,
+            'diagnostic/matched_query_class_correct':correct,'diagnostic/matched_query_count':positive_count,
+            'diagnostic/matched_query_class_accuracy':correct/max(1,positive_count),
+            'diagnostic/effective_Thing_queries':effective/n,'diagnostic/unsupported_GT_count':unsupported,
+            'diagnostic/local_foreground_void_pixels':void_pixels,'diagnostic/local_foreground_pixels':fg_pixels,
+            'diagnostic/local_foreground_void_fraction':void_pixels/max(1,fg_pixels)})
+        row.update(identity_accuracy(diagnostic['id']['logits'],diagnostic['id']['targets'],diagnostic['id']['eligible'],c.id_slots))
+        id_info=diagnostic['id'];eligible=id_info['eligible'];target_ids=id_info['targets'];pred_ids=id_info['logits'].argmax(-1)
+        for label,mask in [('existing',eligible&(target_ids!=c.id_slots)),('new',eligible&(target_ids==c.id_slots))]:
+            row['id/'+label+'_count']=int(mask.sum());row['id/'+label+'_correct']=int(((pred_ids==target_ids)&mask).sum())
+        row.update(gradient_norms);row.update(clip_metrics);row.update(rgb_gradient_metrics)
+        row['understanding/object_queries']=float(result['query_valid'].sum(-1).float().mean())
+        row['understanding/mean_superpoint_queries']=sum(model.objects.last_query_counts)/len(model.objects.last_query_counts)
+    return row,dict(result=result,diagnostic=diagnostic,novel=novel,context=context,gauge=gauge)

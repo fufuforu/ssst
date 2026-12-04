@@ -1,0 +1,1 @@
+正式双模式1860窗口评测说明见 /space/mawb/streamvggt_2view_a2causal_20261204_v1/HANDOFF_ZH.md。读本目录CONFIG.json、CPU_PROTOCOL_VALIDATION.json及父实验SUBMISSION.json；afterok依赖正式训练，不加载短测权重。

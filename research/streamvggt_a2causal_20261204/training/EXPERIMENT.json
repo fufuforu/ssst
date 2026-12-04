@@ -1,0 +1,46 @@
+{
+  "name": "StreamVGGT A2-Causal Baseline",
+  "parent": "/space/mawb/streamvggt_2view_spquery_direct_20261203_v1",
+  "variant": "no_OME",
+  "initialization": "fresh seed42, same baseline module schema/random construction; no reuse of trained baseline task checkpoint",
+  "train_windows": 8337,
+  "validation_windows": 1625,
+  "contexts": 2,
+  "novel_training": 2,
+  "epochs": 4,
+  "updates": 4172,
+  "world": 8,
+  "formal_evaluation_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1",
+  "formal_windows": 1860,
+  "formal_modes": [
+    "online_context_prefix_final_novel",
+    "final_scene_all6"
+  ],
+  "membership": "independent sigmoid, no no-object multiplier, unchanged anchor-source feature and 16-child sharing",
+  "supervision": "A2 SAM-source purity0.5 many-to-one, per-GT-positive/per-query-negative separate mean, fixed Stuff seeds",
+  "ID": "all matched Thing queries, same GT gets same word; history permits duplicates; inference keeps MOTIP Hungarian1:1 after frame-local A2 deduplication",
+  "global_routing": "per-GS channelwise max among queries routed to same ID; concatenate GS across frames; one joint rasterization and alpha normalization",
+  "mask_isolation": "detach GS, camera view and K for all mask rendering; RGB retains geometry gradients",
+  "causal_context_global_mask": "only t>0 to avoid duplicating first-frame local supervision, weight1 under lambda_mask0.5",
+  "local_loss": "0.2 classification + 0.5(ThingBCE+ThingDice+StuffBCE+StuffDice) +0.1ID, exact A2 mask/class coefficients",
+  "inference": "A2 membership>=0.5, alpha>0.05, class>=0.05 and not noobj, class-aware NMS0.7, >=0.5 competition/raw area; no area16 gate",
+  "evaluation_diagnostics": [
+    "local mask IoU",
+    "matched query class accuracy",
+    "effective query count",
+    "foreground void ratio",
+    "teacher-forced ID prediction accuracy, existing and NEW separately"
+  ],
+  "checkpoint_retention": "latest committed only; preflight removed after verified roundtrip",
+  "unchanged": {
+    "reconstruction.py": "75a78e273c95c591c4bbf16d7c84f8b3219d46736a3bff1420f4d7ffc9daf727",
+    "distilled_backbone.py": "c8eae0237d8277073f15a34e322bcb185e15c001cda86aefea00368df90b5aad",
+    "backbone.py": "298db56ac8fda3905224d99291ae886c28b3881de14876819203e03d5536d28b",
+    "spatial.py": "c8b7e7f5b4dd07b584fa30604df2d03e42f108ab9a9d362e0c9bb07d6ad1a007",
+    "a2_superpoints.py": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d",
+    "recipe.py": "768819a2965be49d5c2abd67dff3e2b0d47a9b1f0ac17d5fe4bd10b3f638e54a",
+    "data.py": "20330092a12556f306767f7b2017c643c1db0d61629f4cbe2dfad0f62e7d546c",
+    "cameras.py": "daf59d719af4afae15cb366925aedeb6ee510477792a221d4c08d0886abe3733",
+    "checkpoint_shards.py": "cf1c209d8813a39e24826ebff88521ddb20d67d05f40e202d650e8eaf46a19d5"
+  }
+}

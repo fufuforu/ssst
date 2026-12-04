@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_correctness": true,
+  "formal_protocol_CPU": true,
+  "training_eval_source_identical": true,
+  "metrics_RGB_data_adapter_unchanged": true,
+  "data": "same manifest sha and all9962 records scene_root; no dataset extraction/download",
+  "parent_preserved": true,
+  "GPU_correctness_pending": true,
+  "formal_training_requires_GPU_preflight_success": true,
+  "training_updates": 4172,
+  "epochs": 4,
+  "world": 8,
+  "OME": false,
+  "error_head": false,
+  "selective_expansion": false,
+  "checkpoint_retention": "latest committed only"
+}

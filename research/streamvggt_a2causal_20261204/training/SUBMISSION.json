@@ -1,0 +1,16 @@
+{
+  "training_root": "/space/mawb/streamvggt_2view_a2causal_20261204_v1",
+  "evaluation_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1",
+  "gpus_per_job": 8,
+  "partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "GPU_forward_verified": false,
+  "preflight": 89339,
+  "training": 89340,
+  "evaluation": 89341,
+  "bounded_status": "89341|PENDING||gres/gpu:8|(Dependency)\n89340|PENDING||gres/gpu:8|(Dependency)\n89339|PENDING||gres/gpu:8|(Priority)",
+  "stop_polling": true
+}
