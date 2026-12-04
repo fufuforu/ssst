@@ -1,0 +1,60 @@
+{
+  "replaces_failed_job": null,
+  "official_teacher_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+  "teacher": "frozen original aggregator + original camera/depth/point heads, eval/no_grad",
+  "student": "independent initialized camera/depth head copies; frozen original causal features",
+  "inputs": "2 Context RGB; no GT K/pose/depth in generation",
+  "data": "same8337 train/1625val 2+2",
+  "budget": {
+    "epochs": 4,
+    "updates": 4172,
+    "global_batch": 8
+  },
+  "optimization": {
+    "task_lr": "5%warmup/cosine1e-4 to1e-5",
+    "geometry_lr_multiplier": 0.1,
+    "teacher_depth_L2_weight": 0.1,
+    "teacher_camera_Huber_weight": 10.0,
+    "teacher_camera_Huber_delta": 1.0,
+    "depth_ratio_bound": [
+      0.25,
+      4.0
+    ],
+    "FoV_bound_radians": [
+      0.001,
+      3.1405926535897932
+    ]
+  },
+  "preserved": [
+    "A2 recipe",
+    "causal per-frame SAM pooling",
+    "geometry/color token fusion",
+    "Objects2048 + independent query_pos",
+    "MOTIP256",
+    "understanding gradient isolation"
+  ],
+  "renderer_intrinsics_gradient": "gsplat explicitly does not support Ks gradients; new heads receive gradients through backprojected anchors, camera views, ray features and distillation; not claiming direct Ks rasterizer gradients",
+  "preflight": "3complete8GPUsteps schedule0/1400/2100, initial teacher/student equivalence, directRGB gradients bothheads, cache consistency,8val; no saved smoke weights",
+  "formal_gate": "eight-GPU preflight afterok; includes gradient and checkpoint roundtrip",
+  "tensorboard": "localhost6128 spquery_direct/preflight and spquery_direct/run",
+  "checkpoint": "firststep/every250/epoch CPU per-rank optimizer shards",
+  "retry_after_89150": "checkpoint-only OOM at250; run_retry1 from same seed/original4172budget because no checkpoint was persisted",
+  "comparison_baseline_job": "89214",
+  "control": null,
+  "initialization": "same ordered module parameters/schema and seed42 as baseline; fresh whole-model training; no baseline checkpoint loaded",
+  "scope": "A2-inspired direct StreamVGGT features AND spatial superpoint object-query initialization; practical streaming model, not single-variable comparison",
+  "parity_checks": null,
+  "supersedes_pending_jobs": [
+    "89235",
+    "89236"
+  ],
+  "object_query_initialization": {
+    "content": "independent256D A2 neighborhood+shape-weighted superpoint pool projected2048",
+    "position": "normalized3Dcenter/radius -> independent2048query_pos",
+    "geometry": "current causal-frame predicted student geometry; detach for understanding",
+    "regions": "all existing SAM-labelled voxel points retained, max512",
+    "query_count": "per-frame max(100,superpoint_count+2); learnedfallback slots if SAM count small; two extra learnedstuff seeds",
+    "streaming": "separate frame decoder; batching padding only after decode, excluded fromGTmatching and CE; variable history padded validfalse"
+  },
+  "periodic_validation": "disabled per user; training loss/metrics only until final full1625validation"
+}

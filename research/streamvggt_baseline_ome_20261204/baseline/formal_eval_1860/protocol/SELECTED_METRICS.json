@@ -1,0 +1,70 @@
+{
+  "name": "user_selected_all6_approx_S2GS_protocol_v4",
+  "selected_at": "2026-12-02T14:55:10.056684+08:00",
+  "status": "user-selected approximate comparison protocol; author implementation unverified",
+  "selected_post_hoc_after_reference_comparison": true,
+  "exact_S2GS_reproduction": false,
+  "source_inference_job": 88908,
+  "training_updates": 0,
+  "new_GPU_jobs": 0,
+  "scope": "all_target6",
+  "windows": 1860,
+  "frames": 11160,
+  "semantics": {
+    "classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "class_names": "18 ScanNet Thing classes; wall/floor excluded from class mean",
+    "averaging": "per-frame mean over selected classes with union>0, then mean over defined frames",
+    "empty_union_class": "excluded, not zero",
+    "empty_union_all_18_classes_frame": "undefined; exclude from mean and report count",
+    "GT_void": "foreground on GT void counted as FP",
+    "valid_frames": 11027,
+    "undefined_frames": 133
+  },
+  "shared_temporal": {
+    "GT": "Thing semantic 3..20 with instance>0",
+    "prediction_candidates": "query IDs1..100; fused Stuff101/102 excluded",
+    "visibility": ">=1 GT pixel; IoU and success evaluated on GT-visible frames only",
+    "denominator": "all GT object occurrences, including one-view objects and unmatched=0; repeated across official windows counted per occurrence",
+    "query_selection": "one fixed query per GT object, maximizing mean visible-frame IoU; distinct GT objects may reuse a query",
+    "masks": "full frame, including GT void region",
+    "zero_overlap": "no positive-IoU candidate => unmatched=0",
+    "tie_break": "ascending query ID; first argmax",
+    "class_label": "one majority semantic class over the query mask in all scope views; checked to be single-class for these predictions"
+  },
+  "T_mIoU": {
+    "class_gate": "require predicted class equals GT class",
+    "object_score": "mean visible-frame IoU with best fixed class-compatible query",
+    "aggregation": "mean over all7417 GT object occurrences"
+  },
+  "T_SR": {
+    "class_gate": "none",
+    "object_score": "assigned best fixed class-agnostic query is nonempty in every GT-visible frame; no IoU success cutoff",
+    "aggregation": "mean over all7417 GT object occurrences"
+  },
+  "independent_metric_mapping": true,
+  "limitations": [
+    "T-mIoU and T-SR use separately selected IDs; do not describe them as scores from a shared correspondence",
+    "Query reuse tolerates merged GT objects and literal nonempty T-SR can accept spatially wrong masks",
+    "S2GS class set, empty-class policy, matching and checkpoint/test-list equivalence remain unverified",
+    "Protocol chosen after inspecting agreement with published reference; numerical proximity is not independent reproduction evidence"
+  ]
+}

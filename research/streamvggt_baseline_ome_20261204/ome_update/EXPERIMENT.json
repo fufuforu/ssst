@@ -1,0 +1,82 @@
+{
+  "official_teacher_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+  "teacher": "frozen original aggregator + original camera/depth/point heads, eval/no_grad",
+  "student": "independent initialized camera/depth head copies; frozen original causal features",
+  "inputs": "2 Context RGB; no GT K/pose/depth in generation",
+  "data": "same8337 train/1625val 2+2",
+  "budget": {
+    "epochs": 4,
+    "updates": 4172,
+    "global_batch": 8
+  },
+  "optimization": {
+    "task_lr": "5%warmup/cosine1e-4 to1e-5",
+    "geometry_lr_multiplier": 0.1,
+    "teacher_depth_L2_weight": 0.1,
+    "teacher_camera_Huber_weight": 10.0,
+    "teacher_camera_Huber_delta": 1.0,
+    "depth_ratio_bound": [
+      0.25,
+      4.0
+    ],
+    "FoV_bound_radians": [
+      0.001,
+      3.1405926535897932
+    ]
+  },
+  "preserved": [
+    "A2 recipe",
+    "causal per-frame SAM pooling",
+    "geometry/color token fusion",
+    "Objects2048 + independent query_pos",
+    "MOTIP256",
+    "understanding gradient isolation"
+  ],
+  "renderer_intrinsics_gradient": "gsplat explicitly does not support Ks gradients; new heads receive gradients through backprojected anchors, camera views, ray features and distillation; not claiming direct Ks rasterizer gradients",
+  "preflight": "eight-rank synthetic update/full contracts,3completeGPUsteps schedule0/1400/2100 including RGB gradient audit, real checkpoint save/load, cache consistency and8streamingvalidation clips; formal afterok plus matching-mode COMPLETE gate",
+  "formal_gate": "eight-GPU preflight afterok; includes gradient and checkpoint roundtrip",
+  "tensorboard": "localhost6128 ome_update/preflight and ome_update/run",
+  "checkpoint": "firststep/every250/epoch CPU per-rank optimizer shards",
+  "object_query_initialization": {
+    "content": "independent256D A2 neighborhood+shape-weighted superpoint pool projected2048",
+    "position": "normalized3Dcenter/radius -> independent2048query_pos",
+    "geometry": "current causal-frame predicted student geometry; detach for understanding",
+    "regions": "all existing SAM-labelled voxel points retained, max512",
+    "query_count": "per-frame max(100,superpoint_count+2); learnedfallback slots if SAM count small; two extra learnedstuff seeds",
+    "streaming": "separate frame decoder; batching padding only after decode, excluded fromGTmatching and CE; variable history padded validfalse"
+  },
+  "periodic_validation": "disabled per user; training loss/metrics only until final full1625validation",
+  "baseline_job": 89241,
+  "baseline_root": "/space/mawb/streamvggt_2view_spquery_direct_20261203_v1",
+  "scope": "OME update/full implementation; submit update only",
+  "initialization": "Fresh seed42, original official teacher and copied student heads; no 89241 checkpoint loaded; original task module construction order preserved; OME initialization fork_rng seed20261204",
+  "ome": {
+    "submitted_mode": "update",
+    "implemented_modes": [
+      "off",
+      "update",
+      "full"
+    ],
+    "routing": "argmax accepted foreground channels; Thing global IDs only; Stuff and void do not attend; detached memberships weight attention keys and residual magnitudes",
+    "training_ids": "GT Hungarian matches -> clip-consistent words; teacher-forced",
+    "inference_ids": "predicted MOTIP word assignment; no GT routing",
+    "updates": "simultaneous pre-update-pair bidirectional single-head 256D cross-attention with normalized XYZ position; spatial and color values exchanged separately; bounded residual gates",
+    "history": "replace historical token/color records, keep unobserved records, append current candidates",
+    "update_selection": "disabled; every input token retained exactly once",
+    "full_selection": "existing-ID current candidates selected by learned error score>=0.25; at least one per observed existing ID; all new-ID/Stuff/unrouted current tokens retained; historical tokens never pruned",
+    "error_target": "detached normalized current value-vs-history-reconstruction feature residual, divided by2 and clamped[0,1]; proxy, NOT pixel RGB or depth error",
+    "error_loss": "MSE weight0.1; full mode only; gradient confined to error head",
+    "decode": "updated spatial tokens -> geometry head; updated color tokens -> appearance head; preserve anchor XYZ/radius and membership; decode current memory for scene rendering",
+    "isolation": "RGB updates OME/reconstruction/student geometry; mask losses detach GS; routing/selection do not backpropagate to object/identity heads",
+    "unchanged": [
+      "membership input and calculation",
+      "Objects2048",
+      "MOTIP256",
+      "SAM spatial queries",
+      "8337 train /1625 val",
+      "4epoch4172updates globalbatch8",
+      "no periodic validation",
+      "CPU optimizer sharded checkpoint"
+    ]
+  }
+}

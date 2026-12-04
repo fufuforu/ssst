@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "all_source_syntax",
+    "independent_superpoint_pool_gradients",
+    "feature_adapter_gradients",
+    "teacher_features_detached",
+    "all_superpoint_regions_retained",
+    "position_influences_query_initialization",
+    "membership_normalization",
+    "future_region_count_and_features_cannot_change_prior_frame",
+    "parallel_vs_single_frame_queries",
+    "padded_queries_excluded_from_Hungarian_and_CE",
+    "variable_length_identity_history_and_gradient"
+  ],
+  "gpu_verified": false
+}

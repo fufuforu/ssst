@@ -1,0 +1,28 @@
+{
+  "protocol_name": "user_selected_all6_approx_S2GS_protocol_v4",
+  "scope": "all_target6",
+  "windows": 1860,
+  "frames": 11160,
+  "semantic_valid_frames": 11027,
+  "semantic_undefined_frames": 133,
+  "objects": 7417,
+  "selected_three": {
+    "mIoU": 0.47057199288497736,
+    "T_mIoU": 0.4421792848539112,
+    "T_SR": 0.8477821221518134
+  },
+  "S2GS_reference": {
+    "mIoU": 0.4783,
+    "T_mIoU": 0.4425,
+    "T_SR": 0.8507
+  },
+  "exact_S2GS_reproduction": false,
+  "selected_post_hoc": true,
+  "training_updates": 0,
+  "new_GPU_jobs": 0,
+  "delta_percentage_points": {
+    "mIoU": -0.7728007115022639,
+    "T_mIoU": -0.032071514608877916,
+    "T_SR": -0.2917877848186645
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "native_global_IDs": "all positive predicted Thing IDs1..256; Stuff/void0",
+  "historical_SIU3R_query_filter_note": "reference SELECTED_METRICS described SIU3R IDs1..100; selected_metrics.py and prior88791 adapter use actual predicted Thing IDs through256",
+  "teacher_forcing": false
+}

@@ -1,0 +1,8 @@
+{
+  "psnr": 26.677091598510742,
+  "ssim": 0.9878596663475037,
+  "png_fixed1_psnr": 26.670148849487305,
+  "png_fixed1_ssim": 0.9878364205360413,
+  "png_original_default_psnr": 25.736053466796875,
+  "png_original_default_ssim": 0.9878246188163757
+}

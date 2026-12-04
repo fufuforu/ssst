@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "training_root": "/space/mawb/streamvggt_2view_spquery_direct_20261203_v1",
+  "identical_source_files": 78,
+  "checked_before_submission": true,
+  "actual_final_model_strict_load_pending": true
+}

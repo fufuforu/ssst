@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "checks": [
+    "off_exact_record_parity",
+    "both_directions_update",
+    "color_values_exchanged",
+    "new_ID_and_unobserved_history_preserved",
+    "cross_ID_isolation",
+    "input_records_immutable",
+    "attention_gradients_and_optimizer_update",
+    "update_keeps_all_tokens",
+    "full_selection_low_high_scores",
+    "new_ID_and_unrouted_always_retained",
+    "error_head_gradient_and_target_detach",
+    "independent_scene_reset",
+    "BF16_records_FP32_membership_dtype_contract",
+    "soft_membership_attenuates_updates",
+    "GS_decoder_exact_original_formula_parity",
+    "updated_geometry_and_appearance_affect_GS_and_receive_gradients",
+    "three_frame_off_update_full_memory_and_channel_alignment",
+    "OTAM_ID_losses_teacher_and_checkpoint_code_unchanged",
+    "all_source_syntax"
+  ],
+  "gpu_verified": false
+}

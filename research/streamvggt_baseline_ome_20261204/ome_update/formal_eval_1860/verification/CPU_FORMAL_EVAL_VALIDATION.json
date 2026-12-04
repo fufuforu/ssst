@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "windows": 1860,
+  "checked_unique_input_stats": 33381,
+  "context_baseline_min": 0.0007360960042684401,
+  "rank_counts": [
+    233,
+    233,
+    233,
+    233,
+    232,
+    232,
+    232,
+    232
+  ],
+  "checks": [
+    "metric_and_RGB_sources_identical_to_88932",
+    "render_function_AST_identical",
+    "camera_transform_AST_identical",
+    "all1860_input_metadata_and_nondegenerate_baselines",
+    "five_real_sample_decodes",
+    "native_gauge_identity",
+    "only_two_Context_RGB_enter_model_and_six_views_rendered",
+    "real_panoptic_global_ID_adapter",
+    "baseline_and_OME_strict_loader_contracts",
+    "partial_checkpoint_and_missing_keys_rejected",
+    "all_source_syntax"
+  ],
+  "actual_final_weights_available": false,
+  "GPU_forward_verified": false
+}

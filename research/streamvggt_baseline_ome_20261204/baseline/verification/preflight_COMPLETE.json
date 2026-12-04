@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "updates": 3,
+  "world": 8,
+  "rgb_gradients_checked": true,
+  "checkpoint_roundtrip_verified": true,
+  "teacher_frozen": true,
+  "students_trainable": true,
+  "checkpoint": null,
+  "validation": "/space/mawb/streamvggt_2view_spquery_direct_20261203_v1/preflight/VALIDATION.json"
+}

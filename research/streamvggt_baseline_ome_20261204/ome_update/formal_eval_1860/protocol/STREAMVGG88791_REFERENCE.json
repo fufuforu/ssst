@@ -1,0 +1,13 @@
+{
+  "training_job": 88791,
+  "primary_five": {
+    "PSNR": 19.76572519809969,
+    "SSIM": 0.6800549007297951,
+    "mIoU": 0.2113055169605433,
+    "T_mIoU": 0.16327084548959533,
+    "T_SR": 0.7369556424430362
+  },
+  "metric_protocol": "user_selected_all6_approx_S2GS_protocol_v4",
+  "windows": 1860,
+  "source": "/space/mawb/streamvgg_88791_siu3r2view_eval_20261202_v1/run/COMPLETE.json"
+}

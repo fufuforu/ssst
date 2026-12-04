@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "native_ID256_supported": true,
+  "class_gate_independent": true,
+  "fixed_ID_reuse": true,
+  "full_masks_and_void_FP": true,
+  "empty_GT_undefined": true,
+  "real_SIU3R_v4_protocol_oracle": true,
+  "object_weighted_aggregation": true,
+  "all6_RGB_scope": true,
+  "oracle_indices": [
+    0,
+    63,
+    140,
+    470,
+    562,
+    930,
+    1025,
+    1859
+  ],
+  "shared_test_execution_root": "/space/mawb/streamvggt_2view_spquery_siu3r1860_eval_20261204_v1",
+  "identical_helpers_verified": true
+}

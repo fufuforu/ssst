@@ -1,0 +1,9 @@
+{
+  "keep_latest_complete": 1,
+  "save_schedule": "first update, every250updates, epoch end",
+  "delete_timing": "only after new model/allrank optimizer+RNG shards and atomic CHECKPOINT.json committed",
+  "failed_save": "retain previous complete checkpoint",
+  "user_authorized": "2026-12-04",
+  "audit": "/space/mawb/CHECKPOINT_RETENTION_CLEANUP_20261204",
+  "training_jobs_restarted": false
+}
