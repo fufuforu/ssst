@@ -1,3 +1,3 @@
-# 下一版代码入口
+# 当前下一版代码：v2
 
-[ExplicitID + GS-aware + 纯SAM + Depth/History](research/explicitid_gsaware_sam_depth_history_20261205/README.md)。已实现、CPU验证，未提交作业。评测采用现有学生相机+AnySplat式对齐；尚无本版指标。
+[原A2 Query策略与官方深度配方修正](research/explicitid_gsaware_a2_depth_history_20261205_v2/README.md)。取代未训练v1；CPU通过；GPU preflight门禁通过且报告生成后才fresh正式训练。

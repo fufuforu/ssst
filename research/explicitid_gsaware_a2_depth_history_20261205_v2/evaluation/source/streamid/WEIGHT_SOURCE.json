@@ -1,0 +1,15 @@
+{
+  "repo": "lch01/StreamVGGT",
+  "revision": "f9ba55b1955bc4f34337c51142158a9aa2862c7f",
+  "file": {
+    "rfilename": "model.safetensors",
+    "blobId": "48f8fa50ed5de4479ceab57e0977d678ff2c4d5e",
+    "size": 5026367224,
+    "lfs": {
+      "sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+      "size": 5026367224,
+      "pointerSize": 135
+    }
+  },
+  "url": "https://huggingface.co/lch01/StreamVGGT/resolve/f9ba55b1955bc4f34337c51142158a9aa2862c7f/model.safetensors"
+}
