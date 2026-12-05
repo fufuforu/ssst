@@ -546,8 +546,8 @@
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/HANDOFF_ZH.md",
-    "sha256": "5fe857f25de12a5e20e8884185f663a2e7001f00a1a6a4290a029b14a44b9cfb",
-    "git_blob_sha": "d522cc01f3444b91f8904c23a5278f1624ea8a5f"
+    "sha256": "1f8acab884b704d044906f87e2085cf3c3c420de306ffa5dcb9740bd7f0bdc15",
+    "git_blob_sha": "bc7bd11979cd65d80e5791c27085cf9967293fd2"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/OFFICIAL_WEIGHTS.json",
@@ -561,13 +561,13 @@
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/SUBMISSION.json",
-    "sha256": "a157310d84041108b7bb1cd4ea0361989025b961afda1f7323113cfab5e83ed9",
-    "git_blob_sha": "a2797cd1c1a0df67de366347674e7dedc994f5ff"
+    "sha256": "2987694cef2cd77aff85938f93da66471d3ad1628acb2ebed10770aa73cdac08",
+    "git_blob_sha": "9fb3618c65a16d5cb39ed8ac0a302751e46193a7"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/preflight.sbatch",
-    "sha256": "7aa80e918d8ed75c9f687bb987f42afe98e7a0bc3b13eb887befdbb6bca0a6f0",
-    "git_blob_sha": "5fb68b8c0640da4026f9650539c10d9f4de0f84a"
+    "sha256": "a3faf6f7160fcae78b2cfa3d6234726ba70aa78ee27f37f0ec6062f1e64f2bf9",
+    "git_blob_sha": "60ac33203e41cad5e8b4448638efe8dcd6a5ae70"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/runtime.py",
@@ -576,8 +576,8 @@
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/train.sbatch",
-    "sha256": "00a4148800ef99db63917712249aa2b7e062a8373b531d3b9c69825b2463ea41",
-    "git_blob_sha": "3edba7b2902f9e6c96dd98d383b595da73f9f6b1"
+    "sha256": "b379a5947d648da5d4cf613f77d6f624b38a05ec890a654a85d924689800a506",
+    "git_blob_sha": "02e962b033967260f45a9ef8b5339d8cae68b175"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/training/validate_cpu.py",
@@ -1136,8 +1136,8 @@
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/evaluation/SUBMISSION.json",
-    "sha256": "a157310d84041108b7bb1cd4ea0361989025b961afda1f7323113cfab5e83ed9",
-    "git_blob_sha": "a2797cd1c1a0df67de366347674e7dedc994f5ff"
+    "sha256": "2987694cef2cd77aff85938f93da66471d3ad1628acb2ebed10770aa73cdac08",
+    "git_blob_sha": "9fb3618c65a16d5cb39ed8ac0a302751e46193a7"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/evaluation/data_adapter.py",
@@ -1201,8 +1201,8 @@
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/README.md",
-    "sha256": "cc3b0afd3cae80656733a1ef4b7877c0095d719f93f632dda79dbcc4792df06b",
-    "git_blob_sha": "48b209b3c749b9bd8ed22dad421eae5486b2b9e8"
+    "sha256": "2d486042bd744c949b59416d50cb59b2494cac06ad6cfcdd560e28cb703be364",
+    "git_blob_sha": "b8f107d3c10f2bb13a27ed6d7ce7af3259ae1e05"
   },
   {
     "path": "research/explicitid_gsaware_final_20261205/CODE_REVIEW_GUIDE.md",
@@ -1218,5 +1218,35 @@
     "path": "CURRENT_FINAL_BASELINE_20261205.md",
     "sha256": "3184bd8d981c7313c68c62083cc77e2eb56f4d2c832d50f06162fd346a517156",
     "git_blob_sha": "983c28c5a97cdb8a897eb49f33163501df3a907a"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/LOCAL_PERCEPTUAL_WEIGHTS.json",
+    "sha256": "8834c38c769c41c7fed7ec13de1df9f8554c0d34ecd7471b56eb33fb87cf5dc9",
+    "git_blob_sha": "14a7c625f42d409f29f73a0824843427663cd979"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/OFFLINE_LPIPS_CPU_VALIDATION.json",
+    "sha256": "c2c7170389e4baad5b8ac321457174c0a7bea87bad61fa898b5cc842bbafd372",
+    "git_blob_sha": "53205a4eccabe3f93d507375b2dd5c0155427598"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/verify_local_assets.py",
+    "sha256": "042190e7e3a0a1330ea059b3e245a47a91d3c2e079bf6a631396dad9d873a70a",
+    "git_blob_sha": "8d08a8f52811eb59aebcf3a164400f6c8401392f"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/validate_offline_lpips.py",
+    "sha256": "df859786c9247ba7ecbc83d9a804dc0b6788cd3fe25303989fa9d7e8c6f76111",
+    "git_blob_sha": "cd7709d2bd9327b18516db227fed54f1cedc4b9f"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/RECOVERY_89451.json",
+    "sha256": "def53f05d3f49cfb6f1a6afeffd3e4b0d5d14f839727b469daaafb3f5cfbd4f0",
+    "git_blob_sha": "9f68fe2b525e14cc66bcaec9643503a1ffc698b1"
+  },
+  {
+    "path": "research/explicitid_gsaware_final_20261205/training/RESUBMISSION_AFTER_89451.json",
+    "sha256": "2987694cef2cd77aff85938f93da66471d3ad1628acb2ebed10770aa73cdac08",
+    "git_blob_sha": "9fb3618c65a16d5cb39ed8ac0a302751e46193a7"
   }
 ]

@@ -24,3 +24,7 @@ TensorBoard同一6124服务保留旧三组，加A2Causal_Final_ExplicitID_GSawar
 89452|FinalExplicitGS_train|PENDING||gres/gpu:8|(Dependency)
 89451|FinalExplicitGS_preflight|PENDING||gres/gpu:8|(None)
 ```
+
+## 89451初始化失败后的资产修复
+
+89451在step0初始化LPIPS VGG16时因独立Torch缓存缺资产触发下载失败，无GPU训练更新。FAILED收据归档preflight_failed_89451。已硬链接本地SHA固定的VGG16，禁止网络的CPU LPIPS前向/梯度检查通过；新增启动前资产SHA校验。模型源码、损失、阈值与预算不变。旧待依赖89452/89453已取消，替换为短测89454→训练89455→评测89456，仍8卡4090。仅一次接收核对后停止轮询。

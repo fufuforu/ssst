@@ -1,0 +1,14 @@
+{
+  "original_failed_job": 89451,
+  "step": 0,
+  "root_cause": "TORCH_HOME was moved to an empty experiment-local cache without preparing the torchvision VGG16 asset; LPIPS initialization attempted a network download and failed.",
+  "fix": "Hardlink existing SHA-verified VGG16 into the exact local Torch cache; pin the LPIPS linear weights; verify both before torchrun.",
+  "network_forbidden_CPU_check_passed": true,
+  "model_source_modified": false,
+  "loss_modified": false,
+  "threshold_modified": false,
+  "training_budget_modified": false,
+  "updates_before_failure": 0,
+  "original_failure_archive": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/preflight_failed_89451",
+  "fixed_NEW_threshold": 0.18864953517913818
+}

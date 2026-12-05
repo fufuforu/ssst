@@ -36,10 +36,14 @@ Fresh seed42，8337训练窗口，2Context+2Novel，8卡4090，4epoch4172更新�
 
 T-SR不是正确跟踪率：按GT对象选一个固定预测ID，可跨GT重复使用，不要求类别一致，也不要求每帧IoU达标；只检查该预测mask在GT可见帧里非空。T-mIoU另选类别兼容ID，二者不共享映射。
 
-提交作业：GPU短测89451 → afterok训练89452 → afterok正式评测89453，均8卡4090。[提交收据](training/SUBMISSION.json)中的PENDING是提交时快照，不是实时状态。本次发布不查询或修改作业，也不声称组合模型已经完成或改善性能。CPU检查见训练和评测目录中的VALIDATION文件；GPU是否通过应以服务器新收据核实。
+提交作业：GPU短测89454 → afterok训练89455 → afterok正式评测89456，均8卡4090。[提交收据](training/SUBMISSION.json)中的PENDING是提交时快照，不是实时状态。本次发布不查询或修改作业，也不声称组合模型已经完成或改善性能。CPU检查见训练和评测目录中的VALIDATION文件；GPU是否通过应以服务器新收据核实。
 
 [此前三组独立模型的结果](reference_results/STANDALONE_MODELS.json)仅作为背景，不能当作本组合模型的结果。[旧MOTIP基线](../streamvggt_a2causal_20261204/README.md)和[原GS-aware版](../streamvggt_a2causal_gsaware_20261204/README.md)仍保留在本分支供源码对照。
 
 ## 运行边界
 
 这是集群源码快照，绝对路径保留用于审计；外部运行需映射数据、固定teacher、SAM、LPIPS资产、Python环境和预编译renderer。训练/评测模型源码逐文件相同。继承的`identity.py`包含原MOTIP实现，是fresh投影初始化与对照依赖；实际身份模块在`Model.__init__`中替换为`ExplicitIdentity`，不能仅因看到原文件就认定运行了Hungarian。
+
+## LPIPS资产修复（2026-12-05）
+
+原短测89451在step0初始化LPIPS时失败：实验独立TORCH_HOME没有VGG16资产，触发联网下载并被计算节点拒绝。尚无训练更新；旧待依赖89452/89453已取消。现已硬链接已有的SHA固定VGG16到正确缓存位置；禁止网络的原版LPIPS CPU初始化、前向与输入梯度检查通过。preflight/train脚本启动前校验VGG16和LPIPS线性权重SHA。模型源码、损失、固定NEW阈值和4172步预算不变。新作业89454→89455→89456，GPU是否通过仍须服务器收据核实。相关文件：[资产固定](training/LOCAL_PERCEPTUAL_WEIGHTS.json)、[校验入口](training/verify_local_assets.py)、[离线检查](training/OFFLINE_LPIPS_CPU_VALIDATION.json)、[修复说明](training/RECOVERY_89451.json)。

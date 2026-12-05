@@ -1,0 +1,38 @@
+{
+  "submitted_UTC": "2026-12-05T05:31:15.518695+00:00",
+  "replaces_jobs": [
+    89451,
+    89452,
+    89453
+  ],
+  "root": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1",
+  "evaluation_root": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_siu3r1860_20261205_v1",
+  "reason": "LPIPS VGG16 asset cache repair at step0; no model/loss/threshold/budget change",
+  "GPUs": 8,
+  "partition": "4090",
+  "fresh_seed": 42,
+  "epochs": 4,
+  "updates": 4172,
+  "fixed_NEW_threshold": 0.18864953517913818,
+  "GPU_preflight_verified": false,
+  "jobs": {
+    "preflight": {
+      "id": 89454,
+      "dependency": null,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/preflight.sbatch"
+    },
+    "train": {
+      "id": 89455,
+      "dependency": 89454,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/train.sbatch"
+    },
+    "evaluate1860": {
+      "id": 89456,
+      "dependency": 89455,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_siu3r1860_20261205_v1/evaluate.sbatch"
+    }
+  },
+  "scheduler_snapshot": "89456|A2GSaware_dual1860|PENDING||gres/gpu:8|(Dependency)\n89455|FinalExplicitGS_train|PENDING||gres/gpu:8|(Dependency)\n89454|FinalExplicitGS_preflight|PENDING||gres/gpu:8|(None)\n",
+  "scheduler_check_returncode": 0,
+  "polling_stopped": true
+}

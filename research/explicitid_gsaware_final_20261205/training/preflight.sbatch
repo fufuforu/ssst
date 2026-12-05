@@ -21,6 +21,7 @@ export MPLCONFIGDIR=$XDG_CACHE_HOME/mpl CUDA_CACHE_PATH=$XDG_CACHE_HOME/cuda TRI
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p "$TMPDIR" "$MPLCONFIGDIR" "$CUDA_CACHE_PATH" "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR"
 unset RANK LOCAL_RANK WORLD_SIZE MASTER_ADDR MASTER_PORT PYTHONHOME LD_LIBRARY_PATH
+/usr/bin/python3 /space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/verify_local_assets.py
 sha256sum --check --quiet /space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/SOURCE_SHA256SUMS
 sha256sum --check --quiet /space/mawb/streamvggt_2view_explicitid_gsaware_final_siu3r1860_20261205_v1/SOURCE_SHA256SUMS
 exec /usr/bin/python3 /space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=8 -m streamid.train_distilled --root /space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1 --run-name preflight --smoke
