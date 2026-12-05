@@ -1,0 +1,1 @@
+最终基线正式评测，训练说明：/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/HANDOFF_ZH.md。固定同一NEW阈值，近似S2GS v4 All6为主。作业89453依赖训练89452成功。

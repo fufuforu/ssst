@@ -1,0 +1,326 @@
+{
+  "description": "Historical standalone models only; NOT performance of the combined final baseline",
+  "models": {
+    "old_baseline_objectmax": {
+      "by_rendering_mode": {
+        "online": {
+          "context2": {
+            "psnr": 25.378507980992715,
+            "ssim": 0.7945424581727674,
+            "png_fixed1_psnr": 22.22851008958714,
+            "png_fixed1_ssim": 0.7695148365932607,
+            "png_original_default_psnr": 21.852467406180597,
+            "png_original_default_ssim": 0.7626116211836537,
+            "mIoU": 0.4444514382037305,
+            "T_mIoU": 0.3468179040595564,
+            "T_SR": 0.7829542340367224,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3688,
+            "semantic_undefined_frames": 32,
+            "foreground_void_fraction": 0.05909993964134385
+          },
+          "novel4": {
+            "psnr": 20.79688350436508,
+            "ssim": 0.6897379356466474,
+            "png_fixed1_psnr": 18.852804527607976,
+            "png_fixed1_ssim": 0.6679204866860903,
+            "png_original_default_psnr": 18.480419205585797,
+            "png_original_default_ssim": 0.6590889962680477,
+            "mIoU": 0.37864514952162337,
+            "T_mIoU": 0.3420586036106338,
+            "T_SR": 0.9093109339407744,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7391,
+            "semantic_undefined_frames": 49,
+            "foreground_void_fraction": 0.08421719832020959
+          },
+          "all_target6": {
+            "psnr": 22.32409166324096,
+            "ssim": 0.7246727764886874,
+            "png_fixed1_psnr": 19.978039714934365,
+            "png_fixed1_ssim": 0.7017852699884805,
+            "png_original_default_psnr": 19.60443527245073,
+            "png_original_default_ssim": 0.693596537906583,
+            "mIoU": 0.4005508804232942,
+            "T_mIoU": 0.3288385941127668,
+            "T_SR": 0.650532560334367,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11079,
+            "semantic_undefined_frames": 81,
+            "foreground_void_fraction": 0.07581128202592106
+          }
+        },
+        "final_scene": {
+          "context2": {
+            "psnr": 23.760504015286763,
+            "ssim": 0.7683652722627246,
+            "png_fixed1_psnr": 21.156193919223483,
+            "png_fixed1_ssim": 0.7447590113567408,
+            "png_original_default_psnr": 20.78015122812602,
+            "png_original_default_ssim": 0.737246126016622,
+            "mIoU": 0.40004123181165047,
+            "T_mIoU": 0.36261952783718987,
+            "T_SR": 0.9081940257604824,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3691,
+            "semantic_undefined_frames": 29,
+            "foreground_void_fraction": 0.07691208129911775
+          },
+          "novel4": {
+            "psnr": 20.79688350436508,
+            "ssim": 0.6897379356466474,
+            "png_fixed1_psnr": 18.852804527607976,
+            "png_fixed1_ssim": 0.6679204866860903,
+            "png_original_default_psnr": 18.480419205585797,
+            "png_original_default_ssim": 0.6590889962680477,
+            "mIoU": 0.37864514952162337,
+            "T_mIoU": 0.3420586036106338,
+            "T_SR": 0.9093109339407744,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7391,
+            "semantic_undefined_frames": 49,
+            "foreground_void_fraction": 0.08421719832020959
+          },
+          "all_target6": {
+            "psnr": 21.78475700800564,
+            "ssim": 0.7159470478520065,
+            "png_fixed1_psnr": 19.62060099147981,
+            "png_fixed1_ssim": 0.6935333282429739,
+            "png_original_default_psnr": 19.246996546432538,
+            "png_original_default_ssim": 0.6851413728509058,
+            "mIoU": 0.3857713848340661,
+            "T_mIoU": 0.33947809634810716,
+            "T_SR": 0.8808143454226777,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11082,
+            "semantic_undefined_frames": 78,
+            "foreground_void_fraction": 0.0817724171048555
+          }
+        }
+      },
+      "protocol": "user_selected_all6_approx_S2GS_protocol_v4",
+      "checkpoint_step": 4172,
+      "source_receipt": "/space/mawb/streamvggt_assignment_compare_recovery_20261205_v1/baseline/run/COMPLETE.json"
+    },
+    "GSaware_objectmax": {
+      "by_rendering_mode": {
+        "online": {
+          "context2": {
+            "psnr": 25.832719209886367,
+            "ssim": 0.803238292871624,
+            "png_fixed1_psnr": 22.272881405936776,
+            "png_fixed1_ssim": 0.7762495136809766,
+            "png_original_default_psnr": 21.896838721504775,
+            "png_original_default_ssim": 0.7696013653250311,
+            "mIoU": 0.4486753887153716,
+            "T_mIoU": 0.35443221660645324,
+            "T_SR": 0.793368046040011,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3692,
+            "semantic_undefined_frames": 28,
+            "foreground_void_fraction": 0.05847569917109875
+          },
+          "novel4": {
+            "psnr": 21.050196558942076,
+            "ssim": 0.6970797963560589,
+            "png_fixed1_psnr": 18.941962886241175,
+            "png_fixed1_ssim": 0.6742825884151683,
+            "png_original_default_psnr": 18.569577573704464,
+            "png_original_default_ssim": 0.6657152861897503,
+            "mIoU": 0.3883423291566094,
+            "T_mIoU": 0.34791329841688634,
+            "T_SR": 0.9046127562642369,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7396,
+            "semantic_undefined_frames": 44,
+            "foreground_void_fraction": 0.08305703688199943
+          },
+          "all_target6": {
+            "psnr": 22.644370775923505,
+            "ssim": 0.7324659618612472,
+            "png_fixed1_psnr": 20.05226905947304,
+            "png_fixed1_ssim": 0.7082715635037711,
+            "png_original_default_psnr": 19.678664622971233,
+            "png_original_default_ssim": 0.7003439792348439,
+            "mIoU": 0.4084315838365291,
+            "T_mIoU": 0.33547483472128614,
+            "T_SR": 0.6722394499123635,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11088,
+            "semantic_undefined_frames": 72,
+            "foreground_void_fraction": 0.07483047562221787
+          }
+        },
+        "final_scene": {
+          "context2": {
+            "psnr": 23.930616972010622,
+            "ssim": 0.7732834718079977,
+            "png_fixed1_psnr": 21.085299140359126,
+            "png_fixed1_ssim": 0.7482890081461719,
+            "png_original_default_psnr": 20.709256458234403,
+            "png_original_default_ssim": 0.7409458310012856,
+            "mIoU": 0.4052367520031474,
+            "T_mIoU": 0.36920155769839624,
+            "T_SR": 0.9084680734447794,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3694,
+            "semantic_undefined_frames": 26,
+            "foreground_void_fraction": 0.0765207321968709
+          },
+          "novel4": {
+            "psnr": 21.050196558942076,
+            "ssim": 0.6970797963560589,
+            "png_fixed1_psnr": 18.941962886241175,
+            "png_fixed1_ssim": 0.6742825884151683,
+            "png_original_default_psnr": 18.569577573704464,
+            "png_original_default_ssim": 0.6657152861897503,
+            "mIoU": 0.3883423291566094,
+            "T_mIoU": 0.34791329841688634,
+            "T_SR": 0.9046127562642369,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7396,
+            "semantic_undefined_frames": 44,
+            "foreground_void_fraction": 0.08305703688199943
+          },
+          "all_target6": {
+            "psnr": 22.010336696631594,
+            "ssim": 0.7224810215067051,
+            "png_fixed1_psnr": 19.65640830428049,
+            "png_fixed1_ssim": 0.6989513949921695,
+            "png_original_default_psnr": 19.282803868547777,
+            "png_original_default_ssim": 0.6907921344602621,
+            "mIoU": 0.3939697410587835,
+            "T_mIoU": 0.3453938144573585,
+            "T_SR": 0.8809491708237832,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11090,
+            "semantic_undefined_frames": 70,
+            "foreground_void_fraction": 0.08086955174440409
+          }
+        }
+      },
+      "protocol": "user_selected_all6_approx_S2GS_protocol_v4",
+      "checkpoint_step": 4172,
+      "source_receipt": "/space/mawb/streamvggt_assignment_compare_20261204_v1/gsaware/run/COMPLETE.json"
+    },
+    "ExplicitID_fixed_0_18865": {
+      "by_rendering_mode": {
+        "online": {
+          "context2": {
+            "psnr": 25.341322223089076,
+            "ssim": 0.7947656578514525,
+            "png_fixed1_psnr": 22.075428575197215,
+            "png_fixed1_ssim": 0.7684286938259198,
+            "png_original_default_psnr": 21.69938588615066,
+            "png_original_default_ssim": 0.7615764830001099,
+            "mIoU": 0.4726583157177096,
+            "T_mIoU": 0.44523675911129723,
+            "T_SR": 0.8722937791175664,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3693,
+            "semantic_undefined_frames": 27,
+            "foreground_void_fraction": 0.04658819736737602
+          },
+          "novel4": {
+            "psnr": 20.85447381613075,
+            "ssim": 0.6924305375585312,
+            "png_fixed1_psnr": 18.82115529604176,
+            "png_fixed1_ssim": 0.6697530815568101,
+            "png_original_default_psnr": 18.448769977352313,
+            "png_original_default_ssim": 0.6610219827372461,
+            "mIoU": 0.4371591041773605,
+            "T_mIoU": 0.41285578276114276,
+            "T_SR": 0.905751708428246,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7406,
+            "semantic_undefined_frames": 34,
+            "foreground_void_fraction": 0.055560024789438736
+          },
+          "all_target6": {
+            "psnr": 22.350089951783527,
+            "ssim": 0.7265422443228383,
+            "png_fixed1_psnr": 19.905913055760244,
+            "png_fixed1_ssim": 0.70264495231318,
+            "png_original_default_psnr": 19.53230861361843,
+            "png_original_default_ssim": 0.694540149491534,
+            "mIoU": 0.4489708519220681,
+            "T_mIoU": 0.41160569194899116,
+            "T_SR": 0.8320075502224619,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11099,
+            "semantic_undefined_frames": 61,
+            "foreground_void_fraction": 0.05255745069164841
+          }
+        },
+        "final_scene": {
+          "context2": {
+            "psnr": 23.781208592076457,
+            "ssim": 0.7695995754452162,
+            "png_fixed1_psnr": 21.07543745886895,
+            "png_fixed1_ssim": 0.7449003459184721,
+            "png_original_default_psnr": 20.699394771873312,
+            "png_original_default_ssim": 0.7374699863975728,
+            "mIoU": 0.4612926468458098,
+            "T_mIoU": 0.43963868708404197,
+            "T_SR": 0.9142230748150179,
+            "objects": 7298,
+            "frames": 3720,
+            "semantic_defined_frames": 3697,
+            "semantic_undefined_frames": 23,
+            "foreground_void_fraction": 0.048154582927642436
+          },
+          "novel4": {
+            "psnr": 20.85447381613075,
+            "ssim": 0.6924305375585312,
+            "png_fixed1_psnr": 18.82115529604176,
+            "png_fixed1_ssim": 0.6697530815568101,
+            "png_original_default_psnr": 18.448769977352313,
+            "png_original_default_ssim": 0.6610219827372461,
+            "mIoU": 0.4371591041773605,
+            "T_mIoU": 0.41285578276114276,
+            "T_SR": 0.905751708428246,
+            "objects": 7024,
+            "frames": 7440,
+            "semantic_defined_frames": 7406,
+            "semantic_undefined_frames": 34,
+            "foreground_void_fraction": 0.055560024789438736
+          },
+          "all_target6": {
+            "psnr": 21.83005207477932,
+            "ssim": 0.7181535501874262,
+            "png_fixed1_psnr": 19.572582683650822,
+            "png_fixed1_ssim": 0.6948021696773642,
+            "png_original_default_psnr": 19.198978242192645,
+            "png_original_default_ssim": 0.6865046506240217,
+            "mIoU": 0.445194923977888,
+            "T_mIoU": 0.4100857809416926,
+            "T_SR": 0.8845894566536335,
+            "objects": 7417,
+            "frames": 11160,
+            "semantic_defined_frames": 11103,
+            "semantic_undefined_frames": 57,
+            "foreground_void_fraction": 0.05308166816587702
+          }
+        }
+      },
+      "protocol": "user_selected_all6_approx_S2GS_protocol_v4",
+      "checkpoint_step": 4172,
+      "source_receipt": "/space/mawb/streamvggt_2view_explicitid_recalibrated_siu3r1860_eval_20261205_v1/run/COMPLETE.json"
+    }
+  }
+}

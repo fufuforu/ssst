@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "fresh_seed42": true,
+  "training_windows": 8337,
+  "validation_windows": 1625,
+  "epochs": 4,
+  "updates": 4172,
+  "world": 8,
+  "fixed_NEW_threshold": 0.18864953517913818,
+  "post_training_calibration": false,
+  "train_eval_model_source_identical": true,
+  "existing_training_checkpoints_loaded": false,
+  "partition": "4090",
+  "periodic_validation": false,
+  "checkpoint_every": 250,
+  "CPU_tests": [
+    "A2 matching/rendering/isolation",
+    "real Model.step explicit history persists and matched OME updates",
+    "ExplicitID loss, gradients, causal/permutation/optimizer contracts",
+    "Gaussian geometry/RoPE and OME gradients/causal snapshots",
+    "formal Online/FinalScene render protocol"
+  ],
+  "GPU_verified": false
+}

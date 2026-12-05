@@ -1,0 +1,35 @@
+{
+  "submitted_UTC": "2026-12-05T05:19:09.647574+00:00",
+  "training_root": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1",
+  "evaluation_root": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_siu3r1860_20261205_v1",
+  "fresh_seed": 42,
+  "epochs": 4,
+  "updates": 4172,
+  "GPUs": 8,
+  "partition": "4090",
+  "fixed_NEW_threshold": 0.18864953517913818,
+  "threshold_fixed_before_training": true,
+  "post_training_calibration": false,
+  "tensorboard": "http://192.168.1.240:6124",
+  "GPU_preflight_verified": false,
+  "jobs": {
+    "preflight": {
+      "id": 89451,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/preflight.sbatch",
+      "dependency": null
+    },
+    "train": {
+      "id": 89452,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_20261205_v1/train.sbatch",
+      "dependency": 89451
+    },
+    "evaluate1860": {
+      "id": 89453,
+      "script": "/space/mawb/streamvggt_2view_explicitid_gsaware_final_siu3r1860_20261205_v1/evaluate.sbatch",
+      "dependency": 89452
+    }
+  },
+  "scheduler_snapshot": "89453|A2GSaware_dual1860|PENDING||gres/gpu:8|(Dependency)\n89452|FinalExplicitGS_train|PENDING||gres/gpu:8|(Dependency)\n89451|FinalExplicitGS_preflight|PENDING||gres/gpu:8|(None)\n",
+  "scheduler_check_returncode": 0,
+  "polling_stopped": true
+}
