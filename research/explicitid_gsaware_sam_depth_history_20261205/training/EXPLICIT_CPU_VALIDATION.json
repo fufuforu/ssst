@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "fresh_baseline_projection_no_RNG_change_no_learned_word_classifier",
+    "GT_multi_to_one_prefix_existing_NEW_loss_and_history_current_feature_gradients",
+    "no_future_feature_leakage",
+    "history_word_permutation_equivariance",
+    "optimizer_updates_projection_and_NEW_gate",
+    "identity_and_optimizer_roundtrip",
+    "empty_matched_clip_finite_zero_backward",
+    "runtime_predicted_memory_and_empty_queries",
+    "fixed_threshold_unique_conflict_assignment_no_recycling"
+  ],
+  "GPU_forward_verified": false,
+  "fresh_training": true,
+  "threshold_fixed_before_training": true
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": {
+    "depth_top30_reference_selection_detached_targets_scale_normalization_empty_coverage_and_causal_pairs": true,
+    "SAM_and_uncovered_cluster_provenance_retained_without_dropping_reconstruction_coverage": true,
+    "actual_Objects_pure_SAM_no_learned_fallback_no_coverage_queries_variable_Q_padding_causality_and_no_SAM_two_Stuff": true,
+    "extra_depth_and_historical_RGB_train_reconstruction_and_OME_without_understanding_gradient": true,
+    "actual_training_step_variable_Q_new_losses_backward_optimizer_and_history_uses_updated_scene": true,
+    "actual_internal_evaluation_uses_predicted_cameras_ignores_poisoned_GT_poses_and_intrinsics_resets_scene": true,
+    "actual_formal_two_modes_six_views_no_GT_cameras_no_target_scene_updates_identical_Novel": true,
+    "auxiliary_Context_first_order_unchanged_Context_cameras_no_task_mutation_and_fail_closed_alignment": true,
+    "GSaware_OME_existing_contracts_and_geometry_preserved": true,
+    "all_Python_sources_parse": true
+  },
+  "GPU_verified": false,
+  "renderer": "analytic CPU fixture; CUDA rasterizer untested",
+  "jobs_submitted": false
+}

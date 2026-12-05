@@ -1,0 +1,9 @@
+{
+  "shared_read_only_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1",
+  "pair_sha256": "0f130b5e958e377b3e8c9ce3dd2b0afec738b513ab210f8b62da16ed00eb01a7",
+  "windows": 1860,
+  "metrics": "unchanged selected_metrics.py from v4",
+  "camera_protocol": "anysplat_style_existing_causal_student",
+  "uses_target_RGB_for_camera": true,
+  "uses_GT_cameras": false
+}

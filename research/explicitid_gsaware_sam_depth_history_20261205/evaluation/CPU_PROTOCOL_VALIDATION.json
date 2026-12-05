@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "windows": 1860,
+  "original_v4_metric_code_byte_identical": true,
+  "frozen_first_sample_asset_audit_passed": true,
+  "training_evaluation_model_sources_identical": true,
+  "camera_protocol": "anysplat_style_existing_causal_student",
+  "uses_target_RGB_for_camera": true,
+  "GPU_verified": false
+}
