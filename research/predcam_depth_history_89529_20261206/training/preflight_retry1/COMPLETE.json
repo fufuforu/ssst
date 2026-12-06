@@ -1,0 +1,16 @@
+{
+  "a2_dynamic_queries": true,
+  "depth_history_supervision": true,
+  "predicted_evaluation_cameras": true,
+  "gaussian_aware": true,
+  "ome_gpu_verified": true,
+  "status": "PASSED",
+  "updates": 3,
+  "world": 8,
+  "rgb_gradients_checked": true,
+  "checkpoint_roundtrip_verified": true,
+  "teacher_frozen": true,
+  "students_trainable": true,
+  "checkpoint": null,
+  "validation": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/VALIDATION.json"
+}

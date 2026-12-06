@@ -1,0 +1,27 @@
+{
+  "clips": 8,
+  "mean": {
+    "camera/render_only_scale": 1.0,
+    "diagnostic/id_teacher_forced_accuracy": 0.6479698924551865,
+    "camera/GT_camera_used": 0.0,
+    "und/context_pq": 0.0,
+    "diagnostic/context_foreground_void_fraction": 1.0,
+    "und/context_miou": 0.0,
+    "und/novel_ap50": 0.0,
+    "camera/repeated_Context_consistent": 1.0,
+    "rec/context_ssim": 0.4997645616531372,
+    "rec/context_psnr": 11.183767676353455,
+    "camera/predicted_target_RGB_camera_only": 1.0,
+    "und/novel_pq": 0.0,
+    "und/context_ap50": 0.0,
+    "rec/novel_ssim": 0.4773964360356331,
+    "diagnostic/novel_foreground_void_fraction": 1.0,
+    "und/novel_miou": 0.0,
+    "diagnostic/local_mask_iou": 0.0,
+    "diagnostic/effective_Thing_queries": 0.0,
+    "id/num_active_global_ids": 0.0,
+    "rec/novel_psnr": 11.006357312202454,
+    "diagnostic/matched_query_class_accuracy": 0.1768233082706767
+  },
+  "aggregation": "independent clip means, not formal All6"
+}

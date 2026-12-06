@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-12-06T05:02:26.437690",
+  "job": 89529,
+  "run": "A2Causal_v3_PredCam_DepthHistory/.",
+  "before_restart_last_step": 33,
+  "recovered_snapshot_step": 303,
+  "latest_step": 315,
+  "point_count": 315,
+  "incremental_update_verified": true,
+  "training_restarted": false,
+  "url": "http://192.168.1.240:6124",
+  "root_cause": "Old service incremental reads stalled; underlying trigger not established. Service restarted, current run loads first; reload diagnostics enabled."
+}

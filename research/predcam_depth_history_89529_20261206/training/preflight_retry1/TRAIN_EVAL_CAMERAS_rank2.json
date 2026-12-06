@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GT_poison_training_finite": true,
+  "train_eval_camera_errors": {
+    "c2w": 0.0,
+    "intrinsics": 0.0
+  },
+  "shared_camera_path": true,
+  "Novel_camera_auxiliary_detached": true,
+  "scene_unchanged": true,
+  "unit_scale": true,
+  "GT_cameras_used": false
+}

@@ -1,0 +1,7 @@
+{
+  "url": "http://192.168.1.240:6124",
+  "run": "A2Causal_v3_PredCam_DepthHistory",
+  "directory": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/tensorboard/run",
+  "writer": "rank0 direct",
+  "appears_after_first_training_event": true
+}

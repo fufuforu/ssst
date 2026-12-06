@@ -1,0 +1,11 @@
+{
+  "step": 1750,
+  "epoch": 1,
+  "offset": 707,
+  "budget": 4172,
+  "format": "cpu_optimizer_shards_v1",
+  "directory": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/run/checkpoints/step_001750",
+  "world": 8,
+  "teacher_included": false,
+  "students_included": true
+}

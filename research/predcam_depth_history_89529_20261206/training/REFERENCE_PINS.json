@@ -1,0 +1,59 @@
+{
+  "AnySplat_commit": "5f5e208a7dd57d52e43ea0d553a95eab526e8775",
+  "S2Tok_paper": "https://arxiv.org/html/2610.08978v1#S3.SS5",
+  "A2_actual_training_receipt": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/experiments/stage_a_20261123_v1/A2/B1/train/STARTED_rank00.json",
+  "files": [
+    {
+      "path": "reference/A2/TRAINING_CONFIG.json",
+      "sha256": "6e72ece5e87aba3e4605e93e9b8af135b481d4c80454f9acbda8340aa73cce02"
+    },
+    {
+      "path": "reference/A2/model_code/tokengs/models/object_locus_panoptic_v1_controller.py",
+      "sha256": "cc24515e99e771ff1661fe3005bdf19701bd32225332ae97e3fc42d403ee60d5"
+    },
+    {
+      "path": "reference/A2/model_code/tokengs/models/qp_anchor_joint4.py",
+      "sha256": "f4eef0435548ecb5e546b034f4bd294de116e8c370f731c1e5ca971c1e28cdd3"
+    },
+    {
+      "path": "reference/A2/model_code/tokengs/models/unified_superpoints.py",
+      "sha256": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d"
+    },
+    {
+      "path": "reference/A2/source/sprecon/budget_variant.py",
+      "sha256": "50b3de86c0fd500e2b144c82e3b166cebb242253c1521c79889e9f66aa19040b"
+    },
+    {
+      "path": "reference/A2/source/sprecon/model.py",
+      "sha256": "f340c97259217cfd48ac82407d2c28b4b50053b3f7bc0bb3c664575733bbf1ce"
+    },
+    {
+      "path": "reference/A2/source/sprecon/train.py",
+      "sha256": "f2017fb2f5bb80543069d41b23b074e5ee715b6ed362fc12c7f3ea2fb7c9d507"
+    },
+    {
+      "path": "reference/AnySplat/LICENSE",
+      "sha256": "2f0d69be234bb636552537ab456d677388ed1400d4e6450f41aee76eb23c27e2"
+    },
+    {
+      "path": "reference/AnySplat/config/experiment/multi-dataset.yaml",
+      "sha256": "b203029ebad88c04a79d812da4bb191e39d1da3e569c7c96ca7da5c6f42445ec"
+    },
+    {
+      "path": "reference/AnySplat/config/loss/depth_consis.yaml",
+      "sha256": "0ae97ea4e865b20b2ca9f443547829c0f07d9ca48bbb5db361b21276b85726cf"
+    },
+    {
+      "path": "reference/AnySplat/src/loss/loss_depth_consis.py",
+      "sha256": "816cc1ab07e11eed046e3340f7bf7ac22362d0b3fef9d5a7f497e45a92762a0a"
+    },
+    {
+      "path": "reference/AnySplat/src/model/encoder/anysplat.py",
+      "sha256": "482f54784057257945f95898fc68c4feda0a90acc8f0e4977ddeaad0f14a9eec"
+    },
+    {
+      "path": "reference/AnySplat/src/model/model_wrapper.py",
+      "sha256": "fa4821902f649549f21ba26b126d57ff8c49fc82d582d85af66ad20668245208"
+    }
+  ]
+}

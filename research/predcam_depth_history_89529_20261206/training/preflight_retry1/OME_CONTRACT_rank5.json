@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "checks": [
+    "simultaneous_preupdate_directions",
+    "both_spatial_and_color_updates",
+    "new_ID_unobserved_history_and_anchors_preserved",
+    "input_records_immutable",
+    "all_tokens_retained_three_frames",
+    "updated_GS_metadata_fresh",
+    "ID_content_isolation",
+    "GS_positions_affect_QK",
+    "GS_group_attributes_affect_QK",
+    "complete_pair_translation_scale_invariance",
+    "zero_opacity_GS_does_not_pollute_pool",
+    "group_QK_value_color_RGB_like_gradients",
+    "group_encoder_optimizer_update",
+    "geometry_inputs_detached",
+    "BF16_FP32_refresh_contract",
+    "group_translation_scale_and_child_permutation",
+    "independent_scene_reset",
+    "no_error_selection_or_token_specific_gate",
+    "opacity_weighted_geometric_median_vs_mean",
+    "Weiszfeld_reference_parity",
+    "transparent_and_coincident_fallback",
+    "no_world_coordinate_clamping",
+    "quaternion_wxyz_sign_and_rotation_matrix",
+    "RoPE_relative_translation_and_uniform_scale",
+    "RoPE_norm_and_unrotated_tail"
+  ]
+}

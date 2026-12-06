@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "network_forbidden": true,
+  "constructor": "lpips.LPIPS(net=vgg)",
+  "random_backbone_used": false,
+  "CPU_forward_and_input_gradient_passed": true,
+  "loss": 0.29504379630088806,
+  "TORCH_HOME": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/runtime/cache/torch",
+  "vgg16_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+  "LPIPS_linear_weights": "/space/mawb/streamvggt_2view_adapt_a2sam2048_20261202_v1/runtime/environment/lib/python3.11/site-packages/lpips/weights/v0.1/vgg.pth",
+  "LPIPS_linear_weights_sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+  "GPU_verified": false
+}

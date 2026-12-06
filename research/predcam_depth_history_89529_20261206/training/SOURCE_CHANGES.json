@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "changed_source_files": [
+    "streamid/evaluation_cameras.py",
+    "streamid/training.py",
+    "streamid/config.py",
+    "streamid/train_distilled.py"
+  ],
+  "added_source_files": [
+    "streamid/predcam_preflight.py",
+    "streamid/sequential_front.py"
+  ],
+  "old_config_values_unchanged": true,
+  "new_config_keys": [
+    "auxiliary_training_camera_gradients",
+    "context_frontend",
+    "training_camera_protocol"
+  ],
+  "training_manifest_identical": true,
+  "all_loss_weights_and_training_budget_unchanged": true,
+  "initialization": "fresh official teacher/student initialization plus fresh seed42 task modules and optimizer; no89467 checkpoint",
+  "formal_evaluation_sources_identical": true,
+  "auxiliary_only_backbone": true,
+  "no_GT_camera_or_intrinsic_reads_in_training": true,
+  "TensorBoard": "rank0 direct writer, separate v3 run",
+  "GPU_verified": false
+}

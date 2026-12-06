@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": {
+    "official_AnySplat_MSE_forward_value_and_gradients_parity_both_detach_settings_no_alpha_no_normalization": true,
+    "original_A2_lift_and_pool_exact_parity_including_XYZRGB_uncovered_clusters": true,
+    "no_SAM_proposals_still_use_original_A2_XYZRGB_queries": true,
+    "actual_Objects_dynamic_Q_all_A2_regions_no_fallback_and_original_Stuff_statement_parity_no_future_influence": true,
+    "actual_step_5_equal_RGB_pairs_3_equal_depth_pairs_2_global_masks_history_gradients_isolation_no_future_geometry_optimizer": true,
+    "causal_Context_repeat_unit_scale_including_degenerate_signed_mean_and_internal_both_camera_protocols": true,
+    "actual_formal_both_camera_entries_Online_FinalScene_Novel_never_added_to_task_scene": true,
+    "existing_GSaware_OME_contracts_preserved": true
+  },
+  "GPU_verified": false,
+  "renderer": "analytic CPU fixtures; actual CUDA preflight required"
+}

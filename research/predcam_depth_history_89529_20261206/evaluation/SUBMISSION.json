@@ -1,0 +1,8 @@
+{
+  "training_job": 89529,
+  "replaces_failed_job": 89526,
+  "evaluation_submitted": false,
+  "training_root": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3",
+  "camera_protocol": "anysplat_style_existing_causal_student",
+  "pending_final_training_checkpoint": true
+}

@@ -1,0 +1,1807 @@
+[
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/rgb_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/rgb_metrics.py",
+    "sha256": "dacef4c0f5a8b920d87e8c242420efe6d5efd4149424e56a112687f3047d4d86"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/selected_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/selected_metrics.py",
+    "sha256": "b39ce559197ed11f4f392f72cbbb324c11a99d56895d2dfabafb06e6d61cd722"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/AMP_SCATTER_FIX_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/AMP_SCATTER_FIX_ZH.md",
+    "sha256": "728041b4f11f457bb3718b643e2e581cb23dc249ca519824f3c0f9891e90bd4b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/ARCHITECTURE_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/ARCHITECTURE_ZH.md",
+    "sha256": "f1a595b3484280e60cbf3e173281a6cf5cc05fb5d08212992100a8f011c4d9a4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/CONSISTENCY_FIX_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/CONSISTENCY_FIX_ZH.md",
+    "sha256": "f31d1535021f3722b4696ae7fe4869badb43ad8f11952154a6b99014d9d562d3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/CPU_VALIDATION.json",
+    "sha256": "224b2e870b5a1b4662959c0f2adff5d58600de4a355865113d4264c0f9ddf987"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/FPS_OVERFIT_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/FPS_OVERFIT_ZH.md",
+    "sha256": "d9d0fdba9a1d080244bb7c37bc5b63d2a7ef769a12c794dcc43c032d17997a95"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/LOCAL_REUSE.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/LOCAL_REUSE.json",
+    "sha256": "a8cd63947f63082653ed4921ce0e8fffb3f58cb8163c5678ea61dc869410023b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/README_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/README_ZH.md",
+    "sha256": "403bdc23c25945d9b54edbff556c3f249cf963d1901077652cf953e1b83067d4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/SOURCE_MANIFEST.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/SOURCE_MANIFEST.json",
+    "sha256": "ae3eda6ea23d610f4ede277bbd0e7d260db835415038ce379afb84dc907fb104"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/WEIGHT_SOURCE.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/WEIGHT_SOURCE.json",
+    "sha256": "4e517ee7af4db0388c40de68fbd72a4601610c9614bd3ba0bab034617047ba6c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/a2_allocation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/a2_allocation.py",
+    "sha256": "e559ea0072fd0062a33ea0e14a7bbcd73fbbc9000e9259953c5cd5fd68f97312"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/a2_superpoints.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/a2_superpoints.py",
+    "sha256": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/adaptation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/adaptation.py",
+    "sha256": "867921b47f27ba5dff3636c94593ad409378d6997a800fe930e4e2ffadf38f49"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/additional_supervision.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/additional_supervision.py",
+    "sha256": "3adf8f7792e11ec69712925c2232043ead631f3b7fec5315a9bfc6b7df98adac"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/anchors.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/anchors.py",
+    "sha256": "ff20ee8fb869cf7ead9da9bbd4ad4f79e29914008800c92f05a8d8d49dde8075"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/audit_instances.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/audit_instances.py",
+    "sha256": "5b6cb65bf81cd13cfcb237fead2909d9dbd7e3abf07482b5e97098b86bbd9cb2"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/backbone.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/backbone.py",
+    "sha256": "298db56ac8fda3905224d99291ae886c28b3881de14876819203e03d5536d28b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/cameras.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/cameras.py",
+    "sha256": "daf59d719af4afae15cb366925aedeb6ee510477792a221d4c08d0886abe3733"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/checkpoint_shards.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/checkpoint_shards.py",
+    "sha256": "cf1c209d8813a39e24826ebff88521ddb20d67d05f40e202d650e8eaf46a19d5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/config.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/config.py",
+    "sha256": "8be374e07aee3fee4e5061148c08e16a09e12be2efe5d643d2e409e684c2ddca"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/data.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/data.py",
+    "sha256": "20330092a12556f306767f7b2017c643c1db0d61629f4cbe2dfad0f62e7d546c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/diagnose_consistency.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/diagnose_consistency.py",
+    "sha256": "0cf6b3867e58706f89be3f2ef494f2c055955677e936415bbeafb809258fbecb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/diagnostics.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/diagnostics.py",
+    "sha256": "3c04ef13f4faebb5b2f8818e446d3dc06702e7de887a606bf02aa4b2d0d60924"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/distilled_backbone.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/distilled_backbone.py",
+    "sha256": "c8eae0237d8277073f15a34e322bcb185e15c001cda86aefea00368df90b5aad"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/evaluation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/evaluation.py",
+    "sha256": "3b1aabf2f044f66d2bb245b492593a45678daa54b030049abd3c9b351456868c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/evaluation_cameras.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/evaluation_cameras.py",
+    "sha256": "1999406fa85ff29168f9b558a912f7f530f65bd8f085cc72ae6a22ac4ab50fdb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/explicit_identity.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/explicit_identity.py",
+    "sha256": "6eeac4ab4c9d7393466e29ee63ed39cc7d3d9fec378fb15f1e13454be2ce1e5f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/explicit_runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/explicit_runtime.py",
+    "sha256": "287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/formal_train.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/formal_train.py",
+    "sha256": "fa78d222469478e690e65cbd23b68c3a195aca2ad7aecb6d158d1bc817dfbec2"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/fps_validation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/fps_validation.py",
+    "sha256": "c956e86264617699dc7fca074845f43763ef4088b013cd664df2472f0f51ff0e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/gaussian_geometry.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/gaussian_geometry.py",
+    "sha256": "f16432b084aa693ba294176363c90bb20fb4d29e8ac0c4d8dd7681e00bc91bec"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/gpu_preflight.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/gpu_preflight.py",
+    "sha256": "787694809b53e79f90469e735d548c40e5081e7bc35faa7124ac05dde7e10e6d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/identity.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/identity.py",
+    "sha256": "17b646b3f9bf7db84fff262b1a47125fb6a8e61c0f3087e2f8ad340adc99e876"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/inspect_parameters.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/inspect_parameters.py",
+    "sha256": "f28e4cc358a1edeaa001934468bc35c3ee9c7dd11d47740a30540253640f0abe"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/logging.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/logging.py",
+    "sha256": "e14b070f140cc6b89e123a74bc22dd4ea26b7bf06c4de7c2615d86d8e0a15533"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/losses.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/losses.py",
+    "sha256": "f8e413163903ddbc700274d33522f8fc4dc3cfb5bc1e45f38e91f2b87c1cdd3e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/metrics.py",
+    "sha256": "46b7545548c1d9766b8b34eba4c6d7b365102af1d4be04181b424512951e7235"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/model.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/model.py",
+    "sha256": "4f6fe6bb191d3a9f807c01803c01edb08ecd77d944271cd2cf3bbc16bacc5846"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/objects.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/objects.py",
+    "sha256": "bc4fc10395fbaf5d3e6df37fddcfd57f238e5c424b7847703a39095a24e2dc14"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/ome.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/ome.py",
+    "sha256": "ca329f5c08cd4660831a757a58631412df8625e16136f614434ded0f35f1c9d4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/predcam_preflight.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/predcam_preflight.py",
+    "sha256": "bea93e26459a57bd920eab5f41ec5c16ecad2bdd8281e71a5d52ed21a079268f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/recipe.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/recipe.py",
+    "sha256": "babb24333d4bbf0d01688e6e43194401883c5f42b07ed0139176b371d007dab9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/reconstruction.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/reconstruction.py",
+    "sha256": "fd79d23eddaea7360c27e93133cca06fb8990d7cb9826764e9be01b731346375"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/rendering.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/rendering.py",
+    "sha256": "87c41fcaa360a5bf8e61a7efd954fd319f04e0b521e25860f8d70e7636e06cad"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/runtime.py",
+    "sha256": "4cf7eaef14e1be808e5f7f9e728abba3108f1e7bb8ee3f50a0560ceb04fdad8f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/sequential_front.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/sequential_front.py",
+    "sha256": "3abda8fe171502c5672735018359ee09007b9ff37458ebafc3f83f9c8bb98cc8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/serve_tensorboard.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/serve_tensorboard.py",
+    "sha256": "2df7b01a4a741e829dbe217612b243abeb87f3c890d03eb11b7f0bfcbc360417"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/slurm/preflight.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/slurm/preflight.sbatch",
+    "sha256": "d09867a573c4d4bc2e037f1da093d08f0e4a20017eeeeb37ee7cfabaa33cf9ee"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/spatial.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/spatial.py",
+    "sha256": "c8b7e7f5b4dd07b584fa30604df2d03e42f108ab9a9d362e0c9bb07d6ad1a007"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/a2_seed_anchors.py.txt",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/a2_seed_anchors.py.txt",
+    "sha256": "65de635000cf7a71cff9edb2db6ed929be55f9a80e0f16b645fa53cc91a8a4e9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/official_motip_id_decoder.py.txt",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/official_motip_id_decoder.py.txt",
+    "sha256": "af053ea63839508b87523b6ddf78969fa573920cdc25f8d6bb58ce5f2ea40361"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_camera_conventions.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_camera_conventions.py",
+    "sha256": "1144822f1b3da56f5a1f81f32f76af99dc03353f210a52d5cff0cb65d843ab5d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_consistency_fix.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_consistency_fix.py",
+    "sha256": "8cd903d72019bab2202176a06042cea42c86189a4edb235e85af7816f180d350"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_core.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_core.py",
+    "sha256": "9dd945fd036585c5262666179228246170f585628654f6588c559a79aa395904"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_fps_validation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_fps_validation.py",
+    "sha256": "49316a591b4902187189c72155c0167d63c1e8a93f8d94c430ffb06c4f46a9ee"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_identity_autocast.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_identity_autocast.py",
+    "sha256": "14a916942b2f400e265d879cdde887ad9fb3b4fd5a384f284c1e5398bf96ce4c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_integration.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_integration.py",
+    "sha256": "04ed03399e69b11ff20de6dd8d1ca2e44ed748d426e82083f1335a8ccb0a8972"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_reference.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_reference.py",
+    "sha256": "e89dc1d943ea8067e9a7b1c04117b23a42e9bca8b3a382f53301def29fde1fd8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/tests/test_training.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/tests/test_training.py",
+    "sha256": "2d09005eef439835b28e676cf10f21fb21f60c7150d8378cfbf05eb0a60416e0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/train_distilled.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/train_distilled.py",
+    "sha256": "b74223627c4daa11c997eaf227772246fca7a0fbf97d780b4de1c0d81d507ddb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/train_stages.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/train_stages.py",
+    "sha256": "0eed4ff177132425a1a2a6d2b7589c6fc407aa978236308297b623905ef77deb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/training.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/training.py",
+    "sha256": "f8efadcd258e2abdd8e6508d849f0df234b9cabc502528437fb314db55703bbd"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/MOTIP_ADAPTATION.patch",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/MOTIP_ADAPTATION.patch",
+    "sha256": "9709a3927178ce17d5c5219c4d6ed65742bce8ba5b980a55790c114bbafa289a"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/local_renderer/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/local_renderer/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/local_renderer/gs.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/local_renderer/gs.py",
+    "sha256": "800538f3cfda314c4f03178fb1a340ef071bf56b54dbf682ff9b0ee8fcae2a07"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/local_renderer/sh1.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/local_renderer/sh1.py",
+    "sha256": "49552eacad0cf5c90539b9d606fcff72ea56981e8979be4a5712face46cef1a8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/ffn.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/ffn.py",
+    "sha256": "3820cd5d83abd435a33bb2c10f8c2dfa6100d592a4b6939f57df0640b6c29421"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/id_decoder.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/id_decoder.py",
+    "sha256": "0650d7585e2f38e36e0e59efdb481df8f199150e1003bc5b7c4708810685a719"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/misc.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/misc.py",
+    "sha256": "d8a5299e958cdc6b0c4e67dec2592064696f2d168ba647ee1462717f41712c63"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/motip/trajectory_modeling.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/motip/trajectory_modeling.py",
+    "sha256": "79aab6a069173f52093a312de8de13a3f0a1bdcdee2eb3658a46705e08ce3b70"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/querysplat/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/querysplat/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/querysplat/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/querysplat/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/querysplat/attention.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/querysplat/attention.py",
+    "sha256": "986a248a9b86ae54c0572f95348488efceabbbca626a299a7361e00a5b75f280"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/querysplat/enc_dec.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/querysplat/enc_dec.py",
+    "sha256": "b7eb54378d10b38a1aefb3537d9113faabf0a3a313b23ccfade8ff15aa90bc8f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/s2tok/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/s2tok/LICENSE",
+    "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/s2tok/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/s2tok/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/s2tok/rope3d.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/s2tok/rope3d.py",
+    "sha256": "df16e1507cc041358479bd355c7a10e17f48c5fe25bc28e2a6dd849c56ca126c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/LICENSE.txt",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/LICENSE.txt",
+    "sha256": "172efe697a38f292c409ee8b03e181c5777f781208565ec87feb4e0291237fe3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/heads/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/heads/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/heads/camera_head.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/heads/camera_head.py",
+    "sha256": "9abd21c48f01755799266d7f8979c57d2167d5b98bff0e062dc69bbcc82491fc"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/heads/dpt_head.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/heads/dpt_head.py",
+    "sha256": "1527cfcf1583f3ac3e1da4bc7643d40441ec8b792faad3aee3d828ea62433a12"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/heads/head_act.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/heads/head_act.py",
+    "sha256": "5f43ccda6fabc2659086e7b3f4923c2c4eedffa9725cfb49ac2d2b1d7a8dc1fb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/heads/utils.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/heads/utils.py",
+    "sha256": "3b3e15fcbfc6d73d4ef291cfcf7c9357f1dbd8718662d04e996aeeed6dbe0e7f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/__init__.py",
+    "sha256": "8e4a1f7bc60b4da36f4e4c160f4d03940361c19fd4c93b580468cac4c12d3e8d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/attention.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/attention.py",
+    "sha256": "62196285614f4a67f5819094a491b227bda76cc9ac3010517f8819b9a7fad8e9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/block.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/block.py",
+    "sha256": "4a21cd566f1a4c9bc15ea8c95c8989258d11802826a90faf79119bdfc614fa15"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/drop_path.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/drop_path.py",
+    "sha256": "b8eb30d82fb5ca7586a368c4d10f2c0d2685b38a628ace439796d66170ac0fc9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/layer_scale.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/layer_scale.py",
+    "sha256": "b9dd4d0ff827343e5bae7d6e696ebc25a5ef1b8c8a660fb5ecc6247fc000202d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/mlp.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/mlp.py",
+    "sha256": "9120a6b740808121d41b948581b4bcc969a008f798e90e3bfc9675ecb52a2c39"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/patch_embed.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/patch_embed.py",
+    "sha256": "bddc30a50d1935488e726630d504f94ea4df19a2dd242f8d9cc7ab6137b05807"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/rope.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/rope.py",
+    "sha256": "3299ac7d02d95b1f9585a903f4b3a4dcd0e95a8bdf15977b11205eeaa5803ccb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/swiglu_ffn.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/swiglu_ffn.py",
+    "sha256": "2d02236d50ecddb9cbd72d30332ea890475d2e9441c9f0d24510f5998682dd4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/layers/vision_transformer.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/layers/vision_transformer.py",
+    "sha256": "f6fdeccfe71d05d3d0f6c2ad3def45bf078ffe61b8557e834d1894122fe424e5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/models/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/models/aggregator.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/models/aggregator.py",
+    "sha256": "1a57ba926c22c1c16fff499506ae7572eb72b8172faa276f749f05969debfaa0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/utils/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/utils/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/utils/geometry.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/utils/geometry.py",
+    "sha256": "c0691f3c710566eaa6d6b7e9a378b00cde5a8378dcabd13fa43e477ee3a94b47"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/utils/pose_enc.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/utils/pose_enc.py",
+    "sha256": "cc01606b046b2f3db5141f4e6512a61172d1df2913b2aef485d1adb88e18e342"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/vendor/streamvggt/utils/rotation.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/vendor/streamvggt/utils/rotation.py",
+    "sha256": "7fc9d4d34e93b212c79b761ea9f963baff18f8cfbb78ba9e2c24e403222c6608"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/verify_consistency.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/verify_consistency.py",
+    "sha256": "8a051cdcaa49f7a4a35f827cdac72cadd58f0870a58b8fc60edb7517d9000c50"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/source/streamid/verify_ome.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/source/streamid/verify_ome.py",
+    "sha256": "34fc973cd3b9dc40bca453ef909d238d9a8c2b2ff3e7cee4762db61ab10043c5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/CPU_VALIDATION.json",
+    "sha256": "c343764a1a22d7a1e6244f9e227ba1f20434e191d4b495de43f8e34103b45ff4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/DATA_PROTOCOL.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/DATA_PROTOCOL.json",
+    "sha256": "bd2842e0cb45b27112383c1e682c7b169849de91ec3de546390f99d3fe049ca3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/EXPERIMENT.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/EXPERIMENT.json",
+    "sha256": "1ed22cad14f14a324e9ea00292d0941b644a09b6b930a0860c5a515a3585fe69"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/EXPLICIT_CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/EXPLICIT_CPU_VALIDATION.json",
+    "sha256": "535afce419f48388d5ae81d321cfa88954a2c43a825b7f9b1ed90c6878065527"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/HANDOFF_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/HANDOFF_ZH.md",
+    "sha256": "9feef5a1559bae0fd318328a75ed3697977189ba8d96308f5f7dc3dc5f3c3e38"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/LOCAL_PERCEPTUAL_WEIGHTS.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/LOCAL_PERCEPTUAL_WEIGHTS.json",
+    "sha256": "f34ad638a5add4f683397a4247fbd2ee3b5fa984256e574720ede51b95ccaa53"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/OFFICIAL_WEIGHTS.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/OFFICIAL_WEIGHTS.json",
+    "sha256": "7a63ff34a2589a887e4cd1cc5b03b21da2a3805bfcb3b14d980103ae8a5e5280"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/OFFLINE_LPIPS_CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/OFFLINE_LPIPS_CPU_VALIDATION.json",
+    "sha256": "57383a21b6ffa8d913774f51028a55ea5dc549b2a2ea584a95411d6f98b2230a"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/PREDCAM_CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/PREDCAM_CPU_VALIDATION.json",
+    "sha256": "1105a19064a12693bcd1e77da620969127c6490991e31ff27daf5d62d41e35a8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/PREFLIGHT_FIX_89526.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/PREFLIGHT_FIX_89526.json",
+    "sha256": "aeb660d8d806b1217b15a3f384beaff19fd5912e49d5907fbbfd494537c8e016"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/PREFLIGHT_LPIPS_CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/PREFLIGHT_LPIPS_CPU_VALIDATION.json",
+    "sha256": "541c6e8300a5332d0b45abbee57c4c1f4fb454b597269e1c3d371310bb3027d6"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/RECIPE_COMPARISON_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/RECIPE_COMPARISON_ZH.md",
+    "sha256": "8e3a80048b4cdef80daf281f6d895bfa7e26f85313856a9bc4fab1286e76cd0f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/RECIPE_CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/RECIPE_CPU_VALIDATION.json",
+    "sha256": "e3e4a013955e752e66c3b5f90e6f35f0b1459cbf4f5ae42228d33f1ba209e3c8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/REFERENCE_PINS.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/REFERENCE_PINS.json",
+    "sha256": "a31859284d4b5af2c17b1e3f7cf3b2a2d86a52a7f153aa0edc289a5c3679524f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/SOURCE_CHANGES.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/SOURCE_CHANGES.json",
+    "sha256": "543448be6f582d5e1ccb9c47e6dbe72deed1dc138ac76e9dc2c86420ffe8ce9b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/SOURCE_SHA256SUMS",
+    "path": "research/predcam_depth_history_89529_20261206/training/SOURCE_SHA256SUMS",
+    "sha256": "2844eb9f3dfef3fd6f2600b7135a3bd71399a1b8f6afe52f62a52a6988df8fd3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/SUBMISSION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/SUBMISSION.json",
+    "sha256": "0921308c4db4cc72d30f237ba3f469ffb3b88b82f55fd67c0d093699f5988aff"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/TENSORBOARD.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/TENSORBOARD.json",
+    "sha256": "eb8b34edfb05a97c57eb95b2008a3da8b5c1b3c865924ac08290a0c8c89edec5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight.sbatch",
+    "sha256": "9a59d16435d86447c170c3af3ccc684f0d340726285a0ee8ce1602fd52300ad1"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_then_train.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_then_train.sbatch",
+    "sha256": "de28fc8edfce695ba2c19c642014be58d32b8527da57f09f6027d4fae01d95f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/prepare_assets.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/prepare_assets.py",
+    "sha256": "61c1727980f04e92c4361de372fc428c3d8a039f3474530b81f1ab8d9c832983"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/runtime.py",
+    "sha256": "06931eacbf08b047c8d0d5313def71301138d838fac95cd914fc08b415c1ac12"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/train.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/training/train.sbatch",
+    "sha256": "9c5e528fb4c6561f5921ba0893547dc6357d99f69067ccede16bff72fb7c7838"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_cpu.py",
+    "sha256": "672fd61921bf1819decfb4a9403815c3cbc2aaf67ebd7b68514f007457418eb1"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_explicit_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_explicit_cpu.py",
+    "sha256": "07e0b89a2a72c98d7180ef1f68f1adb2831e8a0b18359bac85ee45abd0cb16bc"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_offline_lpips.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_offline_lpips.py",
+    "sha256": "df859786c9247ba7ecbc83d9a804dc0b6788cd3fe25303989fa9d7e8c6f76111"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_predcam_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_predcam_cpu.py",
+    "sha256": "9780943a98c3ceb97e0aa04bbdf5976f1c15fca57162441d251b66c969108700"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_preflight_lpips_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_preflight_lpips_cpu.py",
+    "sha256": "139c1d8e5716ce39daeace098439045c89e1e53255aa822da93d506ce67155e8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/validate_recipe_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/validate_recipe_cpu.py",
+    "sha256": "47fd0e9604cff82b19fb293ee4b2769cd69b15a84872a755f690d1084196f2e7"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/verify_local_assets.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/verify_local_assets.py",
+    "sha256": "042190e7e3a0a1330ea059b3e245a47a91d3c2e079bf6a631396dad9d873a70a"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/verify_preflight.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/verify_preflight.py",
+    "sha256": "9177b335ec211f84b3b6bc40bd3db59b0a03066c69400fc9fe19f6662226d4b3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/TRAINING_CONFIG.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/TRAINING_CONFIG.json",
+    "sha256": "6e72ece5e87aba3e4605e93e9b8af135b481d4c80454f9acbda8340aa73cce02"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/model_code/tokengs/models/object_locus_panoptic_v1_controller.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/model_code/tokengs/models/object_locus_panoptic_v1_controller.py",
+    "sha256": "cc24515e99e771ff1661fe3005bdf19701bd32225332ae97e3fc42d403ee60d5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/model_code/tokengs/models/qp_anchor_joint4.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/model_code/tokengs/models/qp_anchor_joint4.py",
+    "sha256": "f4eef0435548ecb5e546b034f4bd294de116e8c370f731c1e5ca971c1e28cdd3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/model_code/tokengs/models/unified_superpoints.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/model_code/tokengs/models/unified_superpoints.py",
+    "sha256": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/source/sprecon/budget_variant.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/source/sprecon/budget_variant.py",
+    "sha256": "50b3de86c0fd500e2b144c82e3b166cebb242253c1521c79889e9f66aa19040b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/source/sprecon/model.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/source/sprecon/model.py",
+    "sha256": "f340c97259217cfd48ac82407d2c28b4b50053b3f7bc0bb3c664575733bbf1ce"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/A2/source/sprecon/train.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/A2/source/sprecon/train.py",
+    "sha256": "f2017fb2f5bb80543069d41b23b074e5ee715b6ed362fc12c7f3ea2fb7c9d507"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/AnySplat/config/experiment/multi-dataset.yaml",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/AnySplat/config/experiment/multi-dataset.yaml",
+    "sha256": "b203029ebad88c04a79d812da4bb191e39d1da3e569c7c96ca7da5c6f42445ec"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/AnySplat/config/loss/depth_consis.yaml",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/AnySplat/config/loss/depth_consis.yaml",
+    "sha256": "0ae97ea4e865b20b2ca9f443547829c0f07d9ca48bbb5db361b21276b85726cf"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/AnySplat/src/loss/loss_depth_consis.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/AnySplat/src/loss/loss_depth_consis.py",
+    "sha256": "816cc1ab07e11eed046e3340f7bf7ac22362d0b3fef9d5a7f497e45a92762a0a"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/AnySplat/src/model/encoder/anysplat.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/AnySplat/src/model/encoder/anysplat.py",
+    "sha256": "482f54784057257945f95898fc68c4feda0a90acc8f0e4977ddeaad0f14a9eec"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/reference/AnySplat/src/model/model_wrapper.py",
+    "path": "research/predcam_depth_history_89529_20261206/training/reference/AnySplat/src/model/model_wrapper.py",
+    "sha256": "fa4821902f649549f21ba26b126d57ff8c49fc82d582d85af66ad20668245208"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/rgb_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/rgb_metrics.py",
+    "sha256": "dacef4c0f5a8b920d87e8c242420efe6d5efd4149424e56a112687f3047d4d86"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/selected_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/selected_metrics.py",
+    "sha256": "b39ce559197ed11f4f392f72cbbb324c11a99d56895d2dfabafb06e6d61cd722"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/AMP_SCATTER_FIX_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/AMP_SCATTER_FIX_ZH.md",
+    "sha256": "728041b4f11f457bb3718b643e2e581cb23dc249ca519824f3c0f9891e90bd4b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/ARCHITECTURE_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/ARCHITECTURE_ZH.md",
+    "sha256": "f1a595b3484280e60cbf3e173281a6cf5cc05fb5d08212992100a8f011c4d9a4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/CONSISTENCY_FIX_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/CONSISTENCY_FIX_ZH.md",
+    "sha256": "f31d1535021f3722b4696ae7fe4869badb43ad8f11952154a6b99014d9d562d3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/CPU_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/CPU_VALIDATION.json",
+    "sha256": "224b2e870b5a1b4662959c0f2adff5d58600de4a355865113d4264c0f9ddf987"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/FPS_OVERFIT_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/FPS_OVERFIT_ZH.md",
+    "sha256": "d9d0fdba9a1d080244bb7c37bc5b63d2a7ef769a12c794dcc43c032d17997a95"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/LOCAL_REUSE.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/LOCAL_REUSE.json",
+    "sha256": "a8cd63947f63082653ed4921ce0e8fffb3f58cb8163c5678ea61dc869410023b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/README_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/README_ZH.md",
+    "sha256": "403bdc23c25945d9b54edbff556c3f249cf963d1901077652cf953e1b83067d4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/SOURCE_MANIFEST.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/SOURCE_MANIFEST.json",
+    "sha256": "ae3eda6ea23d610f4ede277bbd0e7d260db835415038ce379afb84dc907fb104"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/WEIGHT_SOURCE.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/WEIGHT_SOURCE.json",
+    "sha256": "4e517ee7af4db0388c40de68fbd72a4601610c9614bd3ba0bab034617047ba6c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/a2_allocation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/a2_allocation.py",
+    "sha256": "e559ea0072fd0062a33ea0e14a7bbcd73fbbc9000e9259953c5cd5fd68f97312"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/a2_superpoints.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/a2_superpoints.py",
+    "sha256": "892b77521318d3c34b50b73653aeea1103d4e7766bf0590bd1a527df4614ee3d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/adaptation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/adaptation.py",
+    "sha256": "867921b47f27ba5dff3636c94593ad409378d6997a800fe930e4e2ffadf38f49"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/additional_supervision.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/additional_supervision.py",
+    "sha256": "3adf8f7792e11ec69712925c2232043ead631f3b7fec5315a9bfc6b7df98adac"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/anchors.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/anchors.py",
+    "sha256": "ff20ee8fb869cf7ead9da9bbd4ad4f79e29914008800c92f05a8d8d49dde8075"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/audit_instances.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/audit_instances.py",
+    "sha256": "5b6cb65bf81cd13cfcb237fead2909d9dbd7e3abf07482b5e97098b86bbd9cb2"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/backbone.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/backbone.py",
+    "sha256": "298db56ac8fda3905224d99291ae886c28b3881de14876819203e03d5536d28b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/cameras.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/cameras.py",
+    "sha256": "daf59d719af4afae15cb366925aedeb6ee510477792a221d4c08d0886abe3733"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/checkpoint_shards.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/checkpoint_shards.py",
+    "sha256": "cf1c209d8813a39e24826ebff88521ddb20d67d05f40e202d650e8eaf46a19d5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/config.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/config.py",
+    "sha256": "8be374e07aee3fee4e5061148c08e16a09e12be2efe5d643d2e409e684c2ddca"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/data.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/data.py",
+    "sha256": "20330092a12556f306767f7b2017c643c1db0d61629f4cbe2dfad0f62e7d546c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/diagnose_consistency.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/diagnose_consistency.py",
+    "sha256": "0cf6b3867e58706f89be3f2ef494f2c055955677e936415bbeafb809258fbecb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/diagnostics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/diagnostics.py",
+    "sha256": "3c04ef13f4faebb5b2f8818e446d3dc06702e7de887a606bf02aa4b2d0d60924"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/distilled_backbone.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/distilled_backbone.py",
+    "sha256": "c8eae0237d8277073f15a34e322bcb185e15c001cda86aefea00368df90b5aad"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/evaluation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/evaluation.py",
+    "sha256": "3b1aabf2f044f66d2bb245b492593a45678daa54b030049abd3c9b351456868c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/evaluation_cameras.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/evaluation_cameras.py",
+    "sha256": "1999406fa85ff29168f9b558a912f7f530f65bd8f085cc72ae6a22ac4ab50fdb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/explicit_identity.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/explicit_identity.py",
+    "sha256": "6eeac4ab4c9d7393466e29ee63ed39cc7d3d9fec378fb15f1e13454be2ce1e5f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/explicit_runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/explicit_runtime.py",
+    "sha256": "287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/formal_train.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/formal_train.py",
+    "sha256": "fa78d222469478e690e65cbd23b68c3a195aca2ad7aecb6d158d1bc817dfbec2"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/fps_validation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/fps_validation.py",
+    "sha256": "c956e86264617699dc7fca074845f43763ef4088b013cd664df2472f0f51ff0e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/gaussian_geometry.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/gaussian_geometry.py",
+    "sha256": "f16432b084aa693ba294176363c90bb20fb4d29e8ac0c4d8dd7681e00bc91bec"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/gpu_preflight.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/gpu_preflight.py",
+    "sha256": "787694809b53e79f90469e735d548c40e5081e7bc35faa7124ac05dde7e10e6d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/identity.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/identity.py",
+    "sha256": "17b646b3f9bf7db84fff262b1a47125fb6a8e61c0f3087e2f8ad340adc99e876"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/inspect_parameters.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/inspect_parameters.py",
+    "sha256": "f28e4cc358a1edeaa001934468bc35c3ee9c7dd11d47740a30540253640f0abe"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/logging.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/logging.py",
+    "sha256": "e14b070f140cc6b89e123a74bc22dd4ea26b7bf06c4de7c2615d86d8e0a15533"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/losses.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/losses.py",
+    "sha256": "f8e413163903ddbc700274d33522f8fc4dc3cfb5bc1e45f38e91f2b87c1cdd3e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/metrics.py",
+    "sha256": "46b7545548c1d9766b8b34eba4c6d7b365102af1d4be04181b424512951e7235"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/model.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/model.py",
+    "sha256": "4f6fe6bb191d3a9f807c01803c01edb08ecd77d944271cd2cf3bbc16bacc5846"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/objects.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/objects.py",
+    "sha256": "bc4fc10395fbaf5d3e6df37fddcfd57f238e5c424b7847703a39095a24e2dc14"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/ome.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/ome.py",
+    "sha256": "ca329f5c08cd4660831a757a58631412df8625e16136f614434ded0f35f1c9d4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/predcam_preflight.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/predcam_preflight.py",
+    "sha256": "bea93e26459a57bd920eab5f41ec5c16ecad2bdd8281e71a5d52ed21a079268f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/recipe.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/recipe.py",
+    "sha256": "babb24333d4bbf0d01688e6e43194401883c5f42b07ed0139176b371d007dab9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/reconstruction.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/reconstruction.py",
+    "sha256": "fd79d23eddaea7360c27e93133cca06fb8990d7cb9826764e9be01b731346375"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/rendering.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/rendering.py",
+    "sha256": "87c41fcaa360a5bf8e61a7efd954fd319f04e0b521e25860f8d70e7636e06cad"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/runtime.py",
+    "sha256": "4cf7eaef14e1be808e5f7f9e728abba3108f1e7bb8ee3f50a0560ceb04fdad8f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/sequential_front.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/sequential_front.py",
+    "sha256": "3abda8fe171502c5672735018359ee09007b9ff37458ebafc3f83f9c8bb98cc8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/serve_tensorboard.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/serve_tensorboard.py",
+    "sha256": "2df7b01a4a741e829dbe217612b243abeb87f3c890d03eb11b7f0bfcbc360417"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/slurm/preflight.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/slurm/preflight.sbatch",
+    "sha256": "d09867a573c4d4bc2e037f1da093d08f0e4a20017eeeeb37ee7cfabaa33cf9ee"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/spatial.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/spatial.py",
+    "sha256": "c8b7e7f5b4dd07b584fa30604df2d03e42f108ab9a9d362e0c9bb07d6ad1a007"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/a2_seed_anchors.py.txt",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/a2_seed_anchors.py.txt",
+    "sha256": "65de635000cf7a71cff9edb2db6ed929be55f9a80e0f16b645fa53cc91a8a4e9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/official_motip_id_decoder.py.txt",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/official_motip_id_decoder.py.txt",
+    "sha256": "af053ea63839508b87523b6ddf78969fa573920cdc25f8d6bb58ce5f2ea40361"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_camera_conventions.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_camera_conventions.py",
+    "sha256": "1144822f1b3da56f5a1f81f32f76af99dc03353f210a52d5cff0cb65d843ab5d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_consistency_fix.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_consistency_fix.py",
+    "sha256": "8cd903d72019bab2202176a06042cea42c86189a4edb235e85af7816f180d350"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_core.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_core.py",
+    "sha256": "9dd945fd036585c5262666179228246170f585628654f6588c559a79aa395904"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_fps_validation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_fps_validation.py",
+    "sha256": "49316a591b4902187189c72155c0167d63c1e8a93f8d94c430ffb06c4f46a9ee"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_identity_autocast.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_identity_autocast.py",
+    "sha256": "14a916942b2f400e265d879cdde887ad9fb3b4fd5a384f284c1e5398bf96ce4c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_integration.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_integration.py",
+    "sha256": "04ed03399e69b11ff20de6dd8d1ca2e44ed748d426e82083f1335a8ccb0a8972"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_reference.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_reference.py",
+    "sha256": "e89dc1d943ea8067e9a7b1c04117b23a42e9bca8b3a382f53301def29fde1fd8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/tests/test_training.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/tests/test_training.py",
+    "sha256": "2d09005eef439835b28e676cf10f21fb21f60c7150d8378cfbf05eb0a60416e0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/train_distilled.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/train_distilled.py",
+    "sha256": "b74223627c4daa11c997eaf227772246fca7a0fbf97d780b4de1c0d81d507ddb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/train_stages.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/train_stages.py",
+    "sha256": "0eed4ff177132425a1a2a6d2b7589c6fc407aa978236308297b623905ef77deb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/training.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/training.py",
+    "sha256": "f8efadcd258e2abdd8e6508d849f0df234b9cabc502528437fb314db55703bbd"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/MOTIP_ADAPTATION.patch",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/MOTIP_ADAPTATION.patch",
+    "sha256": "9709a3927178ce17d5c5219c4d6ed65742bce8ba5b980a55790c114bbafa289a"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/local_renderer/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/local_renderer/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/local_renderer/gs.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/local_renderer/gs.py",
+    "sha256": "800538f3cfda314c4f03178fb1a340ef071bf56b54dbf682ff9b0ee8fcae2a07"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/local_renderer/sh1.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/local_renderer/sh1.py",
+    "sha256": "49552eacad0cf5c90539b9d606fcff72ea56981e8979be4a5712face46cef1a8"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/ffn.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/ffn.py",
+    "sha256": "3820cd5d83abd435a33bb2c10f8c2dfa6100d592a4b6939f57df0640b6c29421"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/id_decoder.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/id_decoder.py",
+    "sha256": "0650d7585e2f38e36e0e59efdb481df8f199150e1003bc5b7c4708810685a719"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/misc.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/misc.py",
+    "sha256": "d8a5299e958cdc6b0c4e67dec2592064696f2d168ba647ee1462717f41712c63"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/motip/trajectory_modeling.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/motip/trajectory_modeling.py",
+    "sha256": "79aab6a069173f52093a312de8de13a3f0a1bdcdee2eb3658a46705e08ce3b70"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/querysplat/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/querysplat/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/querysplat/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/querysplat/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/querysplat/attention.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/querysplat/attention.py",
+    "sha256": "986a248a9b86ae54c0572f95348488efceabbbca626a299a7361e00a5b75f280"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/querysplat/enc_dec.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/querysplat/enc_dec.py",
+    "sha256": "b7eb54378d10b38a1aefb3537d9113faabf0a3a313b23ccfade8ff15aa90bc8f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/s2tok/LICENSE",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/s2tok/LICENSE",
+    "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/s2tok/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/s2tok/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/s2tok/rope3d.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/s2tok/rope3d.py",
+    "sha256": "df16e1507cc041358479bd355c7a10e17f48c5fe25bc28e2a6dd849c56ca126c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/LICENSE.txt",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/LICENSE.txt",
+    "sha256": "172efe697a38f292c409ee8b03e181c5777f781208565ec87feb4e0291237fe3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/heads/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/heads/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/heads/camera_head.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/heads/camera_head.py",
+    "sha256": "9abd21c48f01755799266d7f8979c57d2167d5b98bff0e062dc69bbcc82491fc"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/heads/dpt_head.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/heads/dpt_head.py",
+    "sha256": "1527cfcf1583f3ac3e1da4bc7643d40441ec8b792faad3aee3d828ea62433a12"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/heads/head_act.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/heads/head_act.py",
+    "sha256": "5f43ccda6fabc2659086e7b3f4923c2c4eedffa9725cfb49ac2d2b1d7a8dc1fb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/heads/utils.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/heads/utils.py",
+    "sha256": "3b3e15fcbfc6d73d4ef291cfcf7c9357f1dbd8718662d04e996aeeed6dbe0e7f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/__init__.py",
+    "sha256": "8e4a1f7bc60b4da36f4e4c160f4d03940361c19fd4c93b580468cac4c12d3e8d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/attention.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/attention.py",
+    "sha256": "62196285614f4a67f5819094a491b227bda76cc9ac3010517f8819b9a7fad8e9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/block.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/block.py",
+    "sha256": "4a21cd566f1a4c9bc15ea8c95c8989258d11802826a90faf79119bdfc614fa15"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/drop_path.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/drop_path.py",
+    "sha256": "b8eb30d82fb5ca7586a368c4d10f2c0d2685b38a628ace439796d66170ac0fc9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/layer_scale.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/layer_scale.py",
+    "sha256": "b9dd4d0ff827343e5bae7d6e696ebc25a5ef1b8c8a660fb5ecc6247fc000202d"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/mlp.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/mlp.py",
+    "sha256": "9120a6b740808121d41b948581b4bcc969a008f798e90e3bfc9675ecb52a2c39"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/patch_embed.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/patch_embed.py",
+    "sha256": "bddc30a50d1935488e726630d504f94ea4df19a2dd242f8d9cc7ab6137b05807"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/rope.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/rope.py",
+    "sha256": "3299ac7d02d95b1f9585a903f4b3a4dcd0e95a8bdf15977b11205eeaa5803ccb"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/swiglu_ffn.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/swiglu_ffn.py",
+    "sha256": "2d02236d50ecddb9cbd72d30332ea890475d2e9441c9f0d24510f5998682dd4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/layers/vision_transformer.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/layers/vision_transformer.py",
+    "sha256": "f6fdeccfe71d05d3d0f6c2ad3def45bf078ffe61b8557e834d1894122fe424e5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/models/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/models/aggregator.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/models/aggregator.py",
+    "sha256": "1a57ba926c22c1c16fff499506ae7572eb72b8172faa276f749f05969debfaa0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/utils/__init__.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/utils/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/utils/geometry.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/utils/geometry.py",
+    "sha256": "c0691f3c710566eaa6d6b7e9a378b00cde5a8378dcabd13fa43e477ee3a94b47"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/utils/pose_enc.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/utils/pose_enc.py",
+    "sha256": "cc01606b046b2f3db5141f4e6512a61172d1df2913b2aef485d1adb88e18e342"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/vendor/streamvggt/utils/rotation.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/vendor/streamvggt/utils/rotation.py",
+    "sha256": "7fc9d4d34e93b212c79b761ea9f963baff18f8cfbb78ba9e2c24e403222c6608"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/verify_consistency.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/verify_consistency.py",
+    "sha256": "8a051cdcaa49f7a4a35f827cdac72cadd58f0870a58b8fc60edb7517d9000c50"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/source/streamid/verify_ome.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/source/streamid/verify_ome.py",
+    "sha256": "34fc973cd3b9dc40bca453ef909d238d9a8c2b2ff3e7cee4762db61ab10043c5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/CONFIG.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/CONFIG.json",
+    "sha256": "1f1090f4896ebd10d670ad2aa003cb1676e3438124a93f89acaf12ffce155480"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/CPU_PROTOCOL_VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/CPU_PROTOCOL_VALIDATION.json",
+    "sha256": "203aaa6c28bbce3b1dc65a73637b5a0aa26749870841974f03b55508840cfd72"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/HANDOFF_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/HANDOFF_ZH.md",
+    "sha256": "4038a74811014585cfc96c53c9c8f04347a0df80dc5527fa8c41519153c6af50"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/OFFICIAL_WEIGHTS.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/OFFICIAL_WEIGHTS.json",
+    "sha256": "7a63ff34a2589a887e4cd1cc5b03b21da2a3805bfcb3b14d980103ae8a5e5280"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/PROTOCOL_INPUTS.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/PROTOCOL_INPUTS.json",
+    "sha256": "d9515c92c3d7fd58ef65b558ee50ab75ea98521fdcc258eab1210b8b7007e84b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/SOURCE_SHA256SUMS",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/SOURCE_SHA256SUMS",
+    "sha256": "980e0da70ee0dd6d64c5c104c558036973089f622247c2eac4e2b306241a5328"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/SUBMISSION.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/SUBMISSION.json",
+    "sha256": "cdd72732686cd0f2c996eba39a86d58d4518773297fed62130bece44a3bb790b"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/data_adapter.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/data_adapter.py",
+    "sha256": "dfa7b1551330c05f199142eeacad228216998d8a3bd962a9f40d7180898ac782"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/evaluate.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/evaluate.py",
+    "sha256": "bf9610fedea83c35cddbf3b795b3c7b9ffc4f0dc11d245aa028c0f6ce5b7fe59"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/evaluate.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/evaluate.sbatch",
+    "sha256": "37369dc4cf645a6b68cc18e6bb76cddef049bb6f6db0dbe358f93666b4c8cf68"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/evaluate_gt_aligned.sbatch",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/evaluate_gt_aligned.sbatch",
+    "sha256": "0229508333c4df201e1f00b64638c2c21c748c626aaf0e4b81a3aedb635cdc92"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/loader.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/loader.py",
+    "sha256": "cf74dad606151675b488356fe4353473d06eccefb54533205dd0f5f62f0a38ca"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/rgb_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/rgb_metrics.py",
+    "sha256": "dacef4c0f5a8b920d87e8c242420efe6d5efd4149424e56a112687f3047d4d86"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/runtime.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/runtime.py",
+    "sha256": "06931eacbf08b047c8d0d5313def71301138d838fac95cd914fc08b415c1ac12"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/selected_metrics.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/selected_metrics.py",
+    "sha256": "b39ce559197ed11f4f392f72cbbb324c11a99d56895d2dfabafb06e6d61cd722"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/validate_protocol_cpu.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/validate_protocol_cpu.py",
+    "sha256": "a653a7eaac65a55f05928a694815d577c183ca05d610b8d1eae46b0322078971"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/reference/OFFICIAL_REFERENCE.json",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/reference/OFFICIAL_REFERENCE.json",
+    "sha256": "76cf7be67bf2d596f29a2667058997312b6dbea309399a9a73dc746183ecb0c4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_siu3r1860_20261206_v3/reference/official_eval_nvs.py",
+    "path": "research/predcam_depth_history_89529_20261206/evaluation/reference/official_eval_nvs.py",
+    "sha256": "47c410cdfac4f1c526a7d5a2565515dd488590c542b820bab7c0ea4957a50cfa"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank0.json",
+    "sha256": "057ba51b34b1a65140623f73a31c87307368155563eefe78c09108f123a85464"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank1.json",
+    "sha256": "7ccf35819c9332cf339f883934ca71bd961e7c373b9763bfc5336162a9cf2745"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank2.json",
+    "sha256": "a483228fbad49a4a1724dd15cac0763e5276f46f1f1b5c98338963bb42c8fe35"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank3.json",
+    "sha256": "d8ce38def2631fdae75321f37d54e8790a4178de68ae95d52d58b41c95bbe745"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank4.json",
+    "sha256": "1e227dc979f05def54c4e249321952224acb8c88f508f642aec1ceca1559a42c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank5.json",
+    "sha256": "62cd4065ea738fed8b10d77f94b4b94ee3485af424f304424619cfb248c0d131"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank6.json",
+    "sha256": "ab4c34ae871a9bfb6d0e09cdc721f4bef8db231678b5cab1ac3f18fa9018fba5"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CACHE_CONSISTENCY_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CACHE_CONSISTENCY_rank7.json",
+    "sha256": "0d921818a95e078c03e12cf0c4d4635ca785b454cd5059e8093a26ce95f66c68"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_REMOVED_AFTER_ROUNDTRIP.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_REMOVED_AFTER_ROUNDTRIP.json",
+    "sha256": "45785cf68112c3ef02cef0cad99a37bd3ed7a5f8c6f85f00e3a7a08988b28cb4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank0.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank1.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank2.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank3.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank4.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank5.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank6.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/CHECKPOINT_ROUNDTRIP_rank7.json",
+    "sha256": "df28a3ff4644ad2e2051bb4b2eb455605202fc49028570d940f92ff5e1f617f3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/COMPLETE.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/COMPLETE.json",
+    "sha256": "2e64f3daa60f05025ebebe9decf237964d429c56a04acd896ef01a6edf2e1260"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank0.json",
+    "sha256": "5e465b0134edc41e3fee3556bb5f3878364e4484d40b5c52d8b37bd3f772a20e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank1.json",
+    "sha256": "89997e13495fe6ab98a658c92577aa9cc963735ea2e14297a7e28e31dee22a15"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank2.json",
+    "sha256": "b776210505892679a6c06afe502c90fb80b1d406805248235a9db9d476013486"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank3.json",
+    "sha256": "92869850aa060cc2db27e911a260458f27f5eddec0ae0ed7de8ebd5a3474a123"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank4.json",
+    "sha256": "6a8fe07039e92eeb00ef13ea36e5e8365a5143d688a04450f306cabf1c07aff9"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank5.json",
+    "sha256": "bb79855e6ef267726b5dc97229ec679b9504b569a8283f76aa80a0bdbc9feefe"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank6.json",
+    "sha256": "6d409cc1038b5c77d4fec4e761646b6ef751a7ec05a019aa70938e8108ccc5a0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/DUAL_MODE_EVAL_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/DUAL_MODE_EVAL_rank7.json",
+    "sha256": "bbff4529034d934f9cd99d54ccdb24c63a3be884e40886f83bd8c6039192f932"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank0.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank1.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank2.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank3.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank4.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank5.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank6.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/EXPLICIT_ID_UPDATE_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/EXPLICIT_ID_UPDATE_rank7.json",
+    "sha256": "9a9250403d164f80e1dee69e3e3258858e9ca9a7678a26b6d677be8aaabe0d9c"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank0.json",
+    "sha256": "2c9d8e42dd6fa77fb72787f1ae2a6232c8be108644e7dfab6c371ef4867d48f4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank1.json",
+    "sha256": "d4a3e0d32258df8fcc50553f0ccb51e3f71bb7084d7fda15e5ec3949929f75f0"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank2.json",
+    "sha256": "e8e2d4d362b981d1d2ec1048da8181214b160e0b3f119828598e4b62eca513e4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank3.json",
+    "sha256": "4787764627d2aecfb8068bb020ad2f75efb87e5df562b96666accd2e1abf4f80"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank4.json",
+    "sha256": "887e5a243542a4f56ea2ff867d0c129a6c3727d287cf2ef29692b94b7d1e5087"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank5.json",
+    "sha256": "b2911bc36890ef48ff23dd6a8973d9c8a73e7ab3141958f8edeed40a15bda4cd"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank6.json",
+    "sha256": "4776f9b5b63e3cdb9c82246fee76be8d9b1a6f2a2561d7fddc5ccc730d27fd52"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_1_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_1_rank7.json",
+    "sha256": "736c0dd10ed85a5b38f82d84e49581f29df989b9ccf3dcc4b17a41fe878d4e30"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank0.json",
+    "sha256": "f7d6391fb8307434ce9ae09eb395e99a456570ed54ef233e87527ce7a2931fea"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank1.json",
+    "sha256": "d1f99d3de111817827df8607b8f37da6c6fd91182dcc16b6b8b5daab87bfae56"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank2.json",
+    "sha256": "50ce274780af3cd3965d4072b8622775c31fa2862aa1b7b5753a9e1016461786"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank3.json",
+    "sha256": "608daa045d22e5d828444fbe46cb4f8bbce17773f3eae4bd6bc69ec470988301"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank4.json",
+    "sha256": "d941e9f06aca0ebbf2e5dc997e670d85375f1407793ccda8df616e117516c4df"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank5.json",
+    "sha256": "d3ac944a50db43782afcf14a4aba205425f169773f58c705294ed934f15dc408"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank6.json",
+    "sha256": "8d00bc791010665824bb0e6fc4472ca48e902ae260e7ac627da852ceb7d29be4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_2_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_2_rank7.json",
+    "sha256": "7ca168cf2bb013901193ba96f75b4d8b9b3588b3a7efabb6526f8f9da9a6bca4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank0.json",
+    "sha256": "94bfb196141edd006dc46236a549209fbe6a8256e4fc2c87c635316acbaedfea"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank1.json",
+    "sha256": "50d3345bf27a14988a2fc927fa13973a8b8831574158d07ad30ff6425f851a04"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank2.json",
+    "sha256": "807a61f5af4de3bcf79a44595920d24467b5e8c9c3ac52e71be405ab311a64c4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank3.json",
+    "sha256": "7b3a4ae312b562bbb6bc024604868ea668d97410548a30f76179ec3750cc6d42"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank4.json",
+    "sha256": "ac4804a532d9d15cdbd232de0b1fb1c68d44238a482b78ba82a9c97c66f7d739"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank5.json",
+    "sha256": "aa5bf97936f8c090306f4ab6f7b7f3246e90c8bcc65a8ea17dba5662942636dc"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank6.json",
+    "sha256": "c94d74cec94be6921d43b10bc15939e4b5660a44b74194cb39874c0dda245007"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/GPU_STEP_3_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/GPU_STEP_3_rank7.json",
+    "sha256": "38d4381bafc1910095d968d7abc9a79c4c34d55b95390f65f8332576c0c2872f"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank0.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank1.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank2.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank3.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank4.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank5.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank6.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/INITIAL_EQUIVALENCE_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/INITIAL_EQUIVALENCE_rank7.json",
+    "sha256": "c9552a179ac71c89636378b9789e67d4d8328bc5b536973753c1b7f8120d5ea3"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank0.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank1.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank2.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank3.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank4.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank5.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank6.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/OME_CONTRACT_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/OME_CONTRACT_rank7.json",
+    "sha256": "628820ef56ba5c5bba516903a3d23c0a5d1bcb7574b8e2b84fef5e21a7a2bb4e"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/RECIPE_GPU_GATE.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/RECIPE_GPU_GATE.json",
+    "sha256": "888f3653858eb9641201727eac654263b0c13b6f02ebd1960d856b866ca238f2"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/RECIPE_GPU_REPORT_ZH.md",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/RECIPE_GPU_REPORT_ZH.md",
+    "sha256": "d2a5df852440bf9129c3768946cd0a5534e87a10a47317943bf6cd9b51daa7e4"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/STARTED.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/STARTED.json",
+    "sha256": "5d17b8aae0bfd77decb20814804064c7e5b486a4c945a1934d3a614fee7b6bf1"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank0.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank0.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank1.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank1.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank2.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank2.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank3.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank3.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank4.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank4.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank5.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank5.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank6.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank6.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/TRAIN_EVAL_CAMERAS_rank7.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/TRAIN_EVAL_CAMERAS_rank7.json",
+    "sha256": "7e6f48afec050a1bbcf1dbb60cfa0c06c246a9fad1fdffb0f400287281223ada"
+  },
+  {
+    "local": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/preflight_retry1/VALIDATION.json",
+    "path": "research/predcam_depth_history_89529_20261206/training/preflight_retry1/VALIDATION.json",
+    "sha256": "c3d3d7f39b85a098ef2ea7a32ca6bda41ef94d97cbe47790bc8aecc56ea5ad67"
+  }
+]

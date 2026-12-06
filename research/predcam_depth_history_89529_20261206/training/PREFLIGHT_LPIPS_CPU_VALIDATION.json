@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "positive_configured_LPIPS_weight": 0.05,
+  "actual_camera_preflight_calls": 2,
+  "existing_frozen_LPIPS_forwarded": true,
+  "train_driver_passes_loaded_perceptual": true,
+  "actual_CPU_GT_poison_and_camera_parity_passed": true,
+  "GPU_verified": false
+}

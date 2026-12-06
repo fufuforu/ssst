@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "max_abs": {
+    "camera": 4.172325134277344e-07,
+    "depth": 1.1920928955078125e-06,
+    "intrinsics": 0.00067138671875
+  },
+  "future_Context_perturbation_first_frame_max_abs": {
+    "camera": 0.0,
+    "depth": 0.0,
+    "intrinsics": 0.0
+  }
+}

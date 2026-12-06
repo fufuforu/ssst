@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": {
+    "auxiliary_detached_and_live_cache_modes_all_RNG_preserved": true,
+    "actual_training_step_ignores_poisoned_GT_poses_and_intrinsics": true,
+    "Novel_RGB_never_changes_Context_task_tokens_or_GS": true,
+    "actual_train_and_eval_share_identical_camera_and_K_construction": true,
+    "actual_backward_optimizer_history_depth_and_semantic_gradient_isolation_passed": true
+  },
+  "GPU_verified": false,
+  "training_camera_protocol": "anysplat_style_existing_causal_student",
+  "auxiliary_camera_gradients": false,
+  "frontend": "sequential full BPTT",
+  "loss_weights_unchanged": true
+}

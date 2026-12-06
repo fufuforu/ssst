@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "parameter_families_changed": {
+    "projection.": true,
+    "new_gate.": true
+  },
+  "fixed_NEW_threshold": 0.18864953517913818,
+  "threshold_fixed_before_training": true,
+  "checkpoint_roundtrip_verified": true
+}

@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-12-06T08:30:08.886278",
+  "job": 89529,
+  "scheduler_state": "RUNNING",
+  "node": "3dimage-17",
+  "GPUs": 8,
+  "GPU_type": "RTX 4090",
+  "last_logged_step": 1817,
+  "training_budget": 4172,
+  "latest_checkpoint_step": 1750,
+  "GPU_preflight_passed": true,
+  "formal_training_started": true,
+  "formal_training_complete": false,
+  "formal_1860_evaluation_submitted": false,
+  "status_is_snapshot": true
+}

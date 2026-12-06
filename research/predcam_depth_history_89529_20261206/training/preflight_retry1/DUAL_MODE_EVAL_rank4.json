@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "GT_aligned_entry_verified": true,
+  "unit_scale_checked": true,
+  "windows": [
+    4
+  ],
+  "online_context_prefix": true,
+  "novel_final_scene": true,
+  "novel_modes_identical": true,
+  "diagnostics": {
+    "local_mask_iou_sum": 0.0,
+    "local_mask_iou_count": 38,
+    "matched_query_class_correct": 0,
+    "matched_query_count": 38,
+    "unsupported_GT_count": 0,
+    "effective_Thing_queries": 0,
+    "context_frames": 2,
+    "id_teacher_forced_correct": 10,
+    "id_teacher_forced_count": 16,
+    "id_teacher_forced_existing_correct": 10,
+    "id_teacher_forced_existing_count": 13,
+    "id_teacher_forced_new_correct": 0,
+    "id_teacher_forced_new_count": 3,
+    "active_global_ids": 0,
+    "camera_scale": 1.0,
+    "camera_scene_unchanged": 1,
+    "camera_GT_used": 0,
+    "camera_repeated_Context_consistent": 1,
+    "ome_matched_tokens": 0,
+    "ome_updated_history_tokens": 0,
+    "ome_final_scene_tokens": 2048
+  }
+}

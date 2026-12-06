@@ -1,0 +1,9 @@
+{
+  "failed_job": 89526,
+  "training_updates_completed": 0,
+  "reason": "camera preflight omitted the already loaded LPIPS module",
+  "fix": "pass existing frozen perceptual into both train-step camera probes",
+  "train_loss_camera_data_config_unchanged": true,
+  "new_preflight_directory": "preflight_retry1",
+  "original_attempt": "/space/mawb/streamvggt_2view_explicitid_gsaware_predcam_depth_history_20261206_v3/failed_attempts/89526"
+}
