@@ -1,0 +1,31 @@
+{
+  "job": 89571,
+  "checked_UTC": "2026-12-07T02:35:29.081128+00:00",
+  "scheduler_state": "PENDING",
+  "reason": "None",
+  "nodes": null,
+  "partition": "a6000",
+  "GPU_count": 2,
+  "GPU_type": "RTX A6000 48GB",
+  "CPUs": 8,
+  "RAM_GiB": 128,
+  "wall_limit_hours": 48,
+  "checkpoint_job": 89557,
+  "checkpoint_step": 4172,
+  "training_updates": 0,
+  "CPU_validation_passed": true,
+  "asset_validation_passed": true,
+  "GPU_preflight_verified": false,
+  "formal_experiments_complete": false,
+  "pipeline": [
+    "sealed inputs",
+    "2-rank GPU correctness gate",
+    "12 long streams x13 arms",
+    "1860 short windows x5 arms",
+    "automatic metrics/report/plots"
+  ],
+  "GitHub_branch": "research/ome-v1-residual-admission-20261207",
+  "code_commit": "55ad02ace851547e761133d7043a8d8d6d03e145",
+  "post_submission_checks": 1,
+  "polling_stopped": true
+}
