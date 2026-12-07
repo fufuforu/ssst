@@ -2,10 +2,10 @@
 #SBATCH --job-name=OMEV1_frozen89557
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gres=gpu:a6000:8
+#SBATCH --gres=gpu:a6000:2
 #SBATCH --partition=a6000
-#SBATCH --cpus-per-task=32
-#SBATCH --mem=320G
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=128G
 #SBATCH --time=48:00:00
 #SBATCH --no-requeue
 #SBATCH --output=/space/mawb/ome_v1_residual_admission_20261207_v1/logs/OMEV1-%j.out
@@ -25,6 +25,6 @@ mkdir -p "$TMPDIR" "$MPLCONFIGDIR" "$TORCH_HOME" "$CUDA_CACHE_PATH" "$TRITON_CAC
 unset RANK LOCAL_RANK WORLD_SIZE MASTER_ADDR MASTER_PORT PYTHONHOME LD_LIBRARY_PATH
 sha256sum --check --quiet SOURCE_SHA256SUMS
 /usr/bin/python3 validate_seal.py
-/usr/bin/python3 runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=8 experiment.py --stage gate
-/usr/bin/python3 runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=8 experiment.py --stage experiment
+/usr/bin/python3 runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=2 experiment.py --stage gate
+/usr/bin/python3 runtime.py -- -m torch.distributed.run --standalone --nproc_per_node=2 experiment.py --stage experiment
 /usr/bin/python3 runtime.py summarize.py
