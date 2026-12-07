@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "all_model_sources_unchanged": true,
+  "zero_updates_before_failure": true,
+  "old_failures_preserved": true,
+  "modified_drivers": [
+    "gpu_gate.py",
+    "evaluate_ria.py",
+    "finish_prepare.py",
+    "submit_ria.py"
+  ]
+}

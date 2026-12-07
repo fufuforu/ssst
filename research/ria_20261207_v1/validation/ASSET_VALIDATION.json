@@ -20,5 +20,6 @@
     "val": 1625
   },
   "pair_sha256": "0f130b5e958e377b3e8c9ce3dd2b0afec738b513ab210f8b62da16ed00eb01a7",
-  "all_writes_under": "/space/mawb/ria_20261207_v1"
+  "all_writes_under": "/space/mawb/ria_20261207_retry1",
+  "inherited_verified_assets_from": "/space/mawb/ria_20261207_v1/validation/ASSET_VALIDATION.json"
 }

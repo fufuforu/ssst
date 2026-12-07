@@ -1,9 +1,10 @@
 import json,hashlib,subprocess,os,ast
 from pathlib import Path
-R=Path('/space/mawb/ria_20261207_v1')
+R=Path('/space/mawb/ria_20261207_retry1')
 assert R.resolve()==R and str(R).startswith('/space/mawb/')
 for name in ['logs','run','checkpoints','validation','runtime/tmp','runtime/cache','publication/staging']:(R/name).mkdir(parents=True,exist_ok=True)
-env='''export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+env='''export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TMPDIR=ROOT/runtime/job_${SLURM_JOB_ID}/tmp

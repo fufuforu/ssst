@@ -1,6 +1,6 @@
 import subprocess,json,datetime,hashlib
 from pathlib import Path
-R=Path('/space/mawb/ria_20261207_v1')
+R=Path('/space/mawb/ria_20261207_retry1')
 def write(p,x):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n')
 assert not (R/'SUBMISSION.json').exists(),'Do not duplicate submitted jobs'
@@ -24,7 +24,7 @@ receipt=dict(submitted_Asia_Shanghai=now,jobs=jobs,dependencies=dict(evaluate='a
     resource=dict(train='3dimage-17,8x4090,32CPU,240G',evaluate='3dimage-17,8x4090,32CPU,200G',summary='3dimage-17,1x4090 allocated; CPU summary,4CPU,32G'),
     acceptance_snapshot=snapshot.stdout,acceptance_check_returncode=snapshot.returncode,GPU_gate_verified=False,training_complete=False,evaluation_complete=False,
     source_seal_sha256=hashlib.sha256((R/'SOURCE_SHA256SUMS').read_bytes()).hexdigest(),polling_stopped=True,
-    note='Single bounded scheduler acceptance snapshot only; RUNNING is not a GPU receipt; test-only IDs89595/89596/89597 are not actual experiment jobs.')
+    note='Single bounded scheduler acceptance snapshot only; RUNNING is not a GPU receipt; Retry of failed89599; original experiment had zero training updates. Old pending dependencies are superseded.')
 write(R/'SUBMISSION.json',receipt)
 handoff=f'''# RIA 中文交接（{now}）
 

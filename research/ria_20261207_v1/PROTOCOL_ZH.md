@@ -1,6 +1,6 @@
 # RIA：Reconstruction-aware Identity Association
 
-实验根 `/space/mawb/ria_20261207_v1`，与 OME Admission 完全分离。所有主动写入、临时目录和缓存均在本目录；数据、89557 权重、官方 teacher 和固定 renderer 只读复用。原实验、调度作业和 GitHub 分支均不修改。
+实验根 `/space/mawb/ria_20261207_retry1`，与 OME Admission 完全分离。所有主动写入、临时目录和缓存均在本目录；数据、89557 权重、官方 teacher 和固定 renderer 只读复用。原实验、调度作业和 GitHub 分支均不修改。
 
 ## 研究问题与对照
 
@@ -71,3 +71,7 @@ train.sbatch：源封存→实际GPU runtime gate→8rank三步训练gate→veri
 GitHub独立分支`research/ria-20261207`，目录`research/ria_20261207_v1`。同步代码、协议、验证收据、作业记录和完成后结果分析；不上传模型、optimizer、数据、环境、第三方整仓或大量逐窗预测。原始完整记录保存在服务器。
 
 遵守/space/mawb/AGENTS.md提交后一次有界接收核对并停止轮询；用户下一次通知后再检查。GPU/训练/结果状态只依据实际收据，不把RUNNING当门禁通过。
+
+## 89599失败后的工程修复
+
+原门禁及评测驱动遗漏89567使用的torch.use_deterministic_algorithms(True)，作业环境也遗漏CUBLAS_WORKSPACE_CONFIG=:4096:8。重复推理的首帧重建即不一致，正式训练更新为0。独立retry1恢复上述推理设置，在GPU门禁增加B0对B0_REPEAT控制并逐组重置相同RNG；全部逐位相等断言保留。四组训练仍共享一次冻结前端，训练算法和预算不变。模型源码逐字节未改。修复后GPU证明必须看新收据，不仅凭代码推测通过。

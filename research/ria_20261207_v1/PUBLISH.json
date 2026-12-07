@@ -1,17 +1,22 @@
 {
-  "jobs": {
-    "train": 89599,
-    "summary": 89601,
-    "evaluate": 89600
-  },
-  "repository": "fufuforu/ssst",
-  "code_commit": "6f16f29eef163e7f3f85a0748ee01d9ed5c3eee3",
+  "server_root": "/space/mawb/ria_20261207_retry1",
   "branch": "research/ria-20261207",
-  "state_basis": "Single scheduler acceptance snapshot, 2026-12-07T14:26:54+08:00",
+  "repository": "fufuforu/ssst",
+  "GPU_verified": false,
+  "cancelled_dependencies": [
+    89600,
+    89601
+  ],
   "polling_stopped": true,
-  "remote_verified": true,
-  "directory": "research/ria_20261207_v1",
-  "source_seal_sha256": "c4436e4d1cc8695fc2c58945a7776bcc575904e4f9a768cef12dfa54db19f6f1",
   "final_results_published": false,
-  "publication_scope": "Code, protocols, CPU validations, baseline/reference receipts, submission and Chinese handoff"
+  "directory": "research/ria_20261207_v1",
+  "formal_updates_before_failure": 0,
+  "replaces_failed_job": 89599,
+  "jobs": {
+    "train": 89604,
+    "evaluate": 89605,
+    "summary": 89606
+  },
+  "source_seal_sha256": "2a05c72e67c7860852432f371272150815af63bdb8f1deb6b328efc60dbd45f8",
+  "note": "Source preserved; deterministic inference settings restored; all equality assertions retained; publication commit recorded by Git history"
 }

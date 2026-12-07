@@ -33,7 +33,7 @@
   "formal_threshold_tuning": false,
   "long_sequence": false,
   "training_GPU_verified": false,
-  "root": "/space/mawb/ria_20261207_v1",
+  "root": "/space/mawb/ria_20261207_retry1",
   "github_repo": "fufuforu/ssst",
   "github_branch": "research/ria-20261207",
   "github_directory": "research/ria_20261207_v1"

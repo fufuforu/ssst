@@ -1,19 +1,19 @@
-# RIA 中文交接（2026-12-07T14:26:54.262832+08:00）
+# RIA 中文交接（2026-12-07T14:44:56.836080+08:00）
 
 ## 本轮状态
 
-独立实验根`/space/mawb/ria_20261207_v1`。代码/协议/CPU边界测试/诊断计数样例/89557权重与数据审计/训练评测源一致性已完成；正式作业已经提交。GPU门禁、正式训练和评测尚未核实，不得把接收状态当成功结果。
+独立实验根`/space/mawb/ria_20261207_retry1`。代码/协议/CPU边界测试/诊断计数样例/89557权重与数据审计/训练评测源一致性已完成；正式作业已经提交。GPU门禁、正式训练和评测尚未核实，不得把接收状态当成功结果。
 
-- train 89599：3dimage-17，8×4090。先8rank真实RGB初始等价门禁，再8rank三步身份训练、冻结不变验证；全部通过才进行四组4172更新。
-- evaluate 89600：同节点8×4090，afterok:89599。B0/B0c/B1/B2/B3各1860正式窗口，固定状态与自身闭环分别诊断，另测observer关闭的时延/显存。
-- summary 89601：afterok:89600，CPU汇总，调度分配1×4090以满足该分区调度条件（不运行GPU计算）。检查全部覆盖和B0重放，生成SUMMARY、RESULTS_ZH及COMPLETE，准备publication/staging。
+- train 89604：3dimage-17，8×4090。先8rank真实RGB初始等价门禁，再8rank三步身份训练、冻结不变验证；全部通过才进行四组4172更新。
+- evaluate 89605：同节点8×4090，afterok:89604。B0/B0c/B1/B2/B3各1860正式窗口，固定状态与自身闭环分别诊断，另测observer关闭的时延/显存。
+- summary 89606：afterok:89605，CPU汇总，调度分配1×4090以满足该分区调度条件（不运行GPU计算）。检查全部覆盖和B0重放，生成SUMMARY、RESULTS_ZH及COMPLETE，准备publication/staging。
 
 单次接收快照：
 ```
 JOBID PARTITION                         NAME    STATE       TIME               NODELIST(REASON)
-             89601      4090                  RIA_summary  PENDING       0:00                   (Dependency)
-             89600      4090                 RIA_evaluate  PENDING       0:00                   (Dependency)
-             89599      4090                    RIA_train  PENDING       0:00                         (None)
+             89606      4090                  RIA_summary  PENDING       0:00                   (Dependency)
+             89605      4090                 RIA_evaluate  PENDING       0:00                   (Dependency)
+             89604      4090                    RIA_train  PENDING       0:00                         (None)
 ```
 
 已停止轮询，等用户下一次通知后检查。依据/space/mawb/AGENTS.md：“提交后只做一次有界状态核对”“不得借此持续等待训练进展”。不创建后台监控，不重复提交，不改已封存运行源码。
@@ -41,3 +41,11 @@ JOBID PARTITION                         NAME    STATE       TIME               N
 服务器保留全部代码、文献文本/官方关联源码hash、旧诊断、配置、源封存、checkpoint/optimizer/RNG、训练JSONL、逐窗诊断trace、压缩预测和聚合结果。GitHub仅上传可审核代码/协议/验证/聚合结果，不上传权重、数据、optimizer、环境或大量预测。
 
 S2GS官方仓库当时为空，仅论文可核验；其余四项已读论文和可用官方实现。旧几何center/overlap无稳定泛化收益、旧SAM LRU计时污染和旧NEW阈值不兼容诊断均已归档并在方案中处理。
+
+## 2026-12-07 14:44检查与独立重试
+
+旧89599在GPU runtime门禁失败，正式训练0更新；89600/89601因afterok无法运行，已取消并由新链替代。旧目录、日志、失败收据保留。
+
+遗漏的89567确定性设置已在`/space/mawb/ria_20261207_retry1`补齐：推理确定性算法与cuBLAS workspace；新增B0_REPEAT原模型重复控制，逐位断言不放宽，所有模型源文件与v1逐字节相同。CPU验证与诊断样例重新通过，详见FIX_89599.json和validation/RETRY_SOURCE_PARITY.json。
+
+新作业89604训练/门禁（17节点8×4090）、89605评测afterok:89604、89606汇总afterok:89605。一次接收快照均PENDING；GPU尚未核实。已停止轮询，下次检查只看新作业及新目录。GitHub同分支的research/ria_20261207_v1更新为当前retry1封存快照，服务器v1失败现场原样保留。

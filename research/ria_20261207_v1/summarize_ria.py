@@ -61,7 +61,7 @@ def main():
     lines+=['## 解释边界','',*['- '+x for x in complete['limitations']], '', '所有阈值、正负结果与分母完整保留于 SUMMARY.json；没有基于正式集调参。T-SR 不等于正确跟踪率。']
     (run/'RESULTS_ZH.md').write_text('\n'.join(lines)+'\n')
     (ROOT/'HANDOFF_ZH.md').write_text('# RIA 中文交接：已产生汇总\n\n'+f"状态：{complete['status']}。\n\n"+
-        '根目录：/space/mawb/ria_20261207_v1。先读PROTOCOL_ZH.md、REFERENCES_ZH.md、SUBMISSION.json、validation全部收据，再读evaluation/run/SUMMARY.json和RESULTS_ZH.md。\n\n'+
+        '根目录：/space/mawb/ria_20261207_retry1。先读PROTOCOL_ZH.md、REFERENCES_ZH.md、SUBMISSION.json、validation全部收据，再读evaluation/run/SUMMARY.json和RESULTS_ZH.md。\n\n'+
         '训练四组B0c/B1/B2/B3均从89557初始化，仅身份模块训练；B0原权重单独保留。4172更新、4epoch、8rank。每组1860正式窗口，固定B0候选/历史与自身闭环诊断并报。\n\n'+
         'summary脚本已核查8份训练和8份评测完成收据、1860窗口、基线重放；不是人工最终审核。请再次核对失败文件、参数变化、分母、预算与负面结果，按三个问题解释证据。所有原始trace、逐窗预测、训练日志与checkpoint均在本目录，不得删除或覆盖。\n\n'+
         '完整结果已准备publication/staging供同步GitHub分支research/ria-20261207。服务器无GitHub push凭据，本机现有Git凭据可用；下一次检查时用本机正常Git流程同步结果及本交接，不复制凭据到服务器，不上传权重/数据/optimizer/环境。不要重跑训练。\n')

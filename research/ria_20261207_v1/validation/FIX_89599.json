@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_CPU_AND_GPU_VALIDATION_REQUIRED",
+  "failed_job": 89599,
+  "old_root": "/space/mawb/ria_20261207_v1",
+  "retry_root": "/space/mawb/ria_20261207_retry1",
+  "formal_training_updates_before_failure": 0,
+  "finding": "RIA gate and evaluation omitted89567 deterministic_algorithms(True); Slurm omitted CUBLAS_WORKSPACE_CONFIG=:4096:8. GPU index_add-based pooling is sensitive to repeat ordering.",
+  "changes": [
+    "Restore exact89567 deterministic inference settings",
+    "Add unchanged B0-vs-B0_REPEAT control before comparingRIA",
+    "Reset all RNGs equally in controlled runtime gate",
+    "Preserve all equality assertions; no tolerance relaxation",
+    "Training protocol and all model sources unchanged",
+    "Formal evaluation also deterministic, matching89567"
+  ],
+  "diagnosis_limits": "Nondeterministic reduction is a source-supported explanation; corrected GPU gate still required to establish repeatability."
+}

@@ -23,6 +23,7 @@ def diagnostic_wrapper(model,frames,semantic,instance):
 def main():
     rank=int(os.environ.get('RANK',0));world=int(os.environ.get('WORLD_SIZE',1));local=int(os.environ.get('LOCAL_RANK',0))
     torch.cuda.set_device(local);torch.set_num_threads(2);torch.manual_seed(42);np.random.seed(42);random.seed(42)
+    torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
     model=load();baseline=model.identity;heads=make_heads(model,trained=True);scorer=RGBScorer('cuda')
     all_head_bytes=sum(p.numel()*p.element_size() for h in [baseline]+list(heads.values()) for p in h.parameters())

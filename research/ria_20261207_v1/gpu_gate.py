@@ -1,4 +1,5 @@
-import os,json,traceback,hashlib
+import os,json,traceback,hashlib,random
+import numpy as np
 import torch
 from ria_common import ROOT,load,make_heads,write
 from data_adapter import read_sample
@@ -11,10 +12,13 @@ def main():
     torch.set_num_threads(2);torch.manual_seed(42);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     try:
         model=load();original=model.identity;heads=make_heads(model);sample=read_sample(rank)
+        torch.use_deterministic_algorithms(True);torch.backends.cudnn.benchmark=False
         reference=None;reports={}
-        for variant in ['B0']+list(heads):
-            model.identity=original if variant=='B0' else heads[variant];model.identity.requires_grad_(False).eval()
+        for variant in ['B0','B0_REPEAT']+list(heads):
+            torch.manual_seed(42);np.random.seed(42);random.seed(42)
+            model.identity=original if variant in ['B0','B0_REPEAT'] else heads[variant];model.identity.requires_grad_(False).eval()
             model.reset();clear_proposal_cache(model);frames=[];pred=[]
+            assert not any(m.training for m in model.modules()),'Gate must use eval mode'
             def observe(m,q,current,records,cm,things,output):pred.append(compact(output,m.identity,m.memory.used))
             model.ria_observer=observe
             with torch.no_grad():
@@ -34,7 +38,7 @@ def main():
             diagnostic=measure(annotate(model,frames,sem[ctx],ins[ctx]),pred,model.c.id_slots)
             reports[variant]=dict(exact_baseline_outputs=True,diagnostic=diagnostic)
             del frames;model.reset()
-        write(ROOT/'validation'/f'GPU_RUNTIME_rank{rank}.json',dict(passed=True,rank=rank,GPU=torch.cuda.get_device_name(),variants=reports,strict_checkpoint=True,pre_OME_causal=True))
+        write(ROOT/'validation'/f'GPU_RUNTIME_rank{rank}.json',dict(passed=True,rank=rank,GPU=torch.cuda.get_device_name(),variants=reports,strict_checkpoint=True,pre_OME_causal=True,deterministic_algorithms=True,cublas_workspace=os.environ.get('CUBLAS_WORKSPACE_CONFIG'),B0_repeat_control=True))
     except Exception:
         write(ROOT/'validation'/f'FAILED_GPU_RUNTIME_rank{rank}.json',dict(traceback=traceback.format_exc()));raise
 if __name__=='__main__':main()
