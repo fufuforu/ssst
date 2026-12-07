@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "evaluation_job": 89567,
+  "training_job": 89557,
+  "checked_at": "2026-12-07T10:00:49.745590+08:00",
+  "windows": 1860,
+  "coverage_no_gaps_no_duplicates": true,
+  "all_8ranks_strict_checkpoint_load_and_first_forward_passed": true,
+  "prediction_files_sha256_verified": 3720,
+  "per_window_records_reaggregation_matches_COMPLETE": true,
+  "frames_per_mode": 11160,
+  "GT_objects": 7417,
+  "all_windows_predicted_camera_unit_scale_no_GT": true,
+  "formal_metrics_used": "float/fixed1 RGB; approximate S2GS v4 semantics and fixed ID temporal metrics",
+  "new_training_updates": 0
+}

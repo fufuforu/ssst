@@ -1,0 +1,21 @@
+{
+  "original_job": 89571,
+  "original_root": "/space/mawb/ome_v1_residual_admission_20261207_v1",
+  "new_root": "/space/mawb/ome_v1_residual_admission_20261207_split_v2",
+  "long": {
+    "GPUs": 4,
+    "GPU": "A6000",
+    "suite": "long",
+    "reuse_completed": true,
+    "node": "3dimage-16"
+  },
+  "short": {
+    "GPUs": 8,
+    "GPU": "4090",
+    "node": "3dimage-17",
+    "suite": "short"
+  },
+  "reason": "Observed long peak allocation 28.459 GiB exceeds 24GB 4090; split suites preserves within-suite hardware comparability.",
+  "training_updates": 0,
+  "scheduler_resource_snapshot": "16 node has 4/8 A6000 GPUs allocated to another user; request the remaining 4. 17 node idle at check."
+}

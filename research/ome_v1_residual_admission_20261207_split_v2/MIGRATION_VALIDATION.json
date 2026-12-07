@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "source_tree_bitwise_identical": true,
+  "completed_cases_not_rerun_or_overwritten": true,
+  "replayed_quotas_recovered_from_completed_ErrorAfter": true,
+  "completed_group_skips_all_forward": true,
+  "mismatched_sequence_rejected": true,
+  "isolated_suite_gate_paths": true,
+  "all_Python_syntax": true,
+  "all_sbatch_shell_syntax": true,
+  "training_updates": 0,
+  "GPU_4090_verified": false
+}

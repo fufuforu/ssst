@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU": "NVIDIA RTX A6000",
+  "strict_checkpoint_loaded": true,
+  "all_and_zero_threshold_bitwise_parity": true,
+  "identity_unchanged": true,
+  "nonzero_threshold_real_renderer": true,
+  "auxiliary_cache_continuation_bitwise_parity": true,
+  "training_updates": 0
+}

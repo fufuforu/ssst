@@ -1,0 +1,172 @@
+{
+  "old_job": 89571,
+  "old_job_cancel_requested": true,
+  "old_job_cancel_command_succeeded": true,
+  "captured_UTC": "2026-12-07T03:37:04.252172+00:00",
+  "preserved_cases": 27,
+  "files": [
+    {
+      "path": "run/long/00000_all_0.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_all_0.json",
+      "sha256": "33d67ffbdb627bf4119eb5bd4b705e1885440e119ce62d16b281ced33100f04b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_after_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_after_0.25.json",
+      "sha256": "42053f4a20f85e269fb359002d00ba6d47baad6ab2a7680ec3790f5460ab2529",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_after_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_after_0.75.json",
+      "sha256": "332b5bae9828d03c6ff1853205804743a1a29d49b9db7ab0a47da5f9b049e2b1",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_after_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_after_1.5.json",
+      "sha256": "303359dbb063c222b9d22493881dbf6a673bf2bc95c251a8c8cdecc323a46283",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_before_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_before_0.25.json",
+      "sha256": "7ef9742007b62e4920f434620e6b6675a67dcc9f590bf9bc2f9f2594b16cbbb2",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_before_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_before_0.75.json",
+      "sha256": "7277f8c9789732523e39aebd23084121c3490ae5218caf4939e63253caab98f6",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_error_before_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_error_before_1.5.json",
+      "sha256": "32870d9f6fd6c289e1331d51a27a37212c7be7766dc33d35aaf3a273cecce283",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_geometry_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_geometry_0.25.json",
+      "sha256": "6ab90e838226bb9983d264f96a70dbf725aa94625ba76ce02991ab08e50248e4",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_geometry_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_geometry_0.75.json",
+      "sha256": "2c14a36a7d6c8542eb490c8b49b2cc28a8856f26be4043e46de399ffc5c81d89",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_geometry_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_geometry_1.5.json",
+      "sha256": "7aa92ec3b483daa7468b4b081fbd7582db6ebf3c7e8eee8862b63fa10090bb9b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_random_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_random_0.25.json",
+      "sha256": "6746ef2fc9ead95f063502d47aa917a5a0ace627b6669c50f78fc64e4d7f0c4a",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_random_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_random_0.75.json",
+      "sha256": "e018c34aab8ce8746daca5e8708e66a00e68ce5a8a7939be4aaca8e0ca2e6dba",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00000_random_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00000_random_1.5.json",
+      "sha256": "7fb9b37024c4bb5d4abd6625f328f9adda6c2001e9d40d94e034cc69d5152aa6",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_all_0.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_all_0.json",
+      "sha256": "34321786ff79fb333d8c4dd91e5ec3e09b65973b8ae11bc5ee7dc900dfda45f8",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_after_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_after_0.25.json",
+      "sha256": "76ca709c32e43eb52c16f173306600d2c43978d676696b8e5d33b613e09f70b6",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_after_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_after_0.75.json",
+      "sha256": "62d5962ea8c2197cd3dd92df823e2fd0d6811389b47932bf1fec6807f43aec64",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_after_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_after_1.5.json",
+      "sha256": "49d86d54e1f399d2e6f6d7191f0d0476fbbc164bf1217cbf3dc1ffda5d27bbd7",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_before_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_before_0.25.json",
+      "sha256": "adc70fc74bcfa98dda66cd07e7b2e2380ccd84bbf0ad870452451347e5cfa802",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_before_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_before_0.75.json",
+      "sha256": "a86a1e89ba9e4b52de59c978d22d53871c262fe41ea7f6735a78d5edc1f11d73",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_error_before_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_error_before_1.5.json",
+      "sha256": "ec269ae378ab885734217c75acdeaf60f6833540ec2bef4b26b7c871c4e8a35f",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_geometry_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_geometry_0.25.json",
+      "sha256": "111d823cdd6a730b7ce4e60691a573847d19add2686063adc5e866e400d36681",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_geometry_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_geometry_0.75.json",
+      "sha256": "3bd69d10980892732c639b5549a67381c82f246064a027ea6dfe3d4a606888e1",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_geometry_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_geometry_1.5.json",
+      "sha256": "3d48cd47d3ad30544bb295262bbba9566ddfcd970ca79a08a605752401652726",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_random_0.25.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_random_0.25.json",
+      "sha256": "f9006f0c89f2cc5d55b8af721a53f445afb4c61eb9f9847c44d0a96e05e2389c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_random_0.75.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_random_0.75.json",
+      "sha256": "8d767427c194ef475409240e23fe2544a7d43ec32ef1bfff752f933b34e9b280",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00001_random_1.5.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00001_random_1.5.json",
+      "sha256": "70e3218888f27fd78cd658de78a0f5ecd98ab90ec7a7c9cfedb2a1d6835ff53e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "run/long/00003_all_0.json",
+      "source": "/space/mawb/ome_v1_residual_admission_20261207_v1/run/long/00003_all_0.json",
+      "sha256": "770c05e1cfb93d9cdd5cf51b9c8130427745b2be7a83f7b955302d952c72e216",
+      "status": "COMPLETED"
+    }
+  ],
+  "training_updates": 0
+}
