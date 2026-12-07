@@ -1,0 +1,41 @@
+{
+  "tests": 33,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 24.25,
+  "scope": "CPU official small modules, original MOTIP parity, joint differentiable fixture and predicted/Oracle evaluation adapter; no real GPU or ScanNet overfit claim",
+  "pretrained_weight_shape_contract": true,
+  "gpu_causality": "Current FPS configuration pending GPU receipts",
+  "gpu_parallel_streaming": "Current FPS configuration pending spatial/rendered receipts",
+  "scannet_overfit": "not_run",
+  "full_gpu_backward_optimizer": "not_run",
+  "primary_suite_tests": 33,
+  "supplementary_camera_convention_tests": "Included in consolidated suite",
+  "total_distinct_tests": 33,
+  "targeted_ignore_and_evaluation_checks": "3 passed (existing cases rerun after Ignore handling)",
+  "final_joint_gradient_and_predicted_oracle_adapter_check": "1 passed; all three families have nonzero task gradients",
+  "actual_pretrained_cpu_load_passed": true,
+  "scopes": [
+    "Official small causal aggregator/camera/dense heads and cache parity",
+    "Official MOTIP logits exact parity on supported temporal ages",
+    "Native reconstruction/grouping/loss gradients with a CPU differentiable fixture",
+    "Free predicted-ID/Oracle-ID evaluation adapter and Ignore handling",
+    "OpenCV pose XYZW and renderer transpose conventions",
+    "One global identity has one consensus semantic class",
+    "Anchor rank/grid continuity and bounded feature/pointmap/geometric consistency criteria",
+    "Original A2-source FPS exact parity including greedy order; spatial/rendered error gates and rejection of empty renders",
+    "Real BF16 MOTIP decoder with CUDA index_copy dtype contract on CPU; FP32/BF16 inputs, checkpoint on/off, finite nonzero backward gradients"
+  ],
+  "actual_pretrained_cpu_load": {
+    "passed": true,
+    "strict_loading": true,
+    "weight_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+    "parameters": 1190596120,
+    "trainable_parameters": 0,
+    "all_parameters_finite": true,
+    "training": false,
+    "seconds": 110.61847557872534,
+    "scope": "Actual complete pretrained backbone loaded on CPU; no GPU or pretrained forward equivalence claim"
+  },
+  "latest_receipt": "/space/mawb/streamvggt_motip_v1_20261129/FPS_AMP_FIX_CPU_TESTS.xml"
+}

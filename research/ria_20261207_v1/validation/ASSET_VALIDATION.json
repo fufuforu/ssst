@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checkpoint": "/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1/run/checkpoints/step_004172/model.pt",
+  "checkpoint_sha256": "3c14205e702b505b73db0ea6348ed6ab9db0090fe333581dc61ebd1d9574a062",
+  "teacher_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+  "train_eval_source_parity": {
+    "model.py": true,
+    "explicit_identity.py": true,
+    "explicit_runtime.py": true,
+    "objects.py": true,
+    "reconstruction.py": true,
+    "gaussian_geometry.py": true,
+    "ome.py": true,
+    "evaluation_cameras.py": true,
+    "rendering.py": true,
+    "config.py": true
+  },
+  "data_counts": {
+    "train": 8337,
+    "val": 1625
+  },
+  "pair_sha256": "0f130b5e958e377b3e8c9ce3dd2b0afec738b513ab210f8b62da16ed00eb01a7",
+  "all_writes_under": "/space/mawb/ria_20261207_v1"
+}

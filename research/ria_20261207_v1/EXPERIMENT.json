@@ -1,0 +1,40 @@
+{
+  "name": "RIA",
+  "date": "2026-12-07",
+  "baseline_job": 89557,
+  "evaluation_job": 89567,
+  "variants": [
+    "B0",
+    "B0c",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "train_variants": [
+    "B0c",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "train_windows": 8337,
+  "epochs": 4,
+  "updates": 4172,
+  "world": 8,
+  "global_batch": 8,
+  "seed": 42,
+  "train_context": 2,
+  "train_novel": 2,
+  "evaluation_windows": 1860,
+  "evaluation_context": 2,
+  "evaluation_novel": 4,
+  "only_identity_trainable": true,
+  "additional_losses": false,
+  "additional_geometry_supervision": false,
+  "formal_threshold_tuning": false,
+  "long_sequence": false,
+  "training_GPU_verified": false,
+  "root": "/space/mawb/ria_20261207_v1",
+  "github_repo": "fufuforu/ssst",
+  "github_branch": "research/ria-20261207",
+  "github_directory": "research/ria_20261207_v1"
+}

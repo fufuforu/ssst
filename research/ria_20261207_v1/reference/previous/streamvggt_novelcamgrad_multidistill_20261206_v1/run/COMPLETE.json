@@ -1,0 +1,16 @@
+{
+  "a2_dynamic_queries": true,
+  "depth_history_supervision": true,
+  "predicted_evaluation_cameras": true,
+  "gaussian_aware": true,
+  "ome_gpu_verified": true,
+  "status": "COMPLETED",
+  "updates": 4172,
+  "world": 8,
+  "rgb_gradients_checked": false,
+  "checkpoint_roundtrip_verified": false,
+  "teacher_frozen": true,
+  "students_trainable": true,
+  "checkpoint": "/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1/run/CHECKPOINT.json",
+  "validation": "/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1/run/VALIDATION.json"
+}

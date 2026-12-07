@@ -1,0 +1,80 @@
+{
+  "checked_UTC": "2026-12-05T02:41:08.143556+00:00",
+  "finding": "Fixed NEW threshold inherited from previous frozen head is incompatible with the fresh trained final head; gate rejects even exact repeat features.",
+  "causal_evidence": {
+    "current_threshold": 0.1260204017162323,
+    "same_GT_word_test_passed": true,
+    "last_nonzero_training_thresholded_existing_step": 824,
+    "all_remaining_steps_thresholded_existing_accuracy_zero": 3348,
+    "controlled_exact_repeat_old_proposals_correct": 66,
+    "controlled_exact_repeat_history_reused": 0,
+    "controlled_exact_repeat_conflict_new": 0,
+    "same_inputs_training_runtime_logits_equal": true
+  },
+  "formal_diagnostics": {
+    "counts": {
+      "local_mask_iou_sum": 36106.661702904894,
+      "local_mask_iou_count": 50114,
+      "matched_query_class_correct": 41398,
+      "matched_query_count": 50114,
+      "unsupported_GT_count": 1789,
+      "effective_Thing_queries": 12203,
+      "context_frames": 3720,
+      "id_teacher_forced_correct": 21357,
+      "id_teacher_forced_count": 24973,
+      "id_teacher_forced_existing_correct": 21220,
+      "id_teacher_forced_existing_count": 22626,
+      "id_teacher_forced_new_correct": 137,
+      "id_teacher_forced_new_count": 2347,
+      "active_global_ids": 12203
+    },
+    "ratios": {
+      "local_mask_iou": 0.7204905156823421,
+      "matched_query_class_accuracy": 0.826076545476314,
+      "effective_Thing_queries_per_frame": 3.2803763440860214,
+      "id_teacher_forced_accuracy": 0.8552036199095022,
+      "id_teacher_forced_existing_accuracy": 0.9378591001502696,
+      "id_teacher_forced_new_accuracy": 0.05837239028547082
+    },
+    "ID_accuracy_definition": "GT-matched raw query features, teacher-forced history, each positive query counted; not free-running tracking accuracy"
+  },
+  "source_comparison": {
+    "model.py": {
+      "training_eval_identical": true,
+      "sha256": "bce84fb22920008f4e1571ccdcc67178edca36a709573c7e9db589499f58d2cb"
+    },
+    "explicit_identity.py": {
+      "training_eval_identical": true,
+      "sha256": "6eeac4ab4c9d7393466e29ee63ed39cc7d3d9fec378fb15f1e13454be2ce1e5f"
+    },
+    "explicit_runtime.py": {
+      "training_eval_identical": true,
+      "sha256": "287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d"
+    },
+    "identity.py": {
+      "training_eval_identical": true,
+      "sha256": "17b646b3f9bf7db84fff262b1a47125fb6a8e61c0f3087e2f8ad340adc99e876"
+    },
+    "training.py": {
+      "training_eval_identical": true,
+      "sha256": "a02923260f6d19cd11bc0e5c7395ad7b760b7ed4f22b4dbda96b67fa1dfe710c"
+    }
+  },
+  "interpretation": [
+    "Failure exists with GT teacher-forced history, so free-running history corruption is not required.",
+    "Perfect feature repeats still get NEW; conflict resolution and history ID mapping are not necessary causes in controlled probes.",
+    "Changing threshold to0.5 only in isolated synthetic probes restores reuse there; this does not establish a suitable real-data threshold or NEW recall.",
+    "Training NLL and balanced gate BCE optimize probability losses without enforcing the inherited0.126 decision threshold.",
+    "Gate weights changed during training; no claim gate was frozen or disconnected."
+  ],
+  "limits": [
+    "No new real-RGB GPU inference; real NEW/existing score separation and optimal operating point remain unmeasured.",
+    "Synthetic probes validate a sufficient failure mechanism; they are not tracking accuracy estimates."
+  ],
+  "actions": {
+    "training_modified": false,
+    "formal_threshold_modified": false,
+    "formal_results_modified": false,
+    "new_cluster_jobs": 0
+  }
+}

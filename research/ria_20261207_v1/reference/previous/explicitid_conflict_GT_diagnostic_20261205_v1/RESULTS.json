@@ -1,0 +1,203 @@
+{
+  "status": "COMPLETED",
+  "checked_UTC": "2026-12-05T05:59:39.725458+00:00",
+  "model": "Standalone trained ExplicitID, NOT combined fresh ExplicitID+GS-aware",
+  "checkpoint_step": 4172,
+  "threshold": 0.18864953517913818,
+  "inference_source_jobs": [
+    89441,
+    89442
+  ],
+  "new_GPU_jobs": 0,
+  "training_updates": 0,
+  "scope": "512 train windows, two RGB context observations; 256 threshold-calibration + 256 scene-disjoint threshold-check windows",
+  "definitions": {
+    "conflict": "A2-kept current queries whose pNEW<=threshold propose the same prior ID; only groups size>=2; winner maximizes (1-pNEW)*conditional_old_probability, stable first tie.",
+    "primary": "Each conflict loser versus its actual winner. Same positive source-supported GT ID counts same_GT; unmatched GT0 is unknown and remains in denominator.",
+    "reliable": "Both queries have source-supported GT match, correct predicted class and local mask IoU>=0.5.",
+    "all_pairs": "All unordered pairs within each conflict group; distinct from loser-vs-winner denominator.",
+    "labeling": "GT is post-prediction annotation only; never feeds assignment.",
+    "replay_exactness": "In two-context clips, first-frame empty-history births are threshold-independent; second-frame recorded probabilities/proposals reproduce fixed-threshold assignment exactly."
+  },
+  "partitions": {
+    "all512": {
+      "windows": 512,
+      "windows_with_conflicts": 192,
+      "groups": 218,
+      "group_types": {
+        "contains_unknown_GT": 116,
+        "mixed_known_GT": 75,
+        "pure_same_GT": 27
+      },
+      "all_contending_queries": 468,
+      "conflict_losers": 250,
+      "loser_vs_winner": {
+        "total": 250,
+        "same_GT": 28,
+        "different_GT": 78,
+        "unknown_GT": 144,
+        "same_GT_fraction_all": 0.112,
+        "same_GT_fraction_known": 0.2641509433962264
+      },
+      "reliable_loser_vs_reliable_winner": {
+        "total": 61,
+        "same_GT": 8,
+        "different_GT": 53,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.13114754098360656,
+        "same_GT_fraction_known": 0.13114754098360656
+      },
+      "all_contender_pairs": {
+        "total": 285,
+        "same_GT": 28,
+        "different_GT": 85,
+        "unknown_GT": 172,
+        "same_GT_fraction_all": 0.09824561403508772,
+        "same_GT_fraction_known": 0.24778761061946902
+      },
+      "reliable_contender_pairs": {
+        "total": 65,
+        "same_GT": 8,
+        "different_GT": 57,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.12307692307692308,
+        "same_GT_fraction_known": 0.12307692307692308
+      },
+      "loser_history_cases": {
+        "unknown_GT": 159,
+        "winner_correct_loser_other_GT": 51,
+        "winner_wrong_loser_is_history_GT": 6,
+        "both_match_history_GT": 25,
+        "neither_matches_history_GT": 9
+      },
+      "reliable_pair_history_cases": {
+        "winner_correct_loser_other_GT": 32,
+        "winner_wrong_loser_is_history_GT": 6,
+        "neither_matches_history_GT": 4,
+        "both_match_history_GT": 6
+      },
+      "losers_with_same_GT_peer": 28
+    },
+    "calibration": {
+      "windows": 256,
+      "windows_with_conflicts": 87,
+      "groups": 101,
+      "group_types": {
+        "contains_unknown_GT": 52,
+        "mixed_known_GT": 36,
+        "pure_same_GT": 13
+      },
+      "all_contending_queries": 219,
+      "conflict_losers": 118,
+      "loser_vs_winner": {
+        "total": 118,
+        "same_GT": 14,
+        "different_GT": 36,
+        "unknown_GT": 68,
+        "same_GT_fraction_all": 0.11864406779661017,
+        "same_GT_fraction_known": 0.28
+      },
+      "reliable_loser_vs_reliable_winner": {
+        "total": 27,
+        "same_GT": 4,
+        "different_GT": 23,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.14814814814814814,
+        "same_GT_fraction_known": 0.14814814814814814
+      },
+      "all_contender_pairs": {
+        "total": 138,
+        "same_GT": 14,
+        "different_GT": 40,
+        "unknown_GT": 84,
+        "same_GT_fraction_all": 0.10144927536231885,
+        "same_GT_fraction_known": 0.25925925925925924
+      },
+      "reliable_contender_pairs": {
+        "total": 30,
+        "same_GT": 4,
+        "different_GT": 26,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.13333333333333333,
+        "same_GT_fraction_known": 0.13333333333333333
+      },
+      "loser_history_cases": {
+        "unknown_GT": 77,
+        "winner_correct_loser_other_GT": 22,
+        "winner_wrong_loser_is_history_GT": 4,
+        "both_match_history_GT": 11,
+        "neither_matches_history_GT": 4
+      },
+      "reliable_pair_history_cases": {
+        "winner_correct_loser_other_GT": 13,
+        "winner_wrong_loser_is_history_GT": 4,
+        "neither_matches_history_GT": 3,
+        "both_match_history_GT": 2
+      },
+      "losers_with_same_GT_peer": 14
+    },
+    "check": {
+      "windows": 256,
+      "windows_with_conflicts": 105,
+      "groups": 117,
+      "group_types": {
+        "contains_unknown_GT": 64,
+        "mixed_known_GT": 39,
+        "pure_same_GT": 14
+      },
+      "all_contending_queries": 249,
+      "conflict_losers": 132,
+      "loser_vs_winner": {
+        "total": 132,
+        "same_GT": 14,
+        "different_GT": 42,
+        "unknown_GT": 76,
+        "same_GT_fraction_all": 0.10606060606060606,
+        "same_GT_fraction_known": 0.25
+      },
+      "reliable_loser_vs_reliable_winner": {
+        "total": 34,
+        "same_GT": 4,
+        "different_GT": 30,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.11764705882352941,
+        "same_GT_fraction_known": 0.11764705882352941
+      },
+      "all_contender_pairs": {
+        "total": 147,
+        "same_GT": 14,
+        "different_GT": 45,
+        "unknown_GT": 88,
+        "same_GT_fraction_all": 0.09523809523809523,
+        "same_GT_fraction_known": 0.23728813559322035
+      },
+      "reliable_contender_pairs": {
+        "total": 35,
+        "same_GT": 4,
+        "different_GT": 31,
+        "unknown_GT": 0,
+        "same_GT_fraction_all": 0.11428571428571428,
+        "same_GT_fraction_known": 0.11428571428571428
+      },
+      "loser_history_cases": {
+        "unknown_GT": 82,
+        "winner_correct_loser_other_GT": 29,
+        "neither_matches_history_GT": 5,
+        "winner_wrong_loser_is_history_GT": 2,
+        "both_match_history_GT": 14
+      },
+      "reliable_pair_history_cases": {
+        "winner_correct_loser_other_GT": 19,
+        "winner_wrong_loser_is_history_GT": 2,
+        "neither_matches_history_GT": 1,
+        "both_match_history_GT": 4
+      },
+      "losers_with_same_GT_peer": 14
+    }
+  },
+  "limitations": [
+    "All windows were used to train the model; check is held out from threshold selection only.",
+    "Not the official1860 validation set or long-sequence/occlusion assessment.",
+    "GT-source support alone is weaker evidence than reliable mask/class subset; unknown matches are not classified as different objects."
+  ]
+}

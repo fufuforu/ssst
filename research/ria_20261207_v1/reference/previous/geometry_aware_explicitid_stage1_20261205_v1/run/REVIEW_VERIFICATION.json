@@ -1,0 +1,193 @@
+{
+  "checked_UTC": "2026-12-05T07:07:47.686202+00:00",
+  "passed": true,
+  "sealed_source_hashes": true,
+  "geometry_record_coverage": 512,
+  "stored_baseline_gate_bitwise_equal": true,
+  "recomputed_baseline_assignment_equal": true,
+  "internal_coverage": 128,
+  "internal_summary_reproduced": true,
+  "internal_upstream_and_RGB_hashes_equal": true,
+  "internal_fixed_history_gate_equal": true,
+  "eight_rank_GPU_smoke_passed": true,
+  "parameter_locks_calibration_only_reproduced": true,
+  "anchor_GS_same_internal_IDs_and_metrics": true,
+  "changed_internal_windows": {
+    "G1": [
+      192,
+      560,
+      747
+    ],
+    "G2": [
+      192,
+      560,
+      747
+    ],
+    "G3": [
+      192,
+      1299,
+      1338
+    ],
+    "G4": [
+      192,
+      1299,
+      1338
+    ]
+  },
+  "assignment_changes_training512": {
+    "G1": {
+      "fixed": 5,
+      "damaged": 0,
+      "net": 5,
+      "fixes_from_baseline_conflict_losers": 5,
+      "fixes_from_baseline_wrong_ranking": 0,
+      "damage_cases": []
+    },
+    "G2": {
+      "fixed": 5,
+      "damaged": 0,
+      "net": 5,
+      "fixes_from_baseline_conflict_losers": 5,
+      "fixes_from_baseline_wrong_ranking": 0,
+      "damage_cases": []
+    },
+    "G3": {
+      "fixed": 9,
+      "damaged": 1,
+      "net": 8,
+      "fixes_from_baseline_conflict_losers": 8,
+      "fixes_from_baseline_wrong_ranking": 1,
+      "damage_cases": [
+        {
+          "index": 5076,
+          "scene": "scene0407_01",
+          "partition": "check",
+          "query": 30,
+          "gt": 3,
+          "eligible": true,
+          "history_status": "reliable_history_candidate",
+          "correct_words": [
+            1
+          ],
+          "baseline_rank": 1,
+          "rank": 1,
+          "conflict": true,
+          "conflict_winner": true,
+          "conflict_loser": false,
+          "same_class_wrong_feature_top1": false,
+          "cosine_margin": 0.5935438871383667,
+          "geometry_available": true,
+          "assigned_correct": false,
+          "p_new": 0.1812843382358551,
+          "predicted_class_correct": true,
+          "feature_top1_relation": "correct",
+          "feature_top1_similarity": 0.9831982254981995,
+          "correct_geometry": [
+            0.8247968554496765
+          ],
+          "wrong_geometry": [
+            0.0005975126405246556,
+            0.00015258934581652284,
+            5.550286005018279e-05,
+            3.4857646824093536e-05
+          ],
+          "candidate_cos": [
+            0.3896543085575104,
+            0.9831982254981995,
+            0.3453885614871979,
+            0.036716531962156296,
+            0.24322012066841125
+          ],
+          "candidate_geo": [
+            0.0005975126405246556,
+            0.8247968554496765,
+            0.00015258934581652284,
+            5.550286005018279e-05,
+            3.4857646824093536e-05
+          ],
+          "candidate_words": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "G4": {
+      "fixed": 9,
+      "damaged": 1,
+      "net": 8,
+      "fixes_from_baseline_conflict_losers": 8,
+      "fixes_from_baseline_wrong_ranking": 1,
+      "damage_cases": [
+        {
+          "index": 5076,
+          "scene": "scene0407_01",
+          "partition": "check",
+          "query": 30,
+          "gt": 3,
+          "eligible": true,
+          "history_status": "reliable_history_candidate",
+          "correct_words": [
+            1
+          ],
+          "baseline_rank": 1,
+          "rank": 1,
+          "conflict": true,
+          "conflict_winner": true,
+          "conflict_loser": false,
+          "same_class_wrong_feature_top1": false,
+          "cosine_margin": 0.5935438871383667,
+          "geometry_available": true,
+          "assigned_correct": false,
+          "p_new": 0.1812843382358551,
+          "predicted_class_correct": true,
+          "feature_top1_relation": "correct",
+          "feature_top1_similarity": 0.9831982254981995,
+          "correct_geometry": [
+            0.8032965064048767
+          ],
+          "wrong_geometry": [
+            0.0005039783427491784,
+            0.00011966208694502711,
+            4.4215776142664254e-05,
+            3.440665386733599e-05
+          ],
+          "candidate_cos": [
+            0.3896543085575104,
+            0.9831982254981995,
+            0.3453885614871979,
+            0.036716531962156296,
+            0.24322012066841125
+          ],
+          "candidate_geo": [
+            0.0005039783427491784,
+            0.8032965064048767,
+            0.00011966208694502711,
+            4.4215776142664254e-05,
+            3.440665386733599e-05
+          ],
+          "candidate_words": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "GS_anchor_displacement_over_common_radius": {
+    "median": 0.01532998587936163,
+    "p95": 0.06428854167461395,
+    "max": 0.9990512728691101
+  },
+  "performance_comparison_valid": false,
+  "performance_reason": "G0 runs first per new clip; SpatialInitializer.Proposals retains a 16-entry RGB-keyed LRU across model.reset(). Later variants reuse same RGB proposals, so timing and peak allocation include unequal SAM cache misses/workspaces. Do not claim geometry speeds up inference or reduces memory.",
+  "valid_geometry_tensor_storage_mean_bytes": 84256,
+  "formal1860_executed": false,
+  "new_GPU_jobs": 0
+}

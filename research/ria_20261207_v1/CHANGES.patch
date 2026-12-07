@@ -1,0 +1,19 @@
+--- /space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1/source/streamid/model.py	2026-12-05 15:23:55.000000000 +0800
++++ /space/mawb/ria_20261207_v1/source/streamid/model.py	2026-12-07 13:59:54.000000000 +0800
+@@ -47,7 +47,15 @@
+         things=local['kept'];active=things.clone();active[list(meta['stuff_indices'])]=True
+         assignment_debug={}
+         if getattr(self.identity,'is_explicit',False):
+-            output=self.identity.runtime(features[0,things],self.memory)
++            current=None
++            if hasattr(self.identity,'runtime_scene') or getattr(self,'ria_observer',None):
++                current=record_from_frame(result,0,membership.new_zeros(c.tokens_per_frame*c.children,c.id_slots+2),c.children,c.ome_median_iterations)
++            if hasattr(self.identity,'runtime_scene'):
++                output=self.identity.runtime_scene(features[0,things],self.memory,current,self.scene_records,result['token_membership'][0,0,:,things],self.ome)
++            else:output=self.identity.runtime(features[0,things],self.memory)
++            if getattr(self,'ria_observer',None):
++                self.ria_observer(self,features[0,things],current,self.scene_records,result['token_membership'][0,0,:,things],things,output)
++            self.ria_last_output=output
+             ids=torch.full_like(classes,-1);chosen,assignment_debug=self.identity.assign(output,self.memory.used);ids[things]=chosen
+             logits=features.new_full((1,len(classes),c.id_slots+1),-1e4);logits[...,-1]=0
+             logits[0,things]=output['log_probs'].to(logits.dtype)

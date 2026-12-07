@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "B0c:initial_equivalence_gate_isolation_empty_inputs_finite_backward",
+    "B1:initial_equivalence_gate_isolation_empty_inputs_finite_backward",
+    "B2:initial_equivalence_gate_isolation_empty_inputs_finite_backward",
+    "B3:initial_equivalence_gate_isolation_empty_inputs_finite_backward",
+    "original_ID_loss_exact_equivalence",
+    "B0c_has_exact_original_parameter_schema",
+    "only_model_runtime_hook_changed",
+    "OME_and_GroupEncoder_frozen",
+    "geometry_inadequacy_not_contradiction",
+    "ID0_valid",
+    "child_order_invariance"
+  ],
+  "modified_baseline_files": [
+    "streamid/model.py"
+  ],
+  "GPU_verified": false
+}

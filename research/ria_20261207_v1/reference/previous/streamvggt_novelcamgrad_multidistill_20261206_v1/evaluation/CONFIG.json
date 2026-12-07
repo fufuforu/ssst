@@ -1,0 +1,53 @@
+{
+  "training_job": 89557,
+  "model": "frozen official StreamVGGT teacher + trained student geometry/task heads",
+  "new_training_updates": 0,
+  "same_samples_as_public_SIU3R": true,
+  "windows": 1860,
+  "contexts": 2,
+  "targets": 6,
+  "novel": 4,
+  "training_contexts": 2,
+  "precision": "FP32",
+  "seed": 42,
+  "requested_node": null,
+  "GPUs": 8,
+  "protocol": "user_selected_all6_approx_S2GS_protocol_v4",
+  "primary_RGB": "all6 float/fixed1 PSNR and torchmetrics SSIM",
+  "mIoU": "Thing classes3..20, per-frame union-present, full frame FP incl GT void; empty-frame undefined",
+  "T_mIoU": "per-GT best fixed semantic-compatible predicted global ID, reuse across GT permitted",
+  "T_SR": "per-GT best fixed class-agnostic predicted global ID, reuse permitted; nonempty in all GT-visible frames",
+  "temporal_GT": "all GT Things, >=1px visible, include single-view; unmatched0; object-weighted occurrences",
+  "adapted_identity_range": "all native predicted positive global IDs<=256, Stuff/void instance0; no arbitrary cutoff100",
+  "semantic_adapter": "native0..19 plus255void to common1..20 plus0void",
+  "native_camera_policy": "predicted Context/K; auxiliary Novel RGB camera only, verify causal duplicate Context and unit scale; alternative gt_aligned entry retained",
+  "exact_S2GS_reproduction": false,
+  "metric_choices_selected_on_SIU3R_before_StreamVGG_evaluation": true,
+  "outputs": "all predicted semantic/instance labels compressed NPZ; per-window JSON; few RGB examples; no new model checkpoint",
+  "training_root": "/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1",
+  "variant": "novelcamgrad_multidistill_v1",
+  "required_final_step": 4172,
+  "required_epochs": 4,
+  "partitions": [
+    "4090"
+  ],
+  "checkpoint_loading": "strict all non-teacher state + pinned official frozen teacher; no optimizer loading or model checkpoint copy",
+  "output_policy": "compressed semantic/instance labels, per-window JSON and <=8RGB examples; no dataset copy or new checkpoint",
+  "diagnostic_png_metrics": "retained historical auxiliary fields; raw_uint8 wraparound metrics explicitly invalid, never primary",
+  "rendering_modes": [
+    "online",
+    "final_scene"
+  ],
+  "primary_scope": "all_target6",
+  "fixed_NEW_threshold": 0.18864953517913818,
+  "post_training_calibration": false,
+  "camera_protocol": "anysplat_style_existing_causal_student",
+  "uses_target_RGB_for_camera": true,
+  "evaluation_camera_protocols": [
+    "anysplat_style_existing_causal_student",
+    "gt_aligned"
+  ],
+  "uses_GT_cameras": false,
+  "user_default_for_future_evaluation": "AnySplat-style predicted Novel cameras, unless explicitly requested otherwise",
+  "training_camera_protocol": "anysplat_style_existing_causal_student"
+}

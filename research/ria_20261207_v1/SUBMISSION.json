@@ -1,0 +1,25 @@
+{
+  "submitted_Asia_Shanghai": "2026-12-07T14:26:54.262832+08:00",
+  "jobs": {
+    "train": 89599,
+    "evaluate": 89600,
+    "summary": 89601
+  },
+  "dependencies": {
+    "evaluate": "afterok:89599",
+    "summary": "afterok:89600"
+  },
+  "resource": {
+    "train": "3dimage-17,8x4090,32CPU,240G",
+    "evaluate": "3dimage-17,8x4090,32CPU,200G",
+    "summary": "3dimage-17,1x4090 allocated; CPU summary,4CPU,32G"
+  },
+  "acceptance_snapshot": "             JOBID PARTITION                         NAME    STATE       TIME               NODELIST(REASON)\n             89601      4090                  RIA_summary  PENDING       0:00                   (Dependency)\n             89600      4090                 RIA_evaluate  PENDING       0:00                   (Dependency)\n             89599      4090                    RIA_train  PENDING       0:00                         (None)\n",
+  "acceptance_check_returncode": 0,
+  "GPU_gate_verified": false,
+  "training_complete": false,
+  "evaluation_complete": false,
+  "source_seal_sha256": "c4436e4d1cc8695fc2c58945a7776bcc575904e4f9a768cef12dfa54db19f6f1",
+  "polling_stopped": true,
+  "note": "Single bounded scheduler acceptance snapshot only; RUNNING is not a GPU receipt; test-only IDs89595/89596/89597 are not actual experiment jobs."
+}

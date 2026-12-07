@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "syntax": true,
+  "slurm_bash_syntax": true,
+  "sealed_files": 121,
+  "source_seal_sha256": "c4436e4d1cc8695fc2c58945a7776bcc575904e4f9a768cef12dfa54db19f6f1"
+}
