@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": {
+    "ID0_new_ID_Stuff_unknown_ambiguous_protection": true,
+    "dynamic_threshold_not_TopK_duplicate_coverage_ID_depth_separation_and_zero_threshold": true,
+    "batched_child_projection_error_localization_occlusion_and_invalid_predicted_depth": true,
+    "actual_Model_OME_ID_all_and_zero_threshold_bitwise_parity_no_hidden_rejected_debug_tokens": true,
+    "reset_has_no_cross_scene_state_or_RNG_leak": true
+  },
+  "GPU_verified": false,
+  "training_updates": 0
+}
