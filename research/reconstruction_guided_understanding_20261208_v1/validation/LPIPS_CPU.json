@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "pinned": true,
+  "offline": true,
+  "same_image_zero": true,
+  "metric": "LPIPS_VGG_netlin_v0.1"
+}

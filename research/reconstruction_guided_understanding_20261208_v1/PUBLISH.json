@@ -1,0 +1,17 @@
+{
+  "server_root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
+  "final_results_published": false,
+  "branch": "research/reconstruction-guided-understanding-20261208",
+  "repository": "fufuforu/ssst",
+  "directory": "research/reconstruction_guided_understanding_20261208_v1",
+  "source_seal_sha256": "219fd7d3559c25cf8fb988fd00a23da4d4aeaeaa856320c45829bb12d72c1747",
+  "GPUs": 8,
+  "polling_stopped": true,
+  "GPU_verified": false,
+  "partition": "a6000,3090,4090",
+  "state_basis": "Single submission acceptance snapshot PENDING 2026-12-08T09:54:44+08:00",
+  "RIA_cleanup_net_bytes": 3064627183,
+  "job": 90046,
+  "B0c_preserved": true,
+  "single_node": true
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Reconstruction-guided Object Understanding",
+  "variants": [
+    "U0",
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "base": 89557,
+  "identity": "RIA_B0c_frozen",
+  "train_windows": 8337,
+  "context": 2,
+  "novel": 2,
+  "epochs": 4,
+  "updates": 4172,
+  "world": 8,
+  "seed": 42,
+  "eval_windows": 1860,
+  "eval_context": 2,
+  "eval_novel": 4,
+  "original_trainable": [
+    "objects.layers.*",
+    "objects.classifier.*",
+    "objects.anchor_projection.*",
+    "objects.object_projection.*",
+    "objects.logit_scale"
+  ],
+  "other_original_parameters_frozen": true,
+  "oracle": false,
+  "retokenization": false,
+  "partition": "a6000,3090,4090",
+  "GPU": 8,
+  "nice": 10000,
+  "resource_reason": "User explicitly expanded to3090/4090 in addition toA6000; single job/single node8GPU; reduced priority; allU groups in one allocation for common hardware; Retokenization job unchanged",
+  "GPU_verified": false,
+  "root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
+  "github_branch": "research/reconstruction-guided-understanding-20261208",
+  "github_directory": "research/reconstruction_guided_understanding_20261208_v1"
+}

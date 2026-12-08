@@ -1,0 +1,7 @@
+{
+  "path": "/space/mawb/reconstruction_guided_understanding_20261208_v1/runtime/cache/torch/hub/checkpoints/vgg16-397923af.pth",
+  "source": "/space/mawb/.cache/torch/hub/checkpoints/vgg16-397923af.pth",
+  "sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+  "LPIPS_linear_weights": "/space/mawb/streamvggt_2view_adapt_a2sam2048_20261202_v1/runtime/environment/lib/python3.11/site-packages/lpips/weights/v0.1/vgg.pth",
+  "LPIPS_linear_weights_sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868"
+}
