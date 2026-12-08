@@ -9,3 +9,5 @@ assets为240原始字节副本；运行源码和派生路径manifest在本实验
 保留所有原冻结范围、训练预算、A2 Loss、89557+B0c初始化、U0-U3与1860评测清单。不要引入Retokenization，不干预其240作业或文件。105无Slurm，PID仅代表启动而非完成；实际验证以收据为准。
 
 GitHub使用同U分支，迁移代码/协议/验证/交接可发布；禁止上传原权重、数据、optimizer、环境、凭据。105和240均不保存本机GitHub凭据。
+
+启动故障更新：用户级管理器会在无会话时停止，故本任务已为mawb启用Linger（原值no，当前用户无sudo即可设置）。仅作为本实验用户服务持久化的标准OS配置；流水线退出时恢复no，收据migration/LINGER_RESTORE.json。任务文件仍仅写本根。有效服务ugo-m105-20261208-r2.service，连接无需保持，不再使用旧wait连接或旧PID。

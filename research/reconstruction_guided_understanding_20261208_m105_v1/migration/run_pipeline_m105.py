@@ -20,3 +20,8 @@ try:
  write('PIPELINE_EXIT.json',dict(status='COMPLETED',exit_code=0,seconds=time.time()-start))
 except BaseException:
  write('PIPELINE_EXIT.json',dict(status='FAILED',stage=stage,seconds=time.time()-start,traceback=traceback.format_exc()));raise
+
+finally:
+ # Restore original account lifecycle after this one authorized task exits.
+ restore=subprocess.run(['loginctl','disable-linger','mawb'],capture_output=True,text=True)
+ write('migration/LINGER_RESTORE.json',dict(returncode=restore.returncode,restored_original_no=restore.returncode==0,stderr=restore.stderr,unix=time.time()))

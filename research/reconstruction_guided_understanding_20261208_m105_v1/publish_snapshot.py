@@ -7,6 +7,8 @@ names += ['AGENTS.md','SUBMISSION_M105.json','PIPELINE_EXIT.json','migration/ADA
 names += [str(p.relative_to(ROOT)) for p in (ROOT/'migration').glob('*.py')]
 names += ['AGENTS.md','SUBMISSION_M105.json','PIPELINE_EXIT.json','migration/ADAPTATION.json','migration/DATA_ASSET_VALIDATION.json','migration/RUNTIME_CUDA_RENDERER.json','migration/TRANSFER_COMPLETE.json','migration/MIGRATION_M105_ZH.md','migration/SWITCHOVER.json','migration/MIGRATION_SUMMARY.json']
 names += [str(p.relative_to(ROOT)) for p in (ROOT/'migration').glob('*.py')]
+names += ['AGENTS.md','SUBMISSION_M105.json','PIPELINE_EXIT.json','migration/ADAPTATION.json','migration/DATA_ASSET_VALIDATION.json','migration/RUNTIME_CUDA_RENDERER.json','migration/TRANSFER_COMPLETE.json','migration/MIGRATION_M105_ZH.md','migration/SWITCHOVER.json','migration/MIGRATION_SUMMARY.json']
+names += [str(p.relative_to(ROOT)) for p in (ROOT/'migration').glob('*.py')]
 names+=['source','validation','evaluation/data_adapter.py','evaluation/evaluate.py','evaluation/loader.py','evaluation/selected_metrics.py','evaluation/rgb_metrics.py','results','cleanup/RIA_CLEANUP.json','cleanup/RIA_CLEANUP_PLAN.json','reference/RIA_SUMMARY.json','reference/RIA_REVIEWED_RESULTS_ZH.md','reference/RIA_REVIEW.json','reference/RIA_TRAIN_COMPLETE.json','reference/LITERATURE_SHA256.json']
 for v in ['U0','U1','U2','U3']:
     names += [f'run/{v}/STARTED.json',f'run/{v}/COMPLETE.json']+[f'run/{v}/COMPLETE_rank{k}.json' for k in range(8)]
