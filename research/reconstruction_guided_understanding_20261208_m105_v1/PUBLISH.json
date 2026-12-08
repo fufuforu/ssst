@@ -1,6 +1,6 @@
 {
   "service": "inactive; all3 starts terminated",
-  "source_seal_sha256": "c67fc4f4edf4611c982e321c9bb0c535a98f13effc440e1c68374f4cd75aa845",
+  "source_seal_sha256": "aaca91b0ed0885236856189273dd4ee561f8b2823cfc244bd72f55732c1991f4",
   "ssh": "mawb@192.168.1.105",
   "migration_files": 253231,
   "source_directory_retained": "research/reconstruction_guided_understanding_20261208_v1",
