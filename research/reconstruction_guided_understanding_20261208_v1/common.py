@@ -35,14 +35,12 @@ def load(variant,device='cuda',trained=False):
     model.identity.load_state_dict(idck['head'],strict=True)
     del ck,idck
     model.requires_grad_(False)
-    # Exactly the same original parameter scope in every arm; SAM initialization stays fixed.
-    for name,p in model.objects.named_parameters():
-        if name.startswith(('layers.','classifier.','anchor_projection.','object_projection.')) or name=='logit_scale':p.requires_grad_(True)
+    # User scope: every original parameter remains frozen.
     if variant!='U0':model.objects.history_guidance=HistoryUnderstanding(c,variant)
-    if trained:
-        receipt=json.loads((ROOT/f'run/{variant}/COMPLETE.json').read_text());assert receipt['updates']==4172
+    if trained and variant!='U0':
+        receipt=json.loads((ROOT/f'run/{variant}/COMPLETE.json').read_text());assert receipt['updates']==500
         p=Path(receipt['checkpoint']);assert sha(p)==receipt['sha256']
-        state=torch.load(p,map_location='cpu',weights_only=False);assert state['variant']==variant and state['step']==4172
+        state=torch.load(p,map_location='cpu',weights_only=False);assert state['variant']==variant and state['step']==500
         expected={n for n,p in model.objects.named_parameters() if p.requires_grad}
         assert set(state['trainable_objects'])==expected
         model.objects.load_state_dict(state['trainable_objects'],strict=False)

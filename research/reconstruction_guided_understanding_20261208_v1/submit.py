@@ -1,8 +1,8 @@
 import json,subprocess,datetime,hashlib
 from pathlib import Path
-R=Path('/space/mawb/reconstruction_guided_understanding_20261208_retry2')
+R=Path('/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1')
 assert not (R/'SUBMISSION.json').exists(),'Refuse duplicate submission'
-for name in ['CPU_VALIDATION','SHARED_SCOPE_CONTRACT','ASSETS','LPIPS_CPU','CODE_VALIDATION']:
+for name in ['CPU_VALIDATION','FULL_FREEZE_CPU','ASSETS','LPIPS_CPU','CODE_VALIDATION']:
     assert json.loads((R/'validation'/f'{name}.json').read_text())['passed'],name
 assert json.loads((R/'cleanup/RIA_CLEANUP.json').read_text())['status']=='COMPLETED'
 subprocess.run(['sha256sum','--check','--quiet','SOURCE_SHA256SUMS'],cwd=R,check=True)
@@ -10,7 +10,7 @@ with (R/'SUBMIT.lock').open('x') as f:f.write(datetime.datetime.now().isoformat(
 result=subprocess.run(['sbatch','--parsable','pipeline.sbatch'],cwd=R,capture_output=True,text=True,check=True);job=int(result.stdout.strip().split(';')[0])
 snapshot=subprocess.run(['squeue','-j',str(job),'-o','%.18i %.18P %.24j %.8T %.10M %.30R'],capture_output=True,text=True,check=True).stdout
 now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
-receipt=dict(job=job,submitted=now,root=str(R),partition='3090,4090',GPUs=8,nodes=1,nice=10000,variants=['U0','U1','U2','U3'],train_updates_per_variant=4172,evaluation_windows_per_variant=1860,
+receipt=dict(job=job,submitted=now,root=str(R),partition='3090,4090',GPUs=8,nodes=1,nice=10000,variants=['U0','U1','U2','U3'],train_updates_per_variant=dict(U0=0,U1=500,U2=500,U3=500),evaluation_windows_per_variant=1860,
     order='runtime gate -> all4 three-step gates -> verify -> U0 train/eval -> U1 train/eval -> U2 train/eval -> U3 train/eval -> summary -> publication snapshot',
     single_allocation_common_hardware=True,GPU_verified=False,training_verified=False,retokenization_job_unchanged=90041,acceptance_snapshot=snapshot,polling_stopped=True,source_seal_sha256=hashlib.sha256((R/'SOURCE_SHA256SUMS').read_bytes()).hexdigest())
 (R/'SUBMISSION.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')

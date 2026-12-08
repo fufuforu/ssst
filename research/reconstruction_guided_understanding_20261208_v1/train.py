@@ -73,12 +73,12 @@ def main():
     try:
         startup=startup_state(run,rank,dist)
         if startup['mode']=='complete':
-            receipt=startup['receipt'];assert receipt['updates']==4172 and sha(receipt['checkpoint'])==receipt['sha256'];return
+            receipt=startup['receipt'];assert receipt['updates']==500 and sha(receipt['checkpoint'])==receipt['sha256'];return
         if not smoke:
             gate=json.loads((ROOT/'validation/GPU_GATE_COMPLETE.json').read_text());assert gate['passed']
         model=load(variant);model.train();frozen_before=frozen_hash(model)
         named=[(n,p) for n,p in model.named_parameters() if p.requires_grad];params=[p for n,p in named]
-        assert all(n.startswith('objects.') for n,p in named) and all(not p.requires_grad for p in model.identity.parameters())
+        assert named and all(n.startswith('objects.history_guidance.') for n,p in named) and all(not p.requires_grad for p in model.identity.parameters())
         groups=[dict(params=[p for n,p in named if (p.ndim>1)==decay],weight_decay=.05 if decay else 0.) for decay in [True,False]]
         optimizer=ZeroRedundancyOptimizer(groups,optimizer_class=torch.optim.AdamW,lr=1e-4,betas=(.9,.95),eps=1e-8,foreach=False)
         protocol=json.loads((ROOT/'DATA_PROTOCOL.json').read_text());assert sha(protocol['manifest'])==protocol['sha256']
@@ -96,14 +96,14 @@ def main():
             step=ck['step'];epoch0=ck['epoch'];offset=ck['offset'];assert step==local['step']==receipt['step'];del ck,local
         else:assert startup['mode']=='fresh'
         initial={n:p.detach().clone() for n,p in named} if smoke else None
-        if rank==0:write(run/'STARTED.json',dict(variant=variant,updates=4172,world=8,epochs=4,windows=8337,seed=42,frozen_sha256=frozen_before,trainable=[n for n,p in named],trainable_parameters=sum(p.numel() for p in params),resume_step=step))
+        if rank==0:write(run/'STARTED.json',dict(variant=variant,updates=500,world=8,epochs_budget=None,windows=8337,update_budget=500,seed=42,frozen_sha256=frozen_before,trainable=[n for n,p in named],trainable_parameters=sum(p.numel() for p in params),resume_step=step))
         tick=time.time()
         for epoch in range(epoch0,4):
             sampler.set_epoch(epoch)
             for position,index in enumerate(sampler):
                 if epoch==epoch0 and position<offset:continue
                 batch=move_batch(dataset[index],'cuda');optimizer.zero_grad(set_to_none=True)
-                for group in optimizer.param_groups:group['lr']=schedule(step,4172)['lr']
+                for group in optimizer.param_groups:group['lr']=schedule(step,500)['lr']
                 torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
                 loss,details,result=objective(model,batch);loss.backward();average_gradients(params,world)
                 assert all(p.grad is None for n,p in model.named_parameters() if not p.requires_grad)
@@ -113,10 +113,7 @@ def main():
                 with (run/f'train_rank{rank}.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
                 if smoke and step>=3:
                     changed=[n for n,p in named if not torch.equal(p,initial[n])]
-                    assert any(n.startswith('objects.layers.') for n in changed)
-                    assert any(n.startswith('objects.classifier.') for n in changed)
-                    assert any(n.startswith('objects.object_projection.') for n in changed)
-                    if variant!='U0':assert any(n.startswith('objects.history_guidance.') for n in changed)
+                    assert changed and all(n.startswith('objects.history_guidance.') for n in changed)
                     assert frozen_hash(model)==frozen_before
                     dest=run/f'roundtrip_rank{rank}.pt';atomic_save(trainable_state(model),dest);reloaded=torch.load(dest,map_location='cpu',weights_only=False)
                     assert all(torch.equal(reloaded[n],p.detach().cpu()) for n,p in model.objects.named_parameters() if p.requires_grad)
@@ -126,19 +123,21 @@ def main():
                     write(ROOT/f'validation/{variant}_TRAIN_rank{rank}.json',dict(passed=True,variant=variant,steps=3,changed=changed,frozen_unchanged=True,checkpoint_roundtrip=True,RGB_only_step=True,GPU=torch.cuda.get_device_name(),seconds=time.time()-tick))
                     dist.barrier();return
                 del batch,loss,result;model.reset();gc.collect()
-                if not smoke and (step%500==0 or position+1==len(sampler)):
+                if not smoke and (step%100==0 or position+1==len(sampler) or step==500):
                     ep,off=(epoch+1,0) if position+1==len(sampler) else (epoch,position+1)
                     save(run,model,optimizer,step,ep,off,rank,world)
-        assert step==4172 and frozen_hash(model)==frozen_before
+                if not smoke and step>=500:break
+            if not smoke and step>=500:break
+        assert step==500 and frozen_hash(model)==frozen_before
         import hashlib
         head_hash=hashlib.sha256()
         for n,p in named:head_hash.update(n.encode());head_hash.update(p.detach().cpu().contiguous().numpy().tobytes())
         write(run/f'COMPLETE_rank{rank}.json',dict(passed=True,updates=step,world=world,frozen_unchanged=True,frozen_sha256=frozen_before,trainable_sha256=head_hash.hexdigest(),seconds=time.time()-tick))
         dist.barrier()
         if rank==0:
-            checkpoint=run/'checkpoints/step_004172/objects.pt'
+            checkpoint=run/'checkpoints/step_000500/objects.pt'
             assert all(json.loads((run/f'COMPLETE_rank{k}.json').read_text())['passed'] and json.loads((run/f'COMPLETE_rank{k}.json').read_text())['trainable_sha256']==head_hash.hexdigest() for k in range(8))
-            write(run/'COMPLETE.json',dict(status='COMPLETED',variant=variant,updates=4172,epochs=4,world=8,checkpoint=str(checkpoint),sha256=sha(checkpoint),frozen_unchanged=True))
+            write(run/'COMPLETE.json',dict(status='COMPLETED',variant=variant,updates=500,epochs_completed=None,world=8,checkpoint=str(checkpoint),sha256=sha(checkpoint),frozen_unchanged=True))
         dist.barrier()
     except Exception:write(run/f'FAILED_rank{rank}.json',dict(step=step,traceback=traceback.format_exc()));raise
     finally:

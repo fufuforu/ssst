@@ -1,21 +1,22 @@
 {
-  "GPU_verified": false,
-  "source_seal_sha256": "97b1789f444ebc39f938f9fdf456cdf24a20deb1f818cb5c150be25a2272f445",
   "branch": "research/reconstruction-guided-understanding-20261208",
-  "prior_job90092": "Failed U0 smoke startup race after8rank runtime passed; formal0updates",
-  "repository": "fufuforu/ssst",
-  "job": 90134,
-  "state_basis": "Single acceptance PENDING 2026-12-08T15:38:16+08:00",
-  "directory": "research/reconstruction_guided_understanding_20261208_v1",
-  "model_source_unchanged": true,
-  "partition": "3090,4090",
-  "prior_job90131": "Failed prelaunch seal1second; model not loaded",
-  "polling_stopped": true,
-  "fixes": [
-    "rank0 startup snapshot broadcast",
-    "generated handoff README excluded from actual code seal"
-  ],
+  "all_original_parameters_frozen": true,
+  "source_seal_sha256": "0547be8ab36220650f94e912216c81e702347c749abeca5618420987bed8de52",
+  "old_job90134": "cancelled by user scope change",
   "GPUs": 8,
-  "formal_training_verified": false,
-  "server_root": "/space/mawb/reconstruction_guided_understanding_20261208_retry2"
+  "server_root": "/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1",
+  "GPU_verified": false,
+  "only_trainable": "objects.history_guidance.*",
+  "updates": {
+    "U1": 500,
+    "U0": 0,
+    "U2": 500,
+    "U3": 500
+  },
+  "repository": "fufuforu/ssst",
+  "job": 90261,
+  "base": "Original89557+B0c,no finetunedU0 inheritance",
+  "acceptance": "PENDING",
+  "partition": "3090,4090",
+  "polling_stopped": true
 }

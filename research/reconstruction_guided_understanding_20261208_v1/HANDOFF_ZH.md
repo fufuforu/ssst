@@ -1,53 +1,15 @@
-# U系列中文交接：Reconstruction-guided Object Understanding
+# 最新有效实验：全冻结89557，新增模块500步
 
-提交时间：2026-12-08T15:38:16.851855+08:00。独立根`/space/mawb/reconstruction_guided_understanding_20261208_retry2`。
+根/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1，唯一作业90261，2026-12-08 20:38提交，3090/4090单节点8卡，接收PENDING。已停止轮询，完整GPU门禁与训练尚未核实。
 
-## 当前作业与状态
+用户最新指令：优先快速验证新增机制，全部原参数冻结。加载原89557 step4172+B0c身份head；不继承90134微调结果。U0零训练原样对照；U1/U2/U3仅objects.history_guidance.*各500步（原预算约12%），同seed42原8337训练窗口顺序，固定500步最终checkpoint，不按正式集挑选或自动延长。四组仍1860评测窗口2Context+4Novel。新模块结构、原A2 Loss和数据协议不变。
 
-唯一有效作业 **90134**：一个单节点8GPU流水线，资源范围3090/4090（用户最新指令），nice10000低优先级，不复制实验。四组在同一实际分配内运行，GPU型号/节点以后以收据为准。Retokenization90041和其他作业未修改、未取消、未抢占。
+原Decoder/Class/Membership/SAM初始化/重建/相机深度/StreamVGGT/GSDecoder/OME/GroupEncoder/B0c全部冻结。冻结不等于no_grad包理解路径：原Decoder与输出头仍对新增模块输入反向。完整CPU模型严格89557+B0c加载、所有原参数冻结、仅新增28个参数张量可训练、冻结原头输入梯度通过，见validation/FULL_FREEZE_CPU.json。CPU结构/生成/监督映射和启动同步测试通过。新GPU三步必须证明仅新增模块变化、全部旧参数无grad/哈希不变；旧微调门禁不可替代。
 
-一次有界接收快照：
-```
-JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)
-             90134          3090,4090             UGO_pipeline  PENDING       0:00                         (None)
-```
+旧90134按用户范围变更取消，U0最后观察2411步、最后提交2086步，checkpoint/logs保留于旧retry2，不作为新起点。此前90092/90131失败与105迁移日志均保留，不恢复旧作业。Retokenization不变。
 
-GPU门禁和正式训练尚未核实。只有CPU初始等价、生成/反向/监督映射、共同解冻范围、资产和离线LPIPS检查通过，不能把PENDING/RUNNING等同GPU成功。已停止轮询；依据/space/mawb/AGENTS.md“提交后只做一次有界状态核对”，等用户通知后再检查。
+流水线：runtime→U1/U2/U3三步→verify→U0直接评测→U1训练500/评测→U2训练500/评测→U3训练500/评测→summary。注意提交脚本旧的通用文字可能提四组训练，实际pipeline.sbatch/common.py/run/U0/COMPLETE明确U0=0；以本交接和SUBMISSION预算映射为准。
 
-## 方法与公平边界
+每组训练每100步保存新增Objects optimizer各rankRNG，末次step_000500。冻结checkpoint仅新增模块，不写原模型副本。恢复原step/optimizer/RNG，不重复从头训练。检查全部GPU收据和500更新/8rankhash后再审计1860结果与局部候选/Mask/类别可靠性，不能只看ID变化；物理scene聚类，单seed短预算仅探索信号。
 
-先读PROTOCOL_ZH.md、REFERENCES_ZH.md、EXPERIMENT.json、validation和cleanup收据。
-
-从89557正式step4172加载；身份仅使用RIA **B0c** 最终head，全部冻结。不继承B1/B2/B3。U0-U3共同微调objects四层Decoder、ClassHead、Membership两投影和logit_scale；原SAM/superpoint初始化与其他理解适配冻结。所有重建/GS Decoder/相机深度/StreamVGGT/原OME/GroupEncoder冻结。U1 Query在分类和Membership之前读取历史Token，U2软回渲补全，U3由历史+当前支持生成至多16个额外Query；无历史回退原路径，不继承ID，原NMS/竞争/NEW保留。
-
-训练历史也来自预测RGB-only场景，不把GT标签注入新模块。新增Query通过当前source provenance接受原A2 many-to-one监督，原系数不变，无新Loss。只使用2Context+2Novel、8337训练窗口、4epoch、8rankbatch8、seed42、4172步/组；正式1860窗口2Context+4Novel。RGB等冻结常数Loss不做无效反向，Novel/global mask与ID原Loss继续向理解提供梯度。单seed/两Context边界保留。
-
-## 流水线
-
-pipeline.sbatch：封存核验→8rank真实RGB gate（U0对原Model+B0c两帧精确重放、四组首帧无历史一致）→U0-U3分别三步梯度/冻结/新模块/回读/自由推理预检→verify_gate→逐组正式训练与评测→summarize→publish_snapshot。预检权重不作为正式起点。第一次实际GPU吞吐尚未知，不保证完成时刻。
-
-每组run/U*/CHECKPOINT.json指向已提交恢复点，仅保存可训练Objects+ZeRO各rank optimizer/RNG。中断按step/epoch/offset恢复，不从头追加训练。完成需4172步、冻结摘要不变、8ranktrainable权重hash相同与最终文件hash。若工程失败，先保存现场定位，禁止修改已运行封存源码或因缺结果重复训练。
-
-## 检查清单与结果
-
-下一次检查原作业90134的sacct/日志、validation与run/evaluation下FAILED。RUNTIME_rank0..7、U0-U3的TRAIN_rank0..7、GPU_GATE_COMPLETE必须passed；各run/U*/COMPLETE与8rank收据、eval每组COMPLETE_rank0..7和1860逐窗记录必须齐全。每组输出Online/Final及Context/Novel/All6原PSNR/SSIM/LPIPS/mIoU/T-mIoU/T-SR，局部Mask/GT候选召回/分类/可靠Query、遗漏/碎片化/误合并、NEW P/R、时延/显存。
-
-重点比较U1-U0、U2-U1、U3-U2的**当前帧局部理解**，不能只据ID变化或额外Query数量判成功。unknown、GT缺历史候选和生成候选独占召回分别记录。软回渲不是硬GT，预测几何误差仍可能伤害结果。原始trace与训练/评测JSONL保留。
-
-最终results/SUMMARY.json、RESULTS_ZH.md、COMPLETE生成后，再独立审核覆盖/指标/冻结/参数变化，人工补充中文结论；代码生成报告不能直接当最终审核。资源切换可能影响相对89567绝对重放，以本轮U0为公平参照，不擅自放宽门禁。
-
-## RIA清理与保留
-
-已删除11211个明确无用文件；净逻辑释放3064627183字节（约2.85GiB），细节cleanup/RIA_CLEANUP.json逐文件记录。B1/B2/B3的最终head与逐窗预测删除；联合恢复点先完整导出B0c参数/optimizer/各rank RNG并回读验证后才删除。
-
-B0c原件`/space/mawb/ria_20261207_retry1/checkpoints/B0c.pt`与新任务副本`reference/B0c.pt`均保留，SHA `7535af376f2678c0a6ba12eb795362f0fac9d0de9090b5d21bc5645793db51f2`；B0c独立恢复在原root/run/B0c_recovery。B0原89557模型及89567结果、B0/B0c预测、全部RIA诊断trace/逐窗JSON/报告/配置/必要验证/源码交接都保留。用途不明的缓存未删；不删除共享环境、数据和任何Retokenization文件。
-
-## GitHub
-
-独立分支research/reconstruction-guided-understanding-20261208，目录research/reconstruction_guided_understanding_20261208_v1。本次发布代码/协议/CPU验证/清理收据/提交交接，不发布未完成最终成绩。最终生成publication/staging后，用户检查时审核并用本机现有Git凭据同步结果，无需重复询问授权。服务器无push凭据，不向服务器复制凭据；不上传权重、optimizer、数据、环境或大量逐窗文件。
-
-## 当前唯一有效作业90134（覆盖所有旧作业/根目录）
-
-90092在18节点8×4090通过全部runtime门禁，U0对原B0c两帧逐位相等、U3真实生成最多5个Query；随后U0三步预检启动时rank0提前写STARTED导致慢rank误判旧运行，正式训练0更新。retry1修复为rank0统一快照并广播启动状态，CPU八延迟rank测试通过；90131又被启动前封存拦截（1秒），因为继承的动态HANDOFF/README被误封存，未加载模型。
-
-当前独立根/space/mawb/reconstruction_guided_understanding_20261208_retry2：保留rank启动修复，动态交接排除出seal，实际135个代码/协议/固定配置仍封存；提交后再次sha256sum完整通过。模型源码与原v1逐字节一致，Loss/初始化/预算不变，所有旧失败收据保存于reference。新作业90134只等待3090/4090单节点8卡，接收PENDING，新GPU门禁/训练尚未核实，停止轮询。原90092、90131、90046均不再恢复，105服务也不启动。
+先读PROTOCOL_ZH.md、SCOPE_CHANGE.json、validation/FULL_FREEZE_CPU.json和SUBMISSION.json。GitHub沿用U分支及原U发布目录，server_root以本文件为准。最终未产生，不声称完成。用户下一次检查原90261日志、FAILED与阶段收据，不循环等待。
