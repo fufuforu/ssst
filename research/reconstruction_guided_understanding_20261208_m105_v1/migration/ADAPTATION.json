@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "path_only_source_changes": [
+    {
+      "path": "cleanup_ria.py",
+      "original_sha256": "c3a5f8417ada91caec79465bfb421695fe6606b7ccf780c561d00734308f7e78",
+      "sha256": "9eeec5bc77d956244b62447db64515b03dba89c0c4614ad7b287c75909e2649e",
+      "kind": "path-only"
+    },
+    {
+      "path": "common.py",
+      "original_sha256": "9990d6b311aa3acf25410a43d6d6ff986a1641120df8c7b0fd1d4dc72d67d170",
+      "sha256": "f3af2cc52d985af50c04e6d9fdb56bc87b43be0f75128518eaaa6efd1e728ed6",
+      "kind": "path-only"
+    },
+    {
+      "path": "prepare_assets.py",
+      "original_sha256": "528aff4fb7c6ca52f89d0a0b2b480f04c786009c3b5991f279f313ebeb24b1f1",
+      "sha256": "b538233f3dff210eed3571785fe3e75b67e704dbb74439d2ca880608b8088da8",
+      "kind": "path-only"
+    },
+    {
+      "path": "prepare_jobs.py",
+      "original_sha256": "12474515057726b54d5709c368ba9043efc1129386574b7da8b58e63a1a01745",
+      "sha256": "d7b73646f86bd33640f1e188066254a2300c338a52b4a1f7e87fc275075c5c8c",
+      "kind": "path-only"
+    },
+    {
+      "path": "runtime.py",
+      "original_sha256": "502b9e8f8a4b5fa49be233f6e6511382d2fae96fd55c5ae8d6ffbe18be276c0c",
+      "sha256": "56b66dd118dc536939eab238315e4276ae1354b58b59446033f446f3b75b2c35",
+      "kind": "path-only"
+    },
+    {
+      "path": "submit.py",
+      "original_sha256": "099d99c61b76531f2561de068bd696ce8b5616d2998fa4c1ff10e27ae9bdcca7",
+      "sha256": "909ea132ee73b29f820e66860ef8d8b0f64a6771fc7fb57a04ef3a31ccf1f0d3",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/spatial.py",
+      "original_sha256": "c8b7e7f5b4dd07b584fa30604df2d03e42f108ab9a9d362e0c9bb07d6ad1a007",
+      "sha256": "e0ec57dc0f39310c011e98afa10afb1c460cca7f8669fd7b872f62cadaf71c39",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/diagnose_consistency.py",
+      "original_sha256": "0cf6b3867e58706f89be3f2ef494f2c055955677e936415bbeafb809258fbecb",
+      "sha256": "2b3b643731fda86d464a59b679f4a96445ab2f339898c312e434d9a842587df9",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/verify_consistency.py",
+      "original_sha256": "8a051cdcaa49f7a4a35f827cdac72cadd58f0870a58b8fc60edb7517d9000c50",
+      "sha256": "90c394310dfed8d16f528c0c90a62b42d59387986420688ad2f22cb7d04601ff",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/formal_train.py",
+      "original_sha256": "fa78d222469478e690e65cbd23b68c3a195aca2ad7aecb6d158d1bc817dfbec2",
+      "sha256": "d176dc7c2324a1ab9892987d13062ad67f1b8376d8729aa387ad39a074175ffe",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/gpu_preflight.py",
+      "original_sha256": "787694809b53e79f90469e735d548c40e5081e7bc35faa7124ac05dde7e10e6d",
+      "sha256": "3a57bce635c301c4a7c2ff0ec1b8d8bb13e7d4882c0e23d8a927404cc50f56d2",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/runtime.py",
+      "original_sha256": "4cf7eaef14e1be808e5f7f9e728abba3108f1e7bb8ee3f50a0560ceb04fdad8f",
+      "sha256": "101916384c6eafaed1acf0259c7cc03a604587e51735f86c7547c46ca7d7de9a",
+      "kind": "path-only"
+    },
+    {
+      "path": "source/streamid/serve_tensorboard.py",
+      "original_sha256": "2df7b01a4a741e829dbe217612b243abeb87f3c890d03eb11b7f0bfcbc360417",
+      "sha256": "c943c7d275264eb265b0ce6d0d8d912f156c995e3c9d8c8e26bf0d843e2e20c2",
+      "kind": "path-only"
+    },
+    {
+      "path": "evaluation/data_adapter.py",
+      "original_sha256": "dfa7b1551330c05f199142eeacad228216998d8a3bd962a9f40d7180898ac782",
+      "sha256": "130ba16be0850281fbdbddd3ea79723d0587c12edf05d13e9d285dae0e59fcbd",
+      "kind": "path-only"
+    },
+    {
+      "path": "evaluation/runtime.py",
+      "original_sha256": "6f29b2a2d49d6caac99fa846283bb7ee93e1707e1df0d77474036f6d13c015f5",
+      "sha256": "d49e450898a826f8c4d1d220bf3bb0db5da7a02ae9a5ba3f5203438e2e3975c9",
+      "kind": "path-only"
+    }
+  ],
+  "symlinks_rebased": [],
+  "original_manifest_sha256": "f573d3cdc5fe461a2ea160b05003e9fae7881b59d583fe515af6aad22ab23fb6",
+  "new_manifest_sha256": "4a04d4eafba246009b70434865784e582f18b942b6347428b3c7f6a5fd627d04",
+  "windows": 9962,
+  "new_audit_files": 1503,
+  "teacher_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+  "B0c_sha256": "7535af376f2678c0a6ba12eb795362f0fac9d0de9090b5d21bc5645793db51f2",
+  "host": "3dimage-5",
+  "root": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1",
+  "source_copy_retained": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1/assets/space/mawb/reconstruction_guided_understanding_20261208_v1",
+  "original_CPU_receipts_provenance": "240; must rerun target numerical and GPU contracts"
+}

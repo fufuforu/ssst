@@ -1,0 +1,72 @@
+{
+  "python": "3.11.15",
+  "torch": "2.7.0+cu126",
+  "torch_cuda": "12.6",
+  "cuda_available": true,
+  "devices": 8,
+  "GPUs": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 23950065664,
+      "kernel_passed": true
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25110904832,
+      "kernel_passed": true
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25110904832,
+      "kernel_passed": true
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25109987328,
+      "kernel_passed": true
+    },
+    {
+      "index": 4,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25107431424,
+      "kernel_passed": true
+    },
+    {
+      "index": 5,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25107300352,
+      "kernel_passed": true
+    },
+    {
+      "index": 6,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25107300352,
+      "kernel_passed": true
+    },
+    {
+      "index": 7,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25430786048,
+      "free_bytes": 25107300352,
+      "kernel_passed": true
+    }
+  ],
+  "renderer": {
+    "path": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1/assets/space/mawb/.cache/torch_extensions_backup/gsplat_cuda_partial_1406/gsplat_cuda.so",
+    "sha256": "82403af8b36fb4b64774afc7462ea6611896fcfe7a02785098bce9ff50d8d751"
+  },
+  "passed": true,
+  "renderer_forward": true,
+  "renderer_membership_backward": true
+}

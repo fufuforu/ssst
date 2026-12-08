@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "workers": 8,
+  "seconds": 549.174774646759,
+  "files": 253231,
+  "logical_bytes": 24802351343,
+  "missing": [],
+  "size_mismatch": [],
+  "mtime_mismatch": []
+}

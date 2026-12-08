@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "train_windows": 8337,
+  "val_windows": 1625,
+  "formal_windows": 1860,
+  "window_metadata_equal": true,
+  "file_stat_checks": 169354,
+  "original_B0c_hash": true,
+  "original89557_hash": true,
+  "actual_load_train_val_eval_endpoints": true
+}

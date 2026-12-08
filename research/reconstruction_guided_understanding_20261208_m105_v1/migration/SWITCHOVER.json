@@ -1,0 +1,11 @@
+{
+  "source_job": 90046,
+  "source_job_cancelled": true,
+  "source_updates": 0,
+  "source_was_held_pending": true,
+  "target_host": "3dimage-5",
+  "target_root": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1",
+  "time": "2026-12-08T11:12:51.683191+08:00",
+  "source_status_before_cancel": "JobId=90046 JobName=UGO_pipeline UserId=mawb(3920) GroupId=mawb(3920) MCS_label=N/A Priority=0 Nice=10000 Account=(null) QOS=normal JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=5-00:00:00 TimeMin=N/A SubmitTime=2026-12-08T09:54:44 EligibleTime=Unknown AccrueTime=2026-12-08T09:54:44 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T10:42:46 Scheduler=Main Partition=a6000,3090,4090 AllocNode:Sid=3dimage-cl-new:482035 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=8 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=32 MinMemoryNode=240G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/space/mawb/reconstruction_guided_understanding_20261208_v1/pipeline.sbatch WorkDir=/space/mawb/reconstruction_guided_understanding_20261208_v1 StdErr=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-90046.err StdIn=/dev/null StdOut=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-90046.out Power= MemPerTres=gpu:40960 TresPerNode=gres/gpu:8 TresPerTask=cpu:32 \n",
+  "other_jobs_untouched": true
+}

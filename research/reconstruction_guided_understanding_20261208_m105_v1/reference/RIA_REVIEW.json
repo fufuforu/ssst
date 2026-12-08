@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "train_updates": 4172,
+  "train_ranks": 8,
+  "eval_ranks": 8,
+  "windows": 1860,
+  "prediction_files_hashed": 18600,
+  "trace_files_hashed_and_recomputed": 1860,
+  "all_rank_head_hashes_equal": true,
+  "frozen_unchanged": true,
+  "checkpoints_hashed": true,
+  "source_seal_verified": true,
+  "metrics_reaggregated": true,
+  "diagnostics_recomputed": true,
+  "failed_receipts": [],
+  "B0_all5_metrics_exact_89567": true,
+  "fixed_closed_counts_identical": true,
+  "scan_clusters": 312,
+  "physical_scene_clusters": 142,
+  "physical_scene_CI95": {
+    "B1_vs_B0c": {
+      "existing_ID_accuracy": [
+        -0.007510104312163768,
+        0.0011148583074533814
+      ],
+      "NEW_precision": [
+        -0.02426144801850762,
+        0.007751935059812468
+      ],
+      "NEW_recall": [
+        -0.023972602739726012,
+        0.015732117939695433
+      ]
+    },
+    "B2_vs_B1": {
+      "existing_ID_accuracy": [
+        -0.0008541418664853108,
+        0.00479453490413027
+      ],
+      "NEW_precision": [
+        -0.008943159205895515,
+        0.01025492521082124
+      ],
+      "NEW_recall": [
+        0.0,
+        0.0
+      ]
+    },
+    "B3_vs_B2": {
+      "existing_ID_accuracy": [
+        -0.06169454711395431,
+        -0.034719188934566624
+      ],
+      "NEW_precision": [
+        -0.1435470667071248,
+        -0.07147404733925616
+      ],
+      "NEW_recall": [
+        -0.0031350426844896752,
+        0.0580123863838887
+      ]
+    }
+  },
+  "limitations": [
+    "Original SUMMARY bootstrap clusters312 scan IDs, not physical scenes; corrected physical-scene intervals attached",
+    "B1 records zero geometry placeholders; its geometry availability fields are not applicable",
+    "Peak allocated equals across arms because frozen frontend dominates and all heads co-reside; deployment adjustment is an estimate, not isolated deployment measurement"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETED",
+  "updates": 4172,
+  "epochs": 4,
+  "world": 8,
+  "windows": 8337,
+  "checkpoints": {
+    "B0c": "7535af376f2678c0a6ba12eb795362f0fac9d0de9090b5d21bc5645793db51f2",
+    "B1": "d009320acc3670735f5777075fbc17b06880e810c43b5202e11fa7a508f50c6c",
+    "B2": "8b81e3f94f32ef16174e75a1decf8bfa4f792038bbebad8ea060097c0c3aeddb",
+    "B3": "0d2a43a456de8ba2cc4b99f11129d9fddb52174d55d76956ff5e08a35074355f"
+  },
+  "frozen_unchanged": true
+}

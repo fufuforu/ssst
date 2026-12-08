@@ -1,0 +1,22 @@
+{
+  "service": "ugo-m105-20261208.service",
+  "source_seal_sha256": "c67fc4f4edf4611c982e321c9bb0c535a98f13effc440e1c68374f4cd75aa845",
+  "ssh": "mawb@192.168.1.105",
+  "migration_files": 253231,
+  "source_directory_retained": "research/reconstruction_guided_understanding_20261208_v1",
+  "source_job90046": "CANCELLED before training,0updates",
+  "host": "3dimage-5",
+  "GPUs": "8xRTX3090",
+  "migration_source_bytes": 24802351343,
+  "acceptance": "active/running 2026-12-08T11:16:52+08:00",
+  "full_U_GPU_gate_verified": false,
+  "polling_stopped": true,
+  "data_environment_CUDA_renderer_validated": true,
+  "branch": "research/reconstruction-guided-understanding-20261208",
+  "initial_SSH_cleanup_failure_archived": "migration/failed_launch1",
+  "MainPID_at_acceptance": 3876061,
+  "server_root": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1",
+  "formal_training_verified": false,
+  "directory": "research/reconstruction_guided_understanding_20261208_m105_v1",
+  "repository": "fufuforu/ssst"
+}

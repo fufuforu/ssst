@@ -1,0 +1,13 @@
+{
+  "unit": "ugo-m105-20261208.service",
+  "host": "3dimage-5",
+  "GPUs": 8,
+  "root": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1",
+  "started_unix": 1796699782.4310315,
+  "source_job_90046_cancelled": true,
+  "full_model_GPU_gate_verified": false,
+  "formal_training_verified": false,
+  "mode": "user service; foreground systemd-run wait keeps login alive; no polling",
+  "first_attempt": "migration/failed_launch1",
+  "startup_signal_fix_only": true
+}

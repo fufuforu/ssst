@@ -1,0 +1,16 @@
+{
+  "manifest": "/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1/migration/sequence_manifest.json",
+  "sha256": "4a04d4eafba246009b70434865784e582f18b942b6347428b3c7f6a5fd627d04",
+  "train_records": 8337,
+  "val_records": 1625,
+  "context_views": 2,
+  "novel_views": 2,
+  "train_source": "exact A2 8337 windows",
+  "validation_source": "existing independent validation pairs; two fixed disjoint novel views",
+  "generation_fields": [
+    "inputs.images"
+  ],
+  "uses_known_context_K_for_generation": false,
+  "original_manifest_sha256": "f573d3cdc5fe461a2ea160b05003e9fae7881b59d583fe515af6aad22ab23fb6",
+  "migration": "paths only; selected frame IDs and bytes unchanged"
+}
