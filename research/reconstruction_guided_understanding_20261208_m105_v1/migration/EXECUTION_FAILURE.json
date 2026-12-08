@@ -1,0 +1,13 @@
+{
+  "status": "EXECUTION_UNRELIABLE_EXTERNAL_TERMINATION",
+  "migration_data_environment_validated": true,
+  "three_start_attempts_terminated_by_SIGTERM": true,
+  "normal_SSH_lifecycle_not_sufficient_explanation": true,
+  "trigger_not_confirmed_with_available_logs": true,
+  "formal_training_updates": 0,
+  "source_requeue_required": true,
+  "target_preserved": true,
+  "original_linger_restored": "Linger=no\n",
+  "service_state": "MainPID=0\nActiveState=inactive\n",
+  "time": "2026-12-08T11:26:01.707719+08:00"
+}

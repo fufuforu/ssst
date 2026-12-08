@@ -9,9 +9,9 @@
   "polling_stopped": true,
   "GPU_verified": false,
   "partition": "a6000,3090,4090",
-  "state_basis": "Single submission acceptance snapshot PENDING 2026-12-08T09:54:44+08:00",
+  "state_basis": "Rollback after105 external termination; single acceptance PENDING; old90046 cancelled",
   "RIA_cleanup_net_bytes": 3064627183,
-  "job": 90046,
+  "job": 90092,
   "B0c_preserved": true,
   "single_node": true
 }

@@ -1,3 +1,7 @@
+> 最终状态：105文件迁移、窗口/资产/环境/8卡CUDA/Renderer/CPU/LPIPS检查通过，但三次真实流水线均收到外部SIGTERM且用户管理器被停止；Linger=yes也未解决，普通会话退出不是充分解释，现有可读日志不能确认触发者。105没有持续运行任务、正式训练0更新。Linger已恢复原no，失败日志保留failed_launch1/2/3。当前唯一有效执行回退240作业90092（A6000/3090/4090单节点8卡，接收PENDING）。旧90046取消。绝不重复启动105旧服务或恢复旧PID。105迁移副本保留供排查，详见migration/EXECUTION_FAILURE.json和ROLLBACK_TO_240.json。以下旧启动描述仅为历史记录。
+
+> 最新有效启动（覆盖下文旧服务描述）：用户会话管理器两次在SSH会话结束后shutdown并向实验发SIGTERM，均未进入正式训练。普通Popen及前台systemd-run --wait均不够，不能继续依赖旧PID/旧wait连接。已为当前mawb账号启用标准Linger（原值no，无sudo），新唯一服务ugo-m105-20261208-r2.service独立于SSH；一次接收active/running、Linger=yes，完整U GPU门禁/正式训练尚未核实。流水线退出时自动disable-linger恢复原设置，收据migration/LINGER_RESTORE.json；若整机或服务异常终止，后续检查时处理恢复，勿随意关闭其他任务的设置。旧服务/首启日志分别归档failed_launch1、failed_launch2。源90046已取消。已停止轮询。
+
 # U系列105迁移交接（2026-12-08 11:16，北京时间）
 
 当前唯一执行目标：mawb@192.168.1.105（hostname3dimage-5），根`/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1`，8×RTX3090。240原90046在确认hold/PENDING、训练0更新后已取消，不再release或重复提交。其他作业包括Retokenization90041未修改。

@@ -45,3 +45,11 @@ B0c原件`/space/mawb/ria_20261207_retry1/checkpoints/B0c.pt`与新任务副本`
 ## GitHub
 
 独立分支research/reconstruction-guided-understanding-20261208，目录research/reconstruction_guided_understanding_20261208_v1。本次发布代码/协议/CPU验证/清理收据/提交交接，不发布未完成最终成绩。最终生成publication/staging后，用户检查时审核并用本机现有Git凭据同步结果，无需重复询问授权。服务器无push凭据，不向服务器复制凭据；不上传权重、optimizer、数据、环境或大量逐窗文件。
+
+## 2026-12-08迁移105覆盖更新
+
+原90046在hold/PENDING、0更新后取消。当前唯一目标为mawb@192.168.1.105的/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1，服务ugo-m105-20261208.service。迁移文件/窗口/资产/8卡CUDA/固定Renderer/CPU/LPIPS/实际数据加载均通过；完整U GPU门禁和正式训练尚未核实。先读105 HANDOFF_ZH.md与迁移收据，不重复提交本240目录。其他作业和Retokenization不变。
+
+## 105迁移执行回退：覆盖上述有效目标
+
+105迁移资产、数据、8卡CUDA/Renderer均通过，但三次后台/用户服务启动收到外部SIGTERM，Linger也未解决，均0正式更新。105副本/日志保留，Linger恢复no。当前唯一有效作业90092重新在本240目录排队，资源A6000/3090/4090单节点8卡；旧90046取消，不得恢复105旧服务或重复提交。详见MIGRATION_ROLLBACK_105.json。一次接收核对后停止轮询。

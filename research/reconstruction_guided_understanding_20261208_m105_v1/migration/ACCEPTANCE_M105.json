@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "service": "ugo-m105-20261208-r2.service",
+  "service_snapshot": "MainPID=3883516\nResult=success\nActiveState=active\nSubState=running\n",
+  "linger": "Linger=yes\n",
+  "single_acceptance_check": true,
+  "time": "2026-12-08T11:23:50.456204+08:00",
+  "formal_U_GPU_gate_verified": false,
+  "formal_training_verified": false,
+  "polling_stopped": true
+}

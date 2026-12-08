@@ -1,0 +1,13 @@
+{
+  "status": "REQUEUED_ON_240",
+  "job": 90092,
+  "old_cancelled_job": 90046,
+  "reason": "105 migration environment/data/renderer passed but all3 service launches externally terminated viaSIGTERM; no formal updates",
+  "root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
+  "partition": "a6000,3090,4090",
+  "GPUs": 8,
+  "acceptance_snapshot": "             JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)\n             90092    a6000,3090,4090             UGO_pipeline  PENDING       0:00                         (None)\n",
+  "formal_training_verified": false,
+  "polling_stopped": true,
+  "time": "2026-12-08T11:24:45.163519+08:00"
+}

@@ -1,0 +1,9 @@
+{
+  "original_linger": false,
+  "enabled": true,
+  "reason": "User manager shutdown kills entire user service; journal confirms target shutdown. SSH wait did not solve lifecycle.",
+  "no_sudo": true,
+  "restore_on_pipeline_exit": true,
+  "model_or_budget_change": false,
+  "formal_training_updates": 0
+}
