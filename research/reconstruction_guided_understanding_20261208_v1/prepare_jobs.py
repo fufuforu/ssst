@@ -1,12 +1,12 @@
 from pathlib import Path
 import json,hashlib,ast,subprocess
-R=Path('/space/mawb/reconstruction_guided_understanding_20261208_v1')
+R=Path('/space/mawb/reconstruction_guided_understanding_20261208_retry2')
 for name in ['results','publication','logs']:(R/name).mkdir(exist_ok=True)
 header='''#!/bin/bash
 #SBATCH --job-name=UGO_pipeline
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --partition=a6000,3090,4090
+#SBATCH --partition=3090,4090
 #SBATCH --gres=gpu:8
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=240G
@@ -46,13 +46,14 @@ python3 runtime.py summarize.py
 python3 runtime.py publish_snapshot.py
 '''
 (R/'pipeline.sbatch').write_text(header+body);subprocess.run(['bash','-n',str(R/'pipeline.sbatch')],check=True)
-data=dict(name='Reconstruction-guided Object Understanding',variants=['U0','U1','U2','U3'],base=89557,identity='RIA_B0c_frozen',train_windows=8337,context=2,novel=2,epochs=4,updates=4172,world=8,seed=42,eval_windows=1860,eval_context=2,eval_novel=4,original_trainable=['objects.layers.*','objects.classifier.*','objects.anchor_projection.*','objects.object_projection.*','objects.logit_scale'],other_original_parameters_frozen=True,oracle=False,retokenization=False,partition='a6000,3090,4090',GPU=8,nice=10000,resource_reason='User explicitly expanded to3090/4090 in addition toA6000; single job/single node8GPU; reduced priority; allU groups in one allocation for common hardware; Retokenization job unchanged',GPU_verified=False,root=str(R),github_branch='research/reconstruction-guided-understanding-20261208',github_directory='research/reconstruction_guided_understanding_20261208_v1')
+data=dict(name='Reconstruction-guided Object Understanding',variants=['U0','U1','U2','U3'],base=89557,identity='RIA_B0c_frozen',train_windows=8337,context=2,novel=2,epochs=4,updates=4172,world=8,seed=42,eval_windows=1860,eval_context=2,eval_novel=4,original_trainable=['objects.layers.*','objects.classifier.*','objects.anchor_projection.*','objects.object_projection.*','objects.logit_scale'],other_original_parameters_frozen=True,oracle=False,retokenization=False,partition='3090,4090',GPU=8,nice=10000,resource_reason='User explicitly expanded to3090/4090 in addition toA6000; single job/single node8GPU; reduced priority; allU groups in one allocation for common hardware; Retokenization job unchanged',GPU_verified=False,root=str(R),github_branch='research/reconstruction-guided-understanding-20261208',github_directory='research/reconstruction_guided_understanding_20261208_v1')
 (R/'EXPERIMENT.json').write_text(json.dumps(data,indent=2))
 refs={str(p.relative_to(R/'reference')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (R/'reference').rglob('*') if p.is_file() and p.suffix!='.pt' and p.name!='LITERATURE_SHA256.json'}
 (R/'reference/LITERATURE_SHA256.json').write_text(json.dumps(refs,indent=2))
 files=[]
 for p in R.rglob('*'):
     if not p.is_file() or p.relative_to(R).parts[0] in ['reference','runtime','run','results','logs','validation','publication','cleanup']:continue
+    if p.name in ['HANDOFF_ZH.md','README.md']:continue
     if p.suffix in ['.py','.sbatch','.md'] or p.name in ['DATA_PROTOCOL.json','OFFICIAL_WEIGHTS.json','LOCAL_PERCEPTUAL_WEIGHTS.json','EXPERIMENT.json']:files.append(p)
 for p in files:
     if p.suffix=='.py':ast.parse(p.read_text(encoding='utf-8-sig'))

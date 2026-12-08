@@ -1,8 +1,8 @@
 {
-  "job": 90046,
-  "submitted": "2026-12-08T09:54:44.201178+08:00",
-  "root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
-  "partition": "a6000,3090,4090",
+  "job": 90134,
+  "submitted": "2026-12-08T15:38:16.851855+08:00",
+  "root": "/space/mawb/reconstruction_guided_understanding_20261208_retry2",
+  "partition": "3090,4090",
   "GPUs": 8,
   "nodes": 1,
   "nice": 10000,
@@ -19,7 +19,7 @@
   "GPU_verified": false,
   "training_verified": false,
   "retokenization_job_unchanged": 90041,
-  "acceptance_snapshot": "             JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)\n             90046    a6000,3090,4090             UGO_pipeline  PENDING       0:00                         (None)\n",
+  "acceptance_snapshot": "             JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)\n             90134          3090,4090             UGO_pipeline  PENDING       0:00                         (None)\n",
   "polling_stopped": true,
-  "source_seal_sha256": "219fd7d3559c25cf8fb988fd00a23da4d4aeaeaa856320c45829bb12d72c1747"
+  "source_seal_sha256": "97b1789f444ebc39f938f9fdf456cdf24a20deb1f818cb5c150be25a2272f445"
 }

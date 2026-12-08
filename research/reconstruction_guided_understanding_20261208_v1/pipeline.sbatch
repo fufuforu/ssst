@@ -2,23 +2,23 @@
 #SBATCH --job-name=UGO_pipeline
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --partition=a6000,3090,4090
+#SBATCH --partition=3090,4090
 #SBATCH --gres=gpu:8
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=240G
 #SBATCH --time=120:00:00
 #SBATCH --nice=10000
 #SBATCH --no-requeue
-#SBATCH --output=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-%j.out
-#SBATCH --error=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-%j.err
+#SBATCH --output=/space/mawb/reconstruction_guided_understanding_20261208_retry2/logs/pipeline-%j.out
+#SBATCH --error=/space/mawb/reconstruction_guided_understanding_20261208_retry2/logs/pipeline-%j.err
 set -euo pipefail
-cd /space/mawb/reconstruction_guided_understanding_20261208_v1
+cd /space/mawb/reconstruction_guided_understanding_20261208_retry2
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_HOME=/space/mawb/reconstruction_guided_understanding_20261208_v1/runtime/cache/torch
-export TMPDIR=/space/mawb/reconstruction_guided_understanding_20261208_v1/runtime/job_${SLURM_JOB_ID}/tmp
-export TMP=$TMPDIR TEMP=$TMPDIR XDG_CACHE_HOME=/space/mawb/reconstruction_guided_understanding_20261208_v1/runtime/job_${SLURM_JOB_ID}/cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_HOME=/space/mawb/reconstruction_guided_understanding_20261208_retry2/runtime/cache/torch
+export TMPDIR=/space/mawb/reconstruction_guided_understanding_20261208_retry2/runtime/job_${SLURM_JOB_ID}/tmp
+export TMP=$TMPDIR TEMP=$TMPDIR XDG_CACHE_HOME=/space/mawb/reconstruction_guided_understanding_20261208_retry2/runtime/job_${SLURM_JOB_ID}/cache
 export MPLCONFIGDIR=$XDG_CACHE_HOME/mpl CUDA_CACHE_PATH=$XDG_CACHE_HOME/cuda TRITON_CACHE_DIR=$XDG_CACHE_HOME/triton TORCH_EXTENSIONS_DIR=$XDG_CACHE_HOME/torch_extensions
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p "$TMPDIR" "$MPLCONFIGDIR" "$CUDA_CACHE_PATH" "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR"

@@ -1,6 +1,6 @@
 # Reconstruction-guided Object Understanding：U系列
 
-独立根 `/space/mawb/reconstruction_guided_understanding_20261208_v1`。不引入Object-aware Retokenization；不修改其任何目录、作业或资源请求。不做额外Oracle实验。已有RIA结论来自正式完成的报告，本轮不重跑RIA。
+独立根 `/space/mawb/reconstruction_guided_understanding_20261208_retry2`。不引入Object-aware Retokenization；不修改其任何目录、作业或资源请求。不做额外Oracle实验。已有RIA结论来自正式完成的报告，本轮不重跑RIA。
 
 ## 共同起点、冻结与公平对照
 
@@ -67,3 +67,7 @@ CPU测试包括无历史逐位相同、零初始化残差、缺可见支持回�
 GitHub独立分支`research/reconstruction-guided-understanding-20261208`，目录`research/reconstruction_guided_understanding_20261208_v1`。发布代码、协议、参考来源、验证、清理收据、作业状态、最终聚合结果和中文交接。服务器保留原始trace/checkpoint/optimizer/RNG/日志；不上传权重、环境、数据或大量逐窗文件。训练评测最终结果须由完成收据确认，本次提交状态不冒称实验完成。
 
 性能测量补充：LPIPS网络在评分时驻留GPU，真实step测时前转到CPU并释放输出引用，不把评测感知网络显存算作部署理解模块开销。各组均执行同样流程。
+
+## 90092启动竞争修复
+
+90092在18节点8×4090完成全部真实RGB runtime门禁，U0两帧与原B0c精确一致；U0三步预检启动时rank0写STARTED先于慢rank检查，rank1/4误判旧中断。没有正式训练或可记录的预检更新。独立retry1只修复分布式启动状态：rank0统一快照fresh/resume/complete/error并广播，所有rank共享同一判断；仍拒绝真实STARTED但缺恢复的旧运行。模型源码、Loss、预算、资源3090/4090不变。原runtime收据在reference/failed_90092保存，新目录仍重新做完整GPU门禁。

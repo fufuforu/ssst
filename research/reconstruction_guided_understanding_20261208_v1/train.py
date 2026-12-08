@@ -7,6 +7,7 @@ import torch.distributed as dist
 from torch.distributed.optim import ZeroRedundancyOptimizer
 from torch.utils.data.distributed import DistributedSampler
 from common import ROOT,VARIANTS,load,seed,sha,write,frozen_hash
+from startup_state import startup_state
 from streamid.data import SequenceDataset,move_batch
 from streamid.losses import understanding_loss,teacher_forced_scene
 from streamid.training import global_mask_loss
@@ -70,8 +71,9 @@ def main():
     dist.init_process_group('nccl',timeout=datetime.timedelta(hours=8));seed()
     run=ROOT/('validation/smoke' if smoke else 'run')/variant;run.mkdir(parents=True,exist_ok=True);step=0
     try:
-        if (run/'COMPLETE.json').exists():
-            receipt=json.loads((run/'COMPLETE.json').read_text());assert receipt['updates']==4172 and sha(receipt['checkpoint'])==receipt['sha256'];return
+        startup=startup_state(run,rank,dist)
+        if startup['mode']=='complete':
+            receipt=startup['receipt'];assert receipt['updates']==4172 and sha(receipt['checkpoint'])==receipt['sha256'];return
         if not smoke:
             gate=json.loads((ROOT/'validation/GPU_GATE_COMPLETE.json').read_text());assert gate['passed']
         model=load(variant);model.train();frozen_before=frozen_hash(model)
@@ -83,8 +85,8 @@ def main():
         dataset=SequenceDataset(protocol['manifest'],'train',ROOT/'runtime/data_cache');assert len(dataset)==8337
         sampler=DistributedSampler(dataset,num_replicas=world,rank=rank,shuffle=True,seed=42,drop_last=False);assert len(sampler)*4==4172
         epoch0=offset=0
-        if (run/'CHECKPOINT.json').exists():
-            receipt=json.loads((run/'CHECKPOINT.json').read_text());folder=Path(receipt['directory']);assert receipt['world']==world
+        if startup['mode']=='resume':
+            receipt=startup['receipt'];folder=Path(receipt['directory']);assert receipt['world']==world
             ck=torch.load(folder/'objects.pt',map_location='cpu',weights_only=False,mmap=True)
             expected={n for n,p in model.objects.named_parameters() if p.requires_grad};assert set(ck['trainable_objects'])==expected
             model.objects.load_state_dict(ck['trainable_objects'],strict=False)
@@ -92,7 +94,7 @@ def main():
             names={id(p):n for n,p in model.named_parameters()};assert local['partition']==[[names[id(p)] for p in g['params']] for g in optimizer.optim.param_groups]
             optimizer.optim.load_state_dict(local['optimizer']);random.setstate(local['python']);np.random.set_state(local['numpy']);torch.set_rng_state(local['cpu']);torch.cuda.set_rng_state(local['cuda'])
             step=ck['step'];epoch0=ck['epoch'];offset=ck['offset'];assert step==local['step']==receipt['step'];del ck,local
-        elif (run/'STARTED.json').exists():raise RuntimeError('Missing committed recovery; inspect rather than restart')
+        else:assert startup['mode']=='fresh'
         initial={n:p.detach().clone() for n,p in named} if smoke else None
         if rank==0:write(run/'STARTED.json',dict(variant=variant,updates=4172,world=8,epochs=4,windows=8337,seed=42,frozen_sha256=frozen_before,trainable=[n for n,p in named],trainable_parameters=sum(p.numel() for p in params),resume_step=step))
         tick=time.time()

@@ -3,5 +3,7 @@
   "pinned": true,
   "offline": true,
   "same_image_zero": true,
-  "metric": "LPIPS_VGG_netlin_v0.1"
+  "metric": "LPIPS_VGG_netlin_v0.1",
+  "source_receipt": "/space/mawb/reconstruction_guided_understanding_20261208_v1/validation/LPIPS_CPU.json",
+  "retained_shared_assets_only": true
 }

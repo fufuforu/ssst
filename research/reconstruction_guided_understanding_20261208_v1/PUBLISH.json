@@ -1,17 +1,21 @@
 {
-  "server_root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
-  "final_results_published": false,
-  "branch": "research/reconstruction-guided-understanding-20261208",
-  "repository": "fufuforu/ssst",
-  "directory": "research/reconstruction_guided_understanding_20261208_v1",
-  "source_seal_sha256": "219fd7d3559c25cf8fb988fd00a23da4d4aeaeaa856320c45829bb12d72c1747",
-  "GPUs": 8,
-  "polling_stopped": true,
   "GPU_verified": false,
+  "source_seal_sha256": "97b1789f444ebc39f938f9fdf456cdf24a20deb1f818cb5c150be25a2272f445",
+  "branch": "research/reconstruction-guided-understanding-20261208",
+  "prior_job90092": "Failed U0 smoke startup race after8rank runtime passed; formal0updates",
+  "repository": "fufuforu/ssst",
+  "job": 90134,
+  "state_basis": "Single acceptance PENDING 2026-12-08T15:38:16+08:00",
+  "directory": "research/reconstruction_guided_understanding_20261208_v1",
+  "model_source_unchanged": true,
   "partition": "3090,4090",
-  "state_basis": "Rollback after105 external termination; single acceptance PENDING; old90046 cancelled",
-  "RIA_cleanup_net_bytes": 3064627183,
-  "job": 90092,
-  "B0c_preserved": true,
-  "single_node": true
+  "prior_job90131": "Failed prelaunch seal1second; model not loaded",
+  "polling_stopped": true,
+  "fixes": [
+    "rank0 startup snapshot broadcast",
+    "generated handoff README excluded from actual code seal"
+  ],
+  "GPUs": 8,
+  "formal_training_verified": false,
+  "server_root": "/space/mawb/reconstruction_guided_understanding_20261208_retry2"
 }

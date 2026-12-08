@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,json,hashlib,shutil,ast
-R=Path('/space/mawb/reconstruction_guided_understanding_20261208_v1');B=Path('/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1')
+R=Path('/space/mawb/reconstruction_guided_understanding_20261208_retry2');B=Path('/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1')
 def sha(p):
     h=hashlib.sha256()
     with Path(p).open('rb') as f:

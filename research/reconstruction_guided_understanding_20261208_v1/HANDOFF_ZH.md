@@ -1,15 +1,15 @@
 # U系列中文交接：Reconstruction-guided Object Understanding
 
-提交时间：2026-12-08T09:54:44.201178+08:00。独立根`/space/mawb/reconstruction_guided_understanding_20261208_v1`。
+提交时间：2026-12-08T15:38:16.851855+08:00。独立根`/space/mawb/reconstruction_guided_understanding_20261208_retry2`。
 
 ## 当前作业与状态
 
-唯一有效作业 **90046**：一个单节点8GPU流水线，资源范围A6000/3090/4090（用户追加授权），nice10000低优先级，不复制实验。四组在同一实际分配内运行，GPU型号/节点以后以收据为准。Retokenization90041和其他作业未修改、未取消、未抢占。
+唯一有效作业 **90134**：一个单节点8GPU流水线，资源范围3090/4090（用户最新指令），nice10000低优先级，不复制实验。四组在同一实际分配内运行，GPU型号/节点以后以收据为准。Retokenization90041和其他作业未修改、未取消、未抢占。
 
 一次有界接收快照：
 ```
 JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)
-             90046    a6000,3090,4090             UGO_pipeline  PENDING       0:00                         (None)
+             90134          3090,4090             UGO_pipeline  PENDING       0:00                         (None)
 ```
 
 GPU门禁和正式训练尚未核实。只有CPU初始等价、生成/反向/监督映射、共同解冻范围、资产和离线LPIPS检查通过，不能把PENDING/RUNNING等同GPU成功。已停止轮询；依据/space/mawb/AGENTS.md“提交后只做一次有界状态核对”，等用户通知后再检查。
@@ -30,7 +30,7 @@ pipeline.sbatch：封存核验→8rank真实RGB gate（U0对原Model+B0c两帧�
 
 ## 检查清单与结果
 
-下一次检查原作业90046的sacct/日志、validation与run/evaluation下FAILED。RUNTIME_rank0..7、U0-U3的TRAIN_rank0..7、GPU_GATE_COMPLETE必须passed；各run/U*/COMPLETE与8rank收据、eval每组COMPLETE_rank0..7和1860逐窗记录必须齐全。每组输出Online/Final及Context/Novel/All6原PSNR/SSIM/LPIPS/mIoU/T-mIoU/T-SR，局部Mask/GT候选召回/分类/可靠Query、遗漏/碎片化/误合并、NEW P/R、时延/显存。
+下一次检查原作业90134的sacct/日志、validation与run/evaluation下FAILED。RUNTIME_rank0..7、U0-U3的TRAIN_rank0..7、GPU_GATE_COMPLETE必须passed；各run/U*/COMPLETE与8rank收据、eval每组COMPLETE_rank0..7和1860逐窗记录必须齐全。每组输出Online/Final及Context/Novel/All6原PSNR/SSIM/LPIPS/mIoU/T-mIoU/T-SR，局部Mask/GT候选召回/分类/可靠Query、遗漏/碎片化/误合并、NEW P/R、时延/显存。
 
 重点比较U1-U0、U2-U1、U3-U2的**当前帧局部理解**，不能只据ID变化或额外Query数量判成功。unknown、GT缺历史候选和生成候选独占召回分别记录。软回渲不是硬GT，预测几何误差仍可能伤害结果。原始trace与训练/评测JSONL保留。
 
@@ -46,14 +46,8 @@ B0c原件`/space/mawb/ria_20261207_retry1/checkpoints/B0c.pt`与新任务副本`
 
 独立分支research/reconstruction-guided-understanding-20261208，目录research/reconstruction_guided_understanding_20261208_v1。本次发布代码/协议/CPU验证/清理收据/提交交接，不发布未完成最终成绩。最终生成publication/staging后，用户检查时审核并用本机现有Git凭据同步结果，无需重复询问授权。服务器无push凭据，不向服务器复制凭据；不上传权重、optimizer、数据、环境或大量逐窗文件。
 
-## 2026-12-08迁移105覆盖更新
+## 当前唯一有效作业90134（覆盖所有旧作业/根目录）
 
-原90046在hold/PENDING、0更新后取消。当前唯一目标为mawb@192.168.1.105的/space0/mawb/reconstruction_guided_understanding_20261208_m105_v1，服务ugo-m105-20261208.service。迁移文件/窗口/资产/8卡CUDA/固定Renderer/CPU/LPIPS/实际数据加载均通过；完整U GPU门禁和正式训练尚未核实。先读105 HANDOFF_ZH.md与迁移收据，不重复提交本240目录。其他作业和Retokenization不变。
+90092在18节点8×4090通过全部runtime门禁，U0对原B0c两帧逐位相等、U3真实生成最多5个Query；随后U0三步预检启动时rank0提前写STARTED导致慢rank误判旧运行，正式训练0更新。retry1修复为rank0统一快照并广播启动状态，CPU八延迟rank测试通过；90131又被启动前封存拦截（1秒），因为继承的动态HANDOFF/README被误封存，未加载模型。
 
-## 105迁移执行回退：覆盖上述有效目标
-
-105迁移资产、数据、8卡CUDA/Renderer均通过，但三次后台/用户服务启动收到外部SIGTERM，Linger也未解决，均0正式更新。105副本/日志保留，Linger恢复no。当前唯一有效作业90092重新在本240目录排队，资源A6000/3090/4090单节点8卡；旧90046取消，不得恢复105旧服务或重复提交。详见MIGRATION_ROLLBACK_105.json。一次接收核对后停止轮询。
-
-## 最新资源指令：90092仅等待3090/4090
-
-用户要求移除A6000，已原地更新90092 Partition=3090,4090，仍单节点8卡，无指定节点、无重复提交。源封存脚本中的旧资源头不代表当前调度状态，后续重提必须显式覆盖为3090,4090。详见RESOURCE_CHANGE_90092.json。单次更新接收核对后停止轮询。
+当前独立根/space/mawb/reconstruction_guided_understanding_20261208_retry2：保留rank启动修复，动态交接排除出seal，实际135个代码/协议/固定配置仍封存；提交后再次sha256sum完整通过。模型源码与原v1逐字节一致，Loss/初始化/预算不变，所有旧失败收据保存于reference。新作业90134只等待3090/4090单节点8卡，接收PENDING，新GPU门禁/训练尚未核实，停止轮询。原90092、90131、90046均不再恢复，105服务也不启动。

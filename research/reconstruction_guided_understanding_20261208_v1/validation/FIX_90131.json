@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "failed_job": 90131,
+  "stage": "prelaunch_source_seal",
+  "elapsed_seconds": 1,
+  "training_updates": 0,
+  "model_loaded": false,
+  "fix": "Exclude generated HANDOFF_ZH/README from code seal; actual code, protocol and fixed configuration still sealed",
+  "original90092_startup_fix_retained": true,
+  "model_source_identical": true
+}

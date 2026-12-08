@@ -1,5 +1,5 @@
 {
-  "path": "/space/mawb/reconstruction_guided_understanding_20261208_v1/runtime/cache/torch/hub/checkpoints/vgg16-397923af.pth",
+  "path": "/space/mawb/reconstruction_guided_understanding_20261208_retry2/runtime/cache/torch/hub/checkpoints/vgg16-397923af.pth",
   "source": "/space/mawb/.cache/torch/hub/checkpoints/vgg16-397923af.pth",
   "sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
   "LPIPS_linear_weights": "/space/mawb/streamvggt_2view_adapt_a2sam2048_20261202_v1/runtime/environment/lib/python3.11/site-packages/lpips/weights/v0.1/vgg.pth",

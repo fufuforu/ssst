@@ -1,0 +1,12 @@
+{
+  "failed_job": 90092,
+  "failed_stage": "U0_smoke_startup",
+  "formal_training_updates": 0,
+  "smoke_logged_updates": 0,
+  "cause": "Rank0 wrote sharedSTARTED before slower ranks performed stale-run check; ranks1/4 refused a fresh run.",
+  "change": "Rank0 alone snapshots fresh/resume/complete/error, broadcasts exact state before model loading or STARTED writes; all ranks use snapshot. True incomplete/stale recovery remains rejected.",
+  "runtime_gate_8ranks_passed": true,
+  "original_B0c_U0_two_frame_exact": true,
+  "model_sources_unchanged": true,
+  "loss_budget_initialization_unchanged": true
+}
