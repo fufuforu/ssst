@@ -1,0 +1,19 @@
+{
+  "status": "STARTED",
+  "world": 8,
+  "windows": 8337,
+  "epochs": 4,
+  "updates": 4172,
+  "global_batch": 8,
+  "variants": [
+    "B0c",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "initialization": "89557 step4172 for ALL arms",
+  "identity_only": true,
+  "frozen_sha256": "8efe2a52c69e5edab31d997dab8b1a1b5fab9d8ef210fff7a5a0a9c50a17d31b",
+  "seed": 42,
+  "resume_step": 0
+}

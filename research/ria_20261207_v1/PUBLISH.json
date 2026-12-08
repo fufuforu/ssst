@@ -1,22 +1,24 @@
 {
-  "server_root": "/space/mawb/ria_20261207_retry1",
-  "branch": "research/ria-20261207",
-  "repository": "fufuforu/ssst",
-  "GPU_verified": false,
-  "cancelled_dependencies": [
-    89600,
-    89601
-  ],
-  "polling_stopped": true,
-  "final_results_published": false,
+  "final_results_published": true,
+  "training_updates": 4172,
+  "publication_commit": "See Git history for this receipt; prior code commit8904d018acf7bea87a7012a304a9bf0de61ce870",
   "directory": "research/ria_20261207_v1",
-  "formal_updates_before_failure": 0,
-  "replaces_failed_job": 89599,
+  "repository": "fufuforu/ssst",
+  "independent_review_passed": true,
   "jobs": {
-    "train": 89604,
     "evaluate": 89605,
+    "train": 89604,
     "summary": 89606
   },
+  "job_states": "All COMPLETED, ExitCode0",
+  "GPU_verified": true,
+  "trace_files_recomputed": 1860,
+  "evaluation_windows": 1860,
+  "prediction_hashes_verified": 18600,
   "source_seal_sha256": "2a05c72e67c7860852432f371272150815af63bdb8f1deb6b328efc60dbd45f8",
-  "note": "Source preserved; deterministic inference settings restored; all equality assertions retained; publication commit recorded by Git history"
+  "physical_scene_clusters": 142,
+  "branch": "research/ria-20261207",
+  "epochs": 4,
+  "reviewed_date": "2026-12-08",
+  "server_root": "/space/mawb/ria_20261207_retry1"
 }

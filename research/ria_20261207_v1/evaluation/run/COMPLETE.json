@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETED",
+  "windows": 1860,
+  "variants": [
+    "B0",
+    "B0c",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "summary": "SUMMARY.json",
+  "baseline_replay_passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "comparison": {
+    "psnr": {
+      "delta": 0.0,
+      "tolerance": 0.02,
+      "passed": true
+    },
+    "ssim": {
+      "delta": 0.0,
+      "tolerance": 0.001,
+      "passed": true
+    },
+    "mIoU": {
+      "delta": 0.0,
+      "tolerance": 0.002,
+      "passed": true
+    },
+    "T_mIoU": {
+      "delta": 0.0,
+      "tolerance": 0.002,
+      "passed": true
+    },
+    "T_SR": {
+      "delta": 0.0,
+      "tolerance": 0.005,
+      "passed": true
+    }
+  }
+}
