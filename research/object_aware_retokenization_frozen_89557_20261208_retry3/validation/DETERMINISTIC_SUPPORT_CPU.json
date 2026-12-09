@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "deterministic_algorithms": true,
+  "median_value_exact_CPU_reference": true,
+  "median_cases": 3005,
+  "fixed_and_dynamic_support_repeat_bitwise_equal": true,
+  "frozen_decoder_backward_contract": {
+    "passed": true,
+    "device": "cpu",
+    "precision": "bf16",
+    "original_OME_frozen_bitwise_after_update": true,
+    "Gaussian_Decoder_frozen_bitwise_after_update": true,
+    "frozen_parameters_have_no_grad": true,
+    "new_parameter_storage_independent": true,
+    "only_new_optimizer_parameters": true,
+    "frozen_decoder_outputs_require_grad": true,
+    "frozen_decoder_head_backward_hooks_nonzero": true,
+    "new_fusion_and_anchor_query_gradients_nonzero": true,
+    "new_parameters_changed_after_update": true,
+    "checkpoint_repeated_backward_verified": true
+  },
+  "old_parameter_freezing_unchanged": true
+}

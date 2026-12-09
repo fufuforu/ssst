@@ -1,0 +1,29 @@
+{
+  "job": 90244,
+  "root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry3",
+  "retry_of_job": 90041,
+  "submitted": "2026-12-08T19:45:05.712214+08:00",
+  "partitions": [
+    "3090",
+    "4090"
+  ],
+  "fixed_node": null,
+  "GPUs": 8,
+  "nodes": 1,
+  "original_model_training_updates": 0,
+  "new_module_updates": {
+    "R0": 0,
+    "R1": 0,
+    "R2": 4172,
+    "R3": 4172
+  },
+  "only_new_modules_trainable": true,
+  "metric_sync_8process_CPU_verified": true,
+  "metric_sync_NCCL_verified": false,
+  "all_model_loss_optimizer_source_unchanged": true,
+  "formal_training_verified": false,
+  "source_seal_sha256": "2f622e9df9d8c4f3a703188b26be9811e755c8c443c3b1254b1025389a2a4703",
+  "acceptance_snapshot": "90244|PENDING||(None)|gres/gpu:8|0:00",
+  "polling_checks": 1,
+  "polling_stopped": true
+}

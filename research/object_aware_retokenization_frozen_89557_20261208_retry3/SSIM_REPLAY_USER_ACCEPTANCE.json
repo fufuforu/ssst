@@ -1,0 +1,16 @@
+{
+  "changed": "2026-12-07T16:57:13.373770+08:00",
+  "user_instruction": "Accept the observed small replay discrepancy instead of blocking the experiment",
+  "affected_metric": "SSIM",
+  "scope": "initial per-view replay and final original baseline SSIM check",
+  "original_tolerance_retained_for_reporting": 0.001,
+  "observed_max_difference": 0.0020366907119750977,
+  "new_behavior": "record warning; nonblocking",
+  "PSNR_checks_unchanged": true,
+  "semantic_and_identity_checks_unchanged": true,
+  "frozen_parameter_and_gradient_checks_unchanged": true,
+  "all_raw_results_retained": true,
+  "cause_of_difference_not_assumed": true,
+  "job": 89642,
+  "change_made_while_job_pending_and_held": true
+}

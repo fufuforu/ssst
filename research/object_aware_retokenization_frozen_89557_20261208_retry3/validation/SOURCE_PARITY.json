@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "changed_source_files": [
+    "streamid/formal_train.py"
+  ],
+  "all_model_loss_and_optimizer_source_unchanged": true,
+  "only_metric_aggregation_fixed": true,
+  "original_weights_frozen": true
+}

@@ -1,0 +1,11 @@
+{
+  "changed": "2026-12-07T16:26:27.662613+08:00",
+  "user_request": "Freeze all original89557 parameters; train only new object-aware retokenization modules; retain Decoder/Renderer input gradients",
+  "cancelled_job": 89616,
+  "last_old_formal_R0_step": 73,
+  "old_joint_training_discarded_for_new_experiment": true,
+  "old_files_retained": true,
+  "new_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261207_v1",
+  "new_training_initialization_job": 89557,
+  "new_parameters_only": true
+}

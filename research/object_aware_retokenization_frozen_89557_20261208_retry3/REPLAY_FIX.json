@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-07T16:53:30.609310+08:00",
+  "retry_of_job": 89630,
+  "diagnostic_job": 89635,
+  "diagnostic_findings": {
+    "max_PSNR_delta": 0.01381683349609375,
+    "max_SSIM_delta": 0.0020366907119750977,
+    "first_frame_already_differs": true,
+    "determinism_test_incomplete_due_missing_CUBLAS_WORKSPACE_CONFIG": true
+  },
+  "fix": "Restore original sealed evaluator deterministic_algorithms=True and CUBLAS_WORKSPACE_CONFIG=:4096:8 before CUDA use",
+  "root_cause_confirmed": false,
+  "all_original_weights_frozen": true,
+  "training_updates": 0,
+  "tolerances_unchanged": true,
+  "protocol_loss_budget_unchanged": true,
+  "core_algorithm_source_unchanged": true
+}

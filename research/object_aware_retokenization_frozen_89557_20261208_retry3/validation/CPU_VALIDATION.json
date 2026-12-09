@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "checks": [
+    "ID0_supported",
+    "ambiguous_and_new_ID_and_Stuff_preserved",
+    "unobserved_object_unchanged",
+    "functional_input_immutability",
+    "exact_fixed_budget_9_tokens",
+    "real_decoder_and_metadata_parity",
+    "RGB_gradients_to_both_source_geometry_and_color",
+    "RGB_gradients_to_group_encoder_and_anchor_query",
+    "RGB_membership_gradient_isolation",
+    "membership_gradients_retained",
+    "anchor_uniform_scale_and_translation_equivariance",
+    "R3_bounded_support_cover",
+    "transparent_support_explicit_fallback",
+    "duplicate_GS_do_not_inflate_capacity",
+    "R0_original_OME_bitwise_parity",
+    "same_weight_R1_R2_exact_budget",
+    "actual_training_scenes_use_compressed_final_representation",
+    "future_token_change_cannot_alter_saved_online_prefix"
+  ],
+  "budget_probe": "mocked in unit contracts; real renderer tested separately in GPU gate"
+}

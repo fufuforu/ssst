@@ -1,0 +1,12 @@
+{
+  "created": "2026-12-08T09:02:09.698005+08:00",
+  "retry_of_job": 89642,
+  "old_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261207_retry1",
+  "new_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry2",
+  "failure": "CUDA median(dim) returns indices and is forbidden by deterministic algorithms, even when only .values is consumed",
+  "fix": "Three child scale components: stable sort and select index1, mathematically same median value including ties",
+  "deterministic_algorithms_remain_enabled": true,
+  "original_parameters_remain_frozen": true,
+  "SSIM_user_waiver_preserved": true,
+  "formal_training_updates": 0
+}

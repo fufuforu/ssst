@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "GPU": "NVIDIA GeForce RTX 4090",
+  "native_forward_bitwise_equal": true,
+  "existing_pose_and_GS_gradients_preserved": true,
+  "intrinsic_finite_difference": {
+    "(0, 0)": {
+      "analytic": 0.0008957618847489357,
+      "finite_difference": 0.0008950009359978139
+    },
+    "(1, 1)": {
+      "analytic": 0.0007631410844624043,
+      "finite_difference": 0.0007636844529770315
+    },
+    "(0, 2)": {
+      "analytic": 5.373259773477912e-05,
+      "finite_difference": 5.401670568971895e-05
+    },
+    "(1, 2)": {
+      "analytic": 0.0016951258294284344,
+      "finite_difference": 0.0016940756468102336
+    }
+  },
+  "pixel_difference_step": 0.001,
+  "pixel_rtol": 0.05,
+  "pixel_atol": 2e-06,
+  "projection_intrinsics_finite_difference_verified": true,
+  "projection_finite_difference": {
+    "(0, 0)": [
+      {
+        "eps": 0.1,
+        "analytic": -0.16750597953796387,
+        "finite_difference": -0.16754150390625
+      },
+      {
+        "eps": 0.03,
+        "analytic": -0.16750597953796387,
+        "finite_difference": -0.1673380732536316
+      }
+    ],
+    "(1, 1)": [
+      {
+        "eps": 0.1,
+        "analytic": -0.787889838218689,
+        "finite_difference": -0.7878875732421875
+      },
+      {
+        "eps": 0.03,
+        "analytic": -0.787889838218689,
+        "finite_difference": -0.7878621816635132
+      }
+    ],
+    "(0, 2)": [
+      {
+        "eps": 0.1,
+        "analytic": 6.991304397583008,
+        "finite_difference": 6.9913482666015625
+      },
+      {
+        "eps": 0.03,
+        "analytic": 6.991304397583008,
+        "finite_difference": 6.9910688400268555
+      }
+    ],
+    "(1, 2)": [
+      {
+        "eps": 0.1,
+        "analytic": 7.408696174621582,
+        "finite_difference": 7.40875244140625
+      },
+      {
+        "eps": 0.03,
+        "analytic": 7.408696174621582,
+        "finite_difference": 7.408651351928711
+      }
+    ]
+  },
+  "mask_geometry_isolated": true
+}

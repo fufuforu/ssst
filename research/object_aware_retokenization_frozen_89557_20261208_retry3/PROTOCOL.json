@@ -1,0 +1,44 @@
+{
+  "scope": "frozen_89557_new_retoken_modules_only",
+  "initialization_job": 89557,
+  "initialization_step": 4172,
+  "original_model_training_updates": 0,
+  "original_OME_frozen": true,
+  "Gaussian_Decoder_frozen": true,
+  "Decoder_and_Renderer_input_gradients_enabled": true,
+  "trainable_parameter_prefixes": [
+    "ome.fusion.",
+    "ome.anchor_query."
+  ],
+  "trainable_parameters": 3393026,
+  "frozen_parameters": 2833317532,
+  "arms": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "updates": {
+    "R0": 0,
+    "R1": 0,
+    "R2": 4172,
+    "R3": 4172
+  },
+  "epochs_new_modules": 4,
+  "train_windows": 8337,
+  "global_batch": 8,
+  "world": 8,
+  "seed": 42,
+  "training_context": 2,
+  "training_novel": 2,
+  "evaluation_windows": 1860,
+  "evaluation_context": 2,
+  "evaluation_novel": 4,
+  "eval_paths": 6,
+  "expected_formal_reports": 11160,
+  "long_evaluation": false,
+  "RIA": false,
+  "checkpoint_contains": "only new modules and their optimizer/RNG shards",
+  "SSIM_replay_nonblocking_by_user": true,
+  "SSIM_replay_original_tolerance_reported": 0.001
+}

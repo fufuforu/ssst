@@ -1,0 +1,20 @@
+{
+  "created": "2026-12-08T19:41:56.554493+08:00",
+  "failed_job": 90041,
+  "old_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry2",
+  "new_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry3",
+  "cause": "Metric aggregate assumed identical row keys: rank1 no matched object emitted107 fields, other7 ranks emitted110; ALLREDUCE tensors mismatched at SeqNum66",
+  "fix": "All-gather metric schemas, reduce ordered union using per-key presence count; missing diagnostics remain absent rather than treated as zero",
+  "failed_aggregate_metrics_invalid": true,
+  "per_rank_frozen_grad_absence_all_true": true,
+  "R2_preflight_optimizer_updates": 1,
+  "formal_training_updates": 0,
+  "model_Loss_optimizer_math_unchanged": true,
+  "original_parameters_frozen": true,
+  "timeout_minutes": 15,
+  "partitions": [
+    "3090",
+    "4090"
+  ],
+  "fixed_node": null
+}

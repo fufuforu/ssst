@@ -1,0 +1,66 @@
+{
+  "read_at": "2026-12-07T14:27:17.084094+08:00",
+  "sources": [
+    {
+      "name": "ZipSplat",
+      "paper": "https://arxiv.org/abs/2606.05102",
+      "html": "https://arxiv.org/html/2606.05102",
+      "repository": "https://github.com/cvg/ZipSplat",
+      "paper_sha256": "2ac1ef73ea109d093acafbcf0bbd56f4117acfce119a1cf72807166d56d36a25",
+      "version": [
+        "2606.05102v3"
+      ],
+      "official_tree_sha": "73ab63f048fcc15ee54ada4ef9cdd79b925611a8",
+      "readme_sha256": "8cd55fa52f71d113996edd768e50f23256f6aaa187e8f899d4d4a0b29fc12cca"
+    },
+    {
+      "name": "S2Tok",
+      "paper": "https://arxiv.org/abs/2610.08978",
+      "html": "https://arxiv.org/html/2610.08978",
+      "repository": "https://github.com/Applied-Intuition-Open-Source/S2Tok",
+      "paper_sha256": "bc40b0f99f6981f3ca538607462d4081989ed9ab6c2557aff29b779dccc6b095",
+      "version": [
+        "2610.08978v1"
+      ],
+      "official_tree_sha": "96e8f5885bc3ed9e4f5c5ffb2c66523d92447132",
+      "readme_sha256": "7b4f027db6bb35d9d4c870854cac09588cb5294bcaa6a3ada7287912a823b670"
+    },
+    {
+      "name": "InsTok3D",
+      "paper": "https://arxiv.org/abs/2606.29513",
+      "html": "https://arxiv.org/html/2606.29513",
+      "repository": "https://github.com/yoomimi/instok3d",
+      "paper_sha256": "f067b78d6bd2ea834e3e04053538d25ee6475c96b7a40a0e9a129319f1adeb9a",
+      "version": [
+        "2606.29513v1"
+      ],
+      "official_tree_sha": null,
+      "readme_sha256": "a2b7bf8db10430fa14ad77708ca9525d4d124c4deb08effa4c02be39a02fe93d"
+    },
+    {
+      "name": "OnlineSplatter",
+      "paper": "https://arxiv.org/abs/2510.20605",
+      "html": "https://arxiv.org/html/2510.20605",
+      "repository": "https://github.com/MarkHershey/OnlineSplatter",
+      "paper_sha256": "0cdc46380046629f3788b2434fec8b1b87ac685344839b3b96ab8d7a54b1a1b3",
+      "version": [
+        "2510.20605v1"
+      ],
+      "official_tree_sha": "1c71b2e7bed316718c028a0d0b3010d64389ebc3",
+      "readme_sha256": "efd47ba8dcdfa72516fe3b05b49234030be95c6745faacf06694694b93a1b145"
+    },
+    {
+      "name": "ObjectGS",
+      "paper": "https://arxiv.org/abs/2507.15454",
+      "html": "https://arxiv.org/html/2507.15454",
+      "repository": "https://github.com/RuijieZhu94/ObjectGS",
+      "paper_sha256": "84d667e9f56aa3bbcd9d9a0762a41a0ec4b9b361815c040c8d6b874b3fb06ce2",
+      "version": [
+        "2507.15454v1"
+      ],
+      "official_tree_sha": "0f6842b0fa80b9bfe151c31b70c306cbc5eab788",
+      "readme_sha256": "b059f8f872b48928caf9a9f2b2169d74201b534b6fcbc676d9f3da50b4189b03"
+    }
+  ],
+  "verification": "Each paper verified via arXiv full HTML and its official repository/project; raw material archived locally; no invented citations"
+}

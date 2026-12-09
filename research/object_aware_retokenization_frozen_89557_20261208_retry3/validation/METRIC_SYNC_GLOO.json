@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "backend": "gloo",
+  "world": 8,
+  "actual_failed_rank_field_counts": [
+    110,
+    107,
+    110,
+    110,
+    110,
+    110,
+    110,
+    110
+  ],
+  "ordered_union_field_count": 110,
+  "actual_per_rank_data_mean_matches_reference": true,
+  "missing_diagnostic_not_zero_imputed": true,
+  "frozen_gradient_absence_aggregate_exactly_one": true,
+  "next_step_schema_change_passed": true
+}

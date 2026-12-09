@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "arms": [
+    "R2",
+    "R3"
+  ],
+  "bf16_autocast": true,
+  "no_grad_shared_parameter_budget_probe": true,
+  "multiple_object_shapes": true,
+  "repeated_gradient_audits": true,
+  "checkpoint_forward_bitwise_parity": true,
+  "checkpoint_parameter_gradients_match": true,
+  "RGB_gradients_to_group_encoder_anchor_query_and_both_sources": true
+}

@@ -1,0 +1,83 @@
+{
+  "branch": "research/reconstruction-identity-retokenization-20261209",
+  "ria_parent_commit": "40cd02dc88e851ec86535e701d307fd0e6492d66",
+  "ria_result_state": "COMPLETED and independently reviewed",
+  "ria_server_root": "/space/mawb/ria_20261207_retry1",
+  "retoken_source_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry3",
+  "retoken_job": 90244,
+  "retoken_job_state": "PENDING at single publication check",
+  "joint_training_performed": false,
+  "original_experiment_sources_modified": false,
+  "core_reader_files": [
+    {
+      "path": "research/ria_20261207_v1/source/streamid/ria_identity.py",
+      "sha256": "d75ba045668d06b2a69c8d942e168e731e549dda417e15d0122f141e5952b706",
+      "bytes": 8722
+    },
+    {
+      "path": "research/ria_20261207_v1/ria_common.py",
+      "sha256": "9dd2eecc5dbeef4234abad576b4df59af388687c6a1415e6fa7f52445c6a0a8f",
+      "bytes": 3620
+    },
+    {
+      "path": "research/ria_20261207_v1/source/streamid/model.py",
+      "sha256": "b1d0a2c472fb1ec26650a21c9c78aebcad394d8456e28ee927114e48243b0af5",
+      "bytes": 7401
+    },
+    {
+      "path": "research/ria_20261207_v1/train_ria.py",
+      "sha256": "b6e5b9b7cafc0e69b601ae588e3cad4d579247e92881ab8ca30aa83086455742",
+      "bytes": 10913
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/retokenization.py",
+      "sha256": "e155ee045aff67550894c89f178095e711d48937d0da9dae77eb338d944b9c50",
+      "bytes": 13962
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/frozen_common.py",
+      "sha256": "815966a42ae55cb53a4be6a07b10912f16abf5cd31c6799e1b3f035415fa9d39",
+      "bytes": 4189
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/model.py",
+      "sha256": "9f3363856145f29b1b63ed5b9a4881acba5da36d1845782ad9129f5646c4fb7e",
+      "bytes": 8176
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/train_frozen.py",
+      "sha256": "fbb16e07bd6ea77c71c4a72dbd6905a3a59bc0dd39b051f3fd8167de7d37ca6d",
+      "bytes": 11485
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/training.py",
+      "sha256": "545c9d5dd37c7ea2b2c0e3fe3bda648a19a88891b391f8f498592ea63b668a95",
+      "bytes": 24076
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/ome.py",
+      "sha256": "ca329f5c08cd4660831a757a58631412df8625e16136f614434ded0f35f1c9d4",
+      "bytes": 8124
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/gaussian_geometry.py",
+      "sha256": "f16432b084aa693ba294176363c90bb20fb4d29e8ac0c4d8dd7681e00bc91bec",
+      "bytes": 5983
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/reconstruction.py",
+      "sha256": "fd79d23eddaea7360c27e93133cca06fb8990d7cb9826764e9be01b731346375",
+      "bytes": 6595
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/rendering.py",
+      "sha256": "6b6487ed0fa7c55abc4ac0165384f18daeccf4f11727bb474a659146f425c185",
+      "bytes": 5985
+    },
+    {
+      "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/explicit_runtime.py",
+      "sha256": "287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d",
+      "bytes": 3688
+    }
+  ]
+}
