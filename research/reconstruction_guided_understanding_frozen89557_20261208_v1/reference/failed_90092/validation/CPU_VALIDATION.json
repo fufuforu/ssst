@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "U1:nohistory_exact_zero_init_evidence_fallback_gradient_reset",
+    "U2:nohistory_exact_zero_init_evidence_fallback_gradient_reset",
+    "U3:nohistory_exact_zero_init_evidence_fallback_gradient_reset",
+    "A2_query_index_mapping_identity_exact",
+    "generated_Query_uses_current_GT_source_support_only_during_loss",
+    "no_new_loss_or_ID_inheritance",
+    "U3_synthetic_generation_current_visibility_only",
+    "U3_generated_module_backward",
+    "U3_invisible_history_does_not_generate"
+  ],
+  "modified_original_files": [
+    "streamid/losses.py",
+    "streamid/objects.py"
+  ],
+  "GPU_verified": false
+}

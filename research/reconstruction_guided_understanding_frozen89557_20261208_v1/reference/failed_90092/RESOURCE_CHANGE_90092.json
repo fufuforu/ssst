@@ -1,0 +1,11 @@
+{
+  "job": 90092,
+  "partition": "3090,4090",
+  "GPUs": 8,
+  "nodes": 1,
+  "updated_in_place": true,
+  "no_duplicate_submission": true,
+  "time": "2026-12-08T13:57:30.901107+08:00",
+  "snapshot": "JobId=90092 JobName=UGO_pipeline UserId=mawb(3920) GroupId=mawb(3920) MCS_label=N/A Priority=1 Nice=10000 Account=(null) QOS=normal JobState=PENDING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=5-00:00:00 TimeMin=N/A SubmitTime=2026-12-08T11:24:45 EligibleTime=2026-12-08T11:24:45 AccrueTime=2026-12-08T11:24:45 StartTime=2026-12-17T19:21:19 EndTime=2026-12-22T19:21:19 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T13:57:18 Scheduler=Backfill:* Partition=3090,4090 AllocNode:Sid=3dimage-cl-new:707345 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=8 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=32 MinMemoryNode=240G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/space/mawb/reconstruction_guided_understanding_20261208_v1/pipeline.sbatch WorkDir=/space/mawb/reconstruction_guided_understanding_20261208_v1 StdErr=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-90092.err StdIn=/dev/null StdOut=/space/mawb/reconstruction_guided_understanding_20261208_v1/logs/pipeline-90092.out Power= MemPerTres=gpu:40960 TresPerNode=gres/gpu:8 TresPerTask=cpu:32 \n",
+  "polling_stopped": true
+}

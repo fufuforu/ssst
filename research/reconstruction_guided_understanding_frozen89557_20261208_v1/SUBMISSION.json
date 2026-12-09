@@ -1,0 +1,30 @@
+{
+  "job": 90261,
+  "submitted": "2026-12-08T20:38:49.749213+08:00",
+  "root": "/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1",
+  "partition": "3090,4090",
+  "GPUs": 8,
+  "nodes": 1,
+  "nice": 10000,
+  "variants": [
+    "U0",
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "train_updates_per_variant": {
+    "U0": 0,
+    "U1": 500,
+    "U2": 500,
+    "U3": 500
+  },
+  "evaluation_windows_per_variant": 1860,
+  "order": "runtime gate -> U1/U2/U3 three-step gates -> verify -> frozenU0 eval -> U1 train500/eval -> U2 train500/eval -> U3 train500/eval -> summary",
+  "single_allocation_common_hardware": true,
+  "GPU_verified": false,
+  "training_verified": false,
+  "retokenization_job_unchanged": 90041,
+  "acceptance_snapshot": "             JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)\n             90261          3090,4090            UGO_frozen500  PENDING       0:00                         (None)\n",
+  "polling_stopped": true,
+  "source_seal_sha256": "0547be8ab36220650f94e912216c81e702347c749abeca5618420987bed8de52"
+}

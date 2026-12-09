@@ -1,0 +1,1733 @@
+ 
+ 
+ 
+ EmbodiedSAM: Online Segment Any 3D Thing in Real Time 
+ 
+ 
+ 
+ 
+ 
+ // Restore the saved color scheme preference, or
+ // enact the browser preference if "automatic", 
+ // without expecting DOM load to have completed.
+ //
+ // Also restore any saved readingmode and ToC display preferences.
+ function initializeReadingPreferences() {
+ let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+ if (saved_theme === "automatic") {
+ if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+ saved_theme = "dark";
+ }
+ }
+ if (saved_theme == "dark") {
+ document.documentElement.setAttribute("data-theme", "dark");
+ } else {
+ document.documentElement.setAttribute("data-theme", "light");
+ }
+
+ const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+ if (tocDisplay) {
+ document.documentElement.setAttribute("data-toc-display", tocDisplay);
+ }
+ const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+ if (readingMode) {
+ document.documentElement.setAttribute("data-reading-mode", readingMode);
+ }
+ }
+ // Run as soon as JS starts, to minimize repainting
+ initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+ the marker's display to know which way to toggle. The marker draws no box. */
+ .arxiv-html-header { display: contents; }
+ html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+ /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+ icon by making its span a block). */
+ .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+ /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+ arXiv's own render as they are (the logo on the bar, the funder logos on their white
+ chips). Important: ar5iv's dark rules are unlayered, as specific as
+ :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+ :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+ .ds-site-header img { background-color: transparent !important; }
+
+ /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+ were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+ header, the paper's bar (no site navigation, the paper's controls), takes the second and
+ stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+ The controls show their names. */
+ @media (min-width: 1280px) {
+ html { scroll-padding-top: 80px; }
+ .arxiv-html-site-chrome { display: contents; }
+ .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+ .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+ .arxiv-html-site-chrome .tool-icon { display: none; }
+ }
+ /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+ readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+ bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+ over the header and the paper: it shows only while open, under the chrome, in its place in
+ the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+ inset; the theme gives it none, so it met the screen edges. */
+ @media (max-width: 1279px) {
+ .arxiv-html-site-chrome .tool-wide { display: none; }
+ .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+ html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+ .ltx_page_navbar { position: absolute; top: auto; }
+ .arxiv-html-footer { padding-inline: 1rem; }
+ }
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ Report GitHub Issue 
+ × 
+ 
+
+ 
+ Title: 
+ 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+ 
+ 
+
+ 
+ Submit without GitHub 
+ Submit in GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Why HTML? 
+ 
+ Report Issue 
+ 
+ Back to Abstract 
+ 
+ 
+ Download PDF 
+ 
+ Contents 
+ 
+ 
+ Reading mode 
+ 
+ 
+ Colour theme 
+ 
+ 
+ 
+ 
+ 
+ Abstract 
+ 1 Introduction 
+ 2 Related Work 
+ 3 Approach 
+ 
+ 3.1 Query Lifting and Refinement 
+ 3.2 Efficient Online Query Merging 
+ 3.3 Loss Function 
+ 
+ 4 Experiment 
+ 
+ 4.1 Benchmark and Implementation Details 
+ 4.2 Comparison with State-of-the-art 
+ 4.3 Analysis of ESAM 
+ 
+ 5 Concluding Remark 
+ References 
+ A Appendix 
+ 
+ A.1 Online Visualization 
+ A.2 Additional Experiments 
+ A.3 Analysis on Inference Time 
+ A.4 Open-vocabulary Results 
+ A.5 Visualization on Geometric-aware Pooling 
+ A.6 Qualitative Results on SceneNN and 3RScan 
+ 
+ 
+ 
+ 
+ 
+ 
+ License: arXiv.org perpetual non-exclusive license
+ 
+ 
+arXiv:2408.11811v3 [cs.CV] 12 Feb 2025 
+ 
+ 
+ EmbodiedSAM: Online Segment Any 3D Thing in Real Time 
+ 
+ 
+ Xiuwei Xu
+ 
+    
+ Huangxing Chen
+ 
+    
+ Linqing Zhao
+ 
+    
+ Ziwei Wang
+ 
+ Affiliation:  Tsinghua University,  Nanyang Technological University
+ 
+    
+ Jie Zhou
+ 
+    
+ Jiwen Lu
+ † † thanks: Corresponding author. 
+
+ Abstract 
+ 
+ Embodied tasks require the agent to fully understand 3D scenes simultaneously with its exploration, so an online , real-time , fine-grained and highly-generalized 3D perception model is desperately needed.
+Since high-quality 3D data is limited, directly training such a model in 3D is infeasible.
+Meanwhile, vision foundation models (VFM) has revolutionized the field of 2D computer vision with superior performance, which makes the use of VFM to assist embodied 3D perception a promising direction.
+However, most existing VFM-assisted 3D perception methods are either offline or too slow that cannot be applied in practical embodied tasks.
+In this paper, we aim to leverage Segment Anything Model (SAM) for real-time 3D instance segmentation in an online setting. This is a challenging problem since future frames are not available in the input streaming RGB-D video, and an instance may be observed in several frames so efficient object matching between frames is required.
+To address these challenges, we first propose a geometric-aware query lifting module to represent the 2D masks generated by SAM by 3D-aware queries, which is then iteratively refined by a dual-level query decoder. In this way, the 2D masks are transferred to fine-grained shapes on 3D point clouds. Benefit from the query representation for 3D masks, we can compute the similarity matrix between the 3D masks from different views by efficient matrix operation, which enables real-time inference.
+Experiments on ScanNet, ScanNet200, SceneNN and 3RScan show our method achieves state-of-the-art performance among online 3D perception models, even outperforming offline VFM-assisted 3D instance segmentation methods by a large margin. Our method also demonstrates great generalization ability in several zero-shot dataset transferring experiments and show great potential in data-efficient setting.
+Code is available 1 1 
+ 1 
+ 
+ 
+ 
+ Project page: https://xuxw98.github.io/ESAM/ . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1 Introduction 
+
+ 
+ Embodied tasks, like robotic manipulation and navigation  Mousavian et al. (2019) ; Chaplot et al. (2020) ; Zhang et al. (2023) , require the agent to understand the 3D scene, reason about human instructions and make decisions with self-action. Among the pipeline, embodied visual perception is the foundation for various downstream tasks. In embodied scenarios, we hope the 3D perception model to be: (1) online . The input data is a streaming RGB-D video rather than a pre-collected one and visual perception should be performed synchronously with data collection; (2) real-time . High inference speed is needed for robot planning and control; (3) fine-grained . It should recognize almost any object appeared in the scene; (4) highly-generalized . One model can be applied to different kinds of scenes and be compatible with different sensor parameters like camera intrinsics.
+As high-quality 3D data is limited, training such a model in pure 3D is almost infeasible. 
+ 
+ 
+ Inspired by the great achievements of large language models (LLMs)  Zhang et al. (2022) ; Chowdhery et al. (2023) ; Achiam et al. (2023) , a series of vision foundation models (VFMs) such as SAM  Kirillov et al. (2023) and SEEM  Zou et al. (2023) , have emerged.
+VFMs are revolutionizing the field of 2D computer vision by their fine-grained, accurate and generalizable segmentation on image pixels. However, less studies have been conducted on developing VFMs for the 3D domain.
+Since there is much less high-quality annotated 3D data compared with 2D counterparts, it holds great promise to explore the adaptation or extension of existing 2D VFMs for embodied 3D perception.
+Recently, there are some works  Yang et al. (2023) ; Yin et al. (2024) ; Lu et al. (2023) that adopt SAM to automatically generate masks on multi-view images of a 3D scene and merge the masks in 3D with projection and iterative merging. While these approaches achieve fine-grained 3D instance segmentation with high generalization ability, they still face some serious problems that hinder their application: (1) they apply SAM on individual images and directly project the 2D masks to 3D point clouds with camera parameters. So the predictions are not geometric-aware, which may produce inconsistent results across different views; (2) they merge per-frame mask predictions in 3D with hand-crafted strategy. E.g., computing geometric similarity between all pairs of masks and merge them according to a threshold, which is inaccurate and very slow; (3) most of them are offline methods based on pre-collected RGB-D frames with 3D reconstruction, requiring full data collection before perception. 
+ 
+ 
+ In this paper, we propose a VFM-assisted 3D instance segmentation framework namely EmbodiedSAM (ESAM), which exploits the power of SAM to online segment anything in 3D scenes with high accuracy, fast speed and strong generalization ability.
+As shown in Figure 1 , different from previous 3D SAM methods  Yang et al. (2023) ; Xu et al. (2023) ; Yin et al. (2024) that project 2D masks to 3D and merge them with hand-crafted strategies, ESAM lifts 2D masks to 3D queries and predicts temporal and geometric-consistent 3D masks with iterative query refinement. Benefit from the 3D query representation, ESAM is also able to fastly merge 3D masks in different frames with simple matrix operations.
+Specifically, we extract point-wise features from the point clouds projected from depth image. Then we regard the 2D masks generated by SAM as superpoints, which is used to guide mask-wise aggregation by our proposed geometric-aware pooling module, generating 3D queries with one-to-one correspondence to SAM masks. We further present a dual-level query decoder to iteratively refine the 3D queries, which makes the queries efficiently attend with superpoint-wise features and generate fine-grained point-wise masks. Since each 3D instance mask is associated with a query, we can compute similarity between newly predicted 3D masks and previous ones by efficient matrix multiplication in parallel and accurately merge them. To enhance the discriminative ability of query features, we design three representative auxiliary tasks for estimation of geometric, contrastive and semantic similarities.
+We conduct extensive experiments on ScanNet, ScanNet200, SceneNN and 3RScan datasets. ESAM achieves both leading accuracy and speed among online 3D perception models. Compared with offline VFM-assisted 3D instance segmentation methods, we improve the performance by a large margin while still remain strong generalization ability. Moreover, ESAM also shows great potential in data-efficient setting when trained with limited data. 
+ 
+ 
+ Figure 1: Different from previous 3D SAM methods  Yang et al. (2023) ; Xu et al. (2023) ; Yin et al. (2024) that project 2D masks to 3D and merge them with hand-crafted strategies, ESAM lifts 2D masks to 3D queries and iteratively refine them to predict accurate 3D masks. With 3D queries, ESAM is also able to fastly merge 3D masks in different frames with simple matrix operations.
+Take SAM3D  Yang et al. (2023) for comparison, our ESAM surpasses its performance by 23.2% AP with a more than 20 × 20\times faster speed. 
+ 
+ 
+ 
+ 2 Related Work 
+
+ 
+ VFM-assisted 3D Scene Segmentation: 
+In 2D realm, vision foundation models (VFM)  Oquab et al. (2023) ; Kirillov et al. (2023) ; Li et al. (2023) have exploded in growth. Benefit from the large amount of annotated visual data, the 2D VFM shows great accuracy and very strong generalization ability, which makes them work well in zero-shot scenarios.
+Since there is much less high-quality annotated data in the field of 3D vision than the 2D counterpart, using 2D VFM to assist 3D scene perception becomes a promising direction  Rozenberszki et al. (2024) ; Yang et al. (2023) ; Yin et al. (2024) .
+UnScene3D  Rozenberszki et al. (2024) considers 2D self-supervised features from DINO  Oquab et al. (2023) to generate initial pseudo masks, which is then iteratively refined with self-training.
+SAM3D  Yang et al. (2023) adopts SAM  Kirillov et al. (2023) to generate 2D instance masks, which are then projected to 3D space by depth and camera parameters and merged according to the geometry.
+SAI3D  Yin et al. (2024) generates 3D primitives on the reconstructed 3D mesh. Then it adopts semantic-SAM to acquire 2D masks with semantic scores, which are connected with the 3D primitives and merged by a graph-based region growing strategy.
+Recently, there are some works  Qin et al. (2024) ; Ye et al. (2024) leverage VFM to segment 3D scenes represented by 3D gaussian, which provide a new perspective for 3D instance segmentation.
+Our approach also utilizes SAM to assist 3D instance segmentation. Differently, we makes the process of 2D-to-3D projection and 3D mask merging learnable and online. In this way, our ESAM is able to predict more accurate 3D masks and be applied in practical real-time online tasks. 
+ 
+ 
+ Online 3D Scene Perception: 
+In persuit of embodied AI, real world applications like robotic navigation  Chaplot et al. (2020) ; Zhang et al. (2023) and manipulation  Mousavian et al. (2019) have received increasing attention. Online 3D scene perception, which precisely understands the surrounding 3D scenes from streaming RGB-D videos, becomes the visual basis of these robotic tasks.
+Early online 3D perception methods process 2D images separately and project the predictions to 3D point clouds, which is followed by a fusion step to merge the predictions from different frames  McCormac et al. (2017) ; Narita et al. (2019) .
+However, the predictions on 2D image is not geometric and temporal-aware, which makes the fusion step difficult and inaccurate.
+Fusion-aware 3D-Conv  Zhang et al. (2020) and SVCNN  Huang et al. (2021) construct data structures to maintain the information of previous frames and conduct point-based 3D aggregation to fuse the 3D features for semantic segmentation. INS-CONV  Liu et al. (2022) extends sparse convolution  Graham et al. (2018) ; Choy et al. (2019) to incremental CNN to efficiently extract global 3D features for semantic and instance segmentation.
+In order to simplify the design of online 3D perception model and leverage the power of the advanced offline 3D architectures, MemAda  Xu et al. (2024) proposes a new paradigm for online 3D scene perception, which empowers offline model with online perception ability by multimodal memory-based adapters.
+Different from the previous works, our ESAM lifts SAM-generated 2D masks to accurate 3D mask and corresponding queries, which enables us to efficiently merge the per-frame predictions with high accuracy. 
+ 
+ 
+ 
+ 3 Approach 
+
+ 
+ Given a sequence of RGB-D images 𝒳 t = { x 1 , x 2 , … , x t } \mathcal{X}_{t}=\{x_{1},x_{2},...,x_{t}\} with known poses, our goal is to segment any instance in the corresponding 3D scene. Formally, x t = ( I t , P t ) x_{t}=(I_{t},P_{t}) where I t I_{t} is the color image and P t P_{t} is the point clouds acquired by projecting the depth image to 3D space with pose parameters. Our method is required to predict instance masks for the observed 3D scene S t = ⋃ i = 1 t P i S_{t}=\bigcup_{i=1}^{t}{P_{i}} .
+Furthermore, we want to solve this problem online; that is, at any time instant t t future frames x i , i > t x_{i},\ i>t are not known, and temporally consistent 3D instance masks of S t S_{t} should be predicted at each time instant. 
+ 
+ 
+ Overview. The overview of our approach is shown in Figure 2 . We solve the problem of online 3D instance segmentation in an incremental manner to achieve real-time processing. At time instant t t , we only predict the instance masks M t c ​ u ​ r M_{t}^{cur} of current frame P t P_{t} . Then we merge M t c ​ u ​ r M_{t}^{cur} to the previous instance masks M t − 1 p ​ r ​ e M_{t-1}^{pre} of S t − 1 S_{t-1} and get the updated instance masks M t p ​ r ​ e M_{t}^{pre} of S t S_{t} . 
+ 
+ 
+ Figure 2: Overview of ESAM . At a new time instant t t , we first adopt SAM to generate 2D instance masks M t 2 ​ d M_{t}^{2d} . We propose a geometric-aware query lifting module to lift M t 2 ​ d M_{t}^{2d} to 3D queries Q t Q_{t} while preserving fine-grained shape information. Q t Q_{t} are refined by a dual-level decoder, which enables efficient cross-attention and generates fine-grained point-wise masks M t c ​ u ​ r M_{t}^{cur} from Q t Q_{t} . Then M t c ​ u ​ r M_{t}^{cur} is merged into previous masks M t − 1 p ​ r ​ e M_{t-1}^{pre} by a fast query merging strategy. 
+ 
+ 
+ 3.1 Query Lifting and Refinement 
+
+ 
+ Consider the model is receiving the t t -th RGB-D frame x t = ( I t , P t ) x_{t}=(I_{t},P_{t}) , we first adopt SAM automatic mask generation to acquire 2D instance masks M t 2 ​ d M_{t}^{2d} from I t I_{t} . In this subsection, we ignore the subscript t t for clearer statement. 
+ 
+ 
+ Geometric-aware Query Lifting. As SAM does not leverage the information from previous frames, nor does it exploit 3D information from the depth image, directly project M 2 ​ d M^{2d} to P P results in inaccurate and temporal-inconsistent 3D masks.
+Instead, we aim to lift each 2D mask to a 3D query feature, which enables us to further refine the queries for 3D instance mask generation.
+Since the 2D binary mask is less informative, here we propose to extract point cloud features from the scene and then regard the 2D masks as indexs to cluster point clouds into superpoints, where queries can be simply selected from the superpoint features.
+Assuming the point clouds P ∈ ℝ N × 3 P\in\mathbb{R}^{N\times 3} and there are M M masks in M 2 ​ d M^{2d} , we first map M 2 ​ d M^{2d} to P P according to the color-depth correspondence to get superpoint index S ∈ ℤ N S\in\mathbb{Z}^{N} , where each element in S S falls in [ 0 , M ) [0,M) .
+Then we feed P P to a 3D sparse U-Net  Choy et al. (2019) with memory-based adapter  Xu et al. (2024) to extract temporal-aware 3D features F P ∈ ℝ N × C F_{P}\in\mathbb{R}^{N\times C} .
+With F P F_{P} and S S , we can pool the point-wise features to superpoint features F S ∈ ℝ M × C F_{S}\in\mathbb{R}^{M\times C} . 
+ 
+ 
+ However, naive operation such as max or average pooling may degrade the representation ability of F S F_{S} . To better preserve the point features inside each superpoint, we take the geometric shape of each superpoint into account. For a superpoint P i ⊆ P , i ∈ [ 0 , M ) P^{i}\subseteq P,\ i\in[0,M) , we compute the normalized relative positions p j r p^{r}_{j} of all points p j ∈ P i p_{j}\in P^{i} with respect to the superpoint’s center c i c_{i} .
+In this way, the set 𝒫 i = { p j r = p j − c i max ⁡ ( p j ) − min ⁡ ( p j ) ∣ p j ∈ P i } \mathcal{P}_{i}=\{p^{r}_{j}=\frac{p_{j}-c_{i}}{{\rm max}(p_{j})-{\rm min}(p_{j})}\mid p_{j}\in P^{i}\} represents the normalized shape of this superpoint with diameter of 1 and center of origin. Then we compute the local and global features for each point: 
+ 
+
+ 
+ 
+ 𝒛 g ​ l ​ o ​ b ​ a ​ l = Agg ⁡ ( 𝒛 l ​ o ​ c ​ a ​ l ) ∈ ℝ C , 𝒛 l ​ o ​ c ​ a ​ l = MLP ⁡ ( 𝒫 i ) ∈ ℝ | 𝒫 i | × C \bm{z}^{global}={\rm Agg}(\bm{z}^{local})\in\mathbb{R}^{C},\ \bm{z}^{local}={\rm MLP}(\mathcal{P}_{i})\in\mathbb{R}^{|\mathcal{P}_{i}|\times C} 
+ 
+ (1) 
+ 
+ where MLP {\rm MLP} performs on each individual point and Agg {\rm Agg} is the aggregation function implemented with channel-wise max-pooling. The local and global features represent the relevance between points and shape, so we concat both features and feed them to another MLP to predict point-wise weight: 
+ 
+
+ 
+ 
+ w j = Sigmoid ⁡ ( MLP ⁡ ( 𝒛 j ) ) ∈ ℝ ( 0 , 1 ) , 𝒛 j = [ 𝒛 j l ​ o ​ c ​ a ​ l , 𝒛 g ​ l ​ o ​ b ​ a ​ l ] w_{j}={\rm Sigmoid}({\rm MLP}(\bm{z}_{j}))\in\mathbb{R}^{(0,1)},\ \bm{z}_{j}=[\bm{z}^{local}_{j},\bm{z}^{global}] 
+ 
+ (2) 
+ 
+ Finally, we aggregate point features F P i F_{P}^{i} into the i i -th superpoint with weighted average pooling: 
+ 
+
+ 
+ 
+ F S i = 𝒢 ⁡ ( F P i ) + 𝒛 g ​ l ​ o ​ b ​ a ​ l , 𝒢 ⁡ ( F P i ) = mean ⁡ ( F P i ∗ [ w 1 , … , w | 𝒫 i | ] ) F_{S}^{i}=\mathcal{G}(F_{P}^{i})+\bm{z}^{global},\ \mathcal{G}(F_{P}^{i})={\rm mean}(F_{P}^{i}*[w_{1},...,w_{|\mathcal{P}_{i}|}]) 
+ 
+ (3) 
+ 
+ Note we enhance the pooled superpoint feature with 𝒛 g ​ l ​ o ​ b ​ a ​ l \bm{z}^{global} to fully combine the shape-level geometric feature and scene-level 3D U-Net feature.
+The computation for each superpoint can be parallelized with point-wise MLP and Scatter function  Fey () , so this geometric-aware pooling is actually efficient. 
+ 
+ 
+ Dual-level Query Decoder. After pooling, the M M 2D instance masks M 2 ​ d M^{2d} are lifted to 3D superpoint features F S F_{S} . Then we initialize a series of 3D instance queries Q 0 Q_{0} from F S F_{S} , which are iteratively refined by several transformer-based query decoder layers and leveraged to predict 3D masks.
+During training, we randomly sample a proportion between 0.5 and 1 of F S F_{S} to construct Q 0 Q_{0} for data augmentation. While at inference time we simply set Q 0 = F S Q_{0}=F_{S} . 
+ 
+ 
+ Each qeury decoder employs masked cross-attention between queries and the scene representations to aggregate instance information for each query: 
+ 
+
+ 
+ 
+ Q ^ l = Softmax ( 𝑸 ⋅ 𝑲 T C + A l ) ⋅ 𝑽 , A l ( i , j ) = { 0 if ​ M l c ​ u ​ r ​ ( i , j ) = True − ∞ otherwise , l = 0 , 1 , 2 \hat{Q}_{l}={\rm Softmax}(\frac{\bm{Q}\cdot\bm{K}^{T}}{\sqrt{C}}+A_{l})\cdot\bm{V},\ A_{l}(i,j)=\begin{cases}0&{\rm if}\ M_{l}^{cur}(i,j)\ ={\rm True}\\
+-\infty&{\rm otherwise}\end{cases},\ l=0,1,2 
+ 
+ (4) 
+ 
+ where ⋅ \cdot indicates matrix multiplication, 𝑸 \bm{Q} is the linear projection of Q l Q_{l} , 𝑲 \bm{K} and 𝑽 \bm{V} are the linear projection of the scene representations F F . F F can be point-wise features F P F_{P} or superpoint-wise features F S F_{S} . A l A_{l} is the attention mask derived from the predicted 3D instance masks M l c ​ u ​ r M_{l}^{cur} in the l l -th decoder layer.
+ ( i , j ) (i,j) indicates i i -th query attending to j j -th point or superpoint.
+Then we feed Q ^ l \hat{Q}_{l} to self-attention layer and feed forward network to get Q l + 1 Q_{l+1} , followed by a mask generation module to predict the instance mask for each query: 
+ 
+
+ 
+ 
+ M l c ​ u ​ r = Sigmoid ( ϕ ( Q l ) ⋅ F T ) > φ , l = 0 , 1 , 2 , 3 M_{l}^{cur}={\rm Sigmoid}(\phi(Q_{l})\cdot F^{T})>\varphi,\ l=0,1,2,3 
+ 
+ (5) 
+ 
+ where ϕ \phi is a linear layer. M l c ​ u ​ r M_{l}^{cur} is a point mask if F = F P F=F_{P} , otherwise it is a superpoint mask. 
+ 
+ 
+ A common practice  Schult et al. (2022) ; Sun et al. (2023) ; Kolodiazhnyi et al. (2024b) for qeury decoder is to adopt the same level of scene representations for cross-attention and mask generation. However, since SAM has already outputs high-level semantic-aware masks, we observe M ≪ N M\ll N .
+If we adopt the point-wise scene representations F P F_{P} for query decoder, the cross-attention operation will be memory-consuming due to the large amount of points. While if we use superpoint features F S F_{S} , the predicted 3D instance masks will only be the combination of superpoints and thus cannot be refined to finer granularity.
+To get the best of both worlds, our query decoder is designed to be dual-level. For cross-attention in Eq ( 4 ), we set F = F S F=F_{S} to achieve efficient interaction. While for mask prediction in Eq ( 5 ), we set F = F P F=F_{P} for fine-grained mask generation.
+To support masked attention, we pool point mask to superpoint mask before Eq ( 4 ): 
+ 
+
+ 
+ 
+ M l c ​ u ​ r ← 𝒢 ⁡ ( M l c ​ u ​ r ) > φ M_{l}^{cur}\leftarrow\mathcal{G}(M_{l}^{cur})>\varphi 
+ 
+ (6) 
+ 
+ where 𝒢 \mathcal{G} is the geometric-aware pooling in Eq ( 3 ). We can reuse the pre-computed weights in Eq ( 2 ) to reduce computation.
+In this way, after 3 × 3\times query decoders, we acquire accurate point masks M 3 c ​ u ​ r M_{3}^{cur} as well as the corresponding queries Q 3 Q_{3} , which is denoted as M t c ​ u ​ r M_{t}^{cur} and Q t Q_{t} in the following subsections. We perform mask-NMS on M t c ​ u ​ r M_{t}^{cur} to filter out redundant masks as well as the corresponding queries. 
+ 
+ 
+ 
+ 3.2 Efficient Online Query Merging 
+
+ 
+ Once lifting 2D masks M t 2 ​ d M_{t}^{2d} to accurate 3D masks M t c ​ u ​ r M_{t}^{cur} , we then merge M t c ​ u ​ r M_{t}^{cur} to the previous instance masks M t − 1 p ​ r ​ e M_{t-1}^{pre} to acquire M t p ​ r ​ e M_{t}^{pre} . Note when t = 1 t=1 we have M 1 p ​ r ​ e = M 1 c ​ u ​ r M_{1}^{pre}=M_{1}^{cur} as an initialization. 
+ 
+ 
+ Figure 3: Details of our efficient query merging strategy. We propose three kinds of representative auxiliary tasks, which generates geometric, contrastive and semantic representations in the form of vectors. Then the similarity matrix can be efficiently computed by matrix multiplication. We further prune the similarity matrix and adopt bipartite matching to merge the instances. 
+ 
+ 
+ However, the mainstream solution for merging instance masks in previous works  Yang et al. (2023) ; Yin et al. (2024) ; Liu et al. (2022) ; Narita et al. (2019) ; Lu et al. (2023) is to traverse over all masks in M t c ​ u ​ r M_{t}^{cur} and compare each mask in M t c ​ u ​ r M_{t}^{cur} with all previous masks in M t − 1 p ​ r ​ e M_{t-1}^{pre} .
+This process is very slow, because in order to accurately decide wheter a new mask shoule be merged into a previous mask, the geometric similarity such as mask-IoU or CD-distance is computed on the point clouds of the two masks. The computation of similarity involves all the points in each mask, which has high computation complexity.
+What is worse, above operations are hard to be computed in parallel, since the number of points in each mask is different and we need to pick out point clouds of each instance according to the mask one by one. To this end, we propose to represent each mask in fixed-size vectors and compute the similarity with efficient matrix operation. 
+ 
+ 
+ Benefit from our architecture, for each mask in M t c ​ u ​ r M_{t}^{cur} and M t − 1 p ​ r ​ e M_{t-1}^{pre} we have the corresponding query feature. The query feature itself is a fixed-size vector representation, but simply computing similarity between them is less informative, which gets very low performance. Therefore, we set up several representative auxiliary tasks based on the query features to learn vector representations under different metrics, which are used to compute geometric , contrastive and semantic similarities. 
+ 
+ 
+ First, for geometric similarity, we observe the model is able to learn the whole geometry with only partial observation. However, due to the restriction of segmentation that predictions can only be made on existing points, the model cannot express its knowledge about the whole geometry. Therefore, we make the model able to express its full knowledge by introducing an auxiliary task of bounding box prediction.
+We adopt a MLP to predict the bounding box regression based on the center of each query (i.e. the center c i c_{i} of the corresponding superpoint) to get box B ∈ ℝ 6 B\in\mathbb{R}^{6} . Then the geometric similarity between two masks can be computed by the IoU between the two boxes.
+We ignore box orientations since the IoU matrix between two sets of axis-aligned bounding boxes can be computed by simple matrix operation. 
+ 
+ 
+ Second, for contrastive similarity, we aim to learn an instance-specific representation where features from the same instance should be pulled together and otherwise pushed away.
+This representation can be learned by contrastive training between two adjacent frames: we use MLP to map the query features Q t Q_{t} to contrastive feature f t f_{t} . Then for an instance i i appears in the t t -th and ( t + 1 ) (t+1) -th frames, we choose the two features of this instance ( f t i , f t + 1 i ) (f_{t}^{i},f_{t+1}^{i}) as the positive pair, and sample features from other instances ( f t i , f t + 1 k ) (f_{t}^{i},f_{t+1}^{k}) as the negative pair. The detailed loss function is shown in the next subsection. 
+ 
+ 
+ Finally, for semantic similarity, we simply adopt a MLP to predict per-category probability distribution S ∈ ℝ K S\in\mathbb{R}^{K} , where K K is the number of pre-defined categories. There are also other choices for this task. For example, if we adopt semantic-SAM  Li et al. (2023) instead of SAM, we can directly utilize the semantic predictions for the 2D masks to serve as S S for the corresponding queries. 
+ 
+ 
+ In this way, the similarity matrix 𝒞 \mathcal{C} between M t − 1 p ​ r ​ e M_{t-1}^{pre} and M t c ​ u ​ r M_{t}^{cur} can be efficiently computed with their corresponding geometric, contrastive and semantic representations: 
+ 
+
+ 
+ 
+ 𝒞 = IoU ⁡ ( B t − 1 p ​ r ​ e , B t c ​ u ​ r ) + f t − 1 p ​ r ​ e ‖ f t − 1 p ​ r ​ e ‖ 2 ⋅ ( f t c ​ u ​ r ‖ f t c ​ u ​ r ‖ 2 ) T + S t − 1 p ​ r ​ e ‖ S t − 1 p ​ r ​ e ‖ 2 ⋅ ( S t c ​ u ​ r ‖ S t c ​ u ​ r ‖ 2 ) T \mathcal{C}={\rm IoU}(B_{t-1}^{pre},B_{t}^{cur})+\frac{f_{t-1}^{pre}}{||f_{t-1}^{pre}||_{2}}\cdot(\frac{f_{t}^{cur}}{||f_{t}^{cur}||_{2}})^{T}+\frac{S_{t-1}^{pre}}{||S_{t-1}^{pre}||_{2}}\cdot(\frac{S_{t}^{cur}}{||S_{t}^{cur}||_{2}})^{T} 
+ 
+ (7) 
+ 
+ where IoU ⁡ ( ⋅ , ⋅ ) {\rm IoU}(\cdot,\cdot) means the IoU matrix between two set of axis-aligned bounding boxes. We prune 𝒞 \mathcal{C} by setting elements smaller than threshold ϵ \epsilon to − ∞ -\infty . Then bipartite matching with cost − 𝒞 -\mathcal{C} is performed on M t − 1 p ​ r ​ e M_{t-1}^{pre} and M t c ​ u ​ r M_{t}^{cur} , which assigns each mask in M t c ​ u ​ r M_{t}^{cur} to one of the masks in M t − 1 p ​ r ​ e M_{t-1}^{pre} . If a new mask fails to match with any previous mask, we register a new instance for this mask. Otherwise we merge the two masks as well as their B B , f f and S S .
+Mask merging can be simply implemented by taking union. While for other representations, we weighted average them by: B t p ​ r ​ e ​ [ i ] = n n + 1 ​ B t − 1 p ​ r ​ e ​ [ i ] + 1 n + 1 ​ B t c ​ u ​ r ​ [ j ] B_{t}^{pre}[i]=\frac{n}{n+1}B_{t-1}^{pre}[i]+\frac{1}{n+1}B_{t}^{cur}[j] and so on. We assume the j j -th new mask is merged to the i i -th previous mask. n n is the count of merging, which indicates the number of masks that have been merged to M t − 1 p ​ r ​ e ​ [ i ] M_{t-1}^{pre}[i] . 
+ 
+ 
+ 
+ 3.3 Loss Function 
+
+ 
+ We have semantic and instance labels on each RGB-D frame.
+In each RGB-D video, the instance labels of different frames are consistent.
+Given the annotations, we compute per-frame losses based the predictions from each query.
+Since the queries Q t Q_{t} are lifted from 2D SAM masks in a one-to-one way, we ignore the complicated label assignment step and directly utilize the annotations on 2D mask to supervise the predictions from the corresponding query.
+We assume that a 2D SAM mask can belong only to one instance, and thus we can acquire the ground-truth semantic label and 2D instance mask for each query. We utilize the pixel correspondence with depth image to map 2D instance mask to 3D point clouds, and compute ground-truth axis-aligned bounding box based on the 3D instance mask.
+With above annotations, we compute binary classification loss ℒ c ​ l ​ s t \mathcal{L}_{cls}^{t} with cross-entropy to discriminate foreground and background instances. The predicted 3D mask is supervised by a binary cross-entropy ℒ b ​ c ​ e t \mathcal{L}_{bce}^{t} and a Dice loss ℒ d ​ i ​ c ​ e t \mathcal{L}_{dice}^{t} . The losses for bounding boxes and semantic predictions are defined as IoU-loss ℒ i ​ o ​ u t \mathcal{L}_{iou}^{t} and binary cross-entropy ℒ s ​ e ​ m t \mathcal{L}_{sem}^{t} respectively. 
+ 
+ 
+ Apart from the above per-frame losses, we also formulate a contrastive loss between adjacent frames: 
+ 
+
+ 
+ 
+ ℒ c ​ o ​ n ​ t t → t + 1 = − 1 Z ∑ i = 1 Z log e ( ⟨ f t i , f t + 1 i ⟩ / τ ) ∑ j ≠ i e ( ⟨ f t i , f t + 1 j ⟩ / τ ) + e ( ⟨ f t i , f t + 1 i ⟩ / τ ) {\mathcal{L}_{cont}}^{t\to{t+1}}=-\frac{1}{Z}{\sum_{i=1}^{Z}\log\frac{e^{\left(\left<{f}^{i}_{t},{f}_{t+1}^{i}\right>/\tau\right)}}{\sum_{j\neq i}e^{\left(\left<{f}_{t}^{i},{f}_{t+1}^{j}\right>/\tau\right)}+e^{\left(\left<{f}_{t}^{i},{f}_{t+1}^{i}\right>/\tau\right)}}} 
+ 
+ (8) 
+ 
+ where ⟨ ⋅ , ⋅ ⟩ \left<\cdot,\cdot\right> is cosine similarity. So finally the total loss is formulated as: 
+ 
+
+ 
+ 
+ ℒ = 1 T ​ ∑ t = 1 T ( α ​ ℒ c ​ l ​ s t + ℒ b ​ c ​ e t + ℒ d ​ i ​ c ​ e t + β ​ ℒ i ​ o ​ u t + ℒ s ​ e ​ m t + ℒ c ​ o ​ n ​ t t → t + 1 + ℒ c ​ o ​ n ​ t t → t − 1 ) \mathcal{L}=\frac{1}{T}\sum_{t=1}^{T}(\alpha\mathcal{L}_{cls}^{t}+\mathcal{L}_{bce}^{t}+\mathcal{L}_{dice}^{t}+\beta\mathcal{L}_{iou}^{t}+\mathcal{L}_{sem}^{t}+{\mathcal{L}_{cont}}^{t\to{t+1}}+{\mathcal{L}_{cont}}^{{t}\to{t-1}}) 
+ 
+ (9) 
+ 
+ where ℒ c ​ o ​ n ​ t T → T + 1 {\mathcal{L}_{cont}}^{{T}\to{T+1}} and ℒ c ​ o ​ n ​ t 1 → 0 {\mathcal{L}_{cont}}^{{1}\to 0} is set to 0. 
+ 
+ 
+ 
+ 
+ 4 Experiment 
+
+ 
+ Table 1: Class-agnostic 3D instance segmentation results of different methods on ScanNet200 dataset. The unit of Speed is m ​ s ms per frame, where the speed of VFM and other parts are reported separately. 
+ 
+ 
+ 
+ Method 
+ Type 
+ VFM 
+ AP 
+ AP 50 
+ AP 25 
+ Speed 
+ 
+ 
+ 
+ SAMPro3D 
+ Offline 
+ SAM 
+ 18.0 
+ 32.8 
+ 56.1 
+ – 
+ 
+ Open3DIS 
+ Offline 
+ GroundedSAM 
+ 34.6 
+ 43.1 
+ 48.5 
+ – 
+ 
+ SAI3D 
+ Offline 
+ SemanticSAM 
+ 28.2 
+ 47.2 
+ 67.9 
+ – 
+ 
+ SAM3D 
+ Online 
+ SAM 
+ 20.2 
+ 35.7 
+ 55.5 
+ 1369+1518 
+ 
+ ESAM 
+ Online 
+ SAM 
+ 42.2 
+ 63.7 
+ 79.6 
+ 1369+ 80 
+ 
+ ESAM-E 
+ Online 
+ FastSAM 
+ 43.4 
+ 65.4 
+ 80.9 
+ 20+ 80 
+ 
+ 
+ 
+ 
+ Table 2: Dataset transfer results of different methods from ScanNet200 to SceneNN and 3RScan. We directly evaluate the models in Table 1 on other datasets to show their generalization ability. 
+ 
+ 
+ 
+ Method 
+ Type 
+ ScanNet200 → \rightarrow SceneNN 
+ ScanNet200 → \rightarrow 3RScan 
+ 
+ AP 
+ AP 50 
+ AP 25 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ 
+ 
+ SAMPro3D 
+ Offline 
+ 12.6 
+ 25.8 
+ 53.2 
+ 3.9 
+ 8.0 
+ 21.0 
+ 
+ Open3DIS 
+ Offline 
+ 18.2 
+ 32.2 
+ 48.9 
+ 9.5 
+ 21.8 
+ 47.0 
+ 
+ SAI3D 
+ Offline 
+ 18.6 
+ 34.7 
+ 65.7 
+ 8.1 
+ 16.9 
+ 37.0 
+ 
+ SAM3D 
+ Online 
+ 15.1 
+ 30.0 
+ 51.8 
+ 6.2 
+ 13.0 
+ 33.9 
+ 
+ ESAM 
+ Online 
+ 28.8 
+ 52.2 
+ 69.3 
+ 14.1 
+ 31.2 
+ 59.6 
+ 
+ ESAM-E 
+ Online 
+ 28.6 
+ 50.4 
+ 71.0 
+ 13.9 
+ 29.4 
+ 58.8 
+ 
+ 
+ 
+ 
+ In this section, we first describe our datasets and implementation details. Then we compare our method with state-of-the-art VFM-assisted 3D instance segmentation methods online 3D segmentation methods to validate its effectiveness. We also apply ESAM in data-efficient setting to demonstrate its application potential.
+Finally we conduct ablation studies to provide a comprehensive analysis on our design.
+More supplementary experiments can be found in appendix. 
+ 
+ 
+ 4.1 Benchmark and Implementation Details 
+
+ 
+ We evaluate our method on four datasets: ScanNet  Dai et al. (2017) , ScanNet200  Rozenberszki et al. (2022) , SceneNN  Hua et al. (2016) and 3RScan  Wald et al. (2019) . ScanNet contains 1513 scanned scenes, out of which we use 1201 sequences for training and the rest 312 for testing. ScanNet200 provides more fine-grained annotations on the scenes of ScanNet, which contains more than 200 categories.
+SceneNN contains 50 high-quality scanned scenes with instance and semantic labels. Following Xu et al. (2024) , we select 12 clean sequences for testing.
+3RScan is a more challenging indoor dataset where the RGB-D sequences are acquired by fast-moving cameras. We choose its test split for testing, which contains 46 scenes.
+Each dataset provide both posed RGB-D sequences and reconstructed point clouds with labels. 
+ 
+ 
+ Benchmarks: We compare different methods on four benchmarks. First, we compare with VFM-assisted 3D instance segmentation methods in Table 1 . We train different methods on ScanNet200 training set (if needed) and evaluate them on ScanNet200 validation set in a class-agnostic manner.
+We also train and evaluate the methods in the same way on ScanNet, where the results are put in appendix (Table 7 ).
+For offline methods, the input of each scene is a reconstructed point cloud and a RGB-D video, where predictions are made on the reconstructed point clouds. For online methods, the input is a streaming RGB-D video, and we map the final predicted results on S t S_{t} to the reconstructed point clouds with nearest neighbor interpolation for comparison. 
+ 
+ 
+ Table 3: 3D instance segmentation results of different methods on ScanNet and SceneNN datasets. 
+ 
+ 
+ 
+ Method 
+ Type 
+ ScanNet 
+ SceneNN 
+ FPS 
+ 
+ AP 
+ AP 50 
+ AP 25 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ TD3D 
+ Offline 
+ 46.2 
+ 71.1 
+ 81.3 
+ – 
+ – 
+ – 
+ – 
+ 
+ Oneformer3D 
+ Offline 
+ 59.3 
+ 78.8 
+ 86.7 
+ – 
+ – 
+ – 
+ – 
+ 
+ INS-Conv 
+ Online 
+ – 
+ 57.4 
+ – 
+ – 
+ – 
+ – 
+ – 
+ 
+ TD3D-MA 
+ Online 
+ 39.0 
+ 60.5 
+ 71.3 
+ 26.0 
+ 42.8 
+ 59.2 
+ 3.5 
+ 
+ ESAM-E 
+ Online 
+ 41.6 
+ 60.1 
+ 75.6 
+ 27.5 
+ 48.7 
+ 64.6 
+ 10.0 
+ 
+ ESAM-E+FF 
+ Online 
+ 42.6 
+ 61.9 
+ 77.1 
+ 33.3 
+ 53.6 
+ 62.5 
+ 9.8 
+ 
+ 
+ 
+ 
+ Since zero-shot methods like SAM3D do not require training. To fairly compare them with learnable methods, we further evaluate the models in Table 1 on SceneNN and 3RScan without finetuning. This benchmark, shown in Table 2 , validates the generalization ability of different methods. 
+ 
+ 
+ Finally, we compare with online 3D instance segmentation methods in Table 3 . Following previous works  Liu et al. (2022) ; Xu et al. (2024) , we train different methods on ScanNet training set and evaluate them on ScanNet validate set and SceneNN. 
+ 
+ 
+ Compared methods: On Table 1 and Table 2 , we compare ESAM with SAM3D  Yang et al. (2023) , SAMPro3D  Xu et al. (2023) , Open3DIS  Nguyen et al. (2024) and SAI3D  Yin et al. (2024) .
+We adopt the 2D version of Open3DIS for a fair comparison. Because its 3D version makes predictions directly on reconstructed point clouds, while other methods only make predictions on RGB-D frames.
+On Table 3 , we compare with TD3D  Kolodiazhnyi et al. (2024a) , Oneformer3D  Kolodiazhnyi et al. (2024b) , INS-Conv  Liu et al. (2022) and TD3D-MA  Xu et al. (2024) . In terms of VFM, above methods mainly adopt SAM  Kirillov et al. (2023) , GroundedSAM  Ren et al. (2024) , SemanticSAM  Li et al. (2023) and FastSAM  Zhao et al. (2023) . 
+ 
+ 
+ Implementation details: Following Xu et al. (2024) , we train ESAM in two stages. First we train a single-view perception model on ScanNet(200)-25k, which is a subset of ScanNet(200) with individual RGB-D frames, without memory-based adapters and losses for the three auxiliary tasks. Next we finetune the single-view perception model on RGB-D sequences with the adapters and full losses. To reduce memory footprint, we randomly sample 8 adjacent RGB-D frames for each scene at every iteration.
+For hyperparameters, we set φ = 0.5 \varphi=0.5 , ϵ = 1.75 \epsilon=1.75 , τ = 0.02 \tau=0.02 , α = 0.5 \alpha=0.5 and β = 0.5 \beta=0.5 .
+In the dual-level query decoder, we actually set F = F S F=F_{S} for the first two iterations of mask prediction, and then set F = F P F=F_{P} . This smoothens the mask generation process with curriculum learning. 
+ 
+ 
+ Figure 4: Visualization results of different 3D instance segmentation methods on ScanNet200 dataset. As highlighted in red boxes, SAM3D predicts noisy masks while SAI3D tends to over segment an instance into multiple parts. 
+ 
+ 
+ 
+ 4.2 Comparison with State-of-the-art 
+
+ 
+ We compare our method with the top-performance VFM-assisted 3D instance segmentation methods and online 3D instance segmentation methods as described above. We provide three versions of ESAM, namely ESAM, ESAM-E and ESAM-E+FF. ESAM adopts SAM as the VFM while ESAM-E adopts FastSAM to achieve real-time inference. ESAM-E+FF not only adopts the 2D masks from FastSAM, but also fuses image features extracted by FastSAM backbone to point clouds following Rukhovich et al. (2023) . We also include some visualization results in for qualitative evaluation. 
+ 
+ 
+ According to Table 1 , on class-agnostic 3D instance segmentation task (i.e. the 3D "segment anything task"), our ESAM establishes new state-of-the-art compared with previous methods, even including the offline ones. Note that it is much more challenging for online methods to perceive the 3D scenes compared to offline alternatives, since offline methods directly process the complete reconstructed 3D scenes while online methods deal with partial and noisy frames.
+Despite the high accuracy, ESAM is also much faster than previous methods. It takes only 80ms to process a frame due to the efficient architecture design and fast merging strategy, while methods like SAM3D that adopts hand-crafted merging strategy requires more than 1s per frame.
+When replacing SAM with the faster alternative FastSAM, ESAM-E can achieve real-time online 3D instance segmentation with about 10 FPS, while the accuracy is still much higher than previous methods. 
+ 
+ 
+ In terms of generalization ability, ESAM also demonstrates great performance. As shown in Table 2 , when directly transferred to other datasets, ESAM still achieves state-of-the-art accuracy compared with zero-shot methods. We note offline methods perform worse on 3RScan dataset, this is because they highly rely on clean reconstructed 3D meshes with accurately aligned RGB frames. While in 3RScan, the camera is moving fast and thus the RGB images and camera poses are blurry. 
+ 
+ 
+ We visualize the predictions of the above methods on ScanNet200, as shown in Figure 4 . ESAM can predict accurate and fine-grained 3D instance segmentation masks, while being able to process streaming RGB-D video in real time.
+We also provide an online visualization to further demonstrate the practicability of ESAM in Figure 6 in appendix. More details can be viewed in our video demo. 
+ 
+ 
+ As shown in Table 3 , ESAM also achieves state-of-the-art performance compared with previous online 3D instance segmentation methods. Different from previous methods that only fuse 2D features to 3D point clouds, our approach utilize both 2D features and 2D masks to better guide the learning of 3D representation. 
+ 
+ 
+ 
+ 4.3 Analysis of ESAM 
+
+ 
+ Table 4: Performance of ESAM when trained with partial training set. 
+ 
+ 
+ 
+ Proportion 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ 
+ 
+ 100% 
+ 42.2 
+ 63.7 
+ 79.6 
+ 
+ 50% 
+ 40.2 
+ 62.3 
+ 78.4 
+ 
+ 10% 
+ 32.8 
+ 54.1 
+ 73.9 
+ 
+ 
+ 
+ 
+ Data-efficient learning. We reduce the training samples by using only 20% or 50% training set and report the class-agnostic performance of ESAM on ScanNet200 in Table 4 .
+It is shown that the performance degradation of ESAM is not significant with only half the training data. Moreover, ESAM still achieves state-of-the-art performance even with 10% training data (SAI3D: 28.2/47.2/67.9).
+This is because 2D VFM has already provided a good initialization, thus the learning part of ESAM is easy to converge. 
+ 
+ 
+ Ablation study. We conduct ablation studies to validate the effectiveness of the proposed methods.
+For architecture design, we conduct experiments on ScanNet-25k and report AP and average inference latency (ms) of each frame excluding VFM in Table 4.3 . It can be seen that geometric-aware pooling boosts the performance up to 1.3% while brings negligible computational overhead. Note that the prediction error on single views will accumulate on the whole scenes, so a high AP on ScanNet-25k contributes a lot to the final performance. We can also observe that the dual-level design in ESAM achieves comparable accuracy compared with the time-consuming F = F P F=F_{P} strategy, while only slightly increases the latency compared with the fully-superpoint F = F S F=F_{S} strategy.
+For the merging strategies, we compare different design on ScanNet with AP reported, as shown in Table 4.3 . It is shown that each auxiliary task is important for the quality of mask merging. We notice that the geometric similarity has the most significant influence on the final performance. This is because most mask pairs can be excluded based on distance. 
+ 
+ 
+ Visualization of auxiliary tasks. We also visualize the predictions of our auxiliary tasks for comprehensive understanding of ESAM.
+From Figure 5 (a), it can be observed that the model is able to predict the whole geometry of objects with only partial observation.
+The t-SNE visualization in Figure 5 (b) validates that the model successfully learns discriminative query representation for object matching.
+Finally the semantic segmentation results in Figure 5 (c) shows that our ESAM can learn satisfactory semantic representation and is extendable to 3D semantic segmentation task. 
+ 
+ 
+ 
+ 
+ Table 5: Effects of the architecture design. 
+ 
+ 
+ 
+ Method 
+ AP 
+ Latency 
+ 
+ 
+ 
+ Replace 𝒢 \mathcal{G} with average pooling 
+ 45.9 
+ 43.6 
+ 
+ Set F = F S F=F_{S} only 
+ 34.5 
+ 43.1 
+ 
+ Set F = F P F=F_{P} only 
+ 47.4 
+ 51.7 
+ 
+ The final model 
+ 47.2 
+ 45.4 
+ 
+ 
+ 
+ 
+ 
+ Table 6: Effects of the merging strategies. 
+ 
+ 
+ 
+ Method 
+ AP 
+ 
+ 
+ 
+ Remove box representation 
+ 33.4 
+ 
+ Remove contrastive representation 
+ 36.9 
+ 
+ Remove semantic representation 
+ 37.6 
+ 
+ The final model 
+ 41.6 
+ 
+ 
+ 
+ 
+ 
+ 
+ Figure 5: Visualization of the auxiliary tasks for our merging strategy. (a) 3D box prediction for geometric similarity. We visualize the bounding boxes of an object at different time instant. (b) t-SNE visualization of the instance-specific representation for contrastive similarity. Different colors indicate different instances and different points indicate the instance feature at different frames. (c) Query-wise semantic segmentation for semantic similarity. 
+ 
+ 
+ 
+ 
+ 5 Concluding Remark 
+
+ 
+ In this work, we presented ESAM, an efficient framework that leverages vision foundation models for online, real-time, fine-grained and generalized 3D instance segmentation. We propose to lift the 2D masks generated by VFM to 3D queries with geometric-aware pooling, which is followed by a dual-path query decoder to refine the queries and generate accurate 3D instance masks. Then with the query-mask correspondence, we design three auxiliary tasks to discriminatively represent each 3D mask, which enables fast mask merging with matrix operations. Extensive experimental results on four datasets demonstrates that ESAM achieves leading performance, online and real-time inference and strong generalization ability. We believe ESAM brings a new paradigm on how to effectively leverage 2D VFM for embodied perception. 
+ 
+ 
+ Potential Limitations. Despite of the satisfactory performance, there are still some limitations of ESAM.
+First, whether ESAM is real-time depends on the adopted VFM. Currently we adopt SAM and FastSAM, among which only FastSAM can achieve real-time inference. However, we believe there will be more efficient 2D VFM with better performance and more functions in the near future, and ESAM can be further improved along with the improvement of 2D VFM.
+Second, the 3D U-Net and memory-based adapters for feature extraction are relatively heavy, which count for most of the inference time for 3D part of ESAM. The speed of ESAM may be boosted to a higher level if we can make the backbone more efficient, which we leave for future work. 
+ 
+ 
+ 
+ References 
+
+ 
+ 
+ Achiam et al. (2023) 
+ 
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya,
+Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman,
+Shyamal Anadkat, et al.
+
+ 
+ Gpt-4 technical report.
+
+ 
+ arXiv preprint arXiv:2303.08774 , 2023.
+
+ 
+ 
+ Caron et al. (2021) 
+ 
+Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou, Julien Mairal,
+Piotr Bojanowski, and Armand Joulin.
+
+ 
+ Emerging properties in self-supervised vision transformers.
+
+ 
+ In ICCV , pp. 9650–9660, 2021.
+
+ 
+ 
+ Chaplot et al. (2020) 
+ 
+Devendra Singh Chaplot, Dhiraj Prakashchand Gandhi, Abhinav Gupta, and Russ R
+Salakhutdinov.
+
+ 
+ Object goal navigation using goal-oriented semantic exploration.
+
+ 
+ NeurIPS , 33:4247–4258, 2020.
+
+ 
+ 
+ Chowdhery et al. (2023) 
+ 
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra,
+Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian
+Gehrmann, et al.
+
+ 
+ Palm: Scaling language modeling with pathways.
+
+ 
+ JMLR , 24(240):1–113, 2023.
+
+ 
+ 
+ Choy et al. (2019) 
+ 
+Christopher Choy, JunYoung Gwak, and Silvio Savarese.
+
+ 
+ 4d spatio-temporal convnets: Minkowski convolutional neural networks.
+
+ 
+ In CVPR , pp. 3075–3084, 2019.
+
+ 
+ 
+ Dai et al. (2017) 
+ 
+Angela Dai, Angel X. Chang, Manolis Savva, Maciej Halber, Thomas Funkhouser,
+and Matthias Nießner.
+
+ 
+ Scannet: Richly-annotated 3d reconstructions of indoor scenes.
+
+ 
+ In CVPR , pp. 5828––5839, 2017.
+
+ 
+ 
+ Felzenszwalb & Huttenlocher (2004) 
+ 
+Pedro F Felzenszwalb and Daniel P Huttenlocher.
+
+ 
+ Efficient graph-based image segmentation.
+
+ 
+ IJCV , 59(2):167–181, 2004.
+
+ 
+ 
+ (8) 
+ 
+Matthias Fey.
+
+ 
+ Pytorch extension library of optimized scatter operations.
+
+ 
+ [EB/OL].
+
+ 
+ https://github.com/rusty1s/pytorch_scatter .
+
+ 
+ 
+ Graham et al. (2018) 
+ 
+Benjamin Graham, Martin Engelcke, and Laurens Van Der Maaten.
+
+ 
+ 3d semantic segmentation with submanifold sparse convolutional
+networks.
+
+ 
+ In CVPR , pp. 9224–9232, 2018.
+
+ 
+ 
+ Hou et al. (2022) 
+ 
+Yuenan Hou, Xinge Zhu, Yuexin Ma, Chen Change Loy, and Yikang Li.
+
+ 
+ Point-to-voxel knowledge distillation for lidar semantic
+segmentation.
+
+ 
+ In CVPR , pp. 8479–8488, 2022.
+
+ 
+ 
+ Hua et al. (2016) 
+ 
+Binh-Son Hua, Quang-Hieu Pham, Duc Thanh Nguyen, Minh-Khoi Tran, Lap-Fai Yu,
+and Sai-Kit Yeung.
+
+ 
+ Scenenn: A scene meshes dataset with annotations.
+
+ 
+ In 3DV , pp. 92–101, 2016.
+
+ 
+ 
+ Huang et al. (2021) 
+ 
+Shi-Sheng Huang, Ze-Yu Ma, Tai-Jiang Mu, Hongbo Fu, and Shi-Min Hu.
+
+ 
+ Supervoxel convolution for online 3d semantic segmentation.
+
+ 
+ TOG , 40(3):1–15, 2021.
+
+ 
+ 
+ Huang et al. (2024) 
+ 
+Zhening Huang, Xiaoyang Wu, Xi Chen, Hengshuang Zhao, Lei Zhu, and Joan
+Lasenby.
+
+ 
+ Openins3d: Snap and lookup for 3d open-vocabulary instance
+segmentation.
+
+ 
+ In ECCV , pp. 169–185. Springer, 2024.
+
+ 
+ 
+ Kirillov et al. (2023) 
+ 
+Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura
+Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al.
+
+ 
+ Segment anything.
+
+ 
+ In ICCV , pp. 4015–4026, 2023.
+
+ 
+ 
+ Kolodiazhnyi et al. (2024a) 
+ 
+Maksim Kolodiazhnyi, Anna Vorontsova, Anton Konushin, and Danila Rukhovich.
+
+ 
+ Top-down beats bottom-up in 3d instance segmentation.
+
+ 
+ In WACV , pp. 3566–3574, 2024a.
+
+ 
+ 
+ Kolodiazhnyi et al. (2024b) 
+ 
+Maxim Kolodiazhnyi, Anna Vorontsova, Anton Konushin, and Danila Rukhovich.
+
+ 
+ Oneformer3d: One transformer for unified point cloud segmentation.
+
+ 
+ In CVPR , 2024b.
+
+ 
+ 
+ Li et al. (2023) 
+ 
+Feng Li, Hao Zhang, Peize Sun, Xueyan Zou, Shilong Liu, Jianwei Yang, Chunyuan
+Li, Lei Zhang, and Jianfeng Gao.
+
+ 
+ Semantic-sam: Segment and recognize anything at any granularity.
+
+ 
+ arXiv preprint arXiv:2307.04767 , 2023.
+
+ 
+ 
+ Li et al. (2016) 
+ 
+Hao Li, Asim Kadav, Igor Durdanovic, Hanan Samet, and Hans Peter Graf.
+
+ 
+ Pruning filters for efficient convnets.
+
+ 
+ arXiv preprint arXiv:1608.08710 , 2016.
+
+ 
+ 
+ Liu et al. (2022) 
+ 
+Leyao Liu, Tian Zheng, Yun-Jou Lin, Kai Ni, and Lu Fang.
+
+ 
+ Ins-conv: Incremental sparse convolution for online 3d segmentation.
+
+ 
+ In CVPR , pp. 18975–18984, 2022.
+
+ 
+ 
+ Lu et al. (2023) 
+ 
+Shiyang Lu, Haonan Chang, Eric Pu Jing, Abdeslam Boularias, and Kostas Bekris.
+
+ 
+ Ovir-3d: Open-vocabulary 3d instance retrieval without training on 3d
+data.
+
+ 
+ In CoRL , pp. 1610–1620. PMLR, 2023.
+
+ 
+ 
+ McCormac et al. (2017) 
+ 
+John McCormac, Ankur Handa, Andrew Davison, and Stefan Leutenegger.
+
+ 
+ Semanticfusion: Dense 3d semantic mapping with convolutional neural
+networks.
+
+ 
+ In ICRA , pp. 4628–4635. IEEE, 2017.
+
+ 
+ 
+ McInnes & Healy (2017) 
+ 
+Leland McInnes and John Healy.
+
+ 
+ Accelerated hierarchical density based clustering.
+
+ 
+ In ICDMW , pp. 33–42. IEEE, 2017.
+
+ 
+ 
+ Mousavian et al. (2019) 
+ 
+Arsalan Mousavian, Clemens Eppner, and Dieter Fox.
+
+ 
+ 6-dof graspnet: Variational grasp generation for object manipulation.
+
+ 
+ In ICCV , pp. 2901–2910, 2019.
+
+ 
+ 
+ Narita et al. (2019) 
+ 
+Gaku Narita, Takashi Seno, Tomoya Ishikawa, and Yohsuke Kaji.
+
+ 
+ Panopticfusion: Online volumetric semantic mapping at the level of
+stuff and things.
+
+ 
+ In IROS , pp. 4205–4212. IEEE, 2019.
+
+ 
+ 
+ Nguyen et al. (2024) 
+ 
+Phuc D. A. Nguyen, Tuan Duc Ngo, Evangelos Kalogerakis, Chuang Gan, Anh Tran,
+Cuong Pham, and Khoi Nguyen.
+
+ 
+ Open3dis: Open-vocabulary 3d instance segmentation with 2d mask
+guidance.
+
+ 
+ In CVPR , 2024.
+
+ 
+ 
+ Nunes et al. (2022) 
+ 
+Lucas Nunes, Xieyuanli Chen, Rodrigo Marcuzzi, Aljosa Osep, Laura
+Leal-Taixé, Cyrill Stachniss, and Jens Behley.
+
+ 
+ Unsupervised class-agnostic instance segmentation of 3d lidar data
+for autonomous vehicles.
+
+ 
+ RAL , 7(4):8713–8720, 2022.
+
+ 
+ 
+ Oquab et al. (2023) 
+ 
+Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc
+Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa,
+Alaaeldin El-Nouby, et al.
+
+ 
+ Dinov2: Learning robust visual features without supervision.
+
+ 
+ arXiv preprint arXiv:2304.07193 , 2023.
+
+ 
+ 
+ Qin et al. (2024) 
+ 
+Minghan Qin, Wanhua Li, Jiawei Zhou, Haoqian Wang, and Hanspeter Pfister.
+
+ 
+ Langsplat: 3d language gaussian splatting.
+
+ 
+ In CVPR , pp. 20051–20060, 2024.
+
+ 
+ 
+ Ren et al. (2024) 
+ 
+Tianhe Ren, Shilong Liu, Ailing Zeng, Jing Lin, Kunchang Li, He Cao, Jiayu
+Chen, Xinyu Huang, Yukang Chen, Feng Yan, Zhaoyang Zeng, Hao Zhang, Feng Li,
+Jie Yang, Hongyang Li, Qing Jiang, and Lei Zhang.
+
+ 
+ Grounded sam: Assembling open-world models for diverse visual tasks,
+2024.
+
+ 
+ 
+ Rozenberszki et al. (2022) 
+ 
+David Rozenberszki, Or Litany, and Angela Dai.
+
+ 
+ Language-grounded indoor 3d semantic segmentation in the wild.
+
+ 
+ In ECCV , pp. 125–141. Springer, 2022.
+
+ 
+ 
+ Rozenberszki et al. (2024) 
+ 
+David Rozenberszki, Or Litany, and Angela Dai.
+
+ 
+ Unscene3d: Unsupervised 3d instance segmentation for indoor scenes.
+
+ 
+ In CVPR , 2024.
+
+ 
+ 
+ Rukhovich et al. (2023) 
+ 
+Danila Rukhovich, Anna Vorontsova, and Anton Konushin.
+
+ 
+ Tr3d: Towards real-time indoor 3d object detection.
+
+ 
+ arXiv preprint arXiv:2302.02858 , 2023.
+
+ 
+ 
+ Schult et al. (2022) 
+ 
+Jonas Schult, Francis Engelmann, Alexander Hermans, Or Litany, Siyu Tang, and
+Bastian Leibe.
+
+ 
+ Mask3d for 3d semantic instance segmentation.
+
+ 
+ arXiv preprint arXiv:2210.03105 , 2022.
+
+ 
+ 
+ Sun et al. (2023) 
+ 
+Jiahao Sun, Chunmei Qing, Junpeng Tan, and Xiangmin Xu.
+
+ 
+ Superpoint transformer for 3d scene instance segmentation.
+
+ 
+ In AAAI , volume 37, pp. 2393–2401, 2023.
+
+ 
+ 
+ Takmaz et al. (2023) 
+ 
+Ayça Takmaz, Elisabetta Fedele, Robert W Sumner, Marc Pollefeys, Federico
+Tombari, and Francis Engelmann.
+
+ 
+ Openmask3d: Open-vocabulary 3d instance segmentation.
+
+ 
+ arXiv preprint arXiv:2306.13631 , 2023.
+
+ 
+ 
+ Wald et al. (2019) 
+ 
+Johanna Wald, Armen Avetisyan, Nassir Navab, Federico Tombari, and Matthias
+Nießner.
+
+ 
+ Rio: 3d object instance re-localization in changing indoor
+environments.
+
+ 
+ In ICCV , pp. 7658–7667, 2019.
+
+ 
+ 
+ Xu et al. (2023) 
+ 
+Mutian Xu, Xingyilang Yin, Lingteng Qiu, Yang Liu, Xin Tong, and Xiaoguang Han.
+
+ 
+ Sampro3d: Locating sam prompts in 3d for zero-shot scene
+segmentation.
+
+ 
+ arXiv preprint arXiv:2311.17707 , 2023.
+
+ 
+ 
+ Xu et al. (2024) 
+ 
+Xiuwei Xu, Chong Xia, Ziwei Wang, Linqing Zhao, Yueqi Duan, Jie Zhou, and Jiwen
+Lu.
+
+ 
+ Memory-based adapters for online 3d scene perception.
+
+ 
+ In CVPR , 2024.
+
+ 
+ 
+ Yang et al. (2023) 
+ 
+Yunhan Yang, Xiaoyang Wu, Tong He, Hengshuang Zhao, and Xihui Liu.
+
+ 
+ Sam3d: Segment anything in 3d scenes.
+
+ 
+ arXiv preprint arXiv:2306.03908 , 2023.
+
+ 
+ 
+ Ye et al. (2024) 
+ 
+Mingqiao Ye, Martin Danelljan, Fisher Yu, and Lei Ke.
+
+ 
+ Gaussian grouping: Segment and edit anything in 3d scenes.
+
+ 
+ In ECCV , pp. 162–179. Springer, 2024.
+
+ 
+ 
+ Yin et al. (2024) 
+ 
+Yingda Yin, Yuzheng Liu, Yang Xiao, Daniel Cohen-Or, Jingwei Huang, and Baoquan
+Chen.
+
+ 
+ Sai3d: Segment any instance in 3d scenes.
+
+ 
+ In CVPR , 2024.
+
+ 
+ 
+ Zhang et al. (2020) 
+ 
+Jiazhao Zhang, Chenyang Zhu, Lintao Zheng, and Kai Xu.
+
+ 
+ Fusion-aware point convolution for online semantic 3d scene
+segmentation.
+
+ 
+ In CVPR , pp. 4534–4543, 2020.
+
+ 
+ 
+ Zhang et al. (2023) 
+ 
+Jiazhao Zhang, Liu Dai, Fanpeng Meng, Qingnan Fan, Xuelin Chen, Kai Xu, and
+He Wang.
+
+ 
+ 3d-aware object goal navigation via simultaneous exploration and
+identification.
+
+ 
+ In CVPR , pp. 6672–6682, 2023.
+
+ 
+ 
+ Zhang et al. (2022) 
+ 
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui
+Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, et al.
+
+ 
+ Opt: Open pre-trained transformer language models.
+
+ 
+ arXiv preprint arXiv:2205.01068 , 2022.
+
+ 
+ 
+ Zhao et al. (2023) 
+ 
+Xu Zhao, Wenchao Ding, Yongqi An, Yinglong Du, Tao Yu, Min Li, Ming Tang, and
+Jinqiao Wang.
+
+ 
+ Fast segment anything.
+
+ 
+ arXiv preprint arXiv:2306.12156 , 2023.
+
+ 
+ 
+ Zou et al. (2023) 
+ 
+Xueyan Zou, Jianwei Yang, Hao Zhang, Feng Li, Linjie Li, Jianfeng Wang, Lijuan
+Wang, Jianfeng Gao, and Yong Jae Lee.
+
+ 
+ Segment everything everywhere all at once.
+
+ 
+ NeurIPS , 36, 2023.
+
+ 
+ 
+ 
+ 
+ 
+ Appendix A Appendix 
+
+ 
+ We provide more experimental results in the appendix. 
+ 
+ 
+ A.1 Online Visualization 
+
+ 
+ We demonstrate the online 3D segmentation process in Figure 6 . It is shown that ESAM can effectively merge partial segmentation results into a whole object and generate fine-grained 3D masks for the online reconstructed 3D scene. 
+ 
+ 
+ Figure 6: Online visualization of ESAM on ScanNet200 dataset. Refer to the video demo in our project page for more details. 
+ 
+ 
+ 
+ A.2 Additional Experiments 
+
+ 
+ Following Yin et al. (2024) , we compare ESAM with conventional clustering methods  McInnes & Healy (2017) ; Nunes et al. (2022) ; Felzenszwalb & Huttenlocher (2004) ; Rozenberszki et al. (2024) ; Caron et al. (2021) and VFM-assisted 3D scene perception methods on ScanNet in Table 7 .
+Consistent with the results in Table 1 , ESAM also achieves leading performance and speed on ScanNet in the class-agnostic 3D instance segmentation setting. 
+ 
+ 
+ Table 7: Class-agnostic 3D instance segmentation results of different methods on ScanNet dataset. Following Yin et al. (2024) , we compare with conventional clustering methods and VFM-assisted 3D scene perception methods. The unit of Speed is m ​ s ms per frame, where the speed of VFM and other parts are reported separately. 
+ 
+ 
+ 
+ Method 
+ Type 
+ VFM 
+ AP 
+ AP 50 
+ AP 25 
+ Speed 
+ 
+ HDBSCAN 
+ Offline 
+ – 
+ 1.6 
+ 5.5 
+ 32.1 
+ – 
+ 
+ Nunes et al. 
+ Offline 
+ – 
+ 2.3 
+ 7.3 
+ 30.5 
+ – 
+ 
+ Felzenszwalb et al. 
+ Offline 
+ – 
+ 5.0 
+ 12.7 
+ 38.9 
+ – 
+ 
+ UnScene3D 
+ Offline 
+ DINO 
+ 15.9 
+ 32.2 
+ 58.5 
+ – 
+ 
+ SAMPro3D 
+ Offline 
+ SAM 
+ 16.7 
+ 31.5 
+ 57.9 
+ – 
+ 
+ Open3DIS 
+ Offline 
+ GroundedSAM 
+ 29.9 
+ 46.7 
+ 58.6 
+ – 
+ 
+ SAI3D 
+ Offline 
+ SemanticSAM 
+ 30.8 
+ 50.5 
+ 70.6 
+ – 
+ 
+ SAM3D 
+ Online 
+ SAM 
+ 20.2 
+ 34.0 
+ 53.3 
+ 1369+1518 
+ 
+ ESAM 
+ Online 
+ SAM 
+ 48.2 
+ 70.3 
+ 85.3 
+ 1369+ 80 
+ 
+ ESAM-E 
+ Online 
+ FastSAM 
+ 49.3 
+ 71.4 
+ 85.8 
+ 20+ 80 
+ 
+ 
+ 
+ 
+ 
+ A.3 Analysis on Inference Time 
+
+ 
+ We decompose the inference time of ESAM excluding VFM in Table 8 . The temporal-aware backbone consists of a sparse convolutional U-Net and several memory-based adapters. The merging process consists of similarity computation, bipartite matching and mask / representation updating. Due to the efficient design, the decoder and merging operation of ESAM only take a small proportion of inference time.
+In terms of backbone, it is promising to adopt techniques like network pruning or knowledge distillation  Li et al. (2016) ; Hou et al. (2022) to accelerate its inference speed, which we leave for future work. 
+ 
+ 
+ Table 8: Decomposition of the inference time (ms) of ESAM excluding VFM. 
+ 
+ 
+ 
+ Backbone 
+ Decoder 
+ Merging 
+ Total 
+ 
+ 3D-Unet 
+ Adapters 
+ Similarity 
+ Matching 
+ Updating 
+ 
+ 41.0 
+ 28.0 
+ 5.0 
+ 0.7 
+ 0.3 
+ 5.0 
+ 80 
+ 
+ 
+ 
+ 
+ 
+ A.4 Open-vocabulary Results 
+
+ 
+ Table 9: Open-vocabulary 3D instance segmentation results on ScanNet200 dataset. 
+ 
+ 
+ 
+ Method 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ 
+ 
+ SAI3D 
+ 9.6 
+ 14.7 
+ 19.0 
+ 
+ ESAM 
+ 13.7 
+ 19.2 
+ 23.9 
+ 
+ 
+ 
+ 
+ We further evaluate the open-vocabulary 3D instance segmentation ability on the 198 categories of ScanNet200 in Table 9 . Since ESAM outputs class-agnostic 3D masks, there are two methods to extend it to open-vocabulary 3D segmentation. The first is to feed the class-agnostic 3D masks to open-vocabulary mask classification model like OpenMask3D  Takmaz et al. (2023) and OpenIns3D  Huang et al. (2024) , which is adopted in the code of SAI3D  Yin et al. (2024) . The second is to adopt open-vocabulary 2D segmentation model to acquire the category labels for each 2D mask. Since there is one-to-one correspondence between 3D mask and 2D mask in ESAM, we can acquire the category labels for each 3D mask accordingly. Here we follow SAI3D to adopt the first method and compare with it. 
+ 
+ 
+ 
+ A.5 Visualization on Geometric-aware Pooling 
+
+ 
+ We provide the visualization of point-wise weights predicted in Geometric-aware Pooling in Figure 7 . The points with high weights are shown in red, while ones with low weights are shown in blue. It is shown that noisy boundary with inaccurate shape information will be assigned low weight, while regions contain objects (especially small objects) are assigned high weight for better segmentation. 
+ 
+ 
+ Figure 7: Visualization of weights in Geometric-aware Pooling. We also provide the corresponding RGB images. The points with high weights are shown in red, while ones with low weights are shown in blue. 
+ 
+ 
+ 
+ A.6 Qualitative Results on SceneNN and 3RScan 
+
+ 
+ We further visualize different methods on SceneNN and 3RScan in Figure 8 . Consistent with Figure 4 , ESAM predicts accurate and clean 3D masks. On the contrary, the prediction of SAM3D is noisy or incomplete while the prediction of SAI3D tends to be over-segmented. 
+ 
+ 
+ Figure 8: Visualization results on SceneNN and 3RScan. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ 
+ 
+ L
+ A 
+ T
+ E 
+ 
+ xml 
+ 
+ .
+ 
+ 
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ 
+ Click the "Report Issue" ( 
+ 
+ ) button, located in the page header. 
+ 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ 
+ 
+ 
+ 
+ 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ 
+ 
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

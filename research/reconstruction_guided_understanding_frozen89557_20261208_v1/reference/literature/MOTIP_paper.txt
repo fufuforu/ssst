@@ -1,0 +1,2952 @@
+ 
+ 
+ 
+ Multiple Object Tracking as ID Prediction 
+ 
+ 
+ 
+ 
+ 
+ // Restore the saved color scheme preference, or
+ // enact the browser preference if "automatic", 
+ // without expecting DOM load to have completed.
+ //
+ // Also restore any saved readingmode and ToC display preferences.
+ function initializeReadingPreferences() {
+ let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+ if (saved_theme === "automatic") {
+ if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+ saved_theme = "dark";
+ }
+ }
+ if (saved_theme == "dark") {
+ document.documentElement.setAttribute("data-theme", "dark");
+ } else {
+ document.documentElement.setAttribute("data-theme", "light");
+ }
+
+ const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+ if (tocDisplay) {
+ document.documentElement.setAttribute("data-toc-display", tocDisplay);
+ }
+ const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+ if (readingMode) {
+ document.documentElement.setAttribute("data-reading-mode", readingMode);
+ }
+ // Pre-apply spinout-banner dismissal here, before the banner paints, so it
+ // never flashes in only to be hidden later by the deferred arxiv-header.js.
+ // Key matches arxiv-header.js: "arxiv-banner-dismissed:" + data-banner-name.
+ if (localStorage.getItem('arxiv-banner-dismissed:spinout-nonprofit')) {
+ document.documentElement.setAttribute("data-banner-dismissed", "");
+ }
+ }
+ // Run as soon as JS starts, to minimize repainting
+ initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ /* Banner pre-dismissal (set above before paint -> no flash-then-hide) and
+ reading-mode chrome hiding. */
+ html[data-banner-dismissed] .ds-announcement { display: none; }
+ html[data-reading-mode="enabled"] .ds-announcement,
+ html[data-reading-mode="enabled"] .ds-site-footer { display: none; }
+ /* Keep the announcement text dark on the Open-Blue band in both colour themes
+ (otherwise it inherits the paper's warm-wash text in dark mode and washes out). */
+ .ds-announcement-text { color: var(--arxiv-ink, #1c1a17); }
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Report GitHub Issue 
+ × 
+ 
+
+ 
+ Title: 
+ 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+ 
+ 
+
+ 
+ Submit without GitHub 
+ Submit in GitHub 
+ 
+ 
+ 
+ 
+ arXiv is now an independent nonprofit! 
+ Learn more 
+ × 
+ 
+
+ 
+ 
+ 
+ Back to arXiv 
+ 
+ 
+ 
+ 
+ Why HTML? 
+ 
+ 
+ 
+ 
+ Report Issue 
+ 
+ 
+ 
+ 
+ 
+ 
+ Back to Abstract 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download PDF 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Abstract 
+ 1 Introduction 
+ 2 Related Work 
+ 3 Method 
+ 
+ 3.1 In-context ID Prediction 
+ 3.2 MOTIP Architecture 
+ 3.3 Training 
+ 3.4 Inference 
+ 
+ 4 Experiments 
+ 
+ 4.1 Datasets and Metrics 
+ 4.2 Implementation Details 
+ 4.3 Comparisons with State-of-the-art Methods 
+ 4.4 Ablations 
+ 
+ 5 Limitations and Discussions 
+ 6 Conclusion 
+ A Overview 
+ B Experimental Details 
+ 
+ B.1 Training 
+ B.2 Inference 
+ B.3 Ablation Studies 
+ 
+ C Rethinking Joint Training with Images 
+ 
+ C.1 Inconsistent Scenario Characteristics 
+ C.2 Inconsistent Annotation Standards 
+ C.3 Simplistic Video Simulations 
+ C.4 Discussions 
+ 
+ D More Results 
+ 
+ D.1 MOT17 
+ D.2 Inference Speed 
+ D.3 Visualization of ID Decoder 
+ D.4 Number of ID Decoder Layers 
+ D.5 Previous Results 
+ 
+ References 
+ 
+ 
+ 
+ 
+ 
+ License: CC BY 4.0
+ 
+ 
+arXiv:2403.16848v2 [cs.CV] 24 Mar 2025 
+ 
+ 
+ Multiple Object Tracking as ID Prediction 
+ 
+ 
+ Ruopeng Gao
+ 
+ Affiliation:  State Key Laboratory for Novel Software Technology, Nanjing University
+ 
+ Email:  ruopenggao@gmail.com 
+ 
+    
+ Ji Qi
+ 
+ Affiliation:  China Mobile (Suzhou) Software Technology Co., Ltd.
+ 
+ Email:  lmwang@nju.edu.cn 
+ 
+    
+ Limin Wang
+ 
+ Affiliation:  State Key Laboratory for Novel Software Technology, Nanjing University
+ 
+ Affiliation:  Shanghai AI Lab
+ 
+
+ Abstract 
+ 
+ Multi-Object Tracking (MOT) has been a long-standing challenge in video understanding.
+A natural and intuitive approach is to split this task into two parts: object detection and association.
+Most mainstream methods employ meticulously crafted heuristic techniques to maintain trajectory information and compute cost matrices for object matching. Although these methods can achieve notable tracking performance, they often require a series of elaborate handcrafted modifications while facing complicated scenarios.
+We believe that manually assumed priors limit the method’s adaptability and flexibility in learning optimal tracking capabilities from domain-specific data.
+Therefore, we introduce a new perspective that treats M ultiple O bject T racking as an in-context I D P rediction task, transforming the aforementioned object association into an end-to-end trainable task.
+Based on this, we propose a simple yet effective method termed MOTIP .
+Given a set of trajectories carried with ID information, MOTIP directly decodes the ID labels for current detections to accomplish the association process.
+Without using tailored or sophisticated architectures, our method achieves state-of-the-art results across multiple benchmarks by solely leveraging object-level features as tracking cues. The simplicity and impressive results of MOTIP leave substantial room for future advancements, thereby making it a promising baseline for subsequent research.
+Our code and checkpoints are released at https://github.com/MCG-NJU/MOTIP . 
+ 
+ 
+ 
+ 
+ 
+ † † 
+ 
+ 
+ 
+ 
+ 
+ 
+ ✉ : Corresponding author. 
+ 
+ 1 Introduction 
+
+ 
+ Figure 1 : Diagram of the in-context ID prediction process. Different colored bounding boxes represent targets corresponding to different trajectories. We provide two valid ID prediction results, shown in the two lines below. This indicates that each trajectory only needs to predict the corresponding label based on the historical ID information, rather than being assigned a fixed label. 
+ 
+ 
+ The objective of multiple object tracking (MOT) is to accurately locate all objects of interest within a video stream while consistently maintaining their respective identities throughout the sequence.
+As an essential problem in computer vision, it is crucial for many downstream tasks, such as action recognition  [ 10 ] and trajectory prediction  [ 25 ] .
+In practical applications, it has also played a substantial role in various fields, including autonomous driving  [ 72 ] , sports event analysis  [ 11 , 53 , 64 ] , animal behavior research  [ 78 ] , and so on.
+Consequently, the challenges and advancements in multiple object tracking (MOT) have long garnered attention from the community. 
+ 
+ 
+ In the early stages of research within multi-object tracking area, the application scenarios and benchmarks were largely concentrated on pedestrian tracking  [ 27 , 44 ] . In this scenario, the characteristics of pedestrians are primarily linear motion and distinguishable appearance. Therefore, at that time, the methods  [ 3 , 75 ] predominantly relied on the Kalman filter  [ 61 ] to model trajectories and predict their locations in the current frame, subsequently employing manually-designed algorithms for target matching.
+Subsequent research  [ 62 , 74 , 60 ] introduced additional re-identification modules to compute the similarity between trajectories and current objects, aiding in resolving long-term occlusions that are challenging for linear motion estimations.
+Despite achieving notable success in pedestrian tracking, these methods have struggled to keep up with the emergence of increasingly complex tracking scenarios  [ 58 , 11 , 78 ] .
+In these scenarios, irregular movements and similar appearances deviate from heuristic priors, reducing the effectiveness of fixed matching rules then weakening tracking performance.
+Although some of the latest heuristic algorithms  [ 69 , 22 , 40 ] can gradually adapt to these cases, the compromise is that each improvement requires substantial human analysis as well as meticulous tuning of rules and hyperparameters. 
+ 
+ 
+ In recent years, some scholars have proposed end-to-end trainable MOT methods  [ 4 , 79 , 66 , 73 , 43 ] that directly learn tracking capabilities from the given training data to pursue the optimal solution.
+Among these, the methods  [ 57 , 43 , 73 , 17 , 54 ] based on extending DETR  [ 6 , 81 , 34 ] to MOT have garnered significant attention and research. They propagate track queries across video frames to represent different trajectories.
+Despite achieving impressive results on multiple benchmarks, particularly on some highly challenging ones, these methods still leave some concerning issues.
+The most notable is that simultaneously using different types of queries for detection and tracking can cause conflicts within the unified decoding process  [ 67 , 71 ] , thus impairing either detection or tracking performance.
+Some studies  [ 76 ] have found that using an additional independent detector  [ 19 ] to decouple multi-object tracking can effectively mitigate this issue. Other studies  [ 67 , 71 ] have also shown that handling detection and tracking within the same module can lead to conflicts in the allocation of supervision signals.
+Reflecting on the above, a natural question arises:
+ Can we maintain the decoupling nature of the multi-object tracking problem while discarding heuristic algorithms in favor of an end-to-end pipeline to fully unleash the model’s potential? 
+ 
+ 
+ Since there are already many mature end-to-end frameworks for object detection  [ 6 , 19 , 81 ] , we primarily focus on the formulation of object association.
+Intuitively, it resembles a classification problem, as different trajectories are annotated with distinct labels.
+However, considering the generalization to unseen trajectories during inference, i.e . , new ID labels, classification prediction cannot be directly applied to object association.
+This is why, despite some ReID-based methods  [ 74 ] using label classification for supervision, cosine similarity is employed during inference to calculate the affinity matrix, thereby determining the association results.
+We reflect on this generalization dilemma, which arises because the labels of trajectories differ from traditional classification tasks  [ 51 ] . Although a unique number annotates each trajectory as its ID, this does not imply that it can only be represented as this label. On the contrary, it is considered acceptable as long as a trajectory is predicted with the same ID label at all time steps.
+Therefore, we consider treating the object association problem as an in-context ID prediction problem, as illustrated in  Fig.   1 .
+Specifically, for a target in the current frame, we only need to predict its ID label based on the ID information carried by the corresponding historical trajectory, rather than predicting a globally fixed label as in traditional classification tasks.
+This ensures the generalization ability while facing unseen identities during inference.
+In this way, the target association is formulated into a novel framework, maintaining consistency and end-to-end in both training and inference. 
+ 
+ 
+ Based on the perspective above, we propose our method, MOTIP , by treating M ultiple O bject T racking as an I D P rediction problem.
+Specifically, we opted for Deformable DETR  [ 81 ] as our detector because it can directly provide object-level embeddings while detecting targets, without the need to consider various feature extraction techniques such as RoI, hierarchical structures, or feature pooling.
+To represent the identity information for each trajectory, we store a set of learnable ID embeddings, which are attached to specific trajectory tokens as needed.
+As for the crucial ID prediction module, we simply use a standard transformer decoder  [ 59 ] , composed of multiple layers of alternating self-attention and cross-attention.
+Despite our minimalist and straightforward design, without employing tailored and sophisticated network structures, it demonstrates impressive state-of-the-art tracking performance across multiple benchmarks.
+Therefore, we believe that framing multi-object tracking as an ID prediction problem still holds significant untapped potential, which can be further explored in future research. 
+ 
+ 
+ 
+ 2 Related Work 
+
+ 
+ Tracking-by-Detection 
+is the most widely used paradigm for multi-object tracking in the community. These methods  [ 75 , 3 , 52 ] employ post-processing strategies to associate detection results with historical trajectories, thereby achieving online multiple object tracking frame by frame.
+Most of them  [ 3 , 75 ] rely on Kalman filter  [ 61 ] to handle linear pedestrian motion  [ 27 , 44 , 20 ] and leverage ReID features  [ 62 , 7 , 41 , 74 , 60 , 40 , 18 ] to incorporate object appearance cues.
+In recent years, many methods  [ 5 , 68 , 1 , 69 , 42 , 22 , 36 , 9 , 55 , 13 , 70 , 16 , 15 , 13 ] have adopted more complicated modeling and matching approaches or introduced additional multimodal information to mitigate the limitations of manual algorithms in complex scenarios  [ 58 , 11 ] .
+Our proposed MOTIP also structurally decouples detection and association, but it relies on learnable models rather than heuristic algorithms.
+While some modern approaches  [ 47 , 23 , 65 , 39 , 38 ] also utilize learnable modules to capture motion patterns, they still depend on handcrafted decisions to accomplish object association.
+In contrast, our method incorporates the decision-making process into the end-to-end pipeline, which significantly highlights the uniqueness of our approach. 
+ 
+ 
+ Tracking-by-Propagation 
+is a recently popular end-to-end multiple object tracking paradigm.
+Inspired by query-based detection models  [ 6 , 34 , 81 ] , they  [ 73 , 43 ] extended the detect queries to the tracking task, using track queries to represent tracked targets and propagate them through the video sequence. There are also some methods  [ 26 , 4 ] that employ tailored query-based model variants.
+Due to the flexibility of end-to-end trainable models, they are more adaptable to tracking in complex scenarios  [ 58 ] .
+Subsequent works  [ 4 , 17 , 54 ] have focused on long-term modeling, further enhancing the training performance.
+Nevertheless, some studies  [ 67 , 71 , 76 ] have pointed out irreconcilable conflicts in the process of joint detection and tracking and attempted to alleviate this issue.
+Although our MOTIP also utilizes a query-based detection model  [ 81 ] , we do not fall into this paradigm because our object detection and association are performed sequentially in two separate modules, rather than simultaneously. 
+ 
+ 
+ 
+ 3 Method 
+
+ 
+ Figure 2 : Overview of MOTIP. There are three primary components: a DETR detector detects objects, a learnable ID dictionary represents different identities, and an ID Decoder predicts the ID labels of current objects, as we detailed in  Sec.   3.2 . We combine object features with their corresponding ID embeddings to form the historical trajectories 𝒯 t − T : t − 1 \mathcal{T}_{t-T:t-1} . Subsequently, the ID tokens are regarded as identity prompts, and the ID Decoder performs in-context ID prediction based on them, as discussed in  Sec.   3.1 and  Sec.   3.2 . 
+ 
+ 
+ In this section, we detail our proposed method, MOTIP, which treats multiple object tracking as an in-context ID prediction task.
+Firstly, in  Sec.   3.1 , we introduce a novel perspective on how to formulate object association in MOT as an ID prediction problem.
+Subsequently, in  Sec.   3.2 , we provide a detailed explanation of each component within MOTIP.
+Finally, in  Sec.   3.3 and  Sec.   3.4 , we further illustrate the processes of training and inference. 
+ 
+ 
+ 3.1 In-context ID Prediction 
+
+ 
+ In multiple object tracking data, different trajectories are annotated with distinct ID labels. Therefore, some works  [ 74 ] adopt classification loss to directly supervise the model in distinguishing different identities.
+However, during inference, the model will encounter unseen trajectories, which means it needs to predict out-of-distributed labels, leading to generalization issues. As a result, additional post-processing steps must be employed to complete the inference, such as using cosine similarity to determine object-matching results. 
+ 
+ 
+ Upon deep reflection, we believe this is due to the difference between ID labels in MOT and traditional classification tasks  [ 51 ] .
+In MOT, the labels of the trajectories are actually used to indicate a certain consistency rather than specific semantic information.
+In other words, for a trajectory, as long as the ID label remains consistent across each frame, it is acceptable and does not need a specific label.
+For example, in  Fig.   1 , the ID labels of these four objects are marked as 1 2 3 4 in the ground truth file. However, we can also use 8 5 7 3 to represent them. As long as the labels remain consistent in subsequent frames (as shown on the right), it will be considered a correct result. 
+ 
+ 
+ Based on the above analysis, MOT can be regarded as a special label prediction problem where target labels are determined by historical trajectory identity information.
+Let 𝒯 t − 1 \mathcal{T}_{t-1} represent the historical trajectories, where 𝒯 t − 1 = { 𝒯 t − 1 1 , 𝒯 t − 1 2 , ⋯ , 𝒯 t − 1 M } \mathcal{T}_{t-1}=\{\mathcal{T}_{t-1}^{1},\mathcal{T}_{t-1}^{2},\cdots,\mathcal{T}_{t-1}^{M}\} with each 𝒯 t − 1 m \mathcal{T}_{t-1}^{m} representing a trajectory with a consistent identity.
+Simultaneously, we randomly assign an ID label k m k_{m} to each trajectory 𝒯 t − 1 m \mathcal{T}_{t-1}^{m} ensuring 1 ≤ k m ≤ K 1\leq k_{m}\leq K .
+When a new frame I t I_{t} is input, for any detected object o t o_{t} , if it belongs to the m m -th trajectory 𝒯 m \mathcal{T}^{m} , its correct ID label prediction result should be k m k_{m} .
+Since this prediction objective is based on the identity information k k attached to the historical trajectories, we refer to it as in-context ID prediction , where the assigned label k k serves as an in-context prompt.
+In  Fig.   1 , we have provided some examples.
+Due to this formulation, the ID prediction results for any unseen trajectories will remain within the distribution of the training procedure, i.e . , 1 ≤ k ≤ K 1\leq k\leq K , thereby addressing the generalization dilemma. 
+ 
+ 
+ 
+ 3.2 MOTIP Architecture 
+
+ 
+ The overall architecture of MOTIP is surprisingly simple, as shown in  Fig.   2 . It contains three main components, which we will detail below:
+ a DETR  [ 81 ] detector to detect objects and extract their object-level features, a learnable ID dictionary to represent different in-context identity information, and an ID Decoder to predict ID labels based on historical trajectories. 
+ 
+ 
+ DETR Detector. 
+We use Deformable DETR  [ 81 ] , an end-to-end object detection model, as our detector.
+Starting from an input image I t I_{t} , the CNN  [ 21 ] backbone and transformer encoder extract and enhance the image features.
+Subsequently, the transformer decoder generates the output embeddings from learnable detect queries. They are decoded into bounding boxes and classification confidence by the bbox and cls head, as illustrated in  Fig.   2 .
+This approach further simplifies our method, as we can directly use the decoded output embedding as the target feature f t n f_{t}^{n} , eliminating the need for complicated feature extraction techniques such as RoI, hierarchical methods, etc . 
+ 
+ 
+ ID Dictionary. 
+As discussed in  Sec.   3.1 , for the model’s generalization on unseen trajectories, we require additional signifiers to represent the identity information of trajectories, which are used as in-context prompts.
+Since identity is discrete information, a naïve approach would be to use one-hot encoding. However, we believe this is not a good idea. Firstly, one-hot encoding is not conducive to neural network training. Secondly, this encoding scheme limits the number of ID labels to the vector dimensions that the model can handle, which is unfavorable for subsequent expansion and generalization.
+Therefore, we create an ID dictionary ℐ \mathcal{I} that consists of K + 1 K+1 learnable words to represent different identities, as follows: 
+ 
+ 
+ 
+
+ 
+ 
+ ℐ = { i 1 , i 2 , ⋯ , i K , i spec } , \mathcal{I}=\{i^{1},i^{2},\cdots,i^{K},i^{\textit{spec}}\}, 
+ 
+ (1) 
+ 
+ where each word i k i^{k} is a learnable C C -dimensional embedding. In detail, the first K K tokens { i 1 , i 2 , ⋯ , i K } \{i^{1},i^{2},\cdots,i^{K}\} are regular tokens that represent specific identities, while the last word i spec i^{\textit{spec}} is a special token that stands for newborn objects. 
+ 
+ 
+ Tracklet Formation. 
+In MOTIP, we only use object-level features as tracking cues.
+Therefore, for the m m -th trajectory, we retain all target features from the past T T frames, denoted as ℱ t − T : t − 1 = { f t − T m , ⋯ , f t − 1 m } \mathcal{F}_{t-T:t-1}=\{f_{t-T}^{m},\cdots,f_{t-1}^{m}\} , and randomly assign a unique ID label k m k_{m} .
+Then, we fuse the corresponding ID words i k m i^{k_{m}} with the target features f t m f_{t}^{m} , so that the tracklets carry both tracking cues and in-context identity prompts needed for ID prediction, as discussed in  Sec.   3.1 .
+Here, we simply use concatenation to achieve this, as shown below: 
+ 
+ 
+ 
+
+ 
+ 
+ τ t m , k m = concat ​ ( f t m , i k m ) . \tau_{t}^{m,k_{m}}=\textit{concat}(f_{t}^{m},i^{k_{m}}). 
+ 
+ (2) 
+ 
+ Here, f t m f_{t}^{m} is the C-dimensional output embedding from DETR, and i k m i^{k_{m}} is a C C -dimensional token obtained from the dictionary  Eq.   1 . Ultimately, this results in a 2 ​ C 2C -dimensional tracklet representation τ t m , k m \tau_{t}^{m,k_{m}} .
+According to this, we denote all historical trajectories as 𝒯 t − T : t − 1 = { ⋯ , 𝒯 t − T : t − 1 m , ⋯ } \mathcal{T}_{t-T:t-1}=\{\cdots,\mathcal{T}_{t-T:t-1}^{m},\cdots\} , where 𝒯 t − T : t − 1 m = { τ t − T m , k m , ⋯ , τ t − 1 m , k m } \mathcal{T}_{t-T:t-1}^{m}=\{\tau_{t-T}^{m,k_{m}},\cdots,\tau_{t-1}^{m,k_{m}}\} .
+For the sake of consistency, we apply the same construction form from  Eq.   2 to the targets in the current frame. However, since there is no trajectory identity yet, we use the special token i spec i^{\textit{spec}} instead of i k m i^{k_{m}} , denoted as τ t n = concat ​ ( f t n , i spec ) \tau_{t}^{n}=\textit{concat}(f_{t}^{n},i^{\textit{spec}}) . 
+ 
+ 
+ ID Decoder. 
+Due to the variable length and number of historical trajectories, we use a standard transformer decoder structure  [ 59 ] as our ID Decoder to handle the variable-length inputs.
+This component uses all historical tracklets τ m , k m \tau^{m,k_{m}} as Key and Value to decode all active detection tracklets τ t n \tau_{t}^{n} in the current frame, as illustrated in  Fig.   2 .
+We use a simple linear classification head to predict the ID label for the decoded output embeddings.
+If a detection τ t n \tau_{t}^{n} belongs to the m m -th trajectory, the classification head should predict it as k m k_{m} , since i k m i^{k_{m}} corresponds to the in-context ID information for that trajectory.
+This way, the entire object association process can be formulated as a classification task, allowing for direct supervision using cross-entropy loss. 
+ 
+ 
+ 
+ 3.3 Training 
+
+ 
+ Loss Function. 
+As previously discussed, we transform the object association in MOT into an end-to-end learnable K + 1 K+1 classification problem through in-context ID prediction.
+Consequently, we can use the standard cross-entropy loss function as supervision, denoted as ℒ id \mathcal{L}_{\textit{id}} .
+Since DETR  [ 6 , 81 ] can also be trained end-to-end, the entire MOTIP model can utilize a unified loss function ℒ \mathcal{L} for supervision: 
+ 
+ 
+ 
+
+ 
+ 
+ ℒ = λ cls ​ ℒ cls + λ L1 ​ ℒ L1 + λ giou ​ ℒ giou + λ id ​ ℒ id , \mathcal{L}=\lambda_{\textit{cls}}\mathcal{L}_{\textit{cls}}+\lambda_{\textit{L1}}\mathcal{L}_{\textit{L1}}+\lambda_{\textit{giou}}\mathcal{L}_{\textit{giou}}+\lambda_{\textit{id}}\mathcal{L}_{\textit{id}}, 
+ 
+ (3) 
+ 
+ where ℒ cls \mathcal{L}_{\textit{cls}} is the focal loss  [ 33 ] . ℒ L1 \mathcal{L}_{\textit{L1}} and ℒ giou \mathcal{L}_{\textit{giou}} denote the L1 loss and the generalized IoU loss  [ 49 ] , respectively.
+ λ cls \lambda_{\textit{cls}} , λ L1 \lambda_{\textit{L1}} and λ giou \lambda_{\textit{giou}} are their corresponding weight coefficients, and λ id \lambda_{\textit{id}} is the weight coefficient of ID loss ℒ id \mathcal{L}_{\textit{id}} . 
+ 
+ 
+ Figure 3 : Illustration of trajectory augmentation: trajectory random occlusion (left) and trajectory random switch (right). Two different colors represent two distinct trajectories. 
+ 
+ 
+ Trajectory Augmentation. 
+In multiple object tracking, we often face numerous challenges, such as target occlusion, blurriness, and high similarity between targets.
+This can potentially lead to partial errors in ID assignment during online inference, which in turn can reduce the reliability of historical trajectories in subsequent processes.
+However, such errors do not occur during training because we use ground truth for supervision and trajectory construction.
+We argue that the oversimplification during training may prevent the model from acquiring sufficiently generalized and robust tracking capabilities.
+To mitigate this issue, we propose two trajectory augmentation techniques to be used during the training phase.
+Firstly, considering that occlusion is a challenging problem faced by MOT, we randomly drop tokens from each trajectory with a probability of λ occ \lambda_{\text{occ}} , as shown on the left of  Fig.   3 .
+Secondly, considering the potential ID assignment errors during inference, we randomly swap the ID tokens of two trajectories within the same frame with a probability of λ sw \lambda_{\text{sw}} to simulate the model assigning incorrect IDs to similar targets, as shown on the right of  Fig.   3 . 
+ 
+ 
+ 
+ 3.4 Inference 
+
+ 
+ As discussed in  Sec.   3.1 and  Sec.   3.2 , during the inference stage, we can randomly assign an ID label k m k_{m} to each trajectory 𝒯 m \mathcal{T}^{m} and use the corresponding ID embedding i k m i^{k_{m}} , as long as the labels are unique across different trajectories. I.e . , for any two trajectories 𝒯 m \mathcal{T}^{m} and 𝒯 n \mathcal{T}^{n} , k m ≠ k n k_{m}\neq k_{n} .
+In the implementation, we sequentially assign ID labels from 1 1 to K K to represent the trajectories.
+For some longer video sequences, as trajectories expire and new ones appear, there may be more than K K trajectories.
+To address this, we recycle the ID labels of the concluded trajectories for reuse. 
+ 
+ 
+ In practice, for all output embeddings decoded by DETR, we first filter them using a detection confidence threshold λ det \lambda_{\text{det}} . After that, all active detections are fed into the ID Decoder to predict the probability of each ID label.
+Similar to traditional classification tasks  [ 51 , 21 ] , for each object, we select the ID with the highest probability ( > λ id >\lambda_{\text{id}} ) as the final result.
+Subsequently, if an object is not assigned a valid ID and its detection confidence is greater than λ new \lambda_{\text{new}} , it will be marked as a newborn target and assigned a new identity.
+This makes our inference process very simple and straightforward.
+Notably, due to the restriction against duplicate ID predictions in the evaluation process of MOT tasks, when two targets in the same frame are predicted to the same ID label, only the one with the highest confidence score is retained.
+The pseudocode and additional details are provided in Sec.   B.2 . 
+ 
+ 
+ From past experience, more complex or advanced ID assignment strategies, such as Hungarian algorithm or multi-stage matching  [ 75 ] , might offer some improvements.
+However, to validate the robustness and generalization of the model itself, we do not focus on these approaches. 
+ 
+ 
+ 
+ 
+ 4 Experiments 
+
+ 
+ 4.1 Datasets and Metrics 
+
+ 
+ Datasets. 
+To evaluate MOTIP, we select a variety of challenging benchmarks.
+DanceTrack  [ 58 ] is a multi-person tracking dataset composed of 100 100 videos of various types of group dances.
+SportsMOT  [ 11 ] is a dataset focused on athlete tracking, composed of 240 240 sports broadcast videos.
+BFT  [ 78 ] is a high-maneuverability target tracking dataset that includes 22 22 bird species from around the world, consisting of 106 106 video clips.
+These benchmarks feature numerous serious challenges commonly face in multi-object tracking, such as frequent occlusions, irregular movements, high-speed motion, and similar appearance.
+This will help us fully verify the robustness and generalization ability of MOTIP in different scenarios. 
+ 
+ 
+ Metrics. 
+We mainly use the Higher Order Tracking Accuracy (HOTA)  [ 37 ] to evaluate our method since it provides a balanced way to measure both object detection accuracy (DetA) and association accuracy (AssA).
+We also list the MOTA  [ 2 ] and IDF1  [ 50 ] metrics in our experiments. 
+ 
+ 
+ 
+ 4.2 Implementation Details 
+
+ 
+ Network. 
+In practice, we select Deformable DETR  [ 81 ] with a ResNet-50  [ 21 ] backbone as our default DETR detector because it is a versatile option for downstream tasks  [ 73 , 46 ] . Similar to previous work  [ 17 , 67 , 71 ] , we also utilize the COCO  [ 32 ] pre-trained weights as initialization.
+We apply relative position encoding in the ID Decoder because tracking focuses more on relative temporal relationships rather than absolute timestamps.
+To minimize unnecessary additional modules, the hidden dimension throughout the entire model is kept consistent with Deformable DETR, which is C = 256 C=256 .
+Since the ID dictionary can be reused, it is only necessary to ensure that K K is not less than the maximum number of targets per frame. Here, we set K K to 50 50 for simplicity. 
+ 
+ 
+ 
+ 
+ 
+ Methods 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ w/o extra data: 
+ 
+ 
+ 
+ 
+ 
+ 
+ FairMOT  [ 74 ] 
+ 39.7 
+ 66.7 
+ 23.8 
+ 82.2 
+ 40.8 
+ 
+ CenterTrack  [ 79 ] 
+ 41.8 
+ 78.1 
+ 22.6 
+ 86.8 
+ 35.7 
+ 
+ TraDeS  [ 63 ] 
+ 43.3 
+ 74.5 
+ 25.4 
+ 86.2 
+ 41.2 
+ 
+ TransTrack  [ 57 ] 
+ 45.5 
+ 75.9 
+ 27.5 
+ 88.4 
+ 45.2 
+ 
+ ByteTrack  [ 75 ] 
+ 47.7 
+ 71.0 
+ 32.1 
+ 89.6 
+ 53.9 
+ 
+ GTR  [ 80 ] 
+ 48.0 
+ 72.5 
+ 31.9 
+ 84.7 
+ 50.3 
+ 
+ QDTrack  [ 45 ] 
+ 54.2 
+ 80.1 
+ 36.8 
+ 87.7 
+ 50.4 
+ 
+ MOTR  [ 73 ] 
+ 54.2 
+ 73.5 
+ 40.2 
+ 79.7 
+ 51.5 
+ 
+ OC-SORT  [ 5 ] 
+ 55.1 
+ 80.3 
+ 38.3 
+ 92.0 
+ 54.6 
+ 
+ StrongSORT  [ 14 ] 
+ 55.6 
+ 80.7 
+ 38.6 
+ 91.1 
+ 55.2 
+ 
+ C-BIoU  [ 68 ] 
+ 60.6 
+ 81.3 
+ 45.4 
+ 91.6 
+ 61.6 
+ 
+ Hybrid-SORT  [ 69 ] 
+ 62.2 
+ / 
+ / 
+ 91.6 
+ 63.0 
+ 
+ DiffMOT  [ 39 ] 
+ 62.3 
+ 82.5 
+ 47.2 
+ 92.8 
+ 63.0 
+ 
+ MeMOTR  [ 17 ] 
+ 63.4 
+ 77.0 
+ 52.3 
+ 85.4 
+ 65.5 
+ 
+ CO-MOT  [ 67 ] 
+ 65.3 
+ 80.1 
+ 53.5 
+ 89.3 
+ 66.5 
+ 
+ MOTIP (ours) 
+ 69.6 
+ 80.4 
+ 60.4 
+ 90.6 
+ 74.7 
+ 
+ with extra data: 
+ 
+ 
+ 
+ 
+ 
+ 
+ MOTRv3  [ 71 ] 
+ 68.3 
+ / 
+ / 
+ 91.7 
+ 70.1 
+ 
+ CO-MOT  [ 67 ] 
+ 69.4 
+ 82.1 
+ 58.9 
+ 91.2 
+ 71.9 
+ 
+ MOTRv2  [ 76 ] 
+ 69.9 
+ 83.0 
+ 59.0 
+ 91.9 
+ 71.7 
+ 
+ MOTIP (ours) 
+ 72.0 
+ 81.8 
+ 63.5 
+ 91.9 
+ 76.8 
+ 
+ 
+ Table 1 : Performace comparison with state-of-the-art methods on the DanceTrack  [ 58 ] test set. The best result is shown in bold . 
+ 
+ 
+ Training. 
+As in the prior work  [ 17 , 76 ] , we use several common data augmentation methods, such as random resize, crop, and color jitter. The shorter and longer side of the input image is resized to 800 800 and 1440 1440 , respectively. 
+ 
+ 
+ In each training iteration, we randomly sample T + 1 T+1 frames of images with random intervals, perform ID prediction on the subsequent T T frames, and supervise them with  Eq.   3 .
+To reduce computational costs, we only backpropagate the gradients for the DETR on four of these frames, while the remaining T − 3 T-3 frames are processed in the no-gradient mode using torch.no_grad() .
+By decoupling the detection and association problems and allowing the ID Decoder to use attention masks  [ 59 ] to ensure future invisibility, our method can achieve high parallelism and be GPU-friendly.
+As a result, MOTIP can be efficiently trained using 8 NVIDIA RTX 4090 GPUs. For instance, training on DanceTrack  [ 58 ] takes less than one day.
+More details and discussions about the training setups can be found in Sec.   B.1 . 
+ 
+ 
+ Hyperparameters. 
+In our experiments, the supervision weight coefficients λ cls \lambda_{\textit{cls}} , λ L1 \lambda_{\textit{L1}} , λ giou \lambda_{\textit{giou}} and λ id \lambda_{\textit{id}} are set to 2.0 2.0 , 5.0 5.0 , 2.0 2.0 and 1.0 1.0 .
+The maximum temporal length T T is set to 29 29 , 59 59 , and 19 19 for DanceTrack, SportsMOT, and BFT, respectively.
+The inference thresholds λ det \lambda_{\text{det}} , λ new \lambda_{\text{new}} , and λ id \lambda_{\text{id}} are set to 0.3 0.3 , 0.6 0.6 , 0.2 0.2 .
+For the training augmentation parameters, we set λ occ = λ sw = 0.5 \lambda_{\text{occ}}=\lambda_{\text{sw}}=0.5 .
+Although fine-tuning some hyperparameters on different datasets may yield better results, for simplicity, we strive to maintain their consistency. 
+ 
+ 
+ 
+ 
+ 
+ Methods 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ w/o extra data: 
+ 
+ 
+ 
+ 
+ 
+ 
+ FairMOT  [ 74 ] 
+ 49.3 
+ 70.2 
+ 34.7 
+ 86.4 
+ 53.5 
+ 
+ QDTrack  [ 45 ] 
+ 60.4 
+ 77.5 
+ 47.2 
+ 90.1 
+ 62.3 
+ 
+ ByteTrack  [ 75 ] 
+ 62.1 
+ 76.5 
+ 50.5 
+ 93.4 
+ 69.1 
+ 
+ TrackFormer  [ 43 ] 
+ 63.3 
+ 66.0 
+ 61.1 
+ 74.1 
+ 72.4 
+ 
+ OC-SORT  [ 5 ] 
+ 68.1 
+ 84.8 
+ 54.8 
+ 93.4 
+ 68.0 
+ 
+ MeMOTR  [ 17 ] 
+ 68.8 
+ 82.0 
+ 57.8 
+ 90.2 
+ 69.9 
+ 
+ MOTIP (ours) 
+ 72.6 
+ 83.5 
+ 63.2 
+ 92.4 
+ 77.1 
+ 
+ with extra data: 
+ 
+ 
+ 
+ 
+ 
+ 
+ GTR  [ 80 ] 
+ 54.5 
+ 64.8 
+ 45.9 
+ 67.9 
+ 55.8 
+ 
+ CenterTrack  [ 79 ] 
+ 62.7 
+ 82.1 
+ 48.0 
+ 90.8 
+ 60.0 
+ 
+ ByteTrack  [ 75 ] 
+ 62.8 
+ 77.1 
+ 51.2 
+ 94.1 
+ 69.8 
+ 
+ TransTrack  [ 57 ] 
+ 68.9 
+ 82.7 
+ 57.5 
+ 92.6 
+ 71.5 
+ 
+ OC-SORT  [ 5 ] 
+ 71.9 
+ 86.4 
+ 59.8 
+ 94.5 
+ 72.2 
+ 
+ DiffMOT  [ 39 ] 
+ 72.1 
+ 86.0 
+ 60.5 
+ 94.5 
+ 72.8 
+ 
+ 
+ Table 2 : Performace comparison with state-of-the-art methods on the SportsMOT  [ 11 ] test set. The best is shown in bold . The results of existing methods are from prior work  [ 11 , 17 , 54 ] . 
+ 
+ 
+ 
+ 4.3 Comparisons with State-of-the-art Methods 
+
+ 
+ We compare MOTIP with numerous previous methods on the DanceTrack  [ 58 ] , SportsMOT  [ 11 ] , and BFT  [ 78 ] benchmarks, as shown in  Tab.   1 ,  Tab.   2 , and  Tab.   3 , respectively.
+For recent tracking-by-query methods  [ 73 , 76 ] that also use DETR, studies  [ 17 , 71 , 54 ] have shown that the choice of different DETR  [ 81 , 34 ] and backbone  [ 21 , 35 ] networks can significantly impact performance. Therefore, we chose Deformable DETR  [ 81 ] with a ResNet-50  [ 21 ] backbone as the competing platform to ensure a fair comparison.
+Some methods  [ 76 , 67 , 71 , 11 ] use extra detection datasets to simulate video clips for joint training. We argue this approach is detrimental to the robustness of end-to-end, especially long-term modeling methods, as detailed and discussed in Appendix   C and other research  [ 17 , 54 ] . Therefore, we primarily compare results without using additional datasets and still demonstrate superior performance. 
+ 
+ 
+ DanceTrack. 
+The complex scenarios of frequent occlusions and irregular motion pose a severe challenge to heuristic algorithms  [ 75 , 74 ] .
+Methods such as Hybrid-SORT  [ 69 ] , C-BIoU  [ 68 ] , and others  [ 39 , 14 ] , despite utilizing a more powerful detector  [ 19 ] , more intricate manual designs, and additional tracking cues to enhance performance, are still significantly outperformed by MOTIP.
+Compared to the strong competitor CO-MOT  [ 67 ] , which also uses Deformable DETR  [ 81 ] , we achieve a new state-of-the-art result with a notable lead of 4.3 4.3 HOTA and 6.9 6.9 AssA, even surpassing some outstanding results  [ 71 , 67 ] that using additional datasets for training (as shown in the lower of  Tab.   1 ).
+Such impressive performance demonstrates the considerable potential of our approach in extremely challenging scenarios. 
+ 
+ 
+ SportsMOT. 
+Sports broadcasts involve frequent camera movements, accompanied by athletes’ high-speed movements and repeated interactions.
+OC-SORT  [ 5 ] effectively handles sudden stops and starts by explicitly modeling non-linear movements, resulting in a significant improvement over its predecessor  [ 75 ] .
+In experiments, our proposed MOTIP significantly outperforms all previous methods by a considerable margin while also surpasses competitors  [ 17 , 43 ] using the same detector  [ 81 ] .
+To avoid introducing additional engineering challenges and intricate remedies, as elaborated in Appendix   C , we have not provided the results with extra training datasets like  [ 39 , 47 , 24 ] .
+However, our method, trained solely on the SportsMOT train set, still surpasses many joint training methods  [ 5 , 39 , 57 ] especially on the association accuracy (AssA), as shown in the lower part of  Tab.   2 , demonstrating our commendable performance and potential. 
+ 
+ 
+ 
+ 
+ 
+ Methods 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ 
+ 
+ JDE  [ 60 ] 
+ 30.7 
+ 40.9 
+ 23.4 
+ 35.4 
+ 37.4 
+ 
+ CSTrack  [ 31 ] 
+ 33.2 
+ 47.0 
+ 23.7 
+ 46.7 
+ 34.5 
+ 
+ FairMOT  [ 74 ] 
+ 40.2 
+ 53.3 
+ 28.2 
+ 56.0 
+ 41.8 
+ 
+ TransCenter  [ 66 ] 
+ 60.0 
+ 66.0 
+ 61.1 
+ 74.1 
+ 72.4 
+ 
+ SORT  [ 3 ] 
+ 61.2 
+ 60.6 
+ 62.3 
+ 75.5 
+ 77.2 
+ 
+ ByteTrack  [ 75 ] 
+ 62.5 
+ 61.2 
+ 64.1 
+ 77.2 
+ 82.3 
+ 
+ TrackFormer  [ 43 ] 
+ 63.3 
+ 66.0 
+ 61.1 
+ 74.1 
+ 72.4 
+ 
+ CenterTrack  [ 79 ] 
+ 65.0 
+ 58.5 
+ 54.0 
+ 60.2 
+ 61.0 
+ 
+ OC-SORT  [ 5 ] 
+ 66.8 
+ 65.4 
+ 68.7 
+ 77.1 
+ 79.3 
+ 
+ MOTIP (ours) 
+ 70.5 
+ 69.6 
+ 71.8 
+ 77.1 
+ 82.1 
+ 
+ 
+ Table 3 : Performace comparison with state-of-the-art methods on the BFT  [ 78 ] test set. The best performance is shown in bold . The results of existing methods are derived from  [ 78 ] and  [ 54 ] . 
+ 
+ 
+ BFT. 
+Tracking birds differs in many ways from tracking humans  [ 44 , 12 , 58 , 11 , 53 ] .
+On the one hand, birds have highly dynamic movements due to their three-dimensional activity space, compared to ground targets.
+On the other hand, their appearance is often more similar due to the absence of artificial distinctions such as clothing.
+Therefore, this presents a challenging new problem that is different from previous ones.
+Nevertheless, as shown in  Tab.   3 , our MOTIP has established a new state-of-the-art result with 70.5 70.5 HOTA and 71.8 71.8 AssA.
+This helps demonstrate the generalization ability of our method across different scenarios. 
+ 
+ 
+ 
+ 4.4 Ablations 
+
+ 
+ We conduct our ablation experiments on DanceTrack  [ 58 ] because it is challenging and offers a large-scale training set that better unlocks the model’s potential.
+Unless otherwise stated, all trajectory augmentation techniques will not be used, i.e . , λ occ = λ sw = 0.0 \lambda_{\text{occ}}=\lambda_{\text{sw}}=0.0 .
+More details and analyses will be elaborated in Sec.   B.3 . 
+ 
+ 
+ Hungarian Algorithm. 
+The Hungarian algorithm is a commonly used approach for finding global optimal solutions  [ 75 , 5 ] .
+However, by default, we do not use the Hungarian algorithm in our method, but rather opt for the more straightforward inference procedure described in  Sec.   3.4 .
+Nonetheless, we explore its impact on our MOTIP.
+As shown in the bottom half of  Tab.   4 , it does not provide considerable benefits to our method.
+We believe this is because our model inherently possesses the ability to find optimal solutions, which also indicates that our approach is far removed from traditional heuristic algorithms. 
+ 
+ 
+ Self-Attention in ID Decoder. 
+Earlier, we mentioned that MOTIP can find global optimal solutions. We believe this can be attributed to the self-attention layers in the ID Decoder.
+We perform an ablation study on this design in  Tab.   4 .
+Not surprisingly, using only the decoder layers can still achieve acceptable tracking performance.
+However, we argue that self-attention layers are crucial for better tracking. This is because they help the current objects exchange identity information during inference, thereby preventing confusion among similar targets.
+Therefore, the impact of the Hungarian algorithm is amplified, which is why you can observe a remarkable improvement.
+When trajectory augmentation is introduced, the performance gap between the approach without self-attention layers and the final MOTIP further widens, underscoring the critical role of self-attention layers. 
+ 
+ 
+ 
+ 
+ 
+ self 
+ hung 
+ aug 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 57.7 
+ 76.3 
+ 43.9 
+ 85.5 
+ 56.1 
+ 
+ 
+ ✓ 
+ 
+ 59.7 
+ 75.8 
+ 47.2 
+ 85.6 
+ 59.9 
+ 
+ 
+ ✓ 
+ ✓ 
+ 60.8 
+ 75.5 
+ 49.3 
+ 83.7 
+ 62.5 
+ 
+ 
+ 
+ ✓ 
+ 60.2 
+ 75.4 
+ 48.2 
+ 82.0 
+ 61.3 
+ 
+ ✓ 
+ 
+ 
+ 59.5 
+ 75.3 
+ 47.2 
+ 85.6 
+ 61.1 
+ 
+ ✓ 
+ ✓ 
+ 
+ 59.9 
+ 75.1 
+ 47.9 
+ 85.6 
+ 62.2 
+ 
+ ✓ 
+ ✓ 
+ ✓ 
+ 62.2 
+ 75.2 
+ 51.8 
+ 85.4 
+ 65.6 
+ 
+ ✓ 
+ 
+ ✓ 
+ 62.2 
+ 75.3 
+ 51.5 
+ 85.2 
+ 64.8 
+ 
+ 
+ Table 4 : Evaluate the impact of different components and strategies. Let self , hung , and aug symbolize the self-attention layer, Hungarian algorithm, and trajectory augmentation, respectively. The gray background is the choice for our final experiment. 
+ 
+ 
+ 
+ 
+ 
+ # 
+ Train 
+ Form 
+ HOTA 
+ AssA 
+ IDF1 
+ 
+ # 1 
+ Two-Stage 
+ re-id 
+ 29.4 
+ 11.5 
+ 22.1 
+ 
+ # 2 
+ contra 
+ 41.0 
+ 22.6 
+ 36.4 
+ 
+ # 3 
+ id-pred 
+ 55.4 
+ 41.1 
+ 55.7 
+ 
+ # 4 
+ One-Stage 
+ re-id 
+ 41.0 
+ 22.5 
+ 35.0 
+ 
+ # 5 
+ re-id ‡ 
+ 50.6 
+ 34.7 
+ 50.9 
+ 
+ # 6 
+ contra 
+ 49.8 
+ 33.0 
+ 47.1 
+ 
+ # 7 
+ contra ‡ 
+ 52.6 
+ 37.3 
+ 54.0 
+ 
+ # 8 
+ ⋆ \star contra 
+ 51.2 
+ 35.0 
+ 48.1 
+ 
+ # 9 
+ ⋆ \star contra ‡ 
+ 54.5 
+ 40.3 
+ 55.5 
+ 
+ # 10 
+ id-pred 
+ 59.5 
+ 47.2 
+ 61.1 
+ 
+ 
+ Table 5 : 
+Comparison with common ReID pipelines.
+As the tracking formulation ( Form ), re-id and contra represent training the model using the formula from two well-known ReID methods,  [ 74 ] and  [ 46 ] , respectively, and inference is based on cosine similarity.
+The id-pred indicates our proposed MOTIP.
+ ‡ {\ddagger} and ⋆ \star represent the use of the Hungarian algorithm and the trajectory enhancement module, respectively.
+ 
+ 
+ 
+ Comparison with ReID Pipelines. 
+Since our MOTIP also uses object-level features as tracking cues, it can easily be mistaken for a type of ReID method.
+In  Tab.   5 , we compare two ReID learning pipelines derived from  [ 74 ] and  [ 46 ] , identified as re-id and contra , respectively.
+In the upper section (#1 to #3) of  Tab.   5 , we perform experiments using the frozen, well-trained DETR weights. These results clearly illustrate that our method shows significant advantages over the other two formulations under the same object features.
+In the remaining part of  Tab.   5 , we jointly train all network parameters in a one-stage manner.
+To eliminate the influence of introducing additional structures, we incorporate a trajectory enhancement module, identical to the structure of our ID Decoder, into some experiments, denoted as ⋆ \star .
+The experimental results demonstrate that, whether utilizing a trajectory enhancement module or an advanced assignment strategy (Hungarian algorithm, refer to ‡ {\ddagger} ), these methods still lag behind our MOTIP.
+This can be attributed to MOTIP’s ability to manage historical tracklets with greater flexibility, as visualized and discussed further in Sec.   D.3 .
+In contrast, ReID methods  [ 74 , 60 , 46 ] employ heuristic algorithms to integrate historical information and perform similarity calculation independently, which limits the model’s adaptability.
+Furthermore, we emphasize that the incorporation and interaction of ID information can enhance the model’s capability to distinguish similar trajectories in complex scenarios while facilitating better assignment decisions.
+Incidentally, the introduction of the ID field also enables the trajectory augmentation mentioned in  Sec.   3.3 , further boosting the tracking performance, as shown in  Tab.   6 . 
+ 
+ 
+ Trajectory Augmentation. 
+In  Tab.   6 , we explore the hyperparameters of the two different trajectory augmentation approaches mentioned in  Sec.   3.3 .
+The performance significantly improves when λ occ \lambda_{\text{occ}} is set to 0.5 0.5 .
+However, if too many tokens are discarded ( λ occ = 1.0 \lambda_{\text{occ}}=1.0 ), it can undermine the results due to excessive difficulty.
+Set λ occ \lambda_{\text{occ}} to 0.5 0.5 , when progressively increasing the λ sw \lambda_{\text{sw}} from 0.2 0.2 to 0.8 0.8 , our method achieves the best performance while λ sw \lambda_{\text{sw}} is set to 0.5 0.5 .
+Therefore, we use λ occ = λ sw = 0.5 \lambda_{\text{occ}}=\lambda_{\text{sw}}=0.5 to conduct experiments as the final results in  Sec.   4.3 .
+It should be noted that using different augmentation hyperparameters on different datasets can yield better performance. However, to avoid over-focusing on engineering tricks, we use this unified setting across all datasets. 
+ 
+ 
+ 
+ 
+ 
+ λ occ \lambda_{\textit{occ}} 
+ λ sw \lambda_{\textit{sw}} 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ 
+ 
+ 0.0 
+ 0.0 
+ 59.5 
+ 75.3 
+ 47.2 
+ 85.6 
+ 61.1 
+ 
+ 0.5 
+ 0.0 
+ 60.7 
+ 75.0 
+ 49.4 
+ 85.2 
+ 62.7 
+ 
+ 1.0 
+ 0.0 
+ 58.6 
+ 75.5 
+ 45.7 
+ 85.7 
+ 59.8 
+ 
+ 0.5 
+ 0.2 
+ 61.6 
+ 75.4 
+ 50.5 
+ 85.4 
+ 64.1 
+ 
+ 0.5 
+ 0.5 
+ 62.2 
+ 75.3 
+ 51.5 
+ 85.2 
+ 64.8 
+ 
+ 0.5 
+ 0.8 
+ 59.8 
+ 75.0 
+ 47.9 
+ 82.7 
+ 61.8 
+ 
+ 
+ Table 6 : Exploration of the hyperparameters for the trajectory augmentation techniques mentioned in  Sec.   3.3 . The gray background is the choice for our final experiment. 
+ 
+ 
+ 
+ 
+ 5 Limitations and Discussions 
+
+ 
+ Although we achieved new state-of-the-art results across numerous datasets, our method still has considerable room for improvement, and several noteworthy limitations remain.
+As discussed in  Sec.   3.2 , our approach is simple and intuitive, adhering to the philosophy less is more .
+Therefore, our primary objective is to verify the feasibility of treating MOT as an in-context ID prediction process, rather than delving into highly customized model designs.
+This leaves ample room for future research to explore enhancements and customizations, such as tailored ID Decoder layers, additional tracking cues ( e.g . motion, depth, etc . ), and more sophisticated trajectory modeling techniques.
+Another limitation is that the capacity K K of the ID dictionary may not be enough in crowded scenarios. We have shown that in most cases, the token utilization rate is below 40 % 40\% . If necessary, K K can be adjusted upwards for extreme scenarios. Just like DETRs set the number of detect queries to 300 300 by default, our setting is also for general scenarios. 
+ 
+ 
+ 
+ 6 Conclusion 
+
+ 
+ We have introduced treating multiple object tracking as an in-context ID prediction task, which simplifies both the training and tracking processes.
+Based on this, we proposed MOTIP, a simple yet effective baseline design. Surprisingly, our method surpassed the state-of-the-art on all benchmarks.
+This demonstrates the tremendous potential of our pipeline and method, suggesting it can serve as a viable inspiration for future research. 
+ 
+ 
+ 
+ Acknowledgements 
+
+ 
+ This work is supported by the National Key R & \& D Program of China (No. 2022ZD0160900), Jiangsu Frontier Technology R & \& D Program (No. BF2024076), the Collaborative Innovation Center of Novel Software Technology and Industrialization, and Nanjing University-China Mobile Communications Group Co., Ltd. Joint Institute.
+Besides, Ruopeng Gao would like to thank Yunzhe Lv for the kind discussion and Muyan Yang for the social support. 
+ 
+ 
+ 
+ Appendix A Overview 
+
+ 
+ In the supplementary material, we primarily: 
+ 
+ 
+ 
+ 1. 
+ 
+ State more experimental details, in  Appendix   B . 
+ 
+ 2. 
+ 
+ Discuss concerns regarding the introduction of static images for joint training, in  Appendix   C . 
+ 
+ 3. 
+ 
+ Provide additional experimental and visualization results, in  Appendix   D . 
+ 
+ 
+ 
+ 
+ 
+ Appendix B Experimental Details 
+
+ 
+ Due to space constraints in the main text, we could not provide a comprehensive account of all experimental details.
+In this section, we will describe the specific details related to the training ( Sec.   B.1 ), inference ( Sec.   B.2 ), and ablation experiments ( Sec.   B.3 ). 
+ 
+ 
+ B.1 Training 
+
+ 
+ Settings. 
+In each training iteration, we need to sample T + 1 T+1 frames, as mentioned in Sec.   4.2 .
+Similar to previous works  [ 73 , 17 , 67 ] that employ multi-frame training, we adopt random sampling intervals to enhance the diversity of training data.
+However, continuously increasing the sampling interval may make training samples excessively challenging.
+This could cause a discrepancy between training data and the inference video sequences, ultimately adversely affecting the model’s performance.
+In our experiments, we set the random sampling interval to range from 1 1 to 4 4 by default. 
+ 
+ 
+ For the final training strategies, we have chosen the following approaches:
+On DanceTrack  [ 58 ] , we train MOTIP for 10 10 epochs on the train set and drop the learning rate by a factor of 10 10 at the 5 5 -th and 9 9 -th epoch.
+On SportsMOT  [ 11 ] , we train our model for 13 13 epochs on the train set and drop the learning rate by a factor of 10 10 at the 8 8 -th and 12 12 -th epoch.
+On BFT  [ 78 ] , we train the model for 22 22 epochs while drop the learning rate at the 16 16 -th and 20 20 -th epoch.
+To expedite the convergence, we use COCO  [ 32 ] pre-trained weights and perform detection pre-training on the corresponding datasets. This serves as the initialization for the DETR part of MOTIP.
+Our typical hardware setup involves 8 NVIDIA RTX 4090 GPUs, with the batch size of each GPU set to 1 1 . 
+ 
+ 
+ Figure 4 : 
+Illustration of the parallelized training of MOTIP, using a five-frame demo.
+Since the detection process for each frame is independent, all DETRs in a sequence can perform forward simultaneously, which is GPU-friendly.
+In our implementation, we divide all DETRs into two forward passes (as shown in numbers 1 1 and 2 2 ) since we only backpropagate gradients for a subset of them, as described in Sec.   4.2 
+ 
+ 
+ 
+ Figure 5 : Python-like pseudocode for the core of our ID assignment process. 
+ 
+ 
+ Figure 6 : 
+ Visualizing the different annotation standards between SportsMOT  [ 11 ] and CrowdHuman  [ 56 ] . 
+(a) In SportsMOT, only athletes are annotated, excluding referees and spectators, or any other people.
+(b) Since CrowdHuman aims to detect all humans, it additionally includes annotations for crowds outside the sports venues, as shown by the area covered in the red mask .
+ 
+ 
+ 
+ Parallelization. 
+Recent tracking-by-query methods  [ 73 , 17 , 67 ] , which also use DETRs as their frameworks, process multi-frame video sequences in a manner similar to RNNs during training.
+For instance, when processing a five-frame video clip, the model needs to perform five sequential forward passes of the DETR component, one frame at a time.
+Since the DETR architecture accounts for the majority of computational cost, this processing approach fails to leverage the parallel processing capabilities of the GPU.
+In contrast, our MOTIP decouples detection and association components, allowing it to detect targets in all frames at once during training, as illustrated in  Fig.   4 .
+Meanwhile, since our ID Decoder is a transformer decoder structure, it can also achieve parallelism by leveraging the attention masks  [ 59 ] .
+Therefore, our method can attain high parallelism on the GPU during training, improving GPU utilization and enabling efficient training. 
+ 
+ 
+ 
+ B.2 Inference 
+
+ 
+ As discussed in Sec.   3.4 , during inference, we utilize a straightforward ID assignment strategy.
+We apply an approach similar to classification tasks, selecting the prediction with the highest confidence score for each object as the final accepted result.
+This simplifies our inference process, eliminating the need for more intricate allocation strategies.
+Although this approach seems feasible, most tracking evaluation approaches  [ 2 , 50 , 37 ] cannot handle duplicate IDs within the same frame.
+Therefore, we need to introduce an additional rule to handle this situation: when duplicate IDs appear in the final results, we select the one with the highest confidence and label the others as newborn objects.
+This simple patch completely avoids the occurrence of duplicate ID labels within the same frame.
+The pseudocode for the aforementioned assignment process is provided in  Fig.   5 . 
+ 
+ 
+ Figure 7 : Illustrate the inconsistent scenario characteristics from different datasets. (a) humans in high-density scenarios from CrowdHuman  [ 56 ] . (b) DanceTrack  [ 58 ] aims to track indoor dancers. (c) SportsMOT  [ 11 ] is chiefly concerned with the tracking of sports events. 
+ 
+ 
+ 
+ 
+ 
+ (a) A real-world video sequence, which is directly sampled from DanceTrack  [ 58 ] . 
+ 
+ 
+ (b) A simulated video sequence is generated by sampling regions through a random shift technique  [ 73 ] from a static image (in CrowdHuman  [ 56 ] ). 
+ 
+ Figure 8 : 
+Illustrating two distinct approaches of video sequence acquisition: real-world vs. simulated sequences.
+The latter is tantamount to transform the objects by mere translational and scaling transformations, which intuitively seems overly simplistic for a tracking model.
+ 
+ 
+ 
+ 
+ B.3 Ablation Studies 
+
+ 
+ Default Settings. 
+As stated in Sec.   4.4 , we train the models on the train set of DanceTrack  [ 58 ] and subsequently evaluate on its official validation set to conduct our ablation experiments.
+Unless otherwise stated, all experiments are implemented without using trajectory augmentation techniques to ensure a fair comparison, i.e . , λ occ = λ sw = 0.0 \lambda_{\text{occ}}=\lambda_{\text{sw}}=0.0 .
+To reduce the computational cost, we shortened the sampling length of the video sequence to T = 19 T=19 .
+As for the inference, we leverage λ det = λ new = 0.5 \lambda_{\textit{det}}=\lambda_{\textit{new}}=0.5 , while λ id = 0.1 \lambda_{\textit{id}}=0.1 for simplicity.
+Other unspecified details are consistent with the default setups, as referenced in Sec.   4.2 ,   Sec.   B.1 and  Sec.   B.2 . 
+ 
+ 
+ Re-ID Pipeline. 
+As shown in Tab. 5, we construct a re-id pipeline to compare with our in-context ID prediction approach.
+During the training process, we refer to FairMOT  [ 74 ] , a well-known joint detection and embedding method.
+Interestingly, it also utilized the cross-entropy function for supervision. This similarity undoubtedly provides a suitable competitor for our method.
+In practice, we treat each trajectory as a class and assign it a unique ID label that remained consistent throughout the entire training process.
+After obtaining the output embeddings from the model, we employ a linear projection as the classification head and use the corresponding ID labels to supervise the classification results of the targets.
+Although both approaches use classification supervision, our procedures for defining ID labels differ significantly, as discussed in Sec.   3.1 .
+During inference, the re-id pipeline applies cosine similarity to calculate the cost matrix for ID assignment, which is a widely adopted strategy in ReID-based methods  [ 74 , 69 , 40 ] . 
+ 
+ 
+ Contra Pipeline. 
+Inspired by contrastive learning methods like CLIP  [ 48 ] , recent work  [ 46 ] has employed contrastive learning to supervise the object embeddings of different trajectories, aiming to learn distinguishable features.
+Therefore, we employ the infoNCE loss  [ 48 , 46 ] to supervise the model as a comparative method, which is denoted as contra pipeline in Tab. 5.
+In experiments, we also tune some hyperparameters to improve the performance (about 3.0 3.0 HOTA) for a thorough comparison.
+During inference, we also use the cosine similarity matrix.
+In the above two comparative pipelines, we observe that the tracking performance is similar when the similarity threshold is below 0.5 0.5 .
+Therefore, we retain the similarity threshold at 0.1 0.1 in our ablation experiments for simplicity. 
+ 
+ 
+ One-Stage and Two-Stage Training 
+In Tab. 5, we establish two different training strategies: one-stage and two-stage .
+The former uses a combined loss function to supervise the entire network, like Eq. (3).
+In contrast, two-stage training divides the model into two sequentially trained parts.
+First, the DETR component is trained using detection supervision. Then, the trained weights are frozen, and the object association part is trained separately.
+This two-stage training ensures the consistency of the object embeddings produced by DETR, thereby providing a fair testbed for the three different pipelines. 
+ 
+ 
+ 
+ 
+ Appendix C Rethinking Joint Training with Images 
+
+ 
+ Some recent work  [ 76 , 67 , 71 , 11 ] has opted to use additional image detection datasets, such as CrowdHuman  [ 56 ] , for joint training.
+For methods  [ 76 , 67 , 71 ] requiring multi-frame training, they commonly use random shifting to simulate short video clips from single images to meet the training requirements.
+While this kind of joint training can indeed improve tracking performance, we argue it hinders the sustained advancement of MOT methods, particularly for end-to-end models that focus on temporal information.
+The main impacts are concentrated in three areas: inconsistent scene characteristics ( Sec.   C.1 ), inconsistent annotation standards ( Sec.   C.2 ), and overly simplistic video simulations ( Sec.   C.3 ). 
+ 
+ 
+ C.1 Inconsistent Scenario Characteristics 
+
+ 
+ As discussed in Sec. 3.1 of CrowdHuman  [ 56 ] , this dataset aims to be diverse for real-world scenarios.
+To this end, various different keywords were used to collect data from Google Image search.
+In contrast, existing MOT benchmarks  [ 58 , 11 , 44 ] predominantly focus on specific scenarios.
+For instance, SportsMOT  [ 11 ] primarily collects high-quality videos from professional sports events, while DanceTrack  [ 58 ] crawls network videos, including mostly group dancing.
+Consequently, in CrowdHuman, some scenes may never appear in specific MOT datasets.
+As illustrated in  Fig.   7 , some crowded scenes of CrowdHuman are virtually absent in both DanceTrack and SportsMOT.
+Additionally, the CrowdHuman dataset also encompasses some scenes under atypical low-light conditions and wide-angle lens perspectives, which significantly deviate from the distribution of the target datasets, like DanceTrack and SportsMOT. 
+ 
+ 
+ Although the inconsistencies across these scenarios did not adversely impact the performance on target benchmarks yet, there are still some concerns based on common consensus in deep learning training.
+Using out-of-domain data is inherently a double-edged sword.
+While it can boost performance, it may also cause the model astray from its intended application scenarios.
+This typically calls for a careful adjustment of the training data ratio during training to maintain this delicate balance.
+We argue this would lead researchers to spend an excessive amount of unnecessary effort on tuning the hyperparameters required for training.
+While additional detection datasets are still necessary for some traditional, smaller datasets (like MOT15  [ 27 ] , MOT17  [ 44 ] ), many recently proposed benchmarks already contain sufficient training data to fully unlock the potential of most models. Introducing extra image data, in this case, would be redundant. 
+ 
+ 
+ 
+ C.2 Inconsistent Annotation Standards 
+
+ 
+ Across different datasets, even if the category labels seem the same, the focal points may vary.
+A notable example is the distinction between the CrowdHuman  [ 56 ] and SportsMOT  [ 11 ] datasets.
+CrowdHuman aims to detect every visible person in the images, whereas SportsMOT focuses solely on the athletes in the videos.
+This results in differences in the annotation protocols between these two datasets.
+As illustrated in  Fig.   6 , compared to SportsMOT, CrowdHuman includes additional annotations for spectators and referees in sports scenes.
+Using these two datasets for joint training can confuse the model because of the different annotation standards. Specifically, it becomes unclear if people who are not athletes should be considered as positive detections, thereby impairing the final performance.
+Some more sophisticated engineering designs have been used to address this issue. For example, MixSort  [ 11 ] employs different combinations of training data at multiple stages and finally performs fine-tuning exclusively on SportsMOT.
+However, the optimal joint training strategy can vary for different models while dealing with this issue.
+We argue that customizing multi-stage joint training strategies would divert researchers’ efforts toward engineering tricks rather than general tracking solutions.
+Therefore, we believe that when the amount of training data is sufficient to validate the effectiveness of the method, there is no need to introduce additional training data. This helps avoid the complexity of adjusting training strategies. 
+ 
+ 
+ 
+ C.3 Simplistic Video Simulations 
+
+ 
+ Recent research  [ 73 , 17 , 54 ] has demonstrated that multi-frame training is highly beneficial for developing a more robust tracking model.
+When incorporating detection datasets like CrowdHuman  [ 56 ] for joint training, random shifting is employed to sample different regions of the same image to generate video clips.
+For each target, this is equivalent to continuously applying a translation and scaling operation at a constant ratio, as shown in  Fig.   8(b) .
+The resulting sequence will have very small differences between frames, lacking features such as deformation, occlusion, and changes in relative position that are present in real-world sequences (as shown in  Fig.   8(a) ).
+This phenomenon becomes more pronounced as the sampling length increases. Because the usable area of the static image remains constant, the shifting scale of each step must be reduced to ensure validity, making adjacent frames even more similar.
+Recent work  [ 17 , 73 , 54 , 13 ] has increasingly focused on the application of temporal information in tracking and has benefited from long-term sequence training.
+However, the overly simplistic method of video simulation can contaminate the distribution of training data, thereby severely impairing model performance.
+This might impede researchers from delving deeper into the exploration of temporal information.
+While more complex and diverse video simulation approaches can help alleviate this issue, this goes beyond the scope of general MOT methods. For more details, you can refer to some related studies  [ 30 , 28 , 29 ] . 
+ 
+ 
+ 
+ C.4 Discussions 
+
+ 
+ Our MOTIP is an end-to-end learnable approach, which encounters additional challenges during joint training, as discussed in  Sec.   C.1 and  Sec.   C.2 . Additionally, we utilize long-sequence training to handle temporal information, which means that video data generated through image simulation does not sufficiently benefit our model, as discussed in  Sec.   C.3 .
+For example, during joint training of SportsMOT  [ 11 ] and CrowdHuman  [ 56 ] , single-stage training can cause issues for the detector due to annotation inconsistencies. On the other hand, multi-stage training struggles to address the problem of model forgetting.
+This challenge is not unique to our model.
+As the computer vision community evolves, more end-to-end and long-term modeling approaches will become available for multi-object tracking.
+Complex joint training might shift the focus towards engineering implementations rather than the research of more generalized tracking methods.
+Therefore, we suggest that when the dataset is sufficiently large, it may be preferable to avoid introducing extra data for training. This approach allows for a more focused effort on addressing the various challenges in multiple object tracking. 
+ 
+ 
+ 
+ 
+ Appendix D More Results 
+
+ 
+ 
+ 
+ 
+ Methods 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ heuristic: 
+ 
+ 
+ 
+ 
+ 
+ 
+ CenterTrack  [ 79 ] 
+ 52.2 
+ 53.8 
+ 51.0 
+ 67.8 
+ 64.7 
+ 
+ QDTrack  [ 45 ] 
+ 53.9 
+ 55.6 
+ 52.7 
+ 68.7 
+ 66.3 
+ 
+ GTR  [ 80 ] 
+ 59.1 
+ 61.6 
+ 57.0 
+ 75.3 
+ 71.5 
+ 
+ FairMOT  [ 74 ] 
+ 59.3 
+ 60.9 
+ 58.0 
+ 73.7 
+ 72.3 
+ 
+ DeepSORT  [ 62 ] 
+ 61.2 
+ 63.1 
+ 59.7 
+ 78.0 
+ 74.5 
+ 
+ SORT  [ 3 ] 
+ 63.0 
+ 64.2 
+ 62.2 
+ 80.1 
+ 78.2 
+ 
+ ByteTrack  [ 75 ] 
+ 63.1 
+ 64.5 
+ 62.0 
+ 80.3 
+ 77.3 
+ 
+ OC-SORT  [ 5 ] 
+ 63.2 
+ 63.2 
+ 63.4 
+ 78.0 
+ 77.5 
+ 
+ C-BIoU  [ 68 ] 
+ 64.1 
+ 64.8 
+ 63.7 
+ 81.1 
+ 79.7 
+ 
+ MotionTrack  [ 47 ] 
+ 65.1 
+ 65.4 
+ 65.1 
+ 81.1 
+ 80.1 
+ 
+ end-to-end: 
+ 
+ 
+ 
+ 
+ 
+ 
+ TrackFormer  [ 43 ] 
+ / 
+ / 
+ / 
+ 74.1 
+ 68.0 
+ 
+ MeMOT  [ 4 ] 
+ 56.9 
+ / 
+ 55.2 
+ 72.5 
+ 69.0 
+ 
+ MOTR  [ 73 ] 
+ 57.2 
+ 58.9 
+ 55.8 
+ 71.9 
+ 68.4 
+ 
+ MOTRv2 †   [ 76 ] 
+ 57.6 
+ 58.1 
+ 57.5 
+ 70.1 
+ 70.3 
+ 
+ MeMOTR  [ 17 ] 
+ 58.8 
+ 59.6 
+ 58.4 
+ 72.8 
+ 71.5 
+ 
+ MOTIP (ours) 
+ 59.3 
+ 62.0 
+ 57.0 
+ 75.3 
+ 71.3 
+ 
+ CO-MOT  [ 67 ] 
+ 60.1 
+ 59.5 
+ 60.6 
+ 72.6 
+ 72.7 
+ 
+ MOTRv3  [ 71 ] 
+ 60.2 
+ 62.0 
+ 56.9 
+ 75.5 
+ 71.2 
+ 
+ 
+ Table 7 : 
+Performance comparison with state-of-the-art methods on MOT17  [ 44 ] . The best performance among the end-to-end methods is marked in bold .
+The results shown in gray font indicate unfair comparisons due to network structure, as we detailed in  Sec.   D.1 .
+MOTRv2 † refers to the results of MOTRv2  [ 76 ] after removing additional heuristic post-processing algorithms, as derived from  [ 71 ] .
+ 
+ 
+ 
+ D.1 MOT17 
+
+ 
+ Although MOT17  [ 44 ] is widely recognized as an important pedestrian tracking dataset, its limited amount of training data has been noted by many works  [ 17 , 54 ] to be inadequate for training modern models, especially end-to-end approaches.
+Since it only contains 7 7 video sequences for training, current methods  [ 75 , 73 ] always incorporate extra detection datasets  [ 56 , 27 ] for joint training to ensure data diversity.
+Nonetheless, some studies  [ 17 ] have shown that the lack of diversity makes models prone to overfitting on training data, resulting in insufficient generalization capabilities.
+Under the same settings, end-to-end methods face more severe problems compared to heuristic algorithms, because additional datasets are insufficient for models to learn optimal tracking strategies, as we discussed in  Sec.   C.3 .
+We argue these compromises and issues might divert research from fundamental tracking solutions, causing an overemphasis on engineering details.
+For this reason, we chose some more modern and diverse datasets in our main text, such as DanceTrack  [ 58 ] , SportsMOT  [ 11 ] , and BFT  [ 78 ] , to ensure the model is well-trained. 
+ 
+ 
+ Nevertheless, we still present the state-of-the-art comparison on MOT17  [ 44 ] in  Tab.   7 .
+To handle crowded scenes, we modify several hyperparameters, such as setting the capacity of the ID dictionary ( K K ) to 200 200 .
+Compared to MOTR  [ 73 ] , which also uses the standard Deformable DETR framework, our MOTIP shows a significant performance improvement ( 59.3 59.3 HOTA vs. 57.2 57.2 HOTA).
+It should be noted that some of the methods (in gray font ) in  Tab.   7 are not a fair comparison with ours: MeMOTR  [ 17 ] uses DAB-Deformable DETR  [ 34 ] as the framework, while CO-MOT  [ 67 ] customizes the reference points in Deformable DETR. MOTRv2 † employs an additional YOLOX detector  [ 19 ] as the proposal generator. MOTRv3 utilizes a more powerful backbone, ConvNeXT-Base  [ 35 ] .
+Nevertheless, compared to these latest work, our method still demonstrates competitive performance.
+However, there is still a significant gap between our method and the state-of-the-art heuristic algorithms.
+On the one hand, heuristic algorithms have been continuously customized and developed over the past decade for these linear motion scenarios. In contrast, end-to-end approaches lack this human-crafted prior knowledge and still require time to mature.
+On the other hand, as previously discussed, overly homogeneous training data is detrimental to learnable methods.
+Therefore, we look forward to diverse and large-scale pedestrian tracking datasets to better explore and evaluate end-to-end general tracking methods. 
+ 
+ 
+ 
+ D.2 Inference Speed 
+
+ 
+ 
+ 
+ 
+ Methods 
+ FP32 
+ FP16 
+ 
+ 
+ 
+ MOTR  [ 73 ] 
+ 13.1 FPS 
+ / 
+ 
+ MOTIP (ours) 
+ 12.7 FPS 
+ 22.8 FPS 
+ 
+ 
+ Table 8 : 
+Comparison of inference speed.
+The experiments are conducted on a single NVIDIA RTX A5000 GPU. Using FP16 precision, MOTIP can achieve near real-time performance.
+ 
+ 
+ 
+ Based on the analysis of our network structure, although we introduce an ID Decoder structure, its computational cost during inference is negligible compared to that required by Deformable DETR  [ 81 ] .
+In  Tab.   8 , we compare our method with another query-based approach that also uses Deformabe DETR. The results show that MOTIP and MOTR  [ 73 ] have similar inference speeds, supporting our perspective.
+Additionally, we are surprised to find that at FP16 precision, MOTIP can achieve nearly real-time inference speed, indicating its feasibility for practical applications.
+To address real-time considerations in the future, Deformable DETR could be replaced with some recent real-time DETR frameworks  [ 77 , 8 ] . 
+ 
+ 
+ 
+ D.3 Visualization of ID Decoder 
+
+ 
+ Figure 9 : 
+ Visualization of the cross-attention scores in the ID Decoder. 
+We show the response intensity between a target and its corresponding historical tracklets, with darker shades indicating stronger responses.
+Object 5 5 is occluded from frame 638 638 to 641 641 and reappears in frame 642 642 . The other two objects, 1 1 and 2 2 , remain visible during these 20 20 frames.
+The targets marked with a red cross indicate that they are not visible in the current frame.
+For a more comprehensive example, please refer to  Fig.   10 .
+ 
+ 
+ 
+ Figure 10 : 
+ A more comprehensive illustration of the example in  Fig.   9 . 
+Unlike object 5 5 , targets 1 1 and 2 2 are clearly visible in all frames, and therefore, naturally select the closest results as reliable features.
+ 
+ 
+ 
+ As discussed in Sec.   4.4 , we believe MOTIP is more flexible and intelligent in handling historical trajectory information compared to heuristic-based Re-ID methods.
+In this section, we use some visualizations to elucidate this explanation.
+In  Fig.   9 , we present a case where target 5 5 is not visible from frames 638 638 to 641 641 and reappears in frame 642 642 .
+When a target disappears, it is always accompanied by severe occlusion issues.
+For example, as shown in  Fig.   9 , although the detector can correctly identify target 5 5 in frame 636 636 , she is almost completely occluded by the dancer standing in front.
+This severe occlusion can render the target features unreliable.
+In traditional heuristic algorithms, this issue cannot be dynamically identified and addressed because the matching rules are manually fixed.
+However, our MOTIP can make dynamically optimal choices in such situations based on its cross-attention structure.
+As shown in  Fig.   9 , object 5 5 selects the targets in frames 630 630 and 631 631 as more reliable features, avoiding the pitfalls of unreliable ones (like in frame 640 640 and 641 641 ).
+In contrast, targets 1 1 and 2 2 , which are not occluded throughout, will select the features closest to the current frame as they are the most similar.
+For a more detailed illustration, please refer to  Fig.   10 .
+We believe that compared to manually crafted rules based on experience, this flexible dynamic decision-making learned directly from data can help the model make accurate choices in challenging scenarios. 
+ 
+ 
+ 
+ D.4 Number of ID Decoder Layers 
+
+ 
+ 
+ 
+ 
+ Dec Layers 
+ HOTA 
+ DetA 
+ AssA 
+ MOTA 
+ IDF1 
+ 
+ 
+ 
+ 1 
+ 54.3 
+ 75.5 
+ 39.3 
+ 84.6 
+ 51.9 
+ 
+ 3 
+ 57.6 
+ 75.8 
+ 44.0 
+ 85.8 
+ 58.3 
+ 
+ 6 
+ 59.5 
+ 75.3 
+ 47.2 
+ 85.6 
+ 61.1 
+ 
+ 9 
+ 60.5 
+ 75.3 
+ 48.9 
+ 85.7 
+ 62.4 
+ 
+ 12 
+ 60.3 
+ 75.0 
+ 48.7 
+ 85.1 
+ 61.7 
+ 
+ 
+ Table 9 : Ablation experiments on the number of layers in the proposed ID Decoder. The gray background is the choice for our final experiment. 
+ 
+ 
+ As a key component, we investigate the impact of different numbers of layers in the ID Decoder on the final tracking performance in  Tab.   9 .
+Overall, as the number of layers increases, the final tracking performance improves gradually (from 54.3 54.3 to 60.5 60.5 HOTA).
+We believe this is because more decoding layers allow for elaborate modeling and further refinements of the ID allocations, enabling the model to handle more complicated situations.
+However, empirical evidence suggests an excessive number of network layers may lead to difficulties in model convergence, thereby increasing the training burden.
+At the same time, the improvements brought by increasing decoding layers exhibit diminishing marginal returns.
+Based on the above considerations, as mentioned in Sec.   4.2 , we select a 6 6 -layer structure as our default configuration. 
+ 
+ 
+ 
+ D.5 Previous Results 
+
+ 
+ This paper has an earlier version at arXiv:2403.16848v1 .
+Although the model structure remains unchanged, we updated the codebase and some hyperparameters, resulting in improved tracking performance in Sec.   4.3 compared to the earlier version.
+We suggest that, for subsequent studies, comparing either of these two results based on their respective code frameworks is reasonable and acceptable. 
+ 
+ 
+ 
+ 
+ References 
+
+ 
+ 
+ [1] 
+ 
+Nir Aharon, Roy Orfaig, and Ben-Zion Bobrovsky.
+ 
+ 
+ Bot-sort: Robust associations multi-pedestrian tracking.
+ 
+ 
+ CoRR , abs/2206.14651, 2022.
+ 
+ 
+ 
+ [2] 
+ 
+Keni Bernardin and Rainer Stiefelhagen.
+ 
+ 
+ Evaluating multiple object tracking performance: The CLEAR MOT
+metrics.
+ 
+ 
+ EURASIP J. Image Video Process. , 2008, 2008.
+ 
+ 
+ 
+ [3] 
+ 
+Alex Bewley, ZongYuan Ge, Lionel Ott, Fabio Tozeto Ramos, and Ben Upcroft.
+ 
+ 
+ Simple online and realtime tracking.
+ 
+ 
+ In ICIP , pages 3464–3468. IEEE, 2016.
+ 
+ 
+ 
+ [4] 
+ 
+Jiarui Cai, Mingze Xu, Wei Li, Yuanjun Xiong, Wei Xia, Zhuowen Tu, and Stefano
+Soatto.
+ 
+ 
+ Memot: Multi-object tracking with memory.
+ 
+ 
+ In CVPR , pages 8080–8090. IEEE, 2022.
+ 
+ 
+ 
+ [5] 
+ 
+Jinkun Cao, Xinshuo Weng, Rawal Khirodkar, Jiangmiao Pang, and Kris Kitani.
+ 
+ 
+ Observation-centric SORT: rethinking SORT for robust multi-object
+tracking.
+ 
+ 
+ CoRR , abs/2203.14360, 2022.
+ 
+ 
+ 
+ [6] 
+ 
+Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander
+Kirillov, and Sergey Zagoruyko.
+ 
+ 
+ End-to-end object detection with transformers.
+ 
+ 
+ In ECCV (1) , pages 213–229. Springer, 2020.
+ 
+ 
+ 
+ [7] 
+ 
+Long Chen, Haizhou Ai, Zijie Zhuang, and Chong Shang.
+ 
+ 
+ Real-time multiple people tracking with deeply learned candidate
+selection and person re-identification.
+ 
+ 
+ In ICME , pages 1–6. IEEE Computer Society, 2018.
+ 
+ 
+ 
+ [8] 
+ 
+Qiang Chen, Xiangbo Su, Xinyu Zhang, Jian Wang, Jiahui Chen, Yunpeng Shen,
+Chuchu Han, Ziliang Chen, Weixiang Xu, Fanrong Li, Shan Zhang, Kun Yao, Errui
+Ding, Gang Zhang, and Jingdong Wang.
+ 
+ 
+ LW-DETR: A transformer replacement to YOLO for real-time
+detection.
+ 
+ 
+ CoRR , abs/2406.03459, 2024a.
+ 
+ 
+ 
+ [9] 
+ 
+Sijia Chen, En Yu, Jinyang Li, and Wenbing Tao.
+ 
+ 
+ Delving into the trajectory long-tail distribution for muti-object
+tracking.
+ 
+ 
+ In CVPR , pages 19341–19351. IEEE, 2024b.
+ 
+ 
+ 
+ [10] 
+ 
+Wongun Choi and Silvio Savarese.
+ 
+ 
+ A unified framework for multi-target tracking and collective activity
+recognition.
+ 
+ 
+ In ECCV (4) , pages 215–230. Springer, 2012.
+ 
+ 
+ 
+ [11] 
+ 
+Yutao Cui, Chenkai Zeng, Xiaoyu Zhao, Yichun Yang, Gangshan Wu, and Limin Wang.
+ 
+ 
+ SportsMOT: A large multi-object tracking dataset in multiple
+sports scenes.
+ 
+ 
+ In ICCV , 2023.
+ 
+ 
+ 
+ [12] 
+ 
+Patrick Dendorfer, Hamid Rezatofighi, Anton Milan, Javen Shi, Daniel Cremers,
+Ian D. Reid, Stefan Roth, Konrad Schindler, and Laura Leal-Taixé.
+ 
+ 
+ MOT20: A benchmark for multi object tracking in crowded scenes.
+ 
+ 
+ CoRR , abs/2003.09003, 2020.
+ 
+ 
+ 
+ [13] 
+ 
+Patrick Dendorfer, Vladimir Yugay, Aljosa Osep, and Laura Leal-Taixé.
+ 
+ 
+ Quo vadis: Is trajectory forecasting the key towards long-term
+multi-object tracking?
+ 
+ 
+ In NeurIPS , 2022.
+ 
+ 
+ 
+ [14] 
+ 
+Yunhao Du, Zhicheng Zhao, Yang Song, Yanyun Zhao, Fei Su, Tao Gong, and
+Hongying Meng.
+ 
+ 
+ Strongsort: Make deepsort great again.
+ 
+ 
+ IEEE Trans. Multim. , 25:8725–8737, 2023.
+ 
+ 
+ 
+ [15] 
+ 
+Matteo Fabbri, Guillem Brasó, Gianluca Maugeri, Orcun Cetintas, Riccardo
+Gasparini, Aljosa Osep, Simone Calderara, Laura Leal-Taixé, and Rita
+Cucchiara.
+ 
+ 
+ Motsynth: How can synthetic data help pedestrian detection and
+tracking?
+ 
+ 
+ In ICCV , pages 10829–10839. IEEE, 2021.
+ 
+ 
+ 
+ [16] 
+ 
+Jianjun Gao, Yi Wang, Kim-Hui Yap, Kratika Garg, and Boon Siew Han.
+ 
+ 
+ Occlutrack: Rethinking awareness of occlusion for enhancing multiple
+pedestrian tracking.
+ 
+ 
+ CoRR , abs/2309.10360, 2023.
+ 
+ 
+ 
+ [17] 
+ 
+Ruopeng Gao and Limin Wang.
+ 
+ 
+ MeMOTR: Long-term memory-augmented transformer for multi-object
+tracking.
+ 
+ 
+ In ICCV , pages 9901–9910, 2023.
+ 
+ 
+ 
+ [18] 
+ 
+Ruopeng Gao, Yuyao Wang, Chunxu Liu, and Limin Wang.
+ 
+ 
+ History-aware transformation of reid features for multiple object
+tracking.
+ 
+ 
+ arXiv preprint arXiv:2503.12562 , 2025.
+ 
+ 
+ 
+ [19] 
+ 
+Zheng Ge, Songtao Liu, Feng Wang, Zeming Li, and Jian Sun.
+ 
+ 
+ YOLOX: exceeding YOLO series in 2021.
+ 
+ 
+ CoRR , abs/2107.08430, 2021.
+ 
+ 
+ 
+ [20] 
+ 
+Shengyu Hao, Peiyuan Liu, Yibing Zhan, Kaixun Jin, Zuozhu Liu, Mingli Song,
+Jenq-Neng Hwang, and Gaoang Wang.
+ 
+ 
+ Divotrack: A novel dataset and baseline method for cross-view
+multi-object tracking in diverse open scenes.
+ 
+ 
+ Int. J. Comput. Vis. , 132(4):1075–1090,
+2024.
+ 
+ 
+ 
+ [21] 
+ 
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+ 
+ 
+ Deep residual learning for image recognition.
+ 
+ 
+ In CVPR , pages 770–778. IEEE Computer Society, 2016.
+ 
+ 
+ 
+ [22] 
+ 
+Cheng Huang, Shoudong Han, Mengyu He, Wenbo Zheng, and Yuhao Wei.
+ 
+ 
+ Deconfusetrack: Dealing with confusion for multi-object tracking.
+ 
+ 
+ In CVPR , pages 19290–19299. IEEE, 2024a.
+ 
+ 
+ 
+ [23] 
+ 
+Hsiang-Wei Huang, Cheng-Yen Yang, Wenhao Chai, Zhongyu Jiang, and
+Jenq-Neng Hwang.
+ 
+ 
+ Exploring learning-based motion models in multi-object tracking.
+ 
+ 
+ CoRR , abs/2403.10826, 2024b.
+ 
+ 
+ 
+ [24] 
+ 
+Hsiang-Wei Huang, Cheng-Yen Yang, Jiacheng Sun, Pyong-Kun Kim, Kwang-Ju
+Kim, Kyoungoh Lee, Chung-I Huang, and Jenq-Neng Hwang.
+ 
+ 
+ Iterative scale-up expansioniou and deep features association for
+multi-object tracking in sports.
+ 
+ 
+ In WACV (Workshops) , pages 163–172. IEEE,
+2024c.
+ 
+ 
+ 
+ [25] 
+ 
+Oluwafunmilola Kesa, Olly Styles, and Victor Sanchez.
+ 
+ 
+ Multiple object tracking and forecasting: Jointly predicting current
+and future object locations.
+ 
+ 
+ In WACV (Workshops) , pages 560–569. IEEE, 2022.
+ 
+ 
+ 
+ [26] 
+ 
+Bruno Korbar and Andrew Zisserman.
+ 
+ 
+ End-to-end tracking with a multi-query transformer.
+ 
+ 
+ CoRR , abs/2210.14601, 2022.
+ 
+ 
+ 
+ [27] 
+ 
+Laura Leal-Taixé, Anton Milan, Ian D. Reid, Stefan Roth, and Konrad
+Schindler.
+ 
+ 
+ Motchallenge 2015: Towards a benchmark for multi-target tracking.
+ 
+ 
+ CoRR , abs/1504.01942, 2015.
+ 
+ 
+ 
+ [28] 
+ 
+Pengxiang Li, Zhili Liu, Kai Chen, Lanqing Hong, Yunzhi Zhuge, Dit-Yan Yeung,
+Huchuan Lu, and Xu Jia.
+ 
+ 
+ Trackdiffusion: Multi-object tracking data generation via diffusion
+models.
+ 
+ 
+ CoRR , abs/2312.00651, 2023a.
+ 
+ 
+ 
+ [29] 
+ 
+Siyuan Li, Tobias Fischer, Lei Ke, Henghui Ding, Martin Danelljan, and Fisher
+Yu.
+ 
+ 
+ Ovtrack: Open-vocabulary multiple object tracking.
+ 
+ 
+ In CVPR , pages 5567–5577. IEEE, 2023b.
+ 
+ 
+ 
+ [30] 
+ 
+Siyuan Li, Lei Ke, Martin Danelljan, Luigi Piccinelli, Mattia Segù,
+Luc Van Gool, and Fisher Yu.
+ 
+ 
+ Matching anything by segmenting anything.
+ 
+ 
+ In CVPR , pages 18963–18973. IEEE, 2024.
+ 
+ 
+ 
+ [31] 
+ 
+Chao Liang, Zhipeng Zhang, Yi Lu, Xue Zhou, Bing Li, Xiyong Ye, and Jianxiao
+Zou.
+ 
+ 
+ Rethinking the competition between detection and reid in multi-object
+tracking.
+ 
+ 
+ CoRR , abs/2010.12138, 2020.
+ 
+ 
+ 
+ [32] 
+ 
+Tsung-Yi Lin, Michael Maire, Serge J. Belongie, James Hays, Pietro Perona,
+Deva Ramanan, Piotr Dollár, and C. Lawrence Zitnick.
+ 
+ 
+ Microsoft COCO: common objects in context.
+ 
+ 
+ In ECCV (5) , pages 740–755. Springer, 2014.
+ 
+ 
+ 
+ [33] 
+ 
+Tsung-Yi Lin, Priya Goyal, Ross B. Girshick, Kaiming He, and Piotr
+Dollár.
+ 
+ 
+ Focal loss for dense object detection.
+ 
+ 
+ In ICCV , pages 2999–3007. IEEE Computer Society, 2017.
+ 
+ 
+ 
+ [34] 
+ 
+Shilong Liu, Feng Li, Hao Zhang, Xiao Yang, Xianbiao Qi, Hang Su, Jun Zhu, and
+Lei Zhang.
+ 
+ 
+ DAB-DETR: dynamic anchor boxes are better queries for DETR.
+ 
+ 
+ In ICLR . OpenReview.net, 2022a.
+ 
+ 
+ 
+ [35] 
+ 
+Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell,
+and Saining Xie.
+ 
+ 
+ A convnet for the 2020s.
+ 
+ 
+ In CVPR , pages 11966–11976. IEEE, 2022b.
+ 
+ 
+ 
+ [36] 
+ 
+Zelin Liu, Xinggang Wang, Cheng Wang, Wenyu Liu, and Xiang Bai.
+ 
+ 
+ Sparsetrack: Multi-object tracking by performing scene decomposition
+based on pseudo-depth.
+ 
+ 
+ CoRR , abs/2306.05238, 2023.
+ 
+ 
+ 
+ [37] 
+ 
+Jonathon Luiten, Aljosa Osep, Patrick Dendorfer, Philip H. S. Torr, Andreas
+Geiger, Laura Leal-Taixé, and Bastian Leibe.
+ 
+ 
+ HOTA: A higher order metric for evaluating multi-object tracking.
+ 
+ 
+ Int. J. Comput. Vis. , 129(2):548–578,
+2021.
+ 
+ 
+ 
+ [38] 
+ 
+Run Luo, Zikai Song, Lintao Ma, Jinlin Wei, Wei Yang, and Min Yang.
+ 
+ 
+ Diffusiontrack: Diffusion model for multi-object tracking.
+ 
+ 
+ In AAAI , pages 3991–3999. AAAI Press, 2024.
+ 
+ 
+ 
+ [39] 
+ 
+Weiyi Lv, Yuhang Huang, Ning Zhang, Ruei-Sung Lin, Mei Han, and Dan Zeng.
+ 
+ 
+ Diffmot: A real-time diffusion-based multiple object tracker with
+non-linear prediction.
+ 
+ 
+ In CVPR , pages 19321–19330. IEEE, 2024.
+ 
+ 
+ 
+ [40] 
+ 
+Gerard Maggiolino, Adnan Ahmad, Jinkun Cao, and Kris Kitani.
+ 
+ 
+ Deep oc-sort: Multi-pedestrian tracking by adaptive
+re-identification.
+ 
+ 
+ arXiv preprint arXiv:2302.11813 , 2023.
+ 
+ 
+ 
+ [41] 
+ 
+Nima Mahmoudi, Seyed Mohammad Ahadi, and Mohammad Rahmati.
+ 
+ 
+ Multi-target tracking using cnn-based features: CNNMTT.
+ 
+ 
+ Multim. Tools Appl. , 78(6):7077–7096,
+2019.
+ 
+ 
+ 
+ [42] 
+ 
+Gianluca Mancusi, Aniello Panariello, Angelo Porrello, Matteo Fabbri, Simone
+Calderara, and Rita Cucchiara.
+ 
+ 
+ Trackflow: Multi-object tracking with normalizing flows.
+ 
+ 
+ In ICCV , pages 9531–9543, 2023.
+ 
+ 
+ 
+ [43] 
+ 
+Tim Meinhardt, Alexander Kirillov, Laura Leal-Taixé, and Christoph
+Feichtenhofer.
+ 
+ 
+ Trackformer: Multi-object tracking with transformers.
+ 
+ 
+ In CVPR , pages 8834–8844. IEEE, 2022.
+ 
+ 
+ 
+ [44] 
+ 
+Anton Milan, Laura Leal-Taixé, Ian D. Reid, Stefan Roth, and Konrad
+Schindler.
+ 
+ 
+ MOT16: A benchmark for multi-object tracking.
+ 
+ 
+ CoRR , abs/1603.00831, 2016.
+ 
+ 
+ 
+ [45] 
+ 
+Jiangmiao Pang, Linlu Qiu, Xia Li, Haofeng Chen, Qi Li, Trevor Darrell, and
+Fisher Yu.
+ 
+ 
+ Quasi-dense similarity learning for multiple object tracking.
+ 
+ 
+ In CVPR , pages 164–173. Computer Vision Foundation /
+IEEE, 2021.
+ 
+ 
+ 
+ [46] 
+ 
+Pierre-François De Plaen, Nicola Marinello, Marc Proesmans, Tinne
+Tuytelaars, and Luc Van Gool.
+ 
+ 
+ Contrastive learning for multi-object tracking with transformers.
+ 
+ 
+ In WACV , pages 6853–6863. IEEE, 2024.
+ 
+ 
+ 
+ [47] 
+ 
+Zheng Qin, Sanping Zhou, Le Wang, Jinghai Duan, Gang Hua, and Wei Tang.
+ 
+ 
+ Motiontrack: Learning robust short-term and long-term motions for
+multi-object tracking.
+ 
+ 
+ In CVPR , pages 17939–17948. IEEE, 2023.
+ 
+ 
+ 
+ [48] 
+ 
+Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+Gretchen Krueger, and Ilya Sutskever.
+ 
+ 
+ Learning transferable visual models from natural language
+supervision.
+ 
+ 
+ In ICML , pages 8748–8763. PMLR, 2021.
+ 
+ 
+ 
+ [49] 
+ 
+Hamid Rezatofighi, Nathan Tsoi, JunYoung Gwak, Amir Sadeghian, Ian D. Reid, and
+Silvio Savarese.
+ 
+ 
+ Generalized intersection over union: A metric and a loss for
+bounding box regression.
+ 
+ 
+ In CVPR , pages 658–666. Computer Vision Foundation /
+IEEE, 2019.
+ 
+ 
+ 
+ [50] 
+ 
+Ergys Ristani, Francesco Solera, Roger S. Zou, Rita Cucchiara, and Carlo
+Tomasi.
+ 
+ 
+ Performance measures and a data set for multi-target, multi-camera
+tracking.
+ 
+ 
+ In ECCV Workshops (2) , pages 17–35, 2016.
+ 
+ 
+ 
+ [51] 
+ 
+Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma,
+Zhiheng Huang, Andrej Karpathy, Aditya Khosla, Michael S. Bernstein,
+Alexander C. Berg, and Li Fei-Fei.
+ 
+ 
+ Imagenet large scale visual recognition challenge.
+ 
+ 
+ Int. J. Comput. Vis. , 115(3):211–252,
+2015.
+ 
+ 
+ 
+ [52] 
+ 
+Leonardo Saraceni, Ionut Marian Motoi, Daniele Nardi, and Thomas A. Ciarfuglia.
+ 
+ 
+ Agrisort: A simple online real-time tracking-by-detection framework
+for robotics in precision agriculture.
+ 
+ 
+ In ICRA , pages 2675–2682. IEEE, 2024.
+ 
+ 
+ 
+ [53] 
+ 
+Atom Scott, Ikuma Uchida, Ning Ding, Rikuhei Umemoto, Rory P. Bunker, Ren
+Kobayashi, Takeshi Koyama, Masaki Onishi, Yoshinari Kameda, and Keisuke
+Fujii.
+ 
+ 
+ Teamtrack: A dataset for multi-sport multi-object tracking in
+full-pitch videos.
+ 
+ 
+ In CVPR Workshops , pages 3357–3366. IEEE, 2024.
+ 
+ 
+ 
+ [54] 
+ 
+Mattia Segù, Luigi Piccinelli, Siyuan Li, Yung-Hsu Yang, Bernt Schiele,
+and Luc Van Gool.
+ 
+ 
+ Samba: Synchronized set-of-sequences modeling for multiple object
+tracking.
+ 
+ 
+ CoRR , abs/2410.01806, 2024.
+ 
+ 
+ 
+ [55] 
+ 
+Jenny Seidenschwarz, Guillem Brasó, Victor Castro Serrano, Ismail Elezi,
+and Laura Leal-Taixé.
+ 
+ 
+ Simple cues lead to a strong multi-object tracker.
+ 
+ 
+ In CVPR , pages 13813–13823. IEEE, 2023.
+ 
+ 
+ 
+ [56] 
+ 
+Shuai Shao, Zijian Zhao, Boxun Li, Tete Xiao, Gang Yu, Xiangyu Zhang, and Jian
+Sun.
+ 
+ 
+ Crowdhuman: A benchmark for detecting human in a crowd.
+ 
+ 
+ CoRR , abs/1805.00123, 2018.
+ 
+ 
+ 
+ [57] 
+ 
+Peize Sun, Yi Jiang, Rufeng Zhang, Enze Xie, Jinkun Cao, Xinting Hu, Tao Kong,
+Zehuan Yuan, Changhu Wang, and Ping Luo.
+ 
+ 
+ Transtrack: Multiple-object tracking with transformer.
+ 
+ 
+ CoRR , abs/2012.15460, 2020.
+ 
+ 
+ 
+ [58] 
+ 
+Peize Sun, Jinkun Cao, Yi Jiang, Zehuan Yuan, Song Bai, Kris Kitani, and Ping
+Luo.
+ 
+ 
+ Dancetrack: Multi-object tracking in uniform appearance and diverse
+motion.
+ 
+ 
+ In CVPR , pages 20961–20970. IEEE, 2022.
+ 
+ 
+ 
+ [59] 
+ 
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
+ 
+ 
+ Attention is all you need.
+ 
+ 
+ In NIPS , pages 5998–6008, 2017.
+ 
+ 
+ 
+ [60] 
+ 
+Zhongdao Wang, Liang Zheng, Yixuan Liu, Yali Li, and Shengjin Wang.
+ 
+ 
+ Towards real-time multi-object tracking.
+ 
+ 
+ In ECCV (11) , pages 107–122. Springer, 2020.
+ 
+ 
+ 
+ [61] 
+ 
+Greg Welch, Gary Bishop, et al.
+ 
+ 
+ An introduction to the kalman filter.
+ 
+ 
+ 1995.
+ 
+ 
+ 
+ [62] 
+ 
+Nicolai Wojke, Alex Bewley, and Dietrich Paulus.
+ 
+ 
+ Simple online and realtime tracking with a deep association metric.
+ 
+ 
+ In ICIP , pages 3645–3649. IEEE, 2017.
+ 
+ 
+ 
+ [63] 
+ 
+Jialian Wu, Jiale Cao, Liangchen Song, Yu Wang, Ming Yang, and Junsong Yuan.
+ 
+ 
+ Track to detect and segment: An online multi-object tracker.
+ 
+ 
+ In CVPR , pages 12352–12361. Computer Vision Foundation /
+IEEE, 2021.
+ 
+ 
+ 
+ [64] 
+ 
+Tao Wu, Runyu He, Gangshan Wu, and Limin Wang.
+ 
+ 
+ Sportshhi: A dataset for human-human interaction detection in
+sports videos.
+ 
+ 
+ In CVPR , pages 18537–18546. IEEE, 2024.
+ 
+ 
+ 
+ [65] 
+ 
+Changcheng Xiao, Qiong Cao, Zhigang Luo, and Long Lan.
+ 
+ 
+ Mambatrack: A simple baseline for multiple object tracking with
+state space model.
+ 
+ 
+ In ACM Multimedia , pages 4082–4091. ACM, 2024.
+ 
+ 
+ 
+ [66] 
+ 
+Yihong Xu, Yutong Ban, Guillaume Delorme, Chuang Gan, Daniela Rus, and Xavier
+Alameda-Pineda.
+ 
+ 
+ Transcenter: Transformers with dense queries for multiple-object
+tracking.
+ 
+ 
+ CoRR , abs/2103.15145, 2021.
+ 
+ 
+ 
+ [67] 
+ 
+Feng Yan, Weixin Luo, Yujie Zhong, Yiyang Gan, and Lin Ma.
+ 
+ 
+ Bridging the gap between end-to-end and non-end-to-end multi-object
+tracking, 2023.
+ 
+ 
+ 
+ [68] 
+ 
+Fan Yang, Shigeyuki Odashima, Shoichi Masui, and Shan Jiang.
+ 
+ 
+ Hard to track objects with irregular motions and similar appearances?
+make it easier by buffering the matching space.
+ 
+ 
+ In WACV , pages 4788–4797. IEEE, 2023a.
+ 
+ 
+ 
+ [69] 
+ 
+Mingzhan Yang, Guangxin Han, Bin Yan, Wenhua Zhang, Jinqing Qi, Huchuan Lu, and
+Dong Wang.
+ 
+ 
+ Hybrid-sort: Weak cues matter for online multi-object tracking.
+ 
+ 
+ CoRR , abs/2308.00783, 2023b.
+ 
+ 
+ 
+ [70] 
+ 
+Sisi You, Hantao Yao, Bing-Kun Bao, and Changsheng Xu.
+ 
+ 
+ UTM: A unified multiple object tracking model with identity-aware
+feature enhancement.
+ 
+ 
+ In CVPR , pages 21876–21886. IEEE, 2023.
+ 
+ 
+ 
+ [71] 
+ 
+En Yu, Tiancai Wang, Zhuoling Li, Yuang Zhang, Xiangyu Zhang, and Wenbing Tao.
+ 
+ 
+ Motrv3: Release-fetch supervision for end-to-end multi-object
+tracking.
+ 
+ 
+ CoRR , abs/2305.14298, 2023.
+ 
+ 
+ 
+ [72] 
+ 
+Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu,
+Vashisht Madhavan, and Trevor Darrell.
+ 
+ 
+ BDD100K: A diverse driving dataset for heterogeneous multitask
+learning.
+ 
+ 
+ In CVPR , pages 2633–2642. Computer Vision Foundation /
+IEEE, 2020.
+ 
+ 
+ 
+ [73] 
+ 
+Fangao Zeng, Bin Dong, Yuang Zhang, Tiancai Wang, Xiangyu Zhang, and Yichen
+Wei.
+ 
+ 
+ MOTR: end-to-end multiple-object tracking with transformer.
+ 
+ 
+ In ECCV (27) , pages 659–675. Springer, 2022.
+ 
+ 
+ 
+ [74] 
+ 
+Yifu Zhang, Chunyu Wang, Xinggang Wang, Wenjun Zeng, and Wenyu Liu.
+ 
+ 
+ Fairmot: On the fairness of detection and re-identification in
+multiple object tracking.
+ 
+ 
+ Int. J. Comput. Vis. , 129(11):3069–3087,
+2021.
+ 
+ 
+ 
+ [75] 
+ 
+Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping
+Luo, Wenyu Liu, and Xinggang Wang.
+ 
+ 
+ Bytetrack: Multi-object tracking by associating every detection box.
+ 
+ 
+ In ECCV (22) , pages 1–21. Springer, 2022a.
+ 
+ 
+ 
+ [76] 
+ 
+Yuang Zhang, Tiancai Wang, and Xiangyu Zhang.
+ 
+ 
+ Motrv2: Bootstrapping end-to-end multi-object tracking by pretrained
+object detectors, 2022b.
+ 
+ 
+ 
+ [77] 
+ 
+Yian Zhao, Wenyu Lv, Shangliang Xu, Jinman Wei, Guanzhong Wang, Qingqing Dang,
+Yi Liu, and Jie Chen.
+ 
+ 
+ Detrs beat yolos on real-time object detection.
+ 
+ 
+ In CVPR , pages 16965–16974. IEEE, 2024.
+ 
+ 
+ 
+ [78] 
+ 
+Guangze Zheng, Shijie Lin, Haobo Zuo, Changhong Fu, and Jia Pan.
+ 
+ 
+ Nettrack: Tracking highly dynamic objects with a net.
+ 
+ 
+ In CVPR , pages 19145–19155. IEEE, 2024.
+ 
+ 
+ 
+ [79] 
+ 
+Xingyi Zhou, Vladlen Koltun, and Philipp Krähenbühl.
+ 
+ 
+ Tracking objects as points.
+ 
+ 
+ In ECCV (4) , pages 474–490. Springer, 2020.
+ 
+ 
+ 
+ [80] 
+ 
+Xingyi Zhou, Tianwei Yin, Vladlen Koltun, and Philipp Krähenbühl.
+ 
+ 
+ Global tracking transformers.
+ 
+ 
+ In CVPR , pages 8761–8770. IEEE, 2022.
+ 
+ 
+ 
+ [81] 
+ 
+Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai.
+ 
+ 
+ Deformable DETR: deformable transformers for end-to-end object
+detection.
+ 
+ 
+ In ICLR . OpenReview.net, 2021.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ 
+ 
+ L
+ A 
+ T
+ E 
+ 
+ xml 
+ 
+ .
+ 
+ 
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ 
+ Click the "Report Issue" ( 
+ 
+ ) button, located in the page header. 
+ 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ 
+ 
+ 
+ 
+ 
+ We gratefully acknowledge support from
+ our major funders ,
+ member institutions , ,
+ and all contributors.
+ 
+ 
+ About 
+ · 
+ Help 
+ · 
+ Contact 
+ · 
+ Subscribe 
+ · 
+ Copyright 
+ · 
+ Privacy 
+ · 
+ Accessibility 
+ · 
+ Operational Status (opens in new tab) 
+ 
+ 
+
+ 
+ Major funding support from 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

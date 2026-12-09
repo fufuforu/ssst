@@ -1,492 +1,699 @@
-# RIA + Object-aware Retokenization：具体实现合订本
+# 90244 + 90261：当前待跑实验核心实现全文
 
-本文由实际源码自动生成，各代码块为完整文件，未省略函数。它是讨论用文档，不是将两个模块合并运行的代码。版本/结果/范围先读 [README.md](README.md)。训练驱动和原场景接入均列出，以免只看到孤立网络结构。
+先读 [README.md](README.md)。以下为实际完整源码；两套实验尚未联合运行，也尚无正式结果。
 
-## RIA
+## 90261：重建帮助理解
 
-### source/streamid/ria_identity.py
+### source/streamid/history_understanding.py
 
-原文件：[源码](../ria_20261207_v1/source/streamid/ria_identity.py)；SHA256：`d75ba045668d06b2a69c8d942e168e731e549dda417e15d0122f141e5952b706`。
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/source/streamid/history_understanding.py)；SHA256：`686e7bf2d78e6181f471cdf5ec9542ba4bac5a4e69d866a17d0ea60d6ed281a6`。
 
 ```python
-"""Causal scene-memory association. No geometry/token history is stored here."""
+"""Previous scene guides current understanding; never receives GT or updated scene."""
 import math
 import torch
 from torch import nn
 from torch.nn import functional as F
-from .explicit_identity import ExplicitIdentity
 from .gaussian_geometry import scene_frame
 
 
-class RIAIdentity(ExplicitIdentity):
-    def __init__(self,c,original,variant):
-        super().__init__(c,original.projection.state_dict())
-        self.load_state_dict(original.state_dict(),strict=True)
-        self.variant=variant
+class HistoryUnderstanding(nn.Module):
+    def __init__(self,c,variant):
+        super().__init__();self.c=c;self.variant=variant;d=c.object_dim;h=256
         with torch.random.fork_rng(devices=[]):
-            torch.manual_seed(20261207)
-            d=c.id_feature_dim
-            self.spatial_key=nn.Sequential(nn.LayerNorm(c.reconstruction_dim),nn.Linear(c.reconstruction_dim,d))
-            self.spatial_value=nn.Sequential(nn.LayerNorm(c.reconstruction_dim),nn.Linear(c.reconstruction_dim,d))
-            self.spatial_out=nn.Linear(d,d,bias=False)
-            nn.init.zeros_(self.spatial_out.weight)
-            self.geometry_score=nn.Sequential(nn.Linear(7,32),nn.GELU(),nn.Linear(32,1))
-            self.geometry_gate=nn.Sequential(nn.Linear(8,32),nn.GELU(),nn.Linear(32,1))
-            for layer in [self.geometry_score[-1],self.geometry_gate[-1]]:
-                nn.init.zeros_(layer.weight);nn.init.zeros_(layer.bias)
-        for module in [self.spatial_key,self.spatial_value,self.spatial_out]:module.requires_grad_(variant in ['B1','B2','B3'])
-        self.geometry_score.requires_grad_(variant in ['B2','B3'])
-        self.geometry_gate.requires_grad_(variant=='B3')
-        if variant=='B0c':
-            del self.spatial_key,self.spatial_value,self.spatial_out,self.geometry_score,self.geometry_gate
-        elif variant=='B1':del self.geometry_score,self.geometry_gate
-        elif variant=='B2':del self.geometry_gate
+            torch.manual_seed(20261208)
+            self.query=nn.Sequential(nn.LayerNorm(d),nn.Linear(d,h))
+            self.token=nn.Sequential(nn.LayerNorm(c.reconstruction_dim),nn.Linear(c.reconstruction_dim,h))
+            self.group=nn.Linear(c.ome_group_dim,h)
+            self.position=nn.Sequential(nn.Linear(3,h),nn.GELU(),nn.Linear(h,h))
+            self.value=nn.Linear(h,h);self.out=nn.Linear(h,d)
+            nn.init.zeros_(self.out.weight);nn.init.zeros_(self.out.bias)
+            if variant in ['U2','U3']:
+                self.completion_gate=nn.Sequential(nn.Linear(2*h,64),nn.GELU(),nn.Linear(64,1))
+                nn.init.zeros_(self.completion_gate[-1].weight);nn.init.zeros_(self.completion_gate[-1].bias)
+            if variant=='U3':
+                self.generate=nn.Sequential(nn.LayerNorm(2*h),nn.Linear(2*h,d),nn.GELU(),nn.LayerNorm(d))
+        self.context=None;self.stats={}
 
-    def pool(self,semantic,record,membership):
-        """Independent membership, no cross-ID normalization; no support -> zero."""
-        m=membership.detach().float().clamp_min(0)
-        support=m.sum(0)>1e-6
-        k=self.spatial_key(record['tokens'].detach().float())
-        v=self.spatial_value(record['tokens'].detach().float())
-        score=semantic@k.T/math.sqrt(k.shape[-1])+m.T.clamp_min(1e-8).log()
-        score=score.masked_fill(m.T<=0,-1e4)
-        return self.spatial_out(score.softmax(-1)@v)*support[:,None]
+    def set_context(self,records,current,geometry,ome,renderer,reconstruction):
+        self.context=None;self.stats=dict(history_tokens=0,visible_history_objects=0,generated_queries=0)
+        if not records:return
+        # Scene records remain sole persistent history owner. All derived data expire this frame.
+        with torch.no_grad():
+            old={k:torch.cat([r[k] for r in records]) for k in records[0]}
+            pos=old['gs_center'];mass=old['gs_mass'];origin,radius=scene_frame(pos,mass,self.c.ome_radius_floor)
+            g=ome.group_encoder(old['gs_attributes'],pos,radius).detach()
+        token=self.token(old['tokens'].detach().float())+self.group(g.float())+self.position(((pos-origin)/radius).detach().float())
+        self.context=dict(old=old,token=token,origin=origin,radius=radius,geometry=geometry,current=current)
+        self.stats['history_tokens']=len(pos)
+        if self.variant not in ['U2','U3']:return
+        from .ome import decode_records
+        with torch.no_grad():
+            k=geometry['intrinsics'].clone();k[...,:2,:]*=self.c.image_size/self.c.backbone_size
+            scene=decode_records(reconstruction,records,self.c.children)
+            rendered=renderer(scene['gaussians'],scene['channels'],geometry['c2w'],k)
+            masks=rendered['masks'][0,0,:self.c.id_slots]
+            alpha=rendered['alpha'][0,0,0]
+            depth=F.interpolate(geometry['depth'][0,0].permute(2,0,1)[None].float(),size=alpha.shape,mode='bilinear',align_corners=False)[0,0]
+            predicted=rendered['depth'][0,0,0]
+            rgb=F.interpolate(geometry['input_rgb'][0,0][None].float(),size=alpha.shape,mode='bilinear',align_corners=False)[0]
+            color_error=(rendered['rgb'][0,0]-rgb).abs().mean(0)
+            confidence=F.interpolate(geometry['confidence'][0,0][None,None].float(),size=alpha.shape,mode='bilinear',align_corners=False)[0,0]
+            conf=confidence/(confidence+confidence.median().clamp_min(1e-6))
+            valid=(depth>0)&(predicted>0)&torch.isfinite(depth)&torch.isfinite(predicted)
+            mismatch=(predicted.clamp_min(1e-5).log()-depth.clamp_min(1e-5).log()).abs()
+            # Soft support; no hard negative label from a disagreeing prediction.
+            reliability=alpha.clamp(0,1)*torch.exp(-mismatch/.3)*torch.exp(-color_error/.3)*conf
+            reliability=torch.where(valid,reliability,torch.zeros_like(reliability))
+            soft=masks*reliability[None]
+            area=(soft>.05).flatten(1).sum(-1)
+            visible=(area>=16).nonzero().flatten()
+            self.context.update(masks=masks,soft=soft,reliability=reliability,visible=visible)
+            self.stats['visible_history_objects']=len(visible)
 
-    @torch.no_grad()
-    def geometry(self,current,history,cm,hm,ome):
-        """Local child-GS matching; partial overlap supplies positive evidence only.
+    def refine(self,q,centers):
+        if self.context is None:return q
+        x=self.context;tokens=x['token'];query=self.query(q.float())
+        distance=torch.cdist(centers.detach().float(),x['old']['gs_center'].float())/x['radius']
+        scores=query@tokens.T/math.sqrt(tokens.shape[-1])-distance.clamp(max=4)
+        update=self.out(scores.softmax(-1)@self.value(tokens))
+        return q+update.to(q.dtype)
 
-        At most16 membership/opacity-ranked parents per object, all16 children
-        retained; per current parent compare children to two nearest historical
-        parents. Shared scene gauge and frozen OME GroupEncoder/RoPE are reused.
-        A lack of overlap produces unavailable evidence, never contradiction.
-        """
-        origin,radius=scene_frame(torch.cat((current['gs_center'],history['gs_center'])),torch.cat((current['gs_mass'],history['gs_mass'])),self.c.ome_radius_floor)
-        def descriptors(r):
-            group=ome.group_encoder(r['gs_attributes'],r['gs_center'],radius).float()
-            x=ome.query(ome.norm(r['tokens'].detach().float()))+ome.group_query(group)
-            top=(2/self.c.ome_rope_rho_ref)*radius;bottom=24*radius;n=len(x)
-            x=ome.rope(x[None,None],(r['gs_center']-origin)[None],top.expand(1,n),bottom.expand(1,n))[0,0]
-            return F.normalize(x,dim=-1)
-        cg,hg=descriptors(current),descriptors(history)
-        out=cm.new_zeros(cm.shape[1],hm.shape[1],7,dtype=torch.float32)
-        def support(r,m,j):
-            weights=m[:,j].float()*r['gs_mass'].clamp_min(0)
-            ix=((m[:,j]>=.05)&(r['gs_mass']>.01)).nonzero().flatten()
-            ix=ix[weights[ix].topk(min(16,len(ix))).indices]
-            w=weights[ix];return ix,w/w.sum().clamp_min(1e-8)
-        cs=[support(current,cm,j) for j in range(cm.shape[1])]
-        hs=[support(history,hm,j) for j in range(hm.shape[1])]
-        for qi,(ci,cw) in enumerate(cs):
-            if len(ci)<3:continue
-            for hj,(hi,hw) in enumerate(hs):
-                if len(hi)<3:continue
-                cp=current['gs_center'][ci];hp=history['gs_center'][hi]
-                distance=torch.cdist(cp.float(),hp.float())/radius
-                # Radius-aware bandwidth tolerates prediction errors; no object alignment.
-                ca=current['gs_attributes'][ci];ha=history['gs_attributes'][hi]
-                spread=(ca[...,4:7].mean()+ha[...,4:7].mean())/radius
-                bandwidth=(.05+2*spread).clamp(.05,.25)
-                kernel=torch.exp(-.5*(distance/bandwidth).square())
-                cover_c=(kernel.max(1).values*cw).sum();cover_h=(kernel.max(0).values*hw).sum()
-                # Partial visibility: high coverage in either direction suffices.
-                available=(torch.maximum(cover_c,cover_h)>.15).float()
-                nnix=distance.topk(min(2,len(hi)),largest=False,dim=1).indices
-                hchild=ha[nnix,...,:3].reshape(len(ci),-1,3)
-                childdist=torch.cdist(ca[...,:3].float(),hchild.float())/radius
-                childweight=ca[...,3];childweight=childweight/childweight.sum(-1,keepdim=True).clamp_min(1e-8)
-                child_match=(torch.exp(-.5*(childdist.min(-1).values/bandwidth).square())*childweight).sum(-1)
-                child_score=(child_match*cw).sum()
-                feat=(cg[ci]@hg[hi].T+1)/2
-                local_feat=(feat*kernel).sum(1)/kernel.sum(1).clamp_min(1e-8)
-                feature_score=(local_feat*cw).sum()
-                joint=(kernel*feat).max(1).values@cw
-                # Contradiction requires observed nearby support, NOT empty overlap.
-                contradiction=available*torch.maximum(cover_c,cover_h)*(1-child_score)*(1-feature_score)
-                out[qi,hj]=torch.stack((available,cover_c,cover_h,child_score,feature_score,joint,contradiction))
-        return out
+    def complete(self,q,logits,anchor_source):
+        if self.context is None or self.variant not in ['U2','U3']:return logits
+        x=self.context;words=x['visible']
+        if not len(words):return logits
+        source=anchor_source.detach().long()
+        prior=x['soft'][words].flatten(1)[:,source].T.float()
+        weights=x['old']['channels'][:,words].detach().float()
+        pooled=(weights.T@x['token'])/weights.sum(0)[:,None].clamp_min(1e-6)
+        query=self.query(q.float())
+        similarity=query@pooled.T/math.sqrt(query.shape[-1])
+        # Current predicted membership determines which historical region can help.
+        overlap=(logits.detach().float().sigmoid().T@prior)/logits.detach().float().sigmoid().sum(0)[:,None].clamp_min(1e-6)
+        attention=(similarity+overlap.clamp_min(1e-6).log()).softmax(-1)
+        matched=attention@pooled;target=prior@attention.T
+        gate=2*torch.tanh(self.completion_gate(torch.cat((query,matched),-1))).T
+        support=(prior.amax(-1)>0).float()[:,None]
+        return logits+(gate*(target-logits.detach().float().sigmoid())*support).to(logits.dtype)
 
-    def associate_scene(self,unknown,history_features,history_ids,current,records,cm,ome,geometry_evidence=None):
-        with torch.autocast(unknown.device.type,enabled=False):
-            return self._associate_scene(unknown.float(),history_features.float(),history_ids,current,records,cm,ome,geometry_evidence)
-
-    def _associate_scene(self,unknown,history_features,history_ids,current,records,cm,ome,geometry_evidence=None):
-        raw=super().associate(unknown,history_features,history_ids)
-        if not len(history_ids) or not len(unknown) or self.variant=='B0c':return raw
-        words=raw['words'];q=self.projection(unknown);h=self.projection(history_features)
-        h=torch.stack([h[history_ids==w].mean(0) for w in words])
-        old={k:torch.cat([r[k] for r in records],0) for k in records[0]}
-        hm=old['channels'][:,words]
-        qf=q+self.pool(q,current,cm);hf=h+self.pool(h,old,hm)
-        cos=F.normalize(qf,dim=-1)@F.normalize(hf,dim=-1).T
-        geo=cos.new_zeros(*cos.shape,7)
-        if self.variant in ['B2','B3']:
-            geo=self.geometry(current,old,cm,hm,ome) if geometry_evidence is None else geometry_evidence
-            assert geo.shape==(*cos.shape,7)
-            cos=cos+.25*torch.tanh(self.geometry_score(geo).squeeze(-1))*geo[...,0]
-        oldlog=(cos*self.log_scale.exp().clamp(1,100)).log_softmax(-1)
-        pnew=raw['p_new']
-        if self.variant=='B3':
-            best=oldlog.argmax(-1);g=geo[torch.arange(len(unknown),device=cos.device),best]
-            stats=torch.cat((g,geo[...,0].mean(-1,keepdim=True)),-1)
-            delta=self.geometry_gate(stats).squeeze(-1)*geo[...,0].amax(-1)
-            gate_logit=raw['log_probs'][:,-1]-torch.logsumexp(raw['log_probs'][:,words],-1)
-            pnew=(gate_logit+delta).sigmoid()
-        lp=raw['log_probs'].clone()
-        if self.variant!='B3':
-            # Exact original NEW column and original semantic gate probability.
-            logold=torch.logsumexp(raw['log_probs'][:,words],-1)
-            lp[:,words]=logold[:,None]+oldlog
-        else:
-            lp[:,words]=torch.log1p(-pnew.clamp(max=1-1e-7))[:,None]+oldlog
-            lp[:,-1]=pnew.clamp_min(1e-8).log()
-        return dict(log_probs=lp,words=words,p_new=pnew,old_prob=oldlog.exp(),cos=cos,
-                    semantic_cos=raw['cos'],geometry=geo,semantic_p_new=raw['p_new'])
-
-    def runtime_scene(self,unknown,memory,current,records,cm,ome):
-        if memory.features:
-            h,_,ids,valid=memory.tensors();h=h[valid];ids=ids[valid]
-        else:h=unknown.new_empty(0,unknown.shape[-1]);ids=torch.empty(0,device=unknown.device,dtype=torch.long)
-        return self.associate_scene(unknown,h,ids,current,records,cm,ome)
+    def generate_queries(self,q,pos,support,anchor_source,memory,cloud):
+        if self.context is None or self.variant!='U3':return q,pos,support
+        x=self.context;visible=x['visible']
+        if not len(visible):return q,pos,support
+        # Support is drawn ONLY from current observed points, not historical ID labels.
+        pixels=support['source_indices'].long();sp=support['source_superpoint_ids'];ns=support['num_superpoints']
+        masks=x['soft'].flatten(1);chosen=[];sources=[]
+        for word in visible.tolist():
+            score=masks[word,pixels];ix=(score>.05).nonzero().flatten()
+            if len(ix)<8:continue
+            # Avoid reproducing a largely identical observed query. Fragmented coverage may still generate.
+            hist=score>.05;best=0.
+            for j in range(ns):
+                observed=sp==j;inter=(hist&observed).sum();union=(hist|observed).sum().clamp_min(1)
+                best=max(best,float(inter/union))
+            if best>.7:continue
+            ix=ix[score[ix].argsort(descending=True,stable=True)[:256]]
+            chosen.append(word);sources.append(pixels[ix])
+            if len(chosen)==16:break
+        if not chosen:return q,pos,support
+        words=torch.tensor(chosen,device=q.device);w=x['old']['channels'][:,words].detach().float()
+        pooled=(w.T@x['token'])/w.sum(0)[:,None].clamp_min(1e-6)
+        # Sample current patch memory under each historical soft mask.
+        grid=memory.transpose(1,2).reshape(1,self.c.object_dim,*x['geometry']['grid'])
+        observed=[]
+        for pix in sources:
+            xy=torch.stack(((pix%256+.5)/128-1,(pix//256+.5)/128-1),-1)
+            local=F.grid_sample(grid,xy[None,:,None],align_corners=False,padding_mode='border')[0,:,:,0].mean(-1)
+            observed.append(self.query(local[None].float())[0])
+        generated=self.generate(torch.cat((pooled,torch.stack(observed)),-1)).to(q.dtype)
+        result=dict(support);mapping=list(range(ns));new_sources=[pixels];new_sp=[sp]
+        for j,pix in enumerate(sources):
+            new_sources.append(pix);new_sp.append(torch.full_like(pix,ns+j));mapping.append(q.shape[1]+j)
+        result.update(source_indices=torch.cat(new_sources).detach(),source_superpoint_ids=torch.cat(new_sp).detach(),
+            num_superpoints=ns+len(chosen),query_indices=torch.tensor(mapping,device=q.device),generated_indices=tuple(range(q.shape[1],q.shape[1]+len(chosen))))
+        self.stats['generated_queries']=len(chosen)
+        return torch.cat((q,generated[None]),1),torch.cat((pos,torch.zeros_like(generated)[None]),1),result
 ```
 
-### ria_common.py
+### ugo_model.py
 
-原文件：[源码](../ria_20261207_v1/ria_common.py)；SHA256：`9dd2eecc5dbeef4234abad576b4df59af388687c6a1415e6fa7f52445c6a0a8f`。
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/ugo_model.py)；SHA256：`3d9d4fc217c5dd80c52245f65bc1faddba693a81e7051c85e570388cb9e0a432`。
 
 ```python
-import json,hashlib,copy
+import torch
+from streamid.model import Model as OriginalModel
+from streamid.ome import record_from_frame
+from streamid.identity import ObjectMemory
+from streamid.rendering import context_mask_nms,assemble,global_channels
+from streamid.sequential_front import merge_frame_results
+from streamid.gaussian_geometry import gs_metadata
+
+class GuidedModel(OriginalModel):
+    """Both training history and inference history are prior RGB-only predicted scenes."""
+    def forward_frame(self,images):
+        with torch.no_grad():
+            geometry=self.backbone(images,streaming=True);reconstruction=self.reconstruction(geometry)
+        guide=getattr(self.objects,'history_guidance',None)
+        if guide:
+            guide.set_context(self.scene_records,reconstruction,geometry,self.ome,self.renderer,self.reconstruction)
+        objects=self.objects(geometry,reconstruction['anchor_source'].detach(),reconstruction['object_superpoint_clouds'])
+        if guide:guide.context=None
+        return dict(geometry=geometry,**reconstruction,**objects)
+
+    @torch.no_grad()
+    def append_predicted(self,result):
+        """Discrete causal history building only; no GT labels accepted."""
+        c=self.c;features=result['object_tokens'][0,0];p=result['class_logits'][0,0].softmax(-1)
+        confidence,classes=p.max(-1);membership=result['gaussian_membership'][0,0]
+        k=result['geometry']['intrinsics'].clone();k[...,:2,:]*=c.image_size/c.backbone_size
+        render=self.renderer(result['gaussians'][:,0],membership[None],result['geometry']['c2w'],k)
+        meta=result['query_support'][0];thing=result['query_valid'][0,0].clone();thing[list(meta['stuff_indices'])]=False
+        eligible,_=context_mask_nms(p,render['masks'][0,0],render['alpha'][0,0,0],thing,c.mask_nms_iou)
+        local=assemble(render['masks'][0],render['alpha'][0],p,thing,meta['stuff_indices'],eligible)
+        kept=local['kept'];out=self.identity.runtime(features[kept],self.memory);chosen,_=self.identity.assign(out,self.memory.used)
+        ids=torch.full_like(classes,-1);ids[kept]=chosen
+        votes=p[:,:20].clone();votes[:,:2]=0
+        self.memory.append(features,ids,kept,votes,confidence,self.time)
+        active=kept.clone();active[list(meta['stuff_indices'])]=True
+        channels=global_channels(membership,classes,ids,c.id_slots,active)
+        record=record_from_frame(result,0,channels,c.children,c.ome_median_iterations)
+        record={key:value.detach() for key,value in record.items()}
+        self.scene_records,_,_=self.ome.append(self.scene_records,record,self.reconstruction);self.time+=1
+
+    def forward(self,images,streaming=False):
+        if streaming:return self.forward_frame(images)
+        assert images.shape[0]==1 and images.shape[1]==2
+        self.reset();rows=[];counts=[]
+        # All history is generated causally, detached and prediction-only, common to U0-U3.
+        try:
+            for t in range(images.shape[1]):
+                row=self.forward_frame(images[:,t:t+1]);rows.append(row);counts.extend(self.objects.last_query_counts)
+                if t+1<images.shape[1]:self.append_predicted(row)
+            result=merge_frame_results(rows)
+        finally:self.reset()
+        self.objects.last_query_counts=counts
+        return result
+
+    def train(self,mode=True):
+        super().train(mode)
+        for module in [self.backbone,self.reconstruction,self.ome,self.identity]:module.eval()
+        return self
+```
+
+### source/streamid/objects.py
+
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/source/streamid/objects.py)；SHA256：`98556a0f01577699a075b26904ce93d799a84e0c119b8e3dff2971f358865000`。
+
+```python
+"""2048-D queries read frozen StreamVGGT patch features through trained adapters."""
+import math
+import torch
+from torch import nn
+from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
+from .a2_superpoints import UnifiedQueryConfig,SuperpointQueryInitializer,scatter_mean
+
+class ObjectLayer(nn.Module):
+    def __init__(self,c):
+        super().__init__();d=c.object_dim
+        self.cross=nn.MultiheadAttention(d,c.object_heads,batch_first=True)
+        self.self_attention=nn.MultiheadAttention(d,c.object_heads,batch_first=True)
+        self.norms=nn.ModuleList([nn.LayerNorm(d) for _ in range(3)])
+        self.ffn=nn.Sequential(nn.Linear(d,4*d),nn.GELU(),nn.Linear(4*d,d))
+
+    def forward(self,q,memory,pos):
+        q=self.norms[0](q+self.cross(q+pos,memory,memory,need_weights=False)[0])
+        positioned=q+pos
+        q=self.norms[1](q+self.self_attention(positioned,positioned,q,need_weights=False)[0])
+        return self.norms[2](q+self.ffn(q))
+
+class Objects(nn.Module):
+    def __init__(self,c):
+        super().__init__();self.c=c;d=c.object_dim
+        self.geometry_input=nn.Sequential(nn.LayerNorm(c.reconstruction_dim),nn.Linear(c.reconstruction_dim,d))
+        self.color_input=nn.Sequential(nn.LayerNorm(c.reconstruction_dim),nn.Linear(c.reconstruction_dim,d))
+        self.fusion_norm=nn.LayerNorm(d)
+        if c.object_queries != 0:raise ValueError("Dynamic A2 queries require object_queries=0")
+        self.layers=nn.ModuleList([ObjectLayer(c) for _ in range(c.object_layers)])
+        self.classifier=nn.Linear(d,21)
+        self.anchor_projection=nn.Linear(d,d);self.object_projection=nn.Linear(d,d)
+        self.logit_scale=nn.Parameter(torch.tensor(math.log(1/.07)))
+        # Independent trainable understanding pooling; no reconstruction weights shared.
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(20261203)
+            spdim=c.object_superpoint_dim
+            self.sp_input=nn.Sequential(nn.LayerNorm(d),nn.Linear(d,spdim))
+            self.sp_pool=SuperpointQueryInitializer(UnifiedQueryConfig(dim=spdim,max_superpoints=512))
+            self.sp_to_query=nn.Sequential(nn.LayerNorm(spdim),nn.Linear(spdim,d))
+            self.sp_to_pos=nn.Sequential(nn.Linear(4,d),nn.GELU(),nn.Linear(d,d))
+            self.stuff_seed=nn.Parameter(torch.randn(2,d)*.02)
+            self.stuff_ln=nn.LayerNorm(d,eps=1e-5)
+        self.last_query_counts=[]
+
+    def forward(self,geometry,anchor_source,clouds):
+        c=self.c
+        # A2 gfm_grid: parameter-free mean of normalized four-layer features.
+        # Adapter parameters/order match the anchor baseline for seed parity.
+        layers=geometry['features']
+        if len(layers)!=4:raise ValueError('Exactly four frozen StreamVGGT taps required')
+        mixed=sum(F.layer_norm(x.detach().float(),(c.feature_dim,)) for x in layers)/4
+        b,t,p,_=mixed.shape;gh,gw=geometry['grid'];assert p==gh*gw
+        if anchor_source.shape!=(b,t,c.tokens_per_frame):raise ValueError('Anchor source shape mismatch')
+        n=c.tokens_per_frame
+        memory=self.fusion_norm((self.geometry_input(mixed.flatten(0,1))+self.color_input(mixed.flatten(0,1)))/math.sqrt(2))
+        # Geometry/color input names retained solely for identical parameter
+        # schemas/initialization; both now form the direct-feature adapter.
+        height,width=geometry['input_rgb'].shape[-2:]
+        ids=anchor_source.detach().flatten(0,1)
+        if (ids<0).any() or (ids>=height*width).any():raise ValueError('Source pixels outside Context RGB')
+        xy=torch.stack(((ids%width+.5)*2/width-1,(ids//width+.5)*2/height-1),-1)
+        grid=memory.transpose(1,2).reshape(b*t,c.object_dim,gh,gw)
+        anchor_memory=F.grid_sample(grid,xy[:,:,None],align_corners=False,padding_mode='border')[:,:,:,0].transpose(1,2)
+        if b!=1 or len(clouds)!=t:raise ValueError('One causal clip, one source cloud per frame')
+        frames=[];supports=[];self.last_query_counts=[]
+        # Decode each frame independently; a future frame with more regions
+        # must not change the number of queries attending in an earlier frame.
+        for j in range(t):
+            frame_geometry=dict(geometry,input_rgb=geometry['input_rgb'][:,j:j+1])
+            q,pos,counts=self.initialize_queries(memory[j:j+1],frame_geometry,[clouds[j]])
+            if getattr(self,'history_guidance',None):
+                q,pos,support=self.history_guidance.generate_queries(q,pos,self.last_query_support[0],anchor_source[0,j],memory[j:j+1],clouds[j])
+                self.last_query_support[0]=support
+            self.last_query_counts.extend(counts);supports.append(self.last_query_support[0]);mem=memory[j:j+1];nq=q.shape[1]
+            for layer in self.layers:
+                if c.checkpoint_blocks and self.training and torch.is_grad_enabled():q=checkpoint(layer,q,mem,pos,use_reentrant=False)
+                else:q=layer(q,mem,pos)
+            if getattr(self,'history_guidance',None):
+                centers=self.last_centers
+                extra=q.shape[1]-len(centers)
+                if extra:
+                    # Current observed supports for generated queries define query positions.
+                    sup=self.last_query_support[0];new=[]
+                    for group in range(counts[0],sup['num_superpoints']):
+                        pixels=sup['source_indices'][sup['source_superpoint_ids']==group]
+                        point=clouds[j]['points'];source=clouds[j]['source_indices'];source_to_point=clouds[j]['source_to_point']
+                        select=torch.isin(source,pixels)
+                        new.append(point[source_to_point[select]].mean(0) if select.any() else centers.mean(0))
+                    centers=torch.cat((centers,torch.stack(new)))
+                refined=self.history_guidance.refine(q[0],centers)
+                stuff=self.last_query_support[0]['stuff_indices']
+                mask=torch.ones(q.shape[1],device=q.device,dtype=torch.bool);mask[list(stuff)]=False
+                q=torch.where(mask[None,:,None],refined[None].to(q.dtype),q)
+            logits=torch.einsum('bnd,bqd->bnq',F.normalize(self.anchor_projection(anchor_memory[j:j+1]),dim=-1),F.normalize(self.object_projection(q),dim=-1))*self.logit_scale.exp().clamp(max=100)
+            if getattr(self,'history_guidance',None):
+                completed=self.history_guidance.complete(q[0],logits[0],anchor_source[0,j])[None]
+                mask=torch.ones(q.shape[1],device=q.device,dtype=torch.bool);mask[list(self.last_query_support[0]['stuff_indices'])]=False
+                logits=torch.where(mask[None,None,:],completed,logits)
+            # Same 21-row classifier schema/init; Thing queries use exactly
+            # 18 Thing logits + no-object. Stuff seeds have fixed A2 roles.
+            classes=self.classifier(q)
+            classes=torch.cat((torch.full_like(classes[...,:2],-1e4),classes[...,2:]),-1)
+            ns=counts[0]
+            fixed=classes.new_full((1,2,21),-1e4);fixed[0,0,0]=0;fixed[0,1,1]=0
+            classes=torch.cat((classes[:,:ns],fixed,classes[:,ns+2:]),1)
+            frames.append((q,classes,logits,logits.sigmoid()))
+        maxq=max(x[0].shape[1] for x in frames);outq=[];outclass=[];outlogit=[];outmember=[];valid=[]
+        for q,classes,logits,mass in frames:
+            count=q.shape[1];pad=maxq-count
+            outq.append(F.pad(q,(0,0,0,pad)))
+            filler=classes.new_full((1,pad,21),-1e4);filler[...,-1]=0
+            outclass.append(torch.cat((classes,filler),1));outlogit.append(F.pad(logits,(0,pad),value=-1e4))
+            outmember.append(F.pad(mass,(0,pad)))
+            valid.append(torch.arange(maxq,device=memory.device)<count)
+        membership=torch.stack(outmember,1)
+        return dict(object_tokens=torch.stack(outq,1),class_logits=torch.stack(outclass,1),
+            mask_logits=torch.stack(outlogit,1),token_membership=membership,query_support=supports,
+            gaussian_membership=membership.repeat_interleave(c.children,dim=2),
+            query_valid=torch.stack(valid)[None])
+
+    def initialize_queries(self,memory,geometry,clouds):
+        gh,gw=geometry['grid'];height,width=geometry['input_rgb'].shape[-2:];c=self.c;rows=[];positions=[];counts=[];self.last_query_support=[]
+        for frame,cloud in enumerate(clouds):
+            # Geometric/cloud assignment tensors are detached by reconstruction;
+            # gather independent understanding descriptors with their true
+            # source-to-point mapping, rather than nearest XYZ reassignment.
+            source=cloud['source_indices'];pixel=source%(height*width)
+            xy=torch.stack(((pixel%width+.5)*2/width-1,(pixel//width+.5)*2/height-1),-1)
+            grid=memory[frame:frame+1].transpose(1,2).reshape(1,c.object_dim,gh,gw)
+            samples=F.grid_sample(grid,xy[None,:,None],align_corners=False,padding_mode='border')[0,:,:,0].T
+            point_features=scatter_mean(self.sp_input(samples),cloud['source_to_point'],len(cloud['points']))
+            pooled=self.sp_pool(dict(cloud,features=point_features))
+            number=pooled['query'].shape[1]
+            self.last_query_support.append(dict(source_indices=source.detach(),source_superpoint_ids=pooled['source_superpoint_ids'].detach(),num_superpoints=number,stuff_indices=(number,number+1)))
+            if number>512:raise ValueError('More than512 superpoints; refuse truncation')
+            self.last_centers=torch.cat((pooled['centers'][0],pooled['centers'][0].mean(0,keepdim=True).expand(2,-1))).detach()
+            content=self.sp_to_query(pooled['query'][0])
+            coords=torch.cat(((pooled['centers'][0]-cloud['origin'])/cloud['scale'],(pooled['radii'][0]/cloud['scale'])[:,None]),-1)
+            position=self.sp_to_pos(coords.detach())
+            # A2 actual AnchorBaselineCore.forward: stuff_ln(mean semantic
+            # memory + stuff_seed). Adapt only the existing feature width and
+            # per-frame causality; no learned fallback or Stuff position table.
+            stuff=self.stuff_ln(memory[frame].mean(0)[None]+self.stuff_seed)
+            rows.append(torch.cat((content,stuff),0))
+            positions.append(torch.cat((position,torch.zeros_like(stuff)),0));counts.append(number)
+        # Called on one causal frame: Q = SAM + XYZRGB uncovered regions + two Stuff.
+        # Inter-frame padding happens only AFTER attention, in forward().
+        if len(rows)!=1:raise ValueError('Initialize each causal frame separately')
+        return torch.stack(rows),torch.stack(positions),counts
+```
+
+### common.py
+
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/common.py)；SHA256：`7505c5d7e37a0e62c33a52c8596ae60db47e1cb62057e29ae4aca4bdfed9ac66`。
+
+```python
+import json,hashlib,random
 from pathlib import Path
+import numpy as np
 import torch
 from streamid.config import Config
-from streamid.model import Model
 from streamid.distilled_backbone import DistilledStreamVGGT
 from streamid.rendering import Renderer
 from streamid.runtime import prepare_renderer
-from streamid.ria_identity import RIAIdentity
+from streamid.history_understanding import HistoryUnderstanding
+from ugo_model import GuidedModel
 ROOT=Path(__file__).resolve().parent
 BASE=Path('/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1')
-VARIANTS=['B0c','B1','B2','B3']
-def write(p,x):
-    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix('.tmp');t.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n');t.replace(p)
-def digest(p):
+VARIANTS=['U0','U1','U2','U3']
+def write(path,x):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(x,indent=2,ensure_ascii=False,allow_nan=False)+'\n');tmp.replace(path)
+def sha(path):
     h=hashlib.sha256()
-    with Path(p).open('rb') as f:
+    with Path(path).open('rb') as f:
         for b in iter(lambda:f.read(8*1024**2),b''):h.update(b)
     return h.hexdigest()
-def load(device='cuda'):
-    state=torch.load(BASE/'run/checkpoints/step_004172/model.pt',map_location='cpu',weights_only=False,mmap=True)
-    assert state['step']==4172 and state['epoch']==4 and state['budget']==4172
-    c=Config(**state['config']);pin=json.loads((ROOT/'OFFICIAL_WEIGHTS.json').read_text())
-    assert c.context_views==2 and c.novel_views==2 and c.id_new_threshold==0.18864953517913818
-    torch.manual_seed(42)
+def seed():
+    torch.manual_seed(42);np.random.seed(42);random.seed(42)
+    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
+def load(variant,device='cuda',trained=False):
+    seed();ck=torch.load(BASE/'run/checkpoints/step_004172/model.pt',map_location='cpu',weights_only=False,mmap=True)
+    assert ck['step']==4172 and ck['epoch']==4
+    c=Config(**ck['config']);pin=json.loads((ROOT/'OFFICIAL_WEIGHTS.json').read_text())
     backbone=DistilledStreamVGGT(pin['path'],pin['sha256'],size=c.backbone_size)
-    model=Model(c,backbone)
-    expected={k for k in model.state_dict() if not k.startswith('backbone.teacher.')}
-    assert set(state['model'])==expected
-    result=model.load_state_dict(state['model'],strict=False)
-    assert not result.unexpected_keys and all(k.startswith('backbone.teacher.') for k in result.missing_keys)
-    del state
-    model.to(device).eval().requires_grad_(False)
+    model=GuidedModel(c,backbone)
+    expected={k for k in model.state_dict() if not k.startswith('backbone.teacher.')};assert set(ck['model'])==expected
+    missing=model.load_state_dict(ck['model'],strict=False);assert not missing.unexpected_keys and all(k.startswith('backbone.teacher.') for k in missing.missing_keys)
+    b0c_path=ROOT/'reference/B0c.pt';original_receipt=json.loads((ROOT/'reference/RIA_TRAIN_COMPLETE.json').read_text())
+    assert sha(b0c_path)==original_receipt['checkpoints']['B0c']
+    idck=torch.load(b0c_path,map_location='cpu',weights_only=False);assert idck['variant']=='B0c' and idck['step']==4172
+    model.identity.load_state_dict(idck['head'],strict=True)
+    del ck,idck
+    model.requires_grad_(False)
+    # User scope: every original parameter remains frozen.
+    if variant!='U0':model.objects.history_guidance=HistoryUnderstanding(c,variant)
+    if trained and variant!='U0':
+        receipt=json.loads((ROOT/f'run/{variant}/COMPLETE.json').read_text());assert receipt['updates']==500
+        p=Path(receipt['checkpoint']);assert sha(p)==receipt['sha256']
+        state=torch.load(p,map_location='cpu',weights_only=False);assert state['variant']==variant and state['step']==500
+        expected={n for n,p in model.objects.named_parameters() if p.requires_grad}
+        assert set(state['trainable_objects'])==expected
+        model.objects.load_state_dict(state['trainable_objects'],strict=False)
+    model.to(device)
     if str(device)!='cpu':prepare_renderer();model.renderer=Renderer(c.image_size)
-    return model
-def make_heads(model,trained=False):
-    heads={v:RIAIdentity(model.c,model.identity,v).to(next(model.parameters()).device) for v in VARIANTS}
-    if trained:
-        receipt=json.loads((ROOT/'run/TRAIN_COMPLETE.json').read_text());assert receipt['updates']==4172 and receipt['world']==8
-        for v,h in heads.items():
-            p=ROOT/'checkpoints'/f'{v}.pt';assert digest(p)==receipt['checkpoints'][v]
-            ck=torch.load(p,map_location='cpu',weights_only=False);assert ck['step']==4172 and ck['variant']==v
-            h.load_state_dict(ck['head'],strict=True);h.eval().requires_grad_(False)
-    return heads
-
-def id_loss(head,output,target,raw_gt,valid):
-    """Exactly ExplicitIdentity's NLL + instance-balanced association + gate BCE."""
-    from torch.nn import functional as F
-    logits=output['log_probs'];zero=sum(p.sum()*0 for p in head.parameters() if p.requires_grad)
-    old=valid&(target!=head.slots);new=valid&(target==head.slots)
-    nll=F.nll_loss(logits[valid],target[valid]) if valid.any() else zero
-    if old.any():
-        conditional=logits[:,:head.slots].log_softmax(-1)
-        per=-conditional[old].gather(1,target[old,None]).squeeze(-1)
-        assoc=torch.stack([per[raw_gt[old]==g].mean() for g in raw_gt[old].unique()]).mean()
-    else:assoc=zero
-    gate_logit=logits[:,-1]-torch.logsumexp(logits[:,:head.slots],-1)
-    parts=[]
-    if old.any():parts.append(F.binary_cross_entropy_with_logits(gate_logit[old],torch.zeros_like(gate_logit[old])))
-    if new.any():parts.append(F.binary_cross_entropy_with_logits(gate_logit[new],torch.ones_like(gate_logit[new])))
-    gate=torch.stack(parts).mean() if parts else zero
-    return head.c.lambda_id*(nll+head.c.id_association_weight*assoc+head.c.id_gate_weight*gate)+zero
+    return model.eval()
+def frozen_hash(model):
+    h=hashlib.sha256()
+    for name,p in model.named_parameters():
+        if p.requires_grad or name.startswith('backbone.teacher.'):continue
+        h.update(name.encode());h.update(p.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
 ```
 
-### source/streamid/model.py
+### train.py
 
-原文件：[源码](../ria_20261207_v1/source/streamid/model.py)；SHA256：`b1d0a2c472fb1ec26650a21c9c78aebcad394d8456e28ee927114e48243b0af5`。
-
-```python
-import torch
-from torch import nn
-from .reconstruction import Reconstruction
-from .objects import Objects
-from .identity import Identity,ObjectMemory,assign_words
-from .explicit_identity import ExplicitIdentity
-from .rendering import global_channels,context_mask_nms,assemble,panoptic
-from .ome import ObjectMemoryExpansion,record_from_frame,decode_records
-
-
-class Model(nn.Module):
-    def __init__(self,c,backbone,renderer=None):
-        super().__init__();self.c=c
-        self.backbone=backbone;self.renderer=renderer
-        self.reconstruction=Reconstruction(c);self.objects=Objects(c)
-        legacy=Identity(c);self.identity=ExplicitIdentity(c,legacy.input_projection.state_dict());del legacy
-        self.ome=ObjectMemoryExpansion(c)
-        self.reset()
-
-    def reset(self):
-        self.backbone.reset()
-        self.memory=ObjectMemory();self.scene_frames=[];self.scene_records=[];self.time=0
-
-    def forward(self,images,streaming=False):
-        geometry=self.backbone(images,streaming=streaming)
-        reconstruction=self.reconstruction(geometry)
-        return dict(geometry=geometry,**reconstruction,**self.objects(geometry,reconstruction['anchor_source'].detach(),reconstruction['object_superpoint_clouds']))
-
-    @torch.no_grad()
-    def step(self,image):
-        if self.training: raise RuntimeError('Free-running step requires eval mode')
-        if image.ndim!=4 or image.shape[0]!=1: raise ValueError('One RGB frame only, [1,3,H,W]')
-        if self.renderer is None: raise RuntimeError('Mask visibility filtering requires the real renderer')
-        result=self(image[:,None],streaming=True);c=self.c
-        features=result['object_tokens'][0]
-        p=result['class_logits'][0,0].softmax(-1)
-        confidence,classes=p.max(-1)
-        gs=result['gaussians'][:,0];membership=result['gaussian_membership'][:,0]
-        geometry=result['geometry'];k=geometry['intrinsics'].clone()
-        k[...,:2,:]*=c.image_size/c.backbone_size
-        render=self.renderer(gs,membership,geometry['c2w'],k)
-        meta=result['query_support'][0]
-        thing_query=result['query_valid'][0,0].clone();thing_query[list(meta['stuff_indices'])]=False
-        eligible,nms_scores=context_mask_nms(p,render['masks'][0,0],render['alpha'][0,0,0],thing_query,c.mask_nms_iou)
-        local=assemble(render['masks'][0],render['alpha'][0],p,thing_query,meta['stuff_indices'],eligible)
-        # Deduplicate and apply A2 competition-area pruning BEFORE ID assignment.
-        things=local['kept'];active=things.clone();active[list(meta['stuff_indices'])]=True
-        assignment_debug={}
-        if getattr(self.identity,'is_explicit',False):
-            current=None
-            if hasattr(self.identity,'runtime_scene') or getattr(self,'ria_observer',None):
-                current=record_from_frame(result,0,membership.new_zeros(c.tokens_per_frame*c.children,c.id_slots+2),c.children,c.ome_median_iterations)
-            if hasattr(self.identity,'runtime_scene'):
-                output=self.identity.runtime_scene(features[0,things],self.memory,current,self.scene_records,result['token_membership'][0,0,:,things],self.ome)
-            else:output=self.identity.runtime(features[0,things],self.memory)
-            if getattr(self,'ria_observer',None):
-                self.ria_observer(self,features[0,things],current,self.scene_records,result['token_membership'][0,0,:,things],things,output)
-            self.ria_last_output=output
-            ids=torch.full_like(classes,-1);chosen,assignment_debug=self.identity.assign(output,self.memory.used);ids[things]=chosen
-            logits=features.new_full((1,len(classes),c.id_slots+1),-1e4);logits[...,-1]=0
-            logits[0,things]=output['log_probs'].to(logits.dtype)
-            assignment_debug['pNEW']=output['p_new'].detach().cpu().tolist()
-        else:
-            logits=features.new_full((1,len(classes),c.id_slots+1),-1e4);logits[...,-1]=0
-            if self.memory.features:
-                history,ht,hi,hv=self.memory.tensors()
-                times=torch.full((1,len(classes)),self.time,device=image.device,dtype=torch.long)
-                logits=self.identity(features,times,things[None],history,ht,hi,hv)
-            ids=torch.full_like(classes,-1)
-            ids[things]=assign_words(logits[0,things],self.memory.used,c.id_slots,c.id_threshold)
-        new_count=len(set(ids[things].tolist())-self.memory.used)
-        # No-object and Stuff never enter ordinary identity memory.
-        # Vote only among Thing classes for assigned instance IDs.
-        class_distribution=p[:,:20].clone();class_distribution[:,:2]=0
-        # Keep the original Thing probabilities, including their noobj deficit.
-        self.memory.append(features[0],ids,things,class_distribution,confidence,self.time)
-        channels=global_channels(membership[0],classes,ids,c.id_slots,active)[None]
-        # Keep each emitted frame immutable; OME updates functional scene records.
-        frame=dict(gaussians=gs.detach().clone(),channels=channels.detach().clone(),
-            tokens=result['tokens'][:,0].detach().clone(),ids=ids.detach().clone())
-        record=record_from_frame(result,0,channels[0],c.children,c.ome_median_iterations)
-        self.scene_records,_,self.ome_stats=self.ome.append(self.scene_records,record,self.reconstruction)
-        self.scene_frames.append(frame);self.time+=1
-        online_scene=self.scene()
-        online=self.renderer(online_scene['gaussians'],online_scene['channels'],geometry['c2w'],k)
-        online_prediction=panoptic(online['masks'][0],self.memory,c.id_slots,alpha=online['alpha'][0])
-        return dict(result,assignment_debug=assignment_debug,ome_stats=dict(self.ome_stats),local_render=render,local_prediction=local,online_render=online,online_prediction=online_prediction,global_ids=ids,id_logits=logits,valid_queries=active,
-            num_new_instances=new_count,num_active_global_ids=len(self.memory.used))
-
-    def scene(self):
-        if not self.scene_records:raise ValueError('Scene is empty')
-        return decode_records(self.reconstruction,self.scene_records,self.c.children)
-
-    def training_scenes(self,result,channels):
-        """Return immutable causal scene snapshots, before each future update.
-
-        Snapshots are decoded immediately after each append. Re-rendering an
-        earlier Online Context from final records would leak future updates.
-        training.step separately re-renders historical observations as an
-        auxiliary loss; it never replaces these saved Online snapshots.
-        """
-        records=[];scenes=[];statistics=[];k=self.c.tokens_per_frame*self.c.children
-        for t in range(result['tokens'].shape[1]):
-            current=record_from_frame(result,t,channels[0,t*k:(t+1)*k],self.c.children,self.c.ome_median_iterations)
-            records,_,stats=self.ome.append(records,current,self.reconstruction)
-            scene=decode_records(self.reconstruction,records,self.c.children)
-            assert scene['num_tokens']==(t+1)*self.c.tokens_per_frame,'Every frame must append ALL1024 tokens once'
-            scenes.append(scene);statistics.append(stats)
-        metrics={key:sum(s[key] for s in statistics) for key in statistics[0]}
-        metrics['scene_tokens']=scenes[-1]['num_tokens']
-        return scenes,metrics
-```
-
-### train_ria.py
-
-原文件：[源码](../ria_20261207_v1/train_ria.py)；SHA256：`b6e5b9b7cafc0e69b601ae588e3cad4d579247e92881ab8ca30aa83086455742`。
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/train.py)；SHA256：`cc9c86f897298d5c47ed4d09d0cbe04aa301dad92a2c2c01b3de52480bf9a5b2`。
 
 ```python
-"""Four matched identity-only continuations of89557; frozen front shared exactly."""
-import os,sys,json,random,time,datetime,traceback,hashlib
+"""Same four-epoch A2 objectives, frozen geometry/B0c, causal predicted training history."""
+import os,sys,json,random,time,gc,datetime,traceback
 from pathlib import Path
 import numpy as np
 import torch
 import torch.distributed as dist
+from torch.distributed.optim import ZeroRedundancyOptimizer
 from torch.utils.data.distributed import DistributedSampler
-from ria_common import ROOT,VARIANTS,load,make_heads,write,digest,id_loss
+from common import ROOT,VARIANTS,load,seed,sha,write,frozen_hash
+from startup_state import startup_state
 from streamid.data import SequenceDataset,move_batch
-from streamid.identity import teacher_labels
-from streamid.losses import frame_loss
-from streamid.ome import record_from_frame
-from streamid.rendering import global_channels
+from streamid.losses import understanding_loss,teacher_forced_scene
+from streamid.training import global_mask_loss
 from streamid.recipe import schedule
-from streamid.evaluation_cameras import auxiliary_camera_prediction
+from streamid.evaluation_cameras import auxiliary_camera_prediction,render_cameras_from_auxiliary
+from streamid.checkpoint_shards import cpu,atomic_save
+from streamid.formal_train import average_gradients
 
-def extract(model,batch):
-    """Training labels only; no GT geometry. Unmodified frontend, frozen eval mode."""
-    rows=[];matches=[];model.reset();c=model.c
-    with torch.no_grad(),torch.autocast('cuda',dtype=torch.bfloat16):
-        # Preserve2Context+2Novel causal auxiliary camera traversal of baseline.
-        auxiliary_camera_prediction(model.backbone,batch['supervision']['rgb'],camera_gradients=False)
-        for t,image in enumerate(batch['inputs']['images']):
-            r=model(image[None,None],streaming=True);rows.append(r)
-            k=r['geometry']['intrinsics'].clone();k[...,:2,:]*=c.image_size/c.backbone_size
-            render=model.renderer(r['gaussians'][:,0],r['gaussian_membership'][:,0],r['geometry']['c2w'],k)
-            matches.append(frame_loss(r['class_logits'][0,0],render['masks'][0,0],batch['supervision']['semantic'][t],batch['supervision']['instance'][t],c,r['query_valid'][0,0],r['query_support'][0]))
-    # Original teacher label permutation and original per-positive-query supervision.
-    width=max(len(m['matched_ids']) for m in matches)
-    pad=lambda x,v:torch.nn.functional.pad(x,(0,width-len(x)),value=v)
-    gt=torch.stack([pad(m['matched_ids'],0) for m in matches]);valid=torch.stack([pad(m['thing_valid'],False) for m in matches])
-    memory,target,_=teacher_labels(gt,valid,c.id_slots,None)
-    records=[]
-    for t,(r,m) in enumerate(zip(rows,matches)):
-        selected=torch.zeros_like(m['labels'],dtype=torch.bool);selected[m['rows']]=True
-        ch=global_channels(r['gaussian_membership'][0,0],m['labels'],memory[t,:len(m['labels'])],c.id_slots,selected)
-        records.append(record_from_frame(r,0,ch,c.children,c.ome_median_iterations))
-    r0,r1=rows;v0=valid[0,:r0['object_tokens'].shape[2]];v1=valid[1,:r1['object_tokens'].shape[2]]
-    # Queries are row-independent: skip zero-loss invalid rows, exactly preserving ID loss.
-    return dict(unknown=r1['object_tokens'][0,0,v1].float(),history_features=r0['object_tokens'][0,0,v0].float(),
-        history_ids=memory[0,:len(v0)][v0],current=records[1],records=records[:1],cm=r1['token_membership'][0,0,:,v1],ome=model.ome),target[1,:len(v1)][v1],gt[1,:len(v1)][v1],torch.ones_like(v1[v1])
+def objective(model,batch):
+    c=model.c;truth=batch['supervision'];n=2
+    with torch.no_grad():poses,intr=auxiliary_camera_prediction(model.backbone,truth['rgb'],camera_gradients=False)
+    with torch.autocast('cuda',dtype=torch.bfloat16):
+        result=model(batch['inputs']['images'][None]);geometry=result['geometry'];k=geometry['intrinsics'].clone();k[...,:2,:]*=c.image_size/c.backbone_size
+        local_truth=dict(c2w=geometry['c2w'][0].detach(),k=k[0].detach(),semantic=truth['semantic'][:2],instance=truth['instance'][:2])
+        terms,diagnostic=understanding_loss(model,result,local_truth,model.renderer)
+        _,channels=teacher_forced_scene(result,diagnostic,c.id_slots)
+        # Same OME and teacher-forced loss rendering as89557. No GT feeds the guided forward.
+        scenes,stats=model.training_scenes(result,channels)
+        with torch.no_grad():
+            cameras,render_k,gauge=render_cameras_from_auxiliary(geometry['c2w'][0],k[0],poses,intr,[0,1],[2,3],c.image_size,c.backbone_size)
+        assert not gauge['uses_GT']
+        nb_render=model.renderer(scenes[-1]['gaussians'],scenes[-1]['channels'],cameras[None,2:],render_k[None,2:],detach_geometry_for_masks=True)
+        nb,nd=global_mask_loss(nb_render['masks'][0],truth['semantic'][2:],truth['instance'][2:],diagnostic['id']['mapping'],c.id_slots)
+        global_terms=[]
+        for j in [0,1]:
+            rendered=model.renderer(scenes[-1]['gaussians'],scenes[-1]['channels'],geometry['c2w'][:,j:j+1],k[:,j:j+1],detach_geometry_for_masks=True)
+            global_terms.append(global_mask_loss(rendered['masks'][0],truth['semantic'][j:j+1],truth['instance'][j:j+1],diagnostic['id']['mapping'],c.id_slots))
+        gb=torch.stack([x[0] for x in global_terms]).mean();gd=torch.stack([x[1] for x in global_terms]).mean()
+        total=terms['total']+c.lambda_mask*(c.novel_mask_weight*(c.mask_bce_weight*nb+c.mask_dice_weight*nd)+c.global_mask_weight*(c.mask_bce_weight*gb+c.mask_dice_weight*gd))
+        total=total+sum(p.sum()*0 for p in model.objects.parameters() if p.requires_grad)
+        # All RGB/SSIM/LPIPS/depth/distillation/opacity/geometry losses are constants
+        # for this trainable scope: routing is discrete and GS/camera heads are frozen.
+        # They are not new losses and cannot update the understanding parameters.
+    if not torch.isfinite(total):raise FloatingPointError('Nonfinite original understanding objective')
+    return total,dict(**{key:float(v.detach()) for key,v in terms.items()},novel_mask_bce=float(nb),novel_mask_dice=float(nd),global_mask_bce=float(gb),global_mask_dice=float(gd),queries=[int(x.sum()) for x in result['query_valid'][0]],history_stats=dict(getattr(getattr(model.objects,'history_guidance',None),'stats',{}))),result
 
-def freeze_digest(model):
-    h=hashlib.sha256()
-    for k,v in model.state_dict().items():
-        if k.startswith('backbone.teacher.'):continue
-        h.update(k.encode());h.update(v.detach().cpu().contiguous().numpy().tobytes())
-    return h.hexdigest()
+def trainable_state(model):return {name:p.detach().cpu() for name,p in model.objects.named_parameters() if p.requires_grad}
+
+def save(run,model,optimizer,step,epoch,offset,rank,world):
+    folder=run/'checkpoints'/f'step_{step:06d}';folder.mkdir(parents=True,exist_ok=True)
+    names={id(p):name for name,p in model.named_parameters()}
+    partition=[[names[id(p)] for p in group['params']] for group in optimizer.optim.param_groups]
+    atomic_save(dict(optimizer=cpu(optimizer.optim.state_dict()),partition=partition,step=step,world=world,rank=rank,
+        python=random.getstate(),numpy=np.random.get_state(),cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state()),folder/f'rank{rank}.pt')
+    if rank==0:atomic_save(dict(trainable_objects=trainable_state(model),step=step,epoch=epoch,offset=offset,variant=run.name,world=world),folder/'objects.pt')
+    dist.barrier()
+    if rank==0:
+        write(run/'CHECKPOINT.json',dict(step=step,epoch=epoch,offset=offset,world=world,directory=str(folder)))
+        # Only delete older checkpoints of THIS new run after the new one is committed.
+        import shutil
+        for old in (run/'checkpoints').glob('step_*'):
+            if old.name>=folder.name or old.is_symlink():continue
+            assert old.resolve().parent==(run/'checkpoints').resolve() and not any(p.is_symlink() for p in old.rglob('*'))
+            shutil.rmtree(old)
+    dist.barrier()
 
 def main():
+    variant=sys.argv[1];assert variant in VARIANTS;smoke='--smoke' in sys.argv
     rank=int(os.environ['RANK']);world=int(os.environ['WORLD_SIZE']);assert world==8
-    torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl',timeout=datetime.timedelta(hours=8))
-    torch.set_num_threads(4);torch.manual_seed(42);np.random.seed(42);random.seed(42)
-    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
-    step=0;smoke='--smoke' in sys.argv;out=ROOT/('validation/smoke' if smoke else 'run');out.mkdir(parents=True,exist_ok=True);resume=out/'RESUME.json'
+    torch.cuda.set_device(int(os.environ['LOCAL_RANK']));torch.set_num_threads(4)
+    dist.init_process_group('nccl',timeout=datetime.timedelta(hours=8));seed()
+    run=ROOT/('validation/smoke' if smoke else 'run')/variant;run.mkdir(parents=True,exist_ok=True);step=0
     try:
-        assert not (out/'TRAIN_COMPLETE.json').exists(),'Refuse duplicate training'
-        model=load();frozen_before=freeze_digest(model);heads=make_heads(model)
-        assert all(not p.requires_grad for p in model.parameters())
-        optimizers={v:torch.optim.AdamW([dict(params=[p for p in h.parameters() if p.requires_grad and (p.ndim>1)==decay],weight_decay=.05 if decay else 0) for decay in [True,False]],lr=1e-4,betas=(.9,.95),eps=1e-8,foreach=False) for v,h in heads.items()}
-        protocol=json.loads((ROOT/'DATA_PROTOCOL.json').read_text());assert digest(protocol['manifest'])==protocol['sha256']
+        startup=startup_state(run,rank,dist)
+        if startup['mode']=='complete':
+            receipt=startup['receipt'];assert receipt['updates']==500 and sha(receipt['checkpoint'])==receipt['sha256'];return
+        if not smoke:
+            gate=json.loads((ROOT/'validation/GPU_GATE_COMPLETE.json').read_text());assert gate['passed']
+        model=load(variant);model.train();frozen_before=frozen_hash(model)
+        named=[(n,p) for n,p in model.named_parameters() if p.requires_grad];params=[p for n,p in named]
+        assert named and all(n.startswith('objects.history_guidance.') for n,p in named) and all(not p.requires_grad for p in model.identity.parameters())
+        groups=[dict(params=[p for n,p in named if (p.ndim>1)==decay],weight_decay=.05 if decay else 0.) for decay in [True,False]]
+        optimizer=ZeroRedundancyOptimizer(groups,optimizer_class=torch.optim.AdamW,lr=1e-4,betas=(.9,.95),eps=1e-8,foreach=False)
+        protocol=json.loads((ROOT/'DATA_PROTOCOL.json').read_text());assert sha(protocol['manifest'])==protocol['sha256']
         dataset=SequenceDataset(protocol['manifest'],'train',ROOT/'runtime/data_cache');assert len(dataset)==8337
-        sampler=DistributedSampler(dataset,num_replicas=world,rank=rank,seed=42,shuffle=True,drop_last=False);assert len(sampler)*4==4172
+        sampler=DistributedSampler(dataset,num_replicas=world,rank=rank,shuffle=True,seed=42,drop_last=False);assert len(sampler)*4==4172
         epoch0=offset=0
-        if resume.exists() and not smoke:
-            receipt=json.loads(resume.read_text())
-            ck=torch.load(out/f"resume_{receipt['generation']}_rank{rank}.pt",map_location='cpu',weights_only=False)
-            assert ck['step']==receipt['step']
-            for v in VARIANTS:heads[v].load_state_dict(ck['heads'][v]);optimizers[v].load_state_dict(ck['optimizers'][v])
-            step=ck['step'];epoch0=ck['epoch'];offset=ck['offset'];random.setstate(ck['python']);np.random.set_state(ck['numpy']);torch.set_rng_state(ck['cpu']);torch.cuda.set_rng_state(ck['cuda'])
-            del ck
-        elif (out/'TRAIN_STARTED.json').exists() and not smoke:raise RuntimeError('Interrupted run has no committed recovery; inspect, do not silently restart')
-        if rank==0 and not smoke:write(out/'TRAIN_STARTED.json',dict(status='STARTED',world=world,windows=8337,epochs=4,updates=4172,global_batch=8,variants=VARIANTS,initialization='89557 step4172 for ALL arms',identity_only=True,frozen_sha256=frozen_before,seed=42,resume_step=step))
-        initial={v:{k:p.detach().clone() for k,p in h.named_parameters() if p.requires_grad} for v,h in heads.items()}
+        if startup['mode']=='resume':
+            receipt=startup['receipt'];folder=Path(receipt['directory']);assert receipt['world']==world
+            ck=torch.load(folder/'objects.pt',map_location='cpu',weights_only=False,mmap=True)
+            expected={n for n,p in model.objects.named_parameters() if p.requires_grad};assert set(ck['trainable_objects'])==expected
+            model.objects.load_state_dict(ck['trainable_objects'],strict=False)
+            local=torch.load(folder/f'rank{rank}.pt',map_location='cpu',weights_only=False)
+            names={id(p):n for n,p in model.named_parameters()};assert local['partition']==[[names[id(p)] for p in g['params']] for g in optimizer.optim.param_groups]
+            optimizer.optim.load_state_dict(local['optimizer']);random.setstate(local['python']);np.random.set_state(local['numpy']);torch.set_rng_state(local['cpu']);torch.cuda.set_rng_state(local['cuda'])
+            step=ck['step'];epoch0=ck['epoch'];offset=ck['offset'];assert step==local['step']==receipt['step'];del ck,local
+        else:assert startup['mode']=='fresh'
+        initial={n:p.detach().clone() for n,p in named} if smoke else None
+        if rank==0:write(run/'STARTED.json',dict(variant=variant,updates=500,world=8,epochs_budget=None,windows=8337,update_budget=500,seed=42,frozen_sha256=frozen_before,trainable=[n for n,p in named],trainable_parameters=sum(p.numel() for p in params),resume_step=step))
         tick=time.time()
         for epoch in range(epoch0,4):
             sampler.set_epoch(epoch)
-            for pos,index in enumerate(sampler):
-                if epoch==epoch0 and pos<offset:continue
-                batch=move_batch(dataset[index],'cuda');args,target,gt,valid=extract(model,batch)
-                if len(args['history_ids']) and len(args['unknown']):
-                    old=args['records'][0];words=args['history_ids'].unique(sorted=True)
-                    args['geometry_evidence']=heads['B2'].geometry(args['current'],old,args['cm'],old['channels'][:,words],model.ome)
-                row={'step':step+1,'epoch':epoch,'position':pos,'index':int(index),'rank':rank,'valid':int(valid.sum())}
-                for v,h in heads.items():
-                    o=optimizers[v];o.zero_grad(set_to_none=True)
-                    for group in o.param_groups:group['lr']=schedule(step,4172)['lr']
-                    prediction=h.associate_scene(**args);loss=id_loss(h,prediction,target,gt,valid)
-                    if not torch.isfinite(loss):raise FloatingPointError(v+' nonfinite loss')
-                    loss.backward()
-                    for p in h.parameters():
-                        if p.requires_grad:
-                            assert p.grad is not None
-                            dist.all_reduce(p.grad);p.grad.div_(world)
-                    norm=torch.nn.utils.clip_grad_norm_([p for p in h.parameters() if p.requires_grad],1.)
-                    if not torch.isfinite(norm):raise FloatingPointError(v+' nonfinite gradient')
-                    o.step();row[v]=dict(loss=float(loss),gradient_norm=float(norm))
-                step+=1
-                with (out/f'train_rank{rank}.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
-                del batch,args,prediction,loss
-                if smoke:
-                    if step>=3:
-                        changed={v:[k for k,p in h.named_parameters() if p.requires_grad and not torch.equal(p,initial[v][k])] for v,h in heads.items()}
-                        assert all(changed.values())
-                        assert freeze_digest(model)==frozen_before
-                        write(ROOT/'validation'/f'GPU_TRAIN_rank{rank}.json',dict(passed=True,steps=step,changed=changed,frozen_unchanged=True,world=world,GPU=torch.cuda.get_device_name(),seconds=time.time()-tick))
-                        dist.barrier();return
-                if not smoke and (step%100==0 or step%len(sampler)==0):
-                    next_epoch,next_pos=(epoch+1,0) if pos+1==len(sampler) else (epoch,pos+1)
-                    state=dict(step=step,epoch=next_epoch,offset=next_pos,heads={v:h.state_dict() for v,h in heads.items()},optimizers={v:o.state_dict() for v,o in optimizers.items()},python=random.getstate(),numpy=np.random.get_state(),cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state())
-                    # Two-generation commit: never overwrite the last committed recovery.
-                    gen=step%200;dest=out/f'resume_{gen}_rank{rank}.pt';tmp=dest.with_suffix('.tmp');torch.save(state,tmp);tmp.replace(dest)
-                    dist.barrier()
-                    if rank==0:write(resume,dict(step=step,generation=gen,world=world))
-                    dist.barrier();del state
-        assert step==4172 and freeze_digest(model)==frozen_before
-        changes={v:[k for k,p in h.named_parameters() if p.requires_grad and not torch.equal(p,initial[v][k])] for v,h in heads.items()}
-        assert all(any(k.startswith('projection.') for k in changed) for changed in changes.values())
-        hashes={}
-        for v,h in heads.items():
-            sha=hashlib.sha256()
-            for k,p in h.state_dict().items():sha.update(k.encode());sha.update(p.detach().cpu().contiguous().numpy().tobytes())
-            hashes[v]=sha.hexdigest()
-        write(out/f'TRAIN_COMPLETE_rank{rank}.json',dict(passed=True,updates=step,world=world,frozen_unchanged=True,frozen_sha256=frozen_before,seconds=time.time()-tick,changed_parameters=changes,head_state_hashes=hashes))
+            for position,index in enumerate(sampler):
+                if epoch==epoch0 and position<offset:continue
+                batch=move_batch(dataset[index],'cuda');optimizer.zero_grad(set_to_none=True)
+                for group in optimizer.param_groups:group['lr']=schedule(step,500)['lr']
+                torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
+                loss,details,result=objective(model,batch);loss.backward();average_gradients(params,world)
+                assert all(p.grad is None for n,p in model.named_parameters() if not p.requires_grad)
+                assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in params)
+                norm=torch.nn.utils.clip_grad_norm_(params,1.);assert torch.isfinite(norm);optimizer.step();step+=1
+                row=dict(step=step,epoch=epoch,position=position,index=int(index),loss=float(loss),gradient_norm=float(norm),seconds=time.perf_counter()-start,peak_allocated_bytes=torch.cuda.max_memory_allocated(),details=details)
+                with (run/f'train_rank{rank}.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
+                if smoke and step>=3:
+                    changed=[n for n,p in named if not torch.equal(p,initial[n])]
+                    assert changed and all(n.startswith('objects.history_guidance.') for n in changed)
+                    assert frozen_hash(model)==frozen_before
+                    dest=run/f'roundtrip_rank{rank}.pt';atomic_save(trainable_state(model),dest);reloaded=torch.load(dest,map_location='cpu',weights_only=False)
+                    assert all(torch.equal(reloaded[n],p.detach().cpu()) for n,p in model.objects.named_parameters() if p.requires_grad)
+                    model.eval();model.reset()
+                    with torch.no_grad():
+                        f0=model.step(batch['inputs']['images'][:1]);f1=model.step(batch['inputs']['images'][1:2])
+                    write(ROOT/f'validation/{variant}_TRAIN_rank{rank}.json',dict(passed=True,variant=variant,steps=3,changed=changed,frozen_unchanged=True,checkpoint_roundtrip=True,RGB_only_step=True,GPU=torch.cuda.get_device_name(),seconds=time.time()-tick))
+                    dist.barrier();return
+                del batch,loss,result;model.reset();gc.collect()
+                if not smoke and (step%100==0 or position+1==len(sampler) or step==500):
+                    ep,off=(epoch+1,0) if position+1==len(sampler) else (epoch,position+1)
+                    save(run,model,optimizer,step,ep,off,rank,world)
+                if not smoke and step>=500:break
+            if not smoke and step>=500:break
+        assert step==500 and frozen_hash(model)==frozen_before
+        import hashlib
+        head_hash=hashlib.sha256()
+        for n,p in named:head_hash.update(n.encode());head_hash.update(p.detach().cpu().contiguous().numpy().tobytes())
+        write(run/f'COMPLETE_rank{rank}.json',dict(passed=True,updates=step,world=world,frozen_unchanged=True,frozen_sha256=frozen_before,trainable_sha256=head_hash.hexdigest(),seconds=time.time()-tick))
         dist.barrier()
         if rank==0:
-            for r in range(world):assert json.loads((out/f'TRAIN_COMPLETE_rank{r}.json').read_text())['head_state_hashes']==hashes,'Rank head weights diverged'
-            hashes={}
-            for v,h in heads.items():
-                dest=ROOT/'checkpoints'/f'{v}.pt';torch.save(dict(head=h.state_dict(),variant=v,step=step,config=model.c.to_dict()),dest);hashes[v]=digest(dest)
-            assert all(json.loads((out/f'TRAIN_COMPLETE_rank{r}.json').read_text())['passed'] for r in range(world))
-            write(out/'TRAIN_COMPLETE.json',dict(status='COMPLETED',updates=step,epochs=4,world=world,windows=8337,checkpoints=hashes,frozen_unchanged=True))
+            checkpoint=run/'checkpoints/step_000500/objects.pt'
+            assert all(json.loads((run/f'COMPLETE_rank{k}.json').read_text())['passed'] and json.loads((run/f'COMPLETE_rank{k}.json').read_text())['trainable_sha256']==head_hash.hexdigest() for k in range(8))
+            write(run/'COMPLETE.json',dict(status='COMPLETED',variant=variant,updates=500,epochs_completed=None,world=8,checkpoint=str(checkpoint),sha256=sha(checkpoint),frozen_unchanged=True))
         dist.barrier()
-    except Exception:
-        write(out/f'FAILED_TRAIN_rank{rank}.json',dict(step=step,traceback=traceback.format_exc()));raise
+    except Exception:write(run/f'FAILED_rank{rank}.json',dict(step=step,traceback=traceback.format_exc()));raise
     finally:
         if dist.is_initialized():dist.destroy_process_group()
 if __name__=='__main__':main()
 ```
 
-## Retokenization
+### evaluate.py
+
+[源码](../reconstruction_guided_understanding_frozen89557_20261208_v1/evaluate.py)；SHA256：`06dd021a76e948116389fd43391a072ad0d8d50167d5c7204fe111e930d53662`。
+
+```python
+import os,sys,json,time,gc,traceback
+import numpy as np
+import torch
+from common import ROOT,VARIANTS,load,seed,write,sha
+from data_adapter import read_sample
+import importlib.util
+spec=importlib.util.spec_from_file_location('official_evaluation',ROOT/'evaluation/evaluate.py');official=importlib.util.module_from_spec(spec);spec.loader.exec_module(official)
+from selected_metrics import scope_metrics,aggregate
+from rgb_metrics import RGBScorer
+from ria_diagnostics import compact,annotate,measure
+from streamid.losses import frame_loss
+from streamid.rendering import context_mask_nms
+
+@torch.no_grad()
+def local_metrics(model,frames,semantic,instance):
+    out=dict(gt_objects=0,candidate_recalled=0,kept_recalled=0,GT_omitted=0,raw_queries=0,kept_queries=0,reliable_kept=0,
+        positive_queries=0,class_correct=0,mask_iou_sum=0.,mask_iou_count=0,GT_best_mask_iou_sum=0.,fragmented_gt=0,predicted_merges=0,generated_queries=0,generated_positive=0,generated_reliable=0,generated_only_recalled_GT=0)
+    for t,f in enumerate(frames):
+        c=model.c;render=f['local_render'];p=f['class_logits'][0,0].softmax(-1);meta=f['query_support'][0]
+        match=frame_loss(f['class_logits'][0,0],render['masks'][0,0],semantic[t],instance[t],c,f['query_valid'][0,0],meta)
+        thing=f['query_valid'][0,0].clone();thing[list(meta['stuff_indices'])]=False
+        qi,ki=match['positive_queries'],match['positive_gt_columns'];gt=match['gt'];kept=f['local_prediction']['kept']
+        out['gt_objects']+=len(gt['ids'])-2;out['raw_queries']+=int(thing.sum());out['kept_queries']+=int(kept.sum());out['positive_queries']+=len(qi)
+        masks=(render['masks'][0,0]>=.5)&(render['alpha'][0,0,0]>.05)
+        valid=gt['valid'];truth=gt['masks'][2:].bool();qix=thing.nonzero().flatten()
+        if len(truth) and len(qix):
+            pred=masks[qix];inter=(pred[:,None]&truth[None]&valid).flatten(2).sum(-1).float()
+            union=((pred[:,None]|truth[None])&valid).flatten(2).sum(-1).clamp_min(1)
+            iou=inter/union;classok=p[qix].argmax(-1)[:,None]==gt['classes'][2:][None]
+            good=(iou>=.5)&classok
+            recalled=good.any(0);kept_good=good&kept[qix,None]
+            out['candidate_recalled']+=int(recalled.sum());out['kept_recalled']+=int(kept_good.any(0).sum());out['GT_omitted']+=int((~kept_good.any(0)).sum())
+            out['GT_best_mask_iou_sum']+=float(iou.max(0).values.sum())
+            out['fragmented_gt']+=int((kept_good.sum(0)>1).sum())
+            # A single predicted mask substantially covering multipleGT objects.
+            coverage=inter/truth.flatten(1).sum(-1)[None].clamp_min(1)
+            out['predicted_merges']+=int(((coverage>=.5).sum(1)>1)[kept[qix]].sum())
+            generated=torch.isin(qix,torch.tensor(meta.get('generated_indices',()),device=qix.device,dtype=torch.long))
+            gen_recall=(good&generated[:,None]).any(0);base_recall=(good&(~generated)[:,None]).any(0)
+            out['generated_only_recalled_GT']+=int((gen_recall&(~base_recall)).sum())
+        generated=set(meta.get('generated_indices',()));out['generated_queries']+=len(generated)
+        if len(qi):
+            pred=masks[qi];target=gt['masks'][ki].bool();ious=((pred&target)&valid).flatten(1).sum(-1)/((pred|target)&valid).flatten(1).sum(-1).clamp_min(1)
+            correct=p[qi].argmax(-1)==match['labels'][qi];reliable=correct&(ious>=.5)&kept[qi]
+            out['class_correct']+=int(correct.sum());out['mask_iou_sum']+=float(ious.sum());out['mask_iou_count']+=len(qi);out['reliable_kept']+=int(reliable.sum())
+            for j,q in enumerate(qi.tolist()):
+                if q in generated:out['generated_positive']+=1;out['generated_reliable']+=int(reliable[j])
+    return out
+
+def main():
+    variant=sys.argv[1];assert variant in VARIANTS;rank=int(os.environ.get('RANK',0));world=int(os.environ.get('WORLD_SIZE',1));local=int(os.environ.get('LOCAL_RANK',0))
+    torch.cuda.set_device(local);torch.set_num_threads(2);seed();torch.use_deterministic_algorithms(True)
+    run=ROOT/'evaluation/run'/variant;run.mkdir(parents=True,exist_ok=True);index=None
+    try:
+        if (run/f'COMPLETE_rank{rank}.json').exists():return
+        model=load(variant,trained=True).eval().requires_grad_(False);scorer=RGBScorer('cuda')
+        import lpips
+        perceptual=lpips.LPIPS(net='vgg',verbose=False).cuda().eval().requires_grad_(False)
+        # Each variant lives in a separate process: no inactive-head memory or cross-arm RGB LRU.
+        warmup=read_sample(0)
+        with torch.no_grad():
+            for j in warmup['context_positions']:model.step(warmup['RGB'][j:j+1].cuda())
+        model.reset();del warmup
+        original_step=model.step;frames=[];predictions=[]
+        def tracked(image):
+            with torch.no_grad():
+                f=original_step(image)
+                things=f['local_prediction']['kept'];unknown=f['object_tokens'][0,0,things]
+                # Recover the actual pre-assignment probability row from emitted logits.
+                lp=f['id_logits'][0,things].float();pnew=lp[:,-1].exp();words=(lp[:,:256].amax(0)>-9999).nonzero().flatten() if len(lp) else torch.empty(0,device=lp.device,dtype=torch.long)
+                oldprob=lp[:,words].softmax(-1) if len(words) else lp.new_zeros(len(lp),0)
+                predictions.append(dict(ids=f['global_ids'][things].detach().cpu(),p_new=pnew.detach().cpu(),words=words.cpu(),old_prob=oldprob.cpu(),gate_threshold=model.identity.threshold))
+                frames.append(f);return f
+        official.diagnose_frames=lambda *args,**kwargs:dict(legacy_teacher_forced_diagnostic_omitted=1)
+        tick=time.time();indices=[]
+        for index in range(rank,1860,world):
+            path=run/f'records/{index:05d}.json'
+            if path.exists():
+                old=json.loads(path.read_text());assert old['index']==index and old['status']=='COMPLETED';indices.append(index);continue
+            sample=read_sample(index);ctx=sample['context_positions'];frames=[];predictions=[]
+            model.reset();model.reconstruction.sp_initializer.proposals.lru.clear()
+            torch.cuda.empty_cache();torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();start=time.perf_counter();model.step=tracked
+            with torch.no_grad():outputs,legacy=official.render_sample(model,sample,'cuda')
+            model.step=original_step;torch.cuda.synchronize();instrumented=time.perf_counter()-start
+            semantic=torch.from_numpy(sample['GT_sem'][ctx].astype(np.int64)).cuda()-1;instance=torch.from_numpy(sample['GT_ins'][ctx].astype(np.int64)).cuda()
+            local=local_metrics(model,frames,semantic,instance);identity=measure(annotate(model,frames,semantic,instance),predictions,model.c.id_slots)
+            modes={};perceptual.cuda()
+            for mode,out in outputs.items():
+                scores=[scorer.frame(out['rgb'][j].float(),sample['RGB'][j].cuda(),sample['row']['target_ids'][j]) for j in range(6)]
+                with torch.no_grad():lp=perceptual(out['rgb'].float().clamp(0,1)*2-1,sample['RGB'].cuda()*2-1).flatten().cpu().tolist()
+                assert len(lp)==6
+                for j in range(6):scores[j]['lpips']=lp[j]
+                scopes={}
+                for scope,pos in [('context2',ctx),('novel4',sample['novel_positions']),('all_target6',list(range(6)))]:
+                    x=scope_metrics(out['semantic'][pos],out['instance'][pos],sample['GT_sem'][pos],sample['GT_ins'][pos]);x['rgb_frames']=[scores[j] for j in pos];scopes[scope]=x
+                modes[mode]=dict(scopes=scopes,void=out['void'])
+            trace=run/f'traces/{index:05d}.pt';trace.parent.mkdir(parents=True,exist_ok=True);torch.save(dict(predictions=predictions,labels=annotate(model,frames,semantic,instance)),trace)
+            del frames,outputs,out;perceptual.cpu();model.reset();model.reconstruction.sp_initializer.proposals.lru.clear();gc.collect();torch.cuda.empty_cache()
+            # No diagnostic callback in deployed-step measurement.
+            torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
+            with torch.no_grad():
+                for j in ctx:
+                    f=model.step(sample['RGB'][j:j+1].cuda());del f
+            torch.cuda.synchronize();performance=dict(two_context_seconds=time.perf_counter()-start,peak_allocated_bytes=torch.cuda.max_memory_allocated(),peak_reserved_bytes=torch.cuda.max_memory_reserved(),instrumented_full_window_seconds=instrumented,
+                understanding_parameter_bytes=sum(p.numel()*p.element_size() for p in model.objects.parameters()),extra_persistent_history_bytes=0,LPIPS_network_on_GPU_during_step_measurement=False)
+            write(path,dict(status='COMPLETED',variant=variant,index=index,scan=sample['row']['scan'],modes=modes,local=local,identity=identity,performance=performance,trace_sha256=sha(trace)))
+            indices.append(index);model.reset();del sample;gc.collect()
+        write(run/f'COMPLETE_rank{rank}.json',dict(passed=True,variant=variant,indices=indices,world=world,GPU=torch.cuda.get_device_name(),seconds=time.time()-tick))
+    except Exception:write(run/f'FAILED_rank{rank}.json',dict(index=index,traceback=traceback.format_exc()));raise
+if __name__=='__main__':main()
+```
+
+## 90244：Object-aware Retokenization
 
 ### source/streamid/retokenization.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/retokenization.py)；SHA256：`e155ee045aff67550894c89f178095e711d48937d0da9dae77eb338d944b9c50`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/retokenization.py)；SHA256：`e155ee045aff67550894c89f178095e711d48937d0da9dae77eb338d944b9c50`。
 
 ```python
 """Causal object replacement from non-redundant predicted Gaussian support.
@@ -704,7 +911,7 @@ class ObjectRetokenization(ObjectMemoryExpansion):
 
 ### frozen_common.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/frozen_common.py)；SHA256：`815966a42ae55cb53a4be6a07b10912f16abf5cd31c6799e1b3f035415fa9d39`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/frozen_common.py)；SHA256：`815966a42ae55cb53a4be6a07b10912f16abf5cd31c6799e1b3f035415fa9d39`。
 
 ```python
 from pathlib import Path
@@ -778,7 +985,7 @@ def restore(s):
 
 ### source/streamid/model.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/model.py)；SHA256：`9f3363856145f29b1b63ed5b9a4881acba5da36d1845782ad9129f5646c4fb7e`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/model.py)；SHA256：`9f3363856145f29b1b63ed5b9a4881acba5da36d1845782ad9129f5646c4fb7e`。
 
 ```python
 import torch
@@ -909,7 +1116,7 @@ class Model(nn.Module):
 
 ### train_frozen.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/train_frozen.py)；SHA256：`fbb16e07bd6ea77c71c4a72dbd6905a3a59bc0dd39b051f3fd8167de7d37ca6d`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/train_frozen.py)；SHA256：`fbb16e07bd6ea77c71c4a72dbd6905a3a59bc0dd39b051f3fd8167de7d37ca6d`。
 
 ```python
 from pathlib import Path
@@ -1056,7 +1263,7 @@ if __name__=='__main__':main()
 
 ### source/streamid/training.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/training.py)；SHA256：`545c9d5dd37c7ea2b2c0e3fe3bda648a19a88891b391f8f498592ea63b668a95`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/training.py)；SHA256：`545c9d5dd37c7ea2b2c0e3fe3bda648a19a88891b391f8f498592ea63b668a95`。
 
 ```python
 import math,time
@@ -1347,11 +1554,11 @@ def step(model,batch,optimizer,perceptual=None,update=True,gradient_sync=None,up
     return row,dict(result=result,diagnostic=diagnostic,novel=novel,context=context,history=history,history_pairs=history_pairs,context_pairs=context_pairs,render_pairs=pairs,rgb_pairs=rgb,target_pairs=target,depth_loss=render_depth,global_context_loss=(gb,gd),novel_mask_loss=(nb,nd),novel_cameras=target_cameras,novel_intrinsics=target_k,gauge=gauge,render_cameras=cameras,render_intrinsics=render_K)
 ```
 
-## 共享组件参考（以冻结Retokenization版本为准；两套完整副本均可独立查看）
+## 共享组件参考（90244副本）
 
 ### source/streamid/ome.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/ome.py)；SHA256：`ca329f5c08cd4660831a757a58631412df8625e16136f614434ded0f35f1c9d4`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/ome.py)；SHA256：`ca329f5c08cd4660831a757a58631412df8625e16136f614434ded0f35f1c9d4`。
 
 ```python
 """Gaussian-aware, Thing-ID-routed bidirectional updates; ALL tokens retained.
@@ -1480,7 +1687,7 @@ def decode_records(reconstruction,records,children):
 
 ### source/streamid/gaussian_geometry.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/gaussian_geometry.py)；SHA256：`f16432b084aa693ba294176363c90bb20fb4d29e8ac0c4d8dd7681e00bc91bec`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/gaussian_geometry.py)；SHA256：`f16432b084aa693ba294176363c90bb20fb4d29e8ac0c4d8dd7681e00bc91bec`。
 
 ```python
 """Detached Gaussian geometry for memory attention; original anchors are immutable.
@@ -1603,7 +1810,7 @@ def refresh_metadata(reconstruction,records,masks,children,iterations=8):
 
 ### source/streamid/reconstruction.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/reconstruction.py)；SHA256：`fd79d23eddaea7360c27e93133cca06fb8990d7cb9826764e9be01b731346375`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/reconstruction.py)；SHA256：`fd79d23eddaea7360c27e93133cca06fb8990d7cb9826764e9be01b731346375`。
 
 ```python
 """Per-frame geometry anchors and the existing QuerySplat decoder blocks.
@@ -1724,7 +1931,7 @@ class Reconstruction(nn.Module):
 
 ### source/streamid/rendering.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/rendering.py)；SHA256：`6b6487ed0fa7c55abc4ac0165384f18daeccf4f11727bb474a659146f425c185`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/rendering.py)；SHA256：`6b6487ed0fa7c55abc4ac0165384f18daeccf4f11727bb474a659146f425c185`。
 
 ```python
 """Independent sigmoid channels, A2 alpha conditioning and panoptic assembly.
@@ -1844,7 +2051,7 @@ def panoptic(masks,memory,slots,threshold=.5,alpha=None):
 
 ### source/streamid/explicit_runtime.py
 
-原文件：[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/explicit_runtime.py)；SHA256：`287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d`。
+[源码](../object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/explicit_runtime.py)；SHA256：`287ac3f9665368640ae4b9106bf56c6fd2ee15cc2636ecb9619f31df639eb94d`。
 
 ```python
 """Frozen explicit association head for arbitrary predicted streaming histories."""

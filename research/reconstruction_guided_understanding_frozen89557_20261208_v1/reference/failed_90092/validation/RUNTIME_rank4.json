@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "rank": 4,
+  "GPU": "NVIDIA GeForce RTX 4090",
+  "variants": {
+    "U0": {
+      "first_frame_exact": true,
+      "generated": 0,
+      "history_before_OME": true,
+      "current_source_mapping": true,
+      "GT_only_post_prediction": true,
+      "original_B0c_two_frame_exact": true
+    },
+    "U1": {
+      "first_frame_exact": true,
+      "generated": 0,
+      "history_before_OME": true,
+      "current_source_mapping": true,
+      "GT_only_post_prediction": true
+    },
+    "U2": {
+      "first_frame_exact": true,
+      "generated": 0,
+      "history_before_OME": true,
+      "current_source_mapping": true,
+      "GT_only_post_prediction": true
+    },
+    "U3": {
+      "first_frame_exact": true,
+      "generated": 4,
+      "history_before_OME": true,
+      "current_source_mapping": true,
+      "GT_only_post_prediction": true
+    }
+  },
+  "deterministic": true
+}

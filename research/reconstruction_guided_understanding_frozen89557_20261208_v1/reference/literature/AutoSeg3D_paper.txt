@@ -1,0 +1,1647 @@
+ 
+ 
+ 
+ Online Segment Any 3D Thing as Instance Tracking 
+ 
+ 
+ 
+ 
+ 
+ // Restore the saved color scheme preference, or
+ // enact the browser preference if "automatic", 
+ // without expecting DOM load to have completed.
+ //
+ // Also restore any saved readingmode and ToC display preferences.
+ function initializeReadingPreferences() {
+ let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+ if (saved_theme === "automatic") {
+ if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+ saved_theme = "dark";
+ }
+ }
+ if (saved_theme == "dark") {
+ document.documentElement.setAttribute("data-theme", "dark");
+ } else {
+ document.documentElement.setAttribute("data-theme", "light");
+ }
+
+ const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+ if (tocDisplay) {
+ document.documentElement.setAttribute("data-toc-display", tocDisplay);
+ }
+ const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+ if (readingMode) {
+ document.documentElement.setAttribute("data-reading-mode", readingMode);
+ }
+ }
+ // Run as soon as JS starts, to minimize repainting
+ initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+ the marker's display to know which way to toggle. The marker draws no box. */
+ .arxiv-html-header { display: contents; }
+ html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+ /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+ icon by making its span a block). */
+ .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+ /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+ arXiv's own render as they are (the logo on the bar, the funder logos on their white
+ chips). Important: ar5iv's dark rules are unlayered, as specific as
+ :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+ :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+ .ds-site-header img { background-color: transparent !important; }
+
+ /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+ were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+ header, the paper's bar (no site navigation, the paper's controls), takes the second and
+ stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+ The controls show their names. */
+ @media (min-width: 1280px) {
+ html { scroll-padding-top: 80px; }
+ .arxiv-html-site-chrome { display: contents; }
+ .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+ .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+ .arxiv-html-site-chrome .tool-icon { display: none; }
+ }
+ /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+ readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+ bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+ over the header and the paper: it shows only while open, under the chrome, in its place in
+ the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+ inset; the theme gives it none, so it met the screen edges. */
+ @media (max-width: 1279px) {
+ .arxiv-html-site-chrome .tool-wide { display: none; }
+ .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+ html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+ .ltx_page_navbar { position: absolute; top: auto; }
+ .arxiv-html-footer { padding-inline: 1rem; }
+ }
+ 
+ 
+ Skip to main content 
+ 
+ 
+ 
+ Report GitHub Issue 
+ × 
+ 
+
+ 
+ Title: 
+ 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+ 
+ 
+
+ 
+ Submit without GitHub 
+ Submit in GitHub 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Why HTML? 
+ 
+ Report Issue 
+ 
+ Back to Abstract 
+ 
+ 
+ Download PDF 
+ 
+ Contents 
+ 
+ 
+ Reading mode 
+ 
+ 
+ Colour theme 
+ 
+ 
+ 
+ 
+ 
+ Abstract 
+ 1 Introduction 
+ 2 Related Work 
+ 3 Method 
+ 
+ 3.1 Overall Architecture 
+ 3.2 Long-Term Memory for Instance Association 
+ 3.3 Short-Term Memory for Instance Update 
+ 3.4 Spatial Consistency Learning for Robust Association 
+ 3.5 Loss Functions 
+ 
+ 4 Experiments 
+ 
+ 4.1 Experiment Settings 
+ 4.2 Comparison with State-of-the-arts 
+ 4.3 Ablation Studies and Further Analysis 
+ 
+ 5 Conclusion and Limitation 
+ References 
+ 
+ 
+ 
+ 
+ 
+ License: CC BY 4.0
+ 
+ 
+arXiv:2512.07599v1 [cs.CV] 08 Dec 2025 
+ 
+ 
+ Online Segment Any 3D Thing as Instance Tracking 
+ 
+ 
+ 
+ 
+ 
+ Hanshi Wang 1,2,3,5 ,
+Zijian Cai 3 ,
+Jin Gao 1,2,5† ,Yiwei Zhang 1,2,5 , 
+ 
+ Weiming Hu 1,2,5,6 ,
+Ke Wang 7 ,
+Zhipeng Zhang 3,4 
+ 
+ 1 State Key Laboratory of Multimodal Artificial Intelligence Systems (MAIS), CASIA
+ 2 School of Artificial Intelligence, University of Chinese Academy of Sciences 
+ 3 AutoLab, School of Artificial Intelligence, Shanghai Jiao Tong University 4 Anyverse Intelligence
+ 5 Beijing Key Laboratory of Super Intelligent Security of Multi-Modal
+Information
+ 6 School of Information Science and Technology, ShanghaiTech University 7 KargoBot
+ {hanshi.wang.cv, zhipeng.zhang.cv}@outlook.com; jin.gao@nlpr.ia.ac.cn 
+ † † thanks: This work was completed during Hanshi’s remote internship at SJTU and co-mentored by Prof. Zhipeng Zhang. † † thanks: Corresponding author. 
+
+ Abstract 
+ 
+ Online, real-time, and fine-grained 3D segmentation constitutes a fundamental capability for embodied intelligent agents to perceive and comprehend their operational environments. Recent advancements employ predefined object queries to aggregate semantic information from Vision Foundation Models (VFMs) outputs that are lifted into 3D point clouds, facilitating spatial information propagation through inter-query interactions.
+Nevertheless, perception, whether human or robotic, is an inherently dynamic process, rendering temporal understanding a critical yet overlooked dimension within these prevailing query-based pipelines. This deficiency in temporal reasoning can exacerbate issues such as the over-segmentation commonly produced by VFMs, necessitating more handcrafted post-processing. Therefore, to further unlock the temporal environmental perception capabilities of embodied agents, our work reconceptualizes online 3D segmentation as an instance tracking problem (AutoSeg3D). Our core strategy involves utilizing object queries for temporal information propagation, where long-term instance association promotes the coherence of features and object identities, while short-term instance update enriches
+instant observations. Given that viewpoint variations in embodied robotics often lead to partial object visibility across frames, this mechanism aids the model in developing a holistic object understanding beyond incomplete instantaneous views. Furthermore, we introduce spatial consistency learning to mitigate the fragmentation problem inherent in VFMs, yielding more comprehensive instance information for enhancing the efficacy of both long-term and short-term temporal learning. The temporal information exchange and consistency learning facilitated by these sparse object queries not only enhance spatial comprehension but also circumvent the computational burden associated with dense temporal point cloud interactions. Our method establishes a new state-of-the-art, surpassing ESAM by 2.8 AP on ScanNet200 and delivering consistent gains on ScanNet, SceneNN, and 3RScan datasets, corroborating that identity-aware temporal reasoning is a crucial, previously underemphasized component for robust 3D segmentation in real-time embodied intelligence. Code is at https://github.com/AutoLab-SAI-SJTU/AutoSeg3D . 
+ 
+ 
+ 
+ 1 Introduction 
+
+ 
+ The ability to perform online, real-time, and fine-grained 3D instance segmentation is a cornerstone for embodied intelligent agents to perceive and comprehend their operational environments. Autonomous robots and embodied assistants increasingly depend on such systems for exploring and interacting with complex scenes. Early approaches predominantly adopts an offline paradigm, which involved accumulating complete point clouds prior to processing, thereby incurring prohibitive latency and memory costs. In pursuit of faster and online perception capabilities, recent research has begun to explore paradigms assisted by Vision Foundation Models (VFMs) such as SAM  Kirillov et al. (2023) . 
+ 
+ 
+ Current online VFM-assisted models are engineered to process streaming inputs by initially predicting segmentation results with VFMs and subsequently lifting the generated masks and recorded depth to superpoint representations. However, these pipelines simply concatenate global point features across scans and omit instance level temporal modeling, which worsens fragmentation and over segmentation by VFMs. Post hoc non-maximum suppression only partially corrects these errors and introduces the concurrent loss of valid information not as expected. 
+ 
+ 
+ Seeking to address these limitations, we draw inspiration from established methodologies for maintaining temporal coherence in online perception. Classical multi-object tracking (MOT) methods, for instance, achieve consistent identity assignment by exploiting spatial continuity and appearance affinities to link detections across frames  Zeng et al. (2022) ; Meinhardt et al. (2022) . Similarly, video instance segmentation frameworks like VisTR  Wang et al. (2021) and 3D detection models such as Sparse4D  Lin et al. (2022) employ query-based memory banks to propagate and update object features over time, enabling each instance to maintain a persistent representation robust to occlusion and partial views. The core design principle underpinning these diverse approaches is the explicit maintenance and evolution of instance-specific representations across temporal sequences. Inspired by this paradigm, we recast online 3D instance segmentation as an instance-tracking task. By integrating object-level temporal priors directly into the segmentation pipeline, our approach aims to concurrently rectify over-segmentation errors and enforce identity consistency, thereby substantially enhancing overall segmentation performance and robustness. 
+ 
+ 
+ More specifically, we introduce a novel, tracking-centric pipeline that directly addresses the two core limitations of VFM-based methods. Our framework decomposes into three lightweight and synergistic modules. First, the Long-Term Memory (LTM) maintains a bounded track bank and employs Hungarian assignment based on confidence-gated affinity matrix to recover identities after prolonged occlusions with constant overhead. Second, the Short-Term Memory (STM) refines instance embeddings via distance-aware cross-frame attention to inject immediate temporal context while filtering out background noise.
+Third, Spatial Consistency Learning (SCL) merges high-affinity mask fragments at inference by jointly reasoning over 2D appearance and 3D geometry, while concurrently employing one-to-many fragment supervision during training to mitigate over-segmentation and generate coherent, high-fidelity queries for LTM and STM. Together, these components form a cohesive, real-time 3D instance segmentation system that enforces consistent object identities across frames, injects immediate temporal context while filtering out background noise, and merges high-affinity fragments to directly counteract VFM over-segmentation. By integrating these modules, our framework preserves real-time throughput while delivering a 2.8 AP gain over recent ESAM  Xu et al. (2024a) on ScanNet200  Rozenberszki et al. (2022) . Extensive evaluations on both ScanNet200 and ScanNet  Dai et al. (2017) , as well as zero-shot assessments on SceneNN  Hua et al. (2016) and 3RScan  Wald et al. (2019) demonstrate consistent performance gains. 
+ 
+ 
+ In summary, our contributions are as follows: 1) We recast online 3D instance segmentation as a continuous instance tracking problem by treating each VFM-derived mask as a track query within a unified framework. 2) We propose a lightweight architecture with three synergistic modules where LTM propagates identities across frames to ensure continuity, STM injects short-term temporal context while filtering background noise, and SCL merges overlapping fragments to counteract over-segmentation and enrich instance embeddings. 3) Our framework achieves new state-of-the-art results on ScanNet200, ScanNet, SceneNN, and 3RScan while sustaining real-time throughput, and ablation studies verify the contribution of each component. 
+ 
+ 
+ 
+ 2 Related Work 
+
+ 
+ VFM-assisted 3D Scene Segmentation. Vision foundation models (VFMs) have emerged as a promising cornerstone for 3D scene understanding in embodied intelligence, especially in the construction and reasoning of 3D spatial information  Jia et al. (2021) ; Radford et al. (2021) ; Ren et al. (2024) ; Oquab et al. (2023) ; Kirillov et al. (2023) ; Li et al. (2024) ; Mu et al. (2022) ; Bai et al. (2025) ; Achiam et al. (2023) . Large - scale pretrained VFMs such as SAM  Kirillov et al. (2023) and CLIP  Radford et al. (2021) exhibit powerful open - vocabulary segmentation and semantic alignment capabilities, which have been extensively leveraged in downstream 3D perception pipelines. SAM3D  Yang et al. (2023) first predicts 2D instance masks with SAM and then lifts them to 3D via depth and camera parameters, followed by geometric merging. CLIP2Scene  Chen et al. (2023) distills multimodal knowledge from CLIP into a 3D backbone through semantic and spatio - temporal consistency regularization, enabling label - efficient scene parsing. OpenMask3D  Takmaz et al. (2023) combines CLIP - extracted visual features with SAM - refined masks to generate discriminative per - instance embeddings for open - vocabulary 3D instance segmentation. Despite these advances, several studies have highlighted that the 2D masks produced by VFMs are often over-segmented. SAI3D  Yin et al. (2024) , for example, decomposes the reconstructed mesh into 3D primitives, assigns semantic scores to 2D masks via Semantic - SAM  Li et al. (2024) , and aggregates the primitives through a graph - based region - growing algorithm. Nevertheless, existing approaches still rely on heuristic post - hoc fusion of projected 3D masks, which often proves brittle in cluttered or dynamically changing robotic environments. In this work, we propose a learnable fusion module that jointly reasons over over - segmentation hypotheses in both 2D and 3D spaces. By optimizing fusion in an end - to - end manner, our method mitigates the impact of erroneous 2D masks and delivers more robust and scalable 3D scene understanding. 
+ 
+ 
+ Online 3D Scene Perception. 
+Driven by the rapid advancements in autonomous driving and embodied AI, robotic tasks are increasingly demanding higher levels of 3D scene understanding. In these scenarios, the ability to process information in real time, adapt to diverse conditions, and achieve perception is crucial. However, most of the common instance segmentation methods  Hou et al. (2019) ; Thomas et al. (2019) ; Hui et al. (2022) ; Liang et al. (2021) ; Schult et al. (2023) ; Choy et al. (2019) ; Han et al. (2020) ; Takmaz et al. (2023) ; Hu et al. (2020) ; Fan et al. (2021) ; Wang et al. (2018) ; Sun et al. (2023) are offline. They can handle large-scale datasets but are highly dependent on the quality of preprocessing and data augmentation, which makes it difficult to apply them to complex and ever-changing robotic environments. Recently, online 3D scene perceptions  McCormac et al. (2017) ; Narita et al. (2019) ; Huang et al. (2021) ; Zhang et al. (2020) ; Liu et al. (2022) ; Tang et al. (2025) have attracted increasing attention. INS-Conv  Liu et al. (2022) proposes an incremental sparse convolutional network for online 3D segmentation, which achieves efficient and accurate inference by processing only the residuals between consecutive frames and incorporating an uncertainty term to adaptively select which residuals to update. MemAda  Xu et al. (2024b) proposes an adapter-based model that equips mainstream offline frameworks with the competence to perform online scene perception, enabling them to process real-time RGB-D sequences efficiently. Building on this foundation, ESAM  Xu et al. (2024a) further advances the field by achieving online scene segmentation and designing a dual-layer decoder along with auxiliary tasks to facilitate the merging of 3D masks. While prevailing methods fuse dense features ( e.g., raw point clouds) temporally, they often lack the semantic context crucial for instance-level tasks. We address this by recasting online segmentation as instance tracking, which allows us to propagate semantically rich instance information across frames. This focus on semantic consistency through time yields significantly more precise instance segmentation results, while also being computationally efficient. 
+ 
+ 
+ 
+ 3 Method 
+
+ 
+ 3.1 Overall Architecture 
+
+ 
+ Fig.  1 illustrates our tracking-centric online 3D segmentation framework. The design draws inspiration from the brain’s complementary learning systems  Rao (2024) ; Lynch (2004) ; O’Reilly et al. (2014) ; Squire et al. (2015) ; Dudai et al. (2015) . Specifically, the hippocampus rapidly forms episodic memories, allowing quick adaptation to novel contexts and interaction with recent experience, whereas the neocortex consolidates these transient traces into durable representations through slow, cumulative learning, producing a stable store of knowledge. This dual mechanism not only enhances adaptability but also ensures the coherence and persistence of memory. Mirroring this division, we decompose our framework into long-term memory for instance association and short-term memory for instance update, realised by three lightweight yet synergistic modules:
+ 1) Long-term memory (LTM), detailed in Sec.  3.2 , matches instance identities over extended periods, enabling recovery after prolonged occlusion.
+ 2) Short-term memory (STM), detailed in Sec.  3.3 , recurrently updates each instance’s representation with information from the immediately preceding frame.
+ 3) Spatial Consistency Learning (SCL) includes Learning-Based Mask Integration at inference and Instance-Consistency Mask Supervision during training, detailed in Sec.  3.4 , respectively counteract VFM’s intrinsic over-segmentation, thereby reducing query redundancy and furnishing STM and LTM with coherent, high-fidelity mask representations. 
+ 
+ 
+ Figure 1 : This diagram delineates the operational mechanisms of our constituent modules. Spatial Consistency Learning (SCL) mitigates the over-segmentation tendencies of VFM by employing a one-to-many supervision strategy during the training phase and utilizing learning-based mask integration at the inference stage. The Short-term Memory (STM) module enriches current instance representations by integrating observational data from prior frames. Furthermore, the Long-term Memory (LTM) module is engineered to associate instances, segmented by the Visual Front-end Module (VFM), with established tracklets in memory, consequently enhancing temporal consistency.
+ 
+ 
+ 
+ 
+ 3.2 Long-Term Memory for Instance Association 
+
+ 
+ Online 3D segmentation requires that all point-cloud observations of the same instance, collected across successive frames, be fused into a single temporally coherent instance. To improve the temporal consistancy, we recast instance aggregation as an explicit instance tracking problem with supervised matching, confidence gating, and Hungarian assignment. 
+ 
+ 
+ Concretely, at the first frame ( t = 1 t=1 ), we obtain N 1 N_{\rm 1} instance queries that derived from 3D mask (Eq.  5 ) and their corresponding embeddings 𝐐 1 ∈ ℝ N 1 × d \mathbf{Q}_{\rm 1}\in\mathbb{R}^{\rm N_{\rm 1}\times\rm d} that derived by applying a MLP to instance queries, and predicted 3D bounding boxes 𝐁 1 ∈ ℝ N 1 × 6 \mathbf{B}_{\rm 1}\in\mathbb{R}^{\rm N_{\rm 1}\times 6} . Each box is axis-aligned and specified by its minimum and maximum coordinates ( x min , y min , z min , x max , y max , z max ) (x_{\min},\,y_{\min},\,z_{\min},\,x_{\max},\,y_{\max},\,z_{\max}) . Similarly, for every subsequent frame t t containing N t N_{\rm t} segments, we obtain the instance embeddings 𝐐 t ∈ ℝ N t × d \mathbf{Q}_{\rm t}\in\mathbb{R}^{\rm N_{\rm t}\times\rm d} , the corresponding boxes 𝐁 t ∈ ℝ N t × 6 \mathbf{B}_{\rm t}\in\mathbb{R}^{\rm N_{\rm t}\times 6} , and the instance embeddings from the tracklets in memory 𝐐 Trk ∈ ℝ N Trk × d \mathbf{Q}^{\rm Trk}\in\mathbb{R}^{\rm N^{Trk}\times\rm d} . Here, N T ​ r ​ k N^{Trk} represents the number of active tracklets up to now. Critically, the embedding associated with each tracklet is not merely derived from the immediately preceding frame t − 1 t-1 , instead, it encapsulates richer temporal information accumulated across the sequence, thereby reflecting a more comprehensive long-term history (see Sec.  3.3 for more details). Then we measure the similarity between instances (segments) from current frames with tracklets by, 
+ 
+
+ 
+ 
+ 𝐄 ij app = 𝐐 t ​ [ i ] ⊙ 𝐐 Trk ​ [ j ] , 𝐄 ij geo = MLP ⁡ ( IoU ⁡ ( 𝐁 t ​ [ i ] , 𝐁 Trk ​ [ j ] ) ) , 𝐄 ij = 𝐄 ij app + 𝐄 ij geo , \mathbf{E}^{\mathrm{app}}_{\rm ij}=\mathbf{Q}_{\rm t}[i]\odot\mathbf{Q}^{\rm Trk}[j],\quad\mathbf{E}^{\mathrm{geo}}_{\rm ij}=\mathrm{MLP}\bigl(\mathrm{IoU}(\mathbf{B}_{\rm t}[i],\mathbf{B}^{\rm Trk}[j])\bigr),\quad\mathbf{E}_{\rm ij}=\mathbf{E}^{\mathrm{app}}_{\rm ij}+\mathbf{E}^{\mathrm{geo}}_{\rm ij}, 
+ 
+ (1) 
+ 
+ where 𝐄 app , 𝐄 geo , 𝐄 ∈ ℝ N t × N T ​ r ​ k × d \mathbf{E}^{\mathrm{app}},\mathbf{E}^{\mathrm{geo}},\mathbf{E}\in\mathbb{R}^{N_{\rm t}\times N^{Trk}\times\rm d} respectively correspond to the appearance, geometric, and fused affinity features. We then project the fused affinity features using learned 𝐰 , 𝐰 ′ ∈ ℝ d \mathbf{w},\mathbf{w}^{\prime}\in\mathbb{R}^{\rm d} , 
+ 
+
+ 
+ 
+ M ij = exp ⁡ ( 𝐰 ⊤ ​ 𝐄 ij ) ∑ j ′ exp ⁡ ( 𝐰 ⊤ ​ 𝐄 ij ′ ) , C ij = σ ⁡ ( 𝐰 ′ ⁣ ⊤ ​ 𝐄 ij ) , A ij = M ij ​ C ij . M_{\rm ij}=\frac{\exp\bigl(\mathbf{w}^{\top}\mathbf{E}_{\rm ij}\bigr)}{\sum_{\rm j^{\prime}}\exp\bigl(\mathbf{w}^{\top}\mathbf{E}_{\rm ij^{\prime}}\bigr)},\quad C_{\rm ij}=\sigma\bigl(\mathbf{w}^{\prime\top}\mathbf{E}_{\rm ij}\bigr),\quad A_{\rm ij}=M_{\rm ij}\,C_{\rm ij}. 
+ 
+ (2) 
+ 
+ where M ij M_{\rm ij} is a row-normalised affinity obtained via softmax, which represents the relative similarity that segmented instance i i corresponds to tracklet j j . Since each row sums to 1, every segment allocates its entire probability mass across the set of candidate tracklets. To modulate this raw affinity we introduce a sigmoid-based confidence gate C ij = σ ⁡ ( ⋅ ) C_{\rm ij}=\sigma(\cdot) , which down-weights uncertain matches and suppresses spurious associations. To convert these probabilities into one-to-one correspondences, we formulate a bipartite matching problem. Specifically, segments and tracklets form a bipartite graph with edges weighted by gated affinities A ij A_{\rm ij} . Solving this assignment with the Hungarian algorithm selects the set of pairs ( i , j ) (i,j) that maximises the summed weights while ensuring that every segment and every track is used at most once. For each matched pair, the track state is updated by, 
+ 
+
+ 
+ 
+ 𝐁 Trk ​ [ j ] ← α j ​ 𝐁 Trk ​ [ j ] + 𝐁 t ​ [ i ] α j + 1 , 𝐐 Trk ​ [ j ] ← α j ​ 𝐐 Trk ​ [ j ] + 𝐐 t ​ [ i ] α j + 1 , α j ← α j + 1 , \mathbf{B}^{\rm Trk}[j]\leftarrow\frac{\alpha_{\rm j}\,\mathbf{B}^{\rm Trk}[j]+\mathbf{B}_{\rm t}[i]}{\alpha_{\rm j}+1},\quad\mathbf{Q}^{\rm Trk}[j]\leftarrow\frac{\alpha_{\rm j}\,\mathbf{Q}^{\rm Trk}[j]+\mathbf{Q}_{\rm t}[i]}{\alpha_{\rm j}+1},\quad\alpha_{\rm j}\leftarrow\alpha_{\rm j}+1, 
+ 
+ (3) 
+ 
+ where α j \alpha_{\rm j} is the track age. Unmatched instances initialise new tracklets with α = 1 \alpha=1 . Tracks that remain unmatched for more than T life T_{\text{life}} frames are marked stale, removed from the active set, and pushed into a fixed-capacity queue, the oldest entry is evicted when the buffer overflows. At every time step t t , any segment that remains unassigned after the active-track matching stage is subsequently matched against the LTM buffer with the identical Hungarian solver. A successful match reactivates the stored tracklet, restoring its state and resetting its age, thereby recovering instances that reappear after extended occlusion. By coupling confidence-gated Hungarian assignment with a bounded long-term memory, the proposed strategy suppresses spurious instances, maintains identities through prolonged occlusions, and guarantees constant computational overhead. 
+ 
+ 
+ 
+ 3.3 Short-Term Memory for Instance Update 
+
+ 
+ In online 3D segmentation, the inherent scene continuity, where instances visible in frame
+ t − 1 t-1 often reappear in frame t t , naturally motivates the use of cross-frame attention mechanisms to integrate historical context. For embodied agents, which frequently experience rapid and significant viewpoint variations, the effective fusion of object-level appearance information gathered from these diverse perspectives is particularly crucial. This capability to integrate multi-view object-centric features allows the agent to build a more robust and consistent understanding of instances over time, despite substantial changes in their observed appearance. Therefore, we design a instance update module that reuses and continually refines instance-centric embeddings. 
+ 
+ 
+ We recognize that applying global cross-attention between all N t N_{t} current queries and the instance embeddings from the previous frame can introduce substantial noise. This occurs because background queries often form irrelevant associations with prior instance features, thereby degrading the fusion process. To instill explicit instance awareness and mitigate this, we introduce the distance-aware Short-Term Memory (STM). Specifically, to filter out irrelevant interactions we adopt the distance-aware attention, which gates attention by Euclidean distance between instance centroids, 
+ 
+
+ 
+ 
+ Attn ⁡ ( 𝐐 t ′ , 𝐊 t − 1 , 𝐕 t − 1 ) = Softmax ⁡ ( 𝐐 t ′ ​ 𝐊 t − 1 ⊤ d − diag ⁡ ( 𝝉 t ) ​ 𝐃 ( t − 1 , t ) ) ​ 𝐕 t − 1 , \mathrm{Attn}(\mathbf{Q}^{\prime}_{\rm t},\mathbf{K}_{\rm t-1},\mathbf{V}_{\rm t-1})=\mathrm{Softmax}\Bigl(\frac{\mathbf{Q}^{\prime}_{\rm t}\,\mathbf{K}_{\rm t-1}^{\top}}{\sqrt{d}}-\operatorname{diag}(\boldsymbol{\tau}_{\rm t})\,\mathbf{D}^{(\rm t-1,t)}\Bigr)\,\mathbf{V}_{\rm t-1}, 
+ 
+ (4) 
+ 
+ where 𝐐 t ′ ∈ ℝ N t × d \mathbf{Q}^{\prime}_{\rm t}\!\in\!\mathbb{R}^{\rm N_{\rm t}\times\rm d} denotes current instance queries, the memory key 𝐊 t − 1 ∈ ℝ N t − 1 × d \mathbf{K}_{\rm t-1}\!\in\!\mathbb{R}^{\rm N_{\rm t-1}\times\rm d} and value 𝐕 t − 1 ∈ ℝ N t − 1 × d \mathbf{V}_{\rm t-1}\!\in\!\mathbb{R}^{\rm N_{\rm t-1}\times\rm d} are
+derived from 𝐐 t − 1 \mathbf{Q}_{\rm t-1} , 𝐃 ( t − 1 , t ) ∈ ℝ N t × N t − 1 \mathbf{D}^{(\rm t-1,t)}\!\in\!\mathbb{R}^{\rm N_{t}\times N_{t-1}} stores pairwise
+centroid distances and
+ 𝝉 t = [ τ 1 , … , τ N t ] ⊤ \boldsymbol{\tau}_{\rm t}=[\tau_{\rm 1},\dots,\tau_{\rm N_{t}}]^{\top} contains
+query-specific receptive-field scales. We predict these scales with a shared linear layer,
+ 𝝉 t = Linear ⁡ ( 𝐐 t ′ ) \boldsymbol{\tau}_{\rm t}=\operatorname{Linear}(\mathbf{Q}^{\prime}_{\rm t}) ,
+so each query adaptively narrows or widens its spatial scope.
+Large τ i \tau_{\rm i} suppress attention to distant memory slots,
+encouraging local refinement, whereas small τ i \tau_{\rm i} retain a
+global context when necessary.
+By suppressing attention to remote regions and modulating each query’s receptive field, short-term memory yields temporally enhanced embeddings 𝐐 t \mathbf{Q}_{\rm t} . 
+ 
+ 
+ 
+ 3.4 Spatial Consistency Learning for Robust Association 
+
+ 
+ As illustrated in Fig  2 , VFMs like SAM  Kirillov et al. (2023) frequently fragments a single instance into several neighbouring masks. This fragmentation compromises effective cross-frame instance association. Previous methods  Xu et al. (2024a) ignore this, resulting in degraded spatial coherence. To mitigate this gap, we introduce learning-based mask integration (LMI) at inference to merge high-affinity fragments and instance consistency mask supervision (ICMS) during training to apply one-to-many supervision. 
+ 
+ 
+ Learning-Based Mask Integration. 
+To recover coherent masks, we learn an affinity matrix that merges masks belonging to the same instance at every frame t t . Given point cloud features 𝐏 t \mathbf{P}_{\rm t} and corresponding 2D masks set ℳ t \mathcal{M}_{\rm t} , we can get query features 𝐐 t \mathbf{Q}_{\rm t} and position 𝐗 t \mathbf{X}_{\rm t} through 
+ 
+
+ 
+ 
+ ( 𝐐 t , 𝐗 t ) = Pool ⁡ ( 𝐏 t , ℳ t ) , ℳ t = { 𝐦 i } i = 1 N t , (\mathbf{Q}_{\rm t},\mathbf{X}_{\rm t})=\operatorname{Pool}(\mathbf{P}_{\rm t},\mathcal{M}_{\rm t}),\quad\mathcal{M}_{\rm t}=\{\,\mathbf{m}_{\rm i}\}_{\rm i=1}^{\rm N_{\rm t}}, 
+ 
+ (5) 
+ 
+ where Pool \operatorname{Pool} aggregates point features within each mask. We then predicts axis-aligned bounding boxes 𝐁 t = MLP ⁡ ( 𝐐 t ) ∈ ℝ N t × 6 \mathbf{B}_{\rm t}=\operatorname{MLP}(\mathbf{Q}_{\rm t})\in\mathbb{R}^{N_{\rm t}\times 6} , since the boxes generated by corresponding 3D mask may not be a complete object  Xu et al. (2024a) .
+For each pair ( i , j ) (i,j) we compute the affinity feature 𝐄 ij \mathbf{E}_{\rm ij} and A ij A_{\rm ij} as in Sec.  3.2 .
+We first perform hierarchical clustering to identify mask groups whose pairwise affinities A ij A_{\rm ij} all exceed δ \delta . We then merge the masks within each such group to form ℳ ~ t \tilde{\mathcal{M}}_{\rm t} , and finally re-pool features over these merged masks, 
+ 
+
+ 
+ 
+ ( 𝐐 t ′ , 𝐗 t ′ ) = Pool ⁡ ( 𝐏 t , ℳ ~ t ) . (\mathbf{Q}^{\prime}_{\rm t},\mathbf{X}^{\prime}_{\rm t})=\mathrm{Pool}\bigl(\mathbf{P}_{\rm t},\tilde{\mathcal{M}}_{\rm t}\bigr). 
+ 
+ (6) 
+ 
+ The mask-aggregation module is invoked only at inference. During training we intentionally refrain from merging masks to leverage fragment diversity as implicit data augmentation, detailed below. 
+ 
+ 
+ Instance Consistency Mask Supervision. In addition to retaining fragmented masks as implicit data augmentation, each fragment can also provides a complementary view of the same object.
+Therefore, we supervise corresponding fragments (many) with each ground-truth instance (one).
+This strategy improves robustness to low-quality masks, yields more consistent predictions for fragmented queries, and simplifies duplicate removal, which is vital for instance association in Sec.  3.2 . 
+ 
+ 
+ To formalise this supervision, consider a ground-truth instance 𝐠 k \mathbf{g}_{\rm k} and its corresponding query set 
+ 
+
+ 
+ 
+ 𝒬 k = { 𝐪 i | | 𝒫 ⁡ ( 𝐦 i ) ∩ 𝒫 ⁡ ( 𝐠 k ) | | 𝒫 ⁡ ( 𝐦 i ) | > 0.5 } , \mathcal{Q}_{\rm k}=\bigl\{\,\mathbf{q}_{\rm i}\bigm|\tfrac{\lvert\mathcal{P}(\mathbf{m}_{\rm i})\cap\mathcal{P}(\mathbf{g}_{\rm k})\rvert}{\lvert\mathcal{P}(\mathbf{m}_{\rm i})\rvert}>0.5\bigr\}, 
+ 
+ (7) 
+ 
+ where 𝒫 ⁡ ( ⋅ ) \mathcal{P}(\cdot) denotes the pixel-set of a mask 𝐦 i \mathbf{m}_{\rm i} and its corresponding query 𝐪 i \mathbf{q}_{\rm i} . We then enforce consistency across these fragments via 
+ 
+
+ 
+ 
+ L 1 : N = ∑ k = 1 N gt ∑ 𝐪 i ∈ 𝒬 k ℓ ( f ( 𝐪 i ) , 𝐲 k ) . L_{\rm 1:N}\;=\;\sum_{k=1}^{\rm N_{\rm gt}}\;\sum_{\mathbf{q}_{\rm i}\in\mathcal{Q}_{\rm k}}\ell\bigl(f(\mathbf{q}_{\rm i}),\mathbf{y}_{\rm k}\bigr). 
+ 
+ (8) 
+ 
+ where ℓ \ell is the loss and 𝐲 k \mathbf{y}_{\rm k} denotes the ground-truth.
+However, as shown in Tab.  8 , naively replacing the original one-to-one loss with L 1 : N L_{\rm 1:N} leads to a consistent drop in segmentation accuracy. Our experiments demonstrate that this modification erodes the model’s capacity to select the highest-quality fragment, which is supported by the self-attention mechanism. To satisfy both objectives, we configure the decoder in two distinct branches. In the first branch we enable self-attention and employ standard one-to-one supervision in order to preserve fragment selection capability. In the second branch we disable self-attention and apply one-to-many supervision in order to strengthen robustness across diverse fragments. Notably, this dual-branch mechanism is active only during training and incurs no additional computational cost at inference time. 
+ 
+ 
+ 
+ 3.5 Loss Functions 
+
+ 
+ Our framework is trained end-to-end by minimising: 
+ 
+
+ 
+ 
+ ℒ = ℒ seg + β ltm ​ ℒ ltm + β agg ​ ℒ agg , \mathcal{L}=\mathcal{L}_{\rm seg}+\beta_{\rm ltm}\,\mathcal{L}_{\rm ltm}+\beta_{\rm agg}\,\mathcal{L}_{\rm agg}, 
+ 
+ (9) 
+ 
+ where the scalars β ∗ \beta_{\rm*} weight the contribution of each term. 
+ 
+ 
+ Segmentation loss ℒ seg \mathcal{L}_{\rm seg} . 
+The dual-decoder architecture described in Sec.  3.4 yields three sub-losses: 
+ 
+
+ 
+ 
+ ℒ seg = ℒ 1 : 1 + λ ℒ 1 : N + γ ℒ bg , \mathcal{L}_{\rm seg}=\mathcal{L}_{\rm 1:1}+\lambda\,\mathcal{L}_{\rm 1:N}+\gamma\,\mathcal{L}_{\rm bg}, 
+ 
+ (10) 
+ 
+ where ℒ 1 : 1 \mathcal{L}_{\rm 1:1} enforces one-to-one assignment, ℒ 1 : N \mathcal{L}_{\rm 1:N} ensures consistency across masks through multi-target supervision , and L bg L_{\rm bg} penalizes background masks. 
+ 
+ 
+ Long-term memory loss ℒ ltm \mathcal{L}_{\rm ltm} . 
+We introduce a matrix y ij y_{\rm ij} , where y ij = 1 y_{\rm ij}=1 if query q i q_{\rm i} and track t j t_{\rm j} refer to the same ground-truth instance, and y ij = 0 y_{\rm ij}=0 otherwise. We compute a one-to-one assignment π ∗ \pi^{*} by applying the Hungarian algorithm to the cost matrix − log ⁡ M ^ ij -\log\widehat{M}_{\rm ij} . The matching loss becomes 
+ 
+
+ 
+ 
+ ℒ match = − 1 N t ∑ ( i , j ) ∈ π ∗ log M ^ ij . \mathcal{L}_{\rm match}=-\frac{1}{N_{\rm t}}\sum_{(\rm i,\rm j)\in\pi^{*}}\log\widehat{M}_{\rm ij}. 
+ 
+ (11) 
+ 
+ To generate the sigmoid gate C ij C_{\rm ij} for confidence we add 
+ 
+
+ 
+ 
+ ℒ conf = − 1 N t ​ N t − 1 ∑ i , j [ y ij log C ij + ( 1 − y ij ) log ( 1 − C ij ) ] . \mathcal{L}_{\rm conf}=-\frac{1}{N_{\rm t}N_{\rm t-1}}\sum_{\rm i,\rm j}\bigl[y_{\rm ij}\log C_{\rm ij}+(1-y_{\rm ij})\log(1-C_{\rm ij})\bigr]. 
+ 
+ (12) 
+ 
+ The full long-term memory loss is then 
+ 
+
+ 
+ 
+ ℒ ltm = ℒ match + β conf ​ ℒ conf , \mathcal{L}_{\rm ltm}=\mathcal{L}_{\rm match}+\beta_{\rm conf}\,\mathcal{L}_{\rm conf}, 
+ 
+ (13) 
+ 
+ 
+ 
+ Mask-aggregation loss ℒ agg \mathcal{L}_{\rm agg} . 
+To supervise the affinity predictor in LMI, we employ binary cross-entropy over positive pairs 𝒫 \mathcal{P} and negative pairs 𝒩 \mathcal{N} : 
+ 
+
+ 
+ 
+ ℒ agg = − 1 | 𝒫 | ∑ ( i , j ) ∈ 𝒫 log A ij − 1 | 𝒩 | ∑ ( i , j ) ∈ 𝒩 log ( 1 − A ij ) . \mathcal{L}_{\rm agg}=-\frac{1}{|\mathcal{P}|}\sum_{(\rm i,\rm j)\in\mathcal{P}}\log A_{\rm ij}-\frac{1}{|\mathcal{N}|}\sum_{(\rm i,\rm j)\in\mathcal{N}}\log\bigl(1-A_{\rm ij}\bigr). 
+ 
+ (14) 
+ 
+ Pairs whose masks overlap a ground-truth instance by over 50 % are positive, all others are negative. 
+ 
+ 
+ 
+ 
+ 4 Experiments 
+
+ 
+ 4.1 Experiment Settings 
+
+ 
+ Following our baseline ESAM  Xu et al. (2024a) , we begin by training a single-view perception model on ScanNet(200)-25k, a subset of ScanNet200  Rozenberszki et al. (2022) with RGB-D frames. Then we fine-tune it on RGB-D sequences with full loss functions and randomly sample 8 RGB-D frames per scene at each training step. For the optimization settings, we use an AdamW optimizer with a learning rate of 0.0001 and a weight decay of 0.05 and the batch size is set to 4. All experiments are conducted using PyTorch on a single NVIDIA Tesla A100 GPU.
+Our experiments are conducted on ScanNet  Dai et al. (2017) , ScanNet200  Rozenberszki et al. (2022) , SceneNN  Hua et al. (2016) , and 3RScan  Wald et al. (2019) datasets. 
+ 
+ 
+ Table 1 : Class-agnostic 3D instance segmentation results of different methods on ScanNet200 dataset. 
+ 
+ 
+ Method 
+ Present at 
+ Type 
+ VFM 
+ AP 
+ AP 50 
+ AP 25 
+ FPS 
+ 
+ SAMPro3D  Xu et al. (2023) 
+ 3DV’2025 
+ Offline 
+ SAM 
+ 18.0 
+ 32.8 
+ 56.1 
+ – 
+ 
+ Open3DIS  Nguyen et al. (2024) 
+ CVPR’2024 
+ Offline 
+ GroundedSAM 
+ 34.6 
+ 43.1 
+ 48.5 
+ – 
+ 
+ SAI3D  Yin et al. (2024) 
+ CVPR’2024 
+ Offline 
+ SemanticSAM 
+ 28.2 
+ 47.2 
+ 67.9 
+ – 
+ 
+ SAM3D  Yang et al. (2023) 
+ ICCVW’2023 
+ Online 
+ SAM 
+ 20.2 
+ 35.7 
+ 55.5 
+ 0.4 
+ 
+ ESAM  Xu et al. (2024a) 
+ ICLR’2025 
+ Online 
+ SAM 
+ 42.2 
+ 63.7 
+ 79.6 
+ 0.7 
+ 
+ AutoSeg3D (Ours) 
+ - 
+ Online 
+ SAM 
+ 45.5 
+ 66.7 
+ 81.0 
+ 0.7 
+ 
+ ESAM-E 
+ ICLR’2025 
+ Online 
+ FastSAM 
+ 43.4 
+ 65.4 
+ 80.9 
+ 10.6 
+ 
+ AutoSeg3D (Ours) 
+ - 
+ Online 
+ FastSAM 
+ 46.2 
+ 67.9 
+ 81.7 
+ 10.1 
+ 
+ 
+ 
+ Table 2 : 3D instance segmentation results of different methods on ScanNet and SceneNN datasets. ∗ denotes represent the results we reproduced following the official released config. 
+ 
+ 
+ 
+ 
+ 
+ Method 
+ 
+ 
+ 
+ 
+ Present at 
+ 
+ 
+ 
+ 
+ Type 
+ 
+ ScanNet 
+ SceneNN 
+ 
+ AP 
+ AP 50 
+ AP 25 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ TD3D  Zhao et al. (2024) 
+ ICME’2024 
+ Offline 
+ 46.2 
+ 71.1 
+ 81.3 
+ – 
+ – 
+ – 
+ 
+ Oneformer3D  Kolodiazhnyi et al. (2024) 
+ CVPR’2024 
+ Offline 
+ 59.3 
+ 78.8 
+ 86.7 
+ – 
+ – 
+ – 
+ 
+ INS-Conv  Liu et al. (2022) 
+ CVPR’2022 
+ Online 
+ – 
+ 57.4 
+ – 
+ – 
+ – 
+ – 
+ 
+ TD3D-MA  Zhao et al. (2024) 
+ ICME’2024 
+ Online 
+ 39.0 
+ 60.5 
+ 71.3 
+ 26.0 
+ 42.8 
+ 59.2 
+ 
+ ESAM  Xu et al. (2024a) ∗ 
+ ICLR’2025 
+ Online 
+ 41.6 
+ 59.6 
+ 75.2 
+ 30.3 
+ 47.6 
+ 63.4 
+ 
+ AutoSeg3D (Ours) 
+ - 
+ Online 
+ 43.4 
+ 62.5 
+ 77.4 
+ 33.1 
+ 52.6 
+ 63.8 
+ 
+ 
+ 
+ 
+ 4.2 Comparison with State-of-the-arts 
+
+ 
+ Results on ScanNet200 of Class-agnostic Setting. Tab.  1 details the class-agnostic results on ScanNet200, demonstrating the superiority of our approach over existing state-of-the-art methods. Specifically, when SAM serves as the 2D segmentation model, our method achieves gains of 3.3 in AP, 3.0 in AP 50 , and 1.4 in AP 25 compared to the recent ESAM  Xu et al. (2024a) . The consistent performance improvements, even with a more lightweight 2D segmentation model such as FastSAM  Zhao et al. (2023) , underscore the effectiveness and generalizability of our method. 
+ 
+ 
+ Results on ScanNet and SceneNN. Following the experimental setup of ESAM  Xu et al. (2024a) , Tab.  2 reports the results of our method, which is trained on ScanNet and subsequently evaluated on both ScanNet and SceneNN to assess its generalization performance. The notable improvements across multiple evaluation metrics and datasets strongly demonstrate the effectiveness and generalizability of our approach. Specifically, our method achieves significant gains of 1.8 in AP, 2.9 in AP 50 , and 2.2 in AP 25 on ScanNet evaluation compared to ESAM. 
+ 
+ 
+ Results on SceneNN and 3RScan. Tab.  3 reports the results of our method, trained on ScanNet200 and evaluated on SceneNN and 3RScan, which again demonstrate its strong generalization capabilities. Our approach surpasses previous methods, achieving significantly higher AP 50 and AP 25 scores. This underscores the effectiveness and adaptability of our method for robotic applications. 
+ 
+ 
+ Table 3 : Results of transferring different methods trained on ScanNet200 to SceneNN and 3RScan. “-E” indicates using FastSAM instead of SAM for 2D segmentation.
+ 
+ 
+ 
+ 
+ 
+ 
+ Method 
+ 
+ 
+ 
+ 
+ Present at 
+ 
+ 
+ 
+ 
+ Type 
+ 
+ ScanNet200 → \rightarrow SceneNN 
+ ScanNet200 → \rightarrow 3RScan 
+ 
+ AP 
+ AP 50 
+ AP 25 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ SAMPro3D  Xu et al. (2023) 
+ 3DV’2025 
+ Offline 
+ 12.6 
+ 25.8 
+ 53.2 
+ 3.9 
+ 8.0 
+ 21.0 
+ 
+ Open3DIS  Nguyen et al. (2024) 
+ CVPR’2024 
+ Offline 
+ 18.2 
+ 32.2 
+ 48.9 
+ 9.5 
+ 21.8 
+ 47.0 
+ 
+ SAI3D  Yin et al. (2024) 
+ CVPR’2024 
+ Offline 
+ 18.6 
+ 34.7 
+ 65.7 
+ 8.1 
+ 16.9 
+ 37.0 
+ 
+ SAM3D  Yang et al. (2023) 
+ ICCVW’2023 
+ Online 
+ 15.1 
+ 30.0 
+ 51.8 
+ 6.2 
+ 13.0 
+ 33.9 
+ 
+ ESAM  Xu et al. (2024a) 
+ ICLR’2025 
+ Online 
+ 28.8 
+ 52.2 
+ 69.3 
+ 14.1 
+ 31.2 
+ 59.6 
+ 
+ AutoSeg3D (Ours) 
+ - 
+ Online 
+ 29.7 
+ 53.6 
+ 71.9 
+ 16.0 
+ 32.4 
+ 60.7 
+ 
+ ESAM-E  Xu et al. (2024a) 
+ ICLR’2025 
+ Online 
+ 28.6 
+ 50.4 
+ 71.0 
+ 13.9 
+ 29.4 
+ 58.8 
+ 
+ AutoSeg3D (Ours) 
+ - 
+ Online 
+ 30.2 
+ 54.1 
+ 72.8 
+ 16.8 
+ 34.3 
+ 61.0 
+ 
+ 
+ 
+ 
+ 4.3 Ablation Studies and Further Analysis 
+
+ 
+ Table 4 : Component-wise ablation. 
+ 
+ 
+ 
+ LTM 
+ STM 
+ LMI 
+ ICMS 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ ① 
+ – 
+ – 
+ – 
+ – 
+ 41.6 
+ 62.9 
+ 78.7 
+ 
+ ② 
+ ✓ 
+ – 
+ – 
+ – 
+ 44.1 
+ 65.8 
+ 80.7 
+ 
+ ③ 
+ – 
+ ✓ 
+ – 
+ – 
+ 42.9 
+ 63.8 
+ 80.0 
+ 
+ ④ 
+ ✓ 
+ ✓ 
+ – 
+ – 
+ 44.8 
+ 66.7 
+ 81.0 
+ 
+ ⑤ 
+ ✓ 
+ ✓ 
+ – 
+ ✓ 
+ 45.6 
+ 66.9 
+ 81.2 
+ 
+ ⑥ 
+ ✓ 
+ ✓ 
+ ✓ 
+ – 
+ 45.5 
+ 67.0 
+ 81.3 
+ 
+ ⑦ 
+ ✓ 
+ ✓ 
+ ✓ 
+ ✓ 
+ 46.2 
+ 67.9 
+ 81.7 
+ 
+ 
+ 
+ Component-wise Ablation. 
+To further investigate the effects of our designs, we conduct an ablation studies on the ScanNet200. As depicted in Tab.  4 , the introduction of long-term memory obtains gains of 2.5 and 2.9 in AP and AP 50 
+(② v ​ s . vs. ①), because of its effectiveness in instance association. The integrating of short-term memory enhances our model’s ability to capture positional and content details from previous frames, resulting in performance improvements of 1.3 and 0.9 in AP and AP 50 respectively (③ v ​ s . vs. ①). ⑤ and ⑥ proves the effectiveness of components in the proved spatial consistency learning. The synergistic combination of all proposed elements constitutes an effective tracking-centric 3D segmentation framework, as in ⑦. 
+ 
+ 
+ Table 5 : Ablation for LTM. 
+ 
+ 
+ 
+ Strategy 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ ① 
+ w/o LTM 
+ 43.2 
+ 64.8 
+ 80.4 
+ 
+ ② 
+ + Geometric 
+ 43.7 
+ 65.4 
+ 80.5 
+ 
+ ③ 
+ + Appearance 
+ 45.0 
+ 66.5 
+ 81.3 
+ 
+ ④ 
+ + Confidence 
+ 45.5 
+ 67.2 
+ 81.5 
+ 
+ ⑤ 
+ + Recall 
+ 46.2 
+ 67.9 
+ 81.7 
+ 
+ 
+ 
+ Long-Term Memory. 
+As shown in Tab.  5 , compared to the baseline without LTM, adding geometric and appearance cues leads to steady gains (② v ​ s . vs. ①). Incorporating confidence estimation brings a notable boost, while further combining the recall mechanism achieves the highest scores, with AP increasing from 43.2 to 46.2 (+3.0), AP 50 from 64.8 to 67.9 (+3.1), and AP 25 from 80.4 to 81.7 (+1.3) (⑤ v ​ s . vs. ①). The recall and confidence strategies enable the model to effectively handle challenging cases such as long-term occlusions and ambiguous matches, resulting in more reliable temporal consistency throughout the sequence. 
+ 
+ 
+ Table 6 : Ablation for STM. 
+ 
+ 
+ 
+ Strategy 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ ① 
+ w/o STM 
+ 44.7 
+ 66.4 
+ 81.3 
+ 
+ ② 
+ + cross 
+ 45.1 
+ 66.5 
+ 81.2 
+ 
+ ③ 
+ + distance 
+ 45.8 
+ 67.5 
+ 81.6 
+ 
+ ④ 
+ + scale 
+ 46.2 
+ 67.9 
+ 81.7 
+ 
+ 
+ 
+ Short-Term Memory. 
+As shown in Tab.  6 , starting from the baseline without STM, solely introducing cross-frame attention brings limited improvement due to potential noise from irrelevant associations (② v ​ s . vs. ①). By further incorporating our distance-aware attention, which gates memory updates based on instance centroid distances, we observe a clear performance boost (③ v ​ s . vs. ①). Equipped with query-specific receptive-field scales, the final STM boosts AP from 44.7 to 46.2 (+1.5), AP 50 from 66.4 to 67.9 (+1.5), and AP 25 from 81.3 to 81.7 (+0.4) (④ v ​ s . vs. ①). These results demonstrate that explicitly modeling spatial proximity and adaptive receptive fields effectively suppresses noisy associations and enhances instance update accuracy in dynamic scenes. 
+ 
+ 
+ Figure 2 : Visualization of segmentation results on ScanNet200 dataset. 
+ 
+ 
+ Table 7 : Ablation for LMI. 
+ 
+ 
+ 
+ Strategy 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ ① 
+ w/o LMI 
+ 45.6 
+ 66.9 
+ 81.0 
+ 
+ ② 
+ train and infer. 
+ 44.5 
+ 66.1 
+ 80.4 
+ 
+ ③ 
+ infer. only 
+ 46.2 
+ 67.9 
+ 81.7 
+ 
+ 
+ 
+ Learning-Based Mask Integration. 
+As shown in Tab.  7 , applying Learning-Based Mask Integration (LMI) only during inference yields the best performance, improving AP from 45.6 to 46.2 (+0.6), AP 50 from 66.9 to 67.9 (+1.0) (③ v ​ s . vs. ①). By contrast, incorporating LMI during training degrades performance, as early-stage inaccuracies introduce false mask fusions that hinder model convergence (② v ​ s . vs. ①). 
+ 
+ 
+ Table 8 : Ablation of ICMS. 
+ 
+ 
+ 
+ Strategy 
+ TopK 
+ AP 
+ AP 50 
+ AP 25 
+ 
+ ① 
+ w/o ICMS 
+ – 
+ 45.5 
+ 67.0 
+ 81.3 
+ 
+ ② 
+ single-branch 
+ 4 
+ 44.2 
+ 65.8 
+ 80.6 
+ 
+ ③ 
+ dual-branch 
+ 2 
+ 46.2 
+ 67.4 
+ 81.4 
+ 
+ ④ 
+ dual-branch 
+ 4 
+ 46.2 
+ 67.9 
+ 81.7 
+ 
+ ⑤ 
+ dual-branch 
+ 6 
+ 46.1 
+ 67.3 
+ 81.3 
+ 
+ ⑥ 
+ dual-branch 
+ 8 
+ 46.1 
+ 67.2 
+ 81.4 
+ 
+ 
+ 
+ Instance Consistency Mask Supervision. 
+As shown in Tab.  8 , introducing Instance Consistency Mask Supervision (IMCS) with dual branches and TopK=4 achieves the best performance, improving AP from 45.5 to 46.2 (+0.7) (④ v ​ s . vs. ①). Here, setting K=4 indicating chosing the four masks exhibiting the highest similarity scores when compared to the ground truth of one object. By contrast, the single-branch configuration incurs a substantial drop in all metrics, underscoring the importance of combining one-to-one and one-to-many supervision signals. 
+ 
+ 
+ Qualitative Analysis. We present a qualitative analysis conducted on the ScanNet validation set, with illustrative examples provided in Fig.  2 . These results further substantiate the superior instance segmentation capabilities of our proposed model. The visualizations demonstrate that our model not only accurately segments target objects but also effectively rectifies over-segmented masks. 
+ 
+ 
+ 
+ 
+ 5 Conclusion and Limitation 
+
+ 
+ Conclusion. In this paper, we present a novel, tracking-centric framework for online, real-time, and fine-grained 3D instance segmentation. By recasting the task as continuous instance tracking, our approach integrates Long-Term Memory for robust identity propagation, Short-Term Memory for immediate temporal context, and Spatial Consistency Learning to suppress over-segmentation. Extensive experiments on multiple benchmarks demonstrate that our lightweight system achieves state-of-the-art accuracy while maintaining real-time efficiency. Limitation. Both our and previous methods do not explicitly model relative motion of moving objects. We leave this for future research. 
+ 
+ 
+ 
+ References 
+
+ 
+ [1] 
+ A. Kirillov, E. Mintun, N. Ravi, H. Mao, C. Rolland, L. Gustafson, T. Xiao, S. Whitehead, A. C. Berg, W. Lo, et al. (2023) 
+ 
+ Segment anything .
+ 
+ In Proceedings of the IEEE/CVF international conference on computer vision ,
+ 
+ pp. 4015–4026 .
+ 
+ Cited by: §1 ,
+ §2 ,
+ §3.4 .
+ 
+ [2] 
+ F. Zeng, B. Dong, Y. Zhang, T. Wang, X. Zhang, and Y. Wei (2022) 
+ 
+ Motr: end-to-end multiple-object tracking with transformer .
+ 
+ In European conference on computer vision ,
+ 
+ pp. 659–675 .
+ 
+ Cited by: §1 .
+ 
+ [3] 
+ T. Meinhardt, A. Kirillov, L. Leal-Taixe, and C. Feichtenhofer (2022) 
+ 
+ Trackformer: multi-object tracking with transformers .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 8844–8854 .
+ 
+ Cited by: §1 .
+ 
+ [4] 
+ Y. Wang, Z. Xu, X. Wang, C. Shen, B. Cheng, H. Shen, and H. Xia (2021) 
+ 
+ End-to-end video instance segmentation with transformers .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 8741–8750 .
+ 
+ Cited by: §1 .
+ 
+ [5] 
+ X. Lin, T. Lin, Z. Pei, L. Huang, and Z. Su (2022) 
+ 
+ Sparse4d: multi-view 3d object detection with sparse spatial-temporal fusion .
+ 
+ arXiv preprint arXiv:2211.10581 .
+ 
+ Cited by: §1 .
+ 
+ [6] 
+ X. Xu, H. Chen, L. Zhao, Z. Wang, J. Zhou, and J. Lu (2024) 
+ 
+ Embodiedsam: online segment any 3d thing in real time .
+ 
+ arXiv preprint arXiv:2408.11811 .
+ 
+ Cited by: §1 ,
+ §2 ,
+ §3.4 ,
+ §3.4 ,
+ §4.1 ,
+ §4.2 ,
+ §4.2 ,
+ Table 1 ,
+ Table 2 ,
+ Table 3 ,
+ Table 3 .
+ 
+ [7] 
+ D. Rozenberszki, O. Litany, and A. Dai (2022) 
+ 
+ Language-grounded indoor 3d semantic segmentation in the wild .
+ 
+ In European Conference on Computer Vision ,
+ 
+ pp. 125–141 .
+ 
+ Cited by: §1 ,
+ §4.1 .
+ 
+ [8] 
+ A. Dai, A. X. Chang, M. Savva, M. Halber, T. Funkhouser, and M. Nießner (2017) 
+ 
+ Scannet: richly-annotated 3d reconstructions of indoor scenes .
+ 
+ In Proceedings of the IEEE conference on computer vision and pattern recognition ,
+ 
+ pp. 5828–5839 .
+ 
+ Cited by: §1 ,
+ §4.1 .
+ 
+ [9] 
+ B. Hua, Q. Pham, D. T. Nguyen, M. Tran, L. Yu, and S. Yeung (2016) 
+ 
+ Scenenn: a scene meshes dataset with annotations .
+ 
+ In 2016 fourth international conference on 3D vision (3DV) ,
+ 
+ pp. 92–101 .
+ 
+ Cited by: §1 ,
+ §4.1 .
+ 
+ [10] 
+ J. Wald, A. Avetisyan, N. Navab, F. Tombari, and M. Nießner (2019) 
+ 
+ Rio: 3d object instance re-localization in changing indoor environments .
+ 
+ In Proceedings of the IEEE/CVF International Conference on Computer Vision ,
+ 
+ pp. 7658–7667 .
+ 
+ Cited by: §1 ,
+ §4.1 .
+ 
+ [11] 
+ C. Jia, Y. Yang, Y. Xia, Y. Chen, Z. Parekh, H. Pham, Q. Le, Y. Sung, Z. Li, and T. Duerig (2021) 
+ 
+ Scaling up visual and vision-language representation learning with noisy text supervision .
+ 
+ In International conference on machine learning ,
+ 
+ pp. 4904–4916 .
+ 
+ Cited by: §2 .
+ 
+ [12] 
+ A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, et al. (2021) 
+ 
+ Learning transferable visual models from natural language supervision .
+ 
+ In International conference on machine learning ,
+ 
+ pp. 8748–8763 .
+ 
+ Cited by: §2 .
+ 
+ [13] 
+ T. Ren, Y. Chen, Q. Jiang, Z. Zeng, Y. Xiong, W. Liu, Z. Ma, J. Shen, Y. Gao, X. Jiang, et al. (2024) 
+ 
+ Dino-x: a unified vision model for open-world object detection and understanding .
+ 
+ arXiv preprint arXiv:2411.14347 .
+ 
+ Cited by: §2 .
+ 
+ [14] 
+ M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec, V. Khalidov, P. Fernandez, D. Haziza, F. Massa, A. El-Nouby, et al. (2023) 
+ 
+ Dinov2: learning robust visual features without supervision .
+ 
+ arXiv preprint arXiv:2304.07193 .
+ 
+ Cited by: §2 .
+ 
+ [15] 
+ F. Li, H. Zhang, P. Sun, X. Zou, S. Liu, C. Li, J. Yang, L. Zhang, and J. Gao (2024) 
+ 
+ Segment and recognize anything at any granularity .
+ 
+ In European Conference on Computer Vision ,
+ 
+ pp. 467–484 .
+ 
+ Cited by: §2 .
+ 
+ [16] 
+ N. Mu, A. Kirillov, D. Wagner, and S. Xie (2022) 
+ 
+ Slip: self-supervision meets language-image pre-training .
+ 
+ In European conference on computer vision ,
+ 
+ pp. 529–544 .
+ 
+ Cited by: §2 .
+ 
+ [17] 
+ S. Bai, K. Chen, X. Liu, J. Wang, W. Ge, S. Song, K. Dang, P. Wang, S. Wang, J. Tang, et al. (2025) 
+ 
+ Qwen2. 5-vl technical report .
+ 
+ arXiv preprint arXiv:2502.13923 .
+ 
+ Cited by: §2 .
+ 
+ [18] 
+ J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat, et al. (2023) 
+ 
+ Gpt-4 technical report .
+ 
+ arXiv preprint arXiv:2303.08774 .
+ 
+ Cited by: §2 .
+ 
+ [19] 
+ Y. Yang, X. Wu, T. He, H. Zhao, and X. Liu (2023) 
+ 
+ Sam3d: segment anything in 3d scenes .
+ 
+ arXiv preprint arXiv:2306.03908 .
+ 
+ Cited by: §2 ,
+ Table 1 ,
+ Table 3 .
+ 
+ [20] 
+ R. Chen, Y. Liu, L. Kong, X. Zhu, Y. Ma, Y. Li, Y. Hou, Y. Qiao, and W. Wang (2023) 
+ 
+ Clip2scene: towards label-efficient 3d scene understanding by clip .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 7020–7030 .
+ 
+ Cited by: §2 .
+ 
+ [21] 
+ A. Takmaz, E. Fedele, R. W. Sumner, M. Pollefeys, F. Tombari, and F. Engelmann (2023) 
+ 
+ Openmask3d: open-vocabulary 3d instance segmentation .
+ 
+ arXiv preprint arXiv:2306.13631 .
+ 
+ Cited by: §2 ,
+ §2 .
+ 
+ [22] 
+ Y. Yin, Y. Liu, Y. Xiao, D. Cohen-Or, J. Huang, and B. Chen (2024) 
+ 
+ Sai3d: segment any instance in 3d scenes .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 3292–3302 .
+ 
+ Cited by: §2 ,
+ Table 1 ,
+ Table 3 .
+ 
+ [23] 
+ J. Hou, A. Dai, and M. Nießner (2019) 
+ 
+ 3d-sis: 3d semantic instance segmentation of rgb-d scans .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 4421–4430 .
+ 
+ Cited by: §2 .
+ 
+ [24] 
+ H. Thomas, C. R. Qi, J. Deschaud, B. Marcotegui, F. Goulette, and L. J. Guibas (2019) 
+ 
+ Kpconv: flexible and deformable convolution for point clouds .
+ 
+ In Proceedings of the IEEE/CVF international conference on computer vision ,
+ 
+ pp. 6411–6420 .
+ 
+ Cited by: §2 .
+ 
+ [25] 
+ L. Hui, L. Tang, Y. Shen, J. Xie, and J. Yang (2022) 
+ 
+ Learning superpoint graph cut for 3d instance segmentation .
+ 
+ Advances in Neural Information Processing Systems 35 , pp. 36804–36817 .
+ 
+ Cited by: §2 .
+ 
+ [26] 
+ Z. Liang, Z. Li, S. Xu, M. Tan, and K. Jia (2021) 
+ 
+ Instance segmentation in 3d scenes using semantic superpoint tree networks .
+ 
+ In Proceedings of the IEEE/CVF international conference on computer vision ,
+ 
+ pp. 2783–2792 .
+ 
+ Cited by: §2 .
+ 
+ [27] 
+ J. Schult, F. Engelmann, A. Hermans, O. Litany, S. Tang, and B. Leibe (2023) 
+ 
+ Mask3d: mask transformer for 3d semantic instance segmentation .
+ 
+ In 2023 IEEE International Conference on Robotics and Automation (ICRA) ,
+ 
+ pp. 8216–8223 .
+ 
+ Cited by: §2 .
+ 
+ [28] 
+ C. Choy, J. Gwak, and S. Savarese (2019) 
+ 
+ 4d spatio-temporal convnets: minkowski convolutional neural networks .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 3075–3084 .
+ 
+ Cited by: §2 .
+ 
+ [29] 
+ L. Han, T. Zheng, L. Xu, and L. Fang (2020) 
+ 
+ Occuseg: occupancy-aware 3d instance segmentation .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 2940–2949 .
+ 
+ Cited by: §2 .
+ 
+ [30] 
+ Q. Hu, B. Yang, L. Xie, S. Rosa, Y. Guo, Z. Wang, N. Trigoni, and A. Markham (2020) 
+ 
+ Randla-net: efficient semantic segmentation of large-scale point clouds .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 11108–11117 .
+ 
+ Cited by: §2 .
+ 
+ [31] 
+ S. Fan, Q. Dong, F. Zhu, Y. Lv, P. Ye, and F. Wang (2021) 
+ 
+ SCF-net: learning spatial contextual features for large-scale point cloud segmentation .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 14504–14513 .
+ 
+ Cited by: §2 .
+ 
+ [32] 
+ W. Wang, R. Yu, Q. Huang, and U. Neumann (2018) 
+ 
+ Sgpn: similarity group proposal network for 3d point cloud instance segmentation .
+ 
+ In Proceedings of the IEEE conference on computer vision and pattern recognition ,
+ 
+ pp. 2569–2578 .
+ 
+ Cited by: §2 .
+ 
+ [33] 
+ J. Sun, C. Qing, J. Tan, and X. Xu (2023) 
+ 
+ Superpoint transformer for 3d scene instance segmentation .
+ 
+ In Proceedings of the AAAI Conference on Artificial Intelligence ,
+ 
+ Vol. 37 , pp. 2393–2401 .
+ 
+ Cited by: §2 .
+ 
+ [34] 
+ J. McCormac, A. Handa, A. Davison, and S. Leutenegger (2017) 
+ 
+ Semanticfusion: dense 3d semantic mapping with convolutional neural networks .
+ 
+ In 2017 IEEE International Conference on Robotics and automation (ICRA) ,
+ 
+ pp. 4628–4635 .
+ 
+ Cited by: §2 .
+ 
+ [35] 
+ G. Narita, T. Seno, T. Ishikawa, and Y. Kaji (2019) 
+ 
+ Panopticfusion: online volumetric semantic mapping at the level of stuff and things .
+ 
+ In 2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) ,
+ 
+ pp. 4205–4212 .
+ 
+ Cited by: §2 .
+ 
+ [36] 
+ S. Huang, Z. Ma, T. Mu, H. Fu, and S. Hu (2021) 
+ 
+ Supervoxel convolution for online 3d semantic segmentation .
+ 
+ ACM Transactions on Graphics (TOG) 40 ( 3 ), pp. 1–15 .
+ 
+ Cited by: §2 .
+ 
+ [37] 
+ J. Zhang, C. Zhu, L. Zheng, and K. Xu (2020) 
+ 
+ Fusion-aware point convolution for online semantic 3d scene segmentation .
+ 
+ In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition ,
+ 
+ pp. 4534–4543 .
+ 
+ Cited by: §2 .
+ 
+ [38] 
+ L. Liu, T. Zheng, Y. Lin, K. Ni, and L. Fang (2022) 
+ 
+ Ins-conv: incremental sparse convolution for online 3d segmentation .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 18975–18984 .
+ 
+ Cited by: §2 ,
+ Table 2 .
+ 
+ [39] 
+ Y. Tang, J. Zhang, Y. Lan, Y. Guo, D. Dong, C. Zhu, and K. Xu (2025) 
+ 
+ OnlineAnySeg: online zero-shot 3d segmentation by visual foundation model guided 2d mask merging .
+ 
+ arXiv preprint arXiv:2503.01309 .
+ 
+ Cited by: §2 .
+ 
+ [40] 
+ X. Xu, C. Xia, Z. Wang, L. Zhao, Y. Duan, J. Zhou, and J. Lu (2024) 
+ 
+ Memory-based adapters for online 3d scene perception .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 21604–21613 .
+ 
+ Cited by: §2 .
+ 
+ [41] 
+ R. P. Rao (2024) 
+ 
+ A sensory–motor theory of the neocortex .
+ 
+ Nature neuroscience 27 ( 7 ), pp. 1221–1235 .
+ 
+ Cited by: §3.1 .
+ 
+ [42] 
+ M. A. Lynch (2004) 
+ 
+ Long-term potentiation and memory .
+ 
+ Physiological reviews 84 ( 1 ), pp. 87–136 .
+ 
+ Cited by: §3.1 .
+ 
+ [43] 
+ R. C. O’Reilly, R. Bhattacharyya, M. D. Howard, and N. Ketz (2014) 
+ 
+ Complementary learning systems .
+ 
+ Cognitive science 38 ( 6 ), pp. 1229–1248 .
+ 
+ Cited by: §3.1 .
+ 
+ [44] 
+ L. R. Squire, L. Genzel, J. T. Wixted, and R. G. Morris (2015) 
+ 
+ Memory consolidation .
+ 
+ Cold Spring Harbor perspectives in biology 7 ( 8 ), pp. a021766 .
+ 
+ Cited by: §3.1 .
+ 
+ [45] 
+ Y. Dudai, A. Karni, and J. Born (2015) 
+ 
+ The consolidation and transformation of memory .
+ 
+ Neuron 88 ( 1 ), pp. 20–32 .
+ 
+ Cited by: §3.1 .
+ 
+ [46] 
+ M. Xu, X. Yin, L. Qiu, Y. Liu, X. Tong, and X. Han (2023) 
+ 
+ Sampro3d: locating sam prompts in 3d for zero-shot scene segmentation .
+ 
+ arXiv preprint arXiv:2311.17707 .
+ 
+ Cited by: Table 1 ,
+ Table 3 .
+ 
+ [47] 
+ P. Nguyen, T. D. Ngo, E. Kalogerakis, C. Gan, A. Tran, C. Pham, and K. Nguyen (2024) 
+ 
+ Open3dis: open-vocabulary 3d instance segmentation with 2d mask guidance .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 4018–4028 .
+ 
+ Cited by: Table 1 ,
+ Table 3 .
+ 
+ [48] 
+ J. Zhao, D. Liu, L. T. Yang, R. Zhao, Z. Wang, and Z. Li (2024) 
+ 
+ TD3D: tensor-based discrete diffusion process for 3d shape generation .
+ 
+ In 2024 IEEE International Conference on Multimedia and Expo (ICME) ,
+ 
+ pp. 1–6 .
+ 
+ Cited by: Table 2 ,
+ Table 2 .
+ 
+ [49] 
+ M. Kolodiazhnyi, A. Vorontsova, A. Konushin, and D. Rukhovich (2024) 
+ 
+ Oneformer3d: one transformer for unified point cloud segmentation .
+ 
+ In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+ 
+ pp. 20943–20953 .
+ 
+ Cited by: Table 2 .
+ 
+ [50] 
+ X. Zhao, W. Ding, Y. An, Y. Du, T. Yu, M. Li, M. Tang, and J. Wang (2023) 
+ 
+ Fast segment anything .
+ 
+ arXiv preprint arXiv:2306.12156 .
+ 
+ Cited by: §4.2 .
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ 
+ 
+ L
+ A 
+ T
+ E 
+ 
+ xml 
+ 
+ .
+ 
+ 
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ 
+ Click the "Report Issue" ( 
+ 
+ ) button, located in the page header. 
+ 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ 
+ 
+ 
+ 
+ 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ 
+ 
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

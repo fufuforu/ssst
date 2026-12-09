@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "ranks": 8,
+  "delayed_rank_start": true,
+  "common_fresh_decision": true,
+  "common_resume_receipt": true,
+  "common_complete_receipt": true,
+  "stale_started_without_checkpoint_still_rejected": true,
+  "actual_helper_imported": true
+}

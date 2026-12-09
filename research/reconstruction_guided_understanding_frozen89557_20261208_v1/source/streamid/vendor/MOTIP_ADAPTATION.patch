@@ -1,0 +1,31 @@
+--- official/MOTIP/id_decoder.py
++++ streamid/vendor/motip/id_decoder.py
+@@ -9,2 +9,2 @@
+-from models.misc import _get_clones, label_to_one_hot
+-from models.ffn import FFN
++from .misc import _get_clones, label_to_one_hot
++from .ffn import FFN
+@@ -53,5 +53 @@
+-        # Prepare others for rel pe:
+-        t_idxs = torch.arange(self.rel_pe_length, dtype=torch.int64)
+-        curr_t_idxs, traj_t_idxs = torch.meshgrid([t_idxs, t_idxs])
+-        self.rel_pos_map = (curr_t_idxs - traj_t_idxs)      # [curr_t_idx, traj_t_idx] -> rel_pos, like [1, 0] = 1
+-        pass
++        # Adapter: compute relative ages directly; do not allocate O(L^2) lookup.
+@@ -121,11 +117,5 @@
+-        # Prepare for rel PE:
+-        self.rel_pos_map = self.rel_pos_map.to(trajectory_features.device)
+-        rel_pe_idx_pairs = torch.stack([
+-            torch.stack(
+-                torch.meshgrid([_unknown_times_flatten[_], _trajectory_times_flatten[_]]), dim=-1
+-            )
+-            for _ in range(len(_trajectory_times_flatten))
+-        ], dim=0)       # (B*G, T*N of curr, T*N of traj, 2)
+-        rel_pe_idx_pairs = rel_pe_idx_pairs.to(trajectory_features.device)
+-        rel_pe_idxs = self.rel_pos_map[rel_pe_idx_pairs[..., 0], rel_pe_idx_pairs[..., 1]]      # (B*G, T_curr, T_traj)
+-        pass
++        # Adapter: equivalent to official lookup for supported ages. Saturate
++        # longer histories at the last learned age, without dropping objects.
++        rel_pe_idxs = (_unknown_times_flatten[:, :, None] -
++                       _trajectory_times_flatten[:, None, :]).clamp(
++                           min=0, max=self.rel_pe_length - 1).long()

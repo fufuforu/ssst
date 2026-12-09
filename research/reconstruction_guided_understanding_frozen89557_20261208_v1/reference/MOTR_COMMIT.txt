@@ -1,0 +1,1 @@
+megvii-research/MOTR HEAD8690da3392159635ca37c31975126acf40220724; officialREADME/model/QIM and paper read2026-12-08

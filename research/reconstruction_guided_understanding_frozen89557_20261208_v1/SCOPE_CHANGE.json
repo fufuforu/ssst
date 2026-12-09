@@ -1,0 +1,14 @@
+{
+  "previous_job": 90134,
+  "previous_training_discarded": true,
+  "all_original_frozen": true,
+  "only_new_modules_train": true,
+  "base89557": true,
+  "frozen_identity": "RIA_B0c",
+  "U0_updates": 0,
+  "U1_U2_U3_updates": 500,
+  "decoder_backward_to_new_module_required": true,
+  "short_budget": true,
+  "original_budget_not_reused": true,
+  "reason": "User wants quick feasibility validation, not full training"
+}

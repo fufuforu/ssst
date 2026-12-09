@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "base_checkpoint_sha256": "3c14205e702b505b73db0ea6348ed6ab9db0090fe333581dc61ebd1d9574a062",
+  "B0c_sha256": "7535af376f2678c0a6ba12eb795362f0fac9d0de9090b5d21bc5645793db51f2",
+  "teacher_sha256": "0ef9e440589da4f60445b463aec2174321ecc070cfe7939b14150e2bb0a5ed29",
+  "pair_sha256": "0f130b5e958e377b3e8c9ce3dd2b0afec738b513ab210f8b62da16ed00eb01a7",
+  "manifest_sha256": "f573d3cdc5fe461a2ea160b05003e9fae7881b59d583fe515af6aad22ab23fb6",
+  "LPIPS_vgg_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+  "LPIPS_linear_sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+  "LPIPS_cache_hardlinked": true,
+  "python_syntax_files": 115,
+  "writes_within": "/space/mawb/reconstruction_guided_understanding_20261208_v1"
+}

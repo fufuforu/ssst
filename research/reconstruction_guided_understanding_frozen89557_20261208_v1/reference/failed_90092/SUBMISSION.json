@@ -1,0 +1,25 @@
+{
+  "job": 90046,
+  "submitted": "2026-12-08T09:54:44.201178+08:00",
+  "root": "/space/mawb/reconstruction_guided_understanding_20261208_v1",
+  "partition": "a6000,3090,4090",
+  "GPUs": 8,
+  "nodes": 1,
+  "nice": 10000,
+  "variants": [
+    "U0",
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "train_updates_per_variant": 4172,
+  "evaluation_windows_per_variant": 1860,
+  "order": "runtime gate -> all4 three-step gates -> verify -> U0 train/eval -> U1 train/eval -> U2 train/eval -> U3 train/eval -> summary -> publication snapshot",
+  "single_allocation_common_hardware": true,
+  "GPU_verified": false,
+  "training_verified": false,
+  "retokenization_job_unchanged": 90041,
+  "acceptance_snapshot": "             JOBID          PARTITION                     NAME    STATE       TIME               NODELIST(REASON)\n             90046    a6000,3090,4090             UGO_pipeline  PENDING       0:00                         (None)\n",
+  "polling_stopped": true,
+  "source_seal_sha256": "219fd7d3559c25cf8fb988fd00a23da4d4aeaeaa856320c45829bb12d72c1747"
+}

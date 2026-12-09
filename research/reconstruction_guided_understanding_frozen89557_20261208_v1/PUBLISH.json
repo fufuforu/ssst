@@ -1,0 +1,22 @@
+{
+  "branch": "research/reconstruction-guided-understanding-20261208",
+  "all_original_parameters_frozen": true,
+  "source_seal_sha256": "0547be8ab36220650f94e912216c81e702347c749abeca5618420987bed8de52",
+  "old_job90134": "cancelled by user scope change",
+  "GPUs": 8,
+  "server_root": "/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1",
+  "GPU_verified": false,
+  "only_trainable": "objects.history_guidance.*",
+  "updates": {
+    "U1": 500,
+    "U0": 0,
+    "U2": 500,
+    "U3": 500
+  },
+  "repository": "fufuforu/ssst",
+  "job": 90261,
+  "base": "Original89557+B0c,no finetunedU0 inheritance",
+  "acceptance": "PENDING",
+  "partition": "3090,4090",
+  "polling_stopped": true
+}

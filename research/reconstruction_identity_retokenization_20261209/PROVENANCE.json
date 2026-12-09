@@ -1,33 +1,49 @@
 {
-  "branch": "research/reconstruction-identity-retokenization-20261209",
-  "ria_parent_commit": "40cd02dc88e851ec86535e701d307fd0e6492d66",
-  "ria_result_state": "COMPLETED and independently reviewed",
-  "ria_server_root": "/space/mawb/ria_20261207_retry1",
-  "retoken_source_root": "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry3",
-  "retoken_job": 90244,
-  "retoken_job_state": "PENDING at single publication check",
+  "jobs": [
+    90244,
+    90261
+  ],
+  "states_at_bounded_check": {
+    "90244": "PENDING / Priority",
+    "90261": "PENDING / Priority"
+  },
+  "source_roots": [
+    "/space/mawb/object_aware_retokenization_frozen_89557_20261208_retry3",
+    "/space/mawb/reconstruction_guided_understanding_frozen89557_20261208_v1"
+  ],
   "joint_training_performed": false,
   "original_experiment_sources_modified": false,
+  "corrects_commit": "b19557c577374109339ee30d67ca644d335277a2",
   "core_reader_files": [
     {
-      "path": "research/ria_20261207_v1/source/streamid/ria_identity.py",
-      "sha256": "d75ba045668d06b2a69c8d942e168e731e549dda417e15d0122f141e5952b706",
-      "bytes": 8722
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/source/streamid/history_understanding.py",
+      "sha256": "686e7bf2d78e6181f471cdf5ec9542ba4bac5a4e69d866a17d0ea60d6ed281a6",
+      "bytes": 8175
     },
     {
-      "path": "research/ria_20261207_v1/ria_common.py",
-      "sha256": "9dd2eecc5dbeef4234abad576b4df59af388687c6a1415e6fa7f52445c6a0a8f",
-      "bytes": 3620
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/ugo_model.py",
+      "sha256": "3d9d4fc217c5dd80c52245f65bc1faddba693a81e7051c85e570388cb9e0a432",
+      "bytes": 3447
     },
     {
-      "path": "research/ria_20261207_v1/source/streamid/model.py",
-      "sha256": "b1d0a2c472fb1ec26650a21c9c78aebcad394d8456e28ee927114e48243b0af5",
-      "bytes": 7401
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/source/streamid/objects.py",
+      "sha256": "98556a0f01577699a075b26904ce93d799a84e0c119b8e3dff2971f358865000",
+      "bytes": 10572
     },
     {
-      "path": "research/ria_20261207_v1/train_ria.py",
-      "sha256": "b6e5b9b7cafc0e69b601ae588e3cad4d579247e92881ab8ca30aa83086455742",
-      "bytes": 10913
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/common.py",
+      "sha256": "7505c5d7e37a0e62c33a52c8596ae60db47e1cb62057e29ae4aca4bdfed9ac66",
+      "bytes": 3304
+    },
+    {
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/train.py",
+      "sha256": "cc9c86f897298d5c47ed4d09d0cbe04aa301dad92a2c2c01b3de52480bf9a5b2",
+      "bytes": 12193
+    },
+    {
+      "path": "research/reconstruction_guided_understanding_frozen89557_20261208_v1/evaluate.py",
+      "sha256": "06dd021a76e948116389fd43391a072ad0d8d50167d5c7204fe111e930d53662",
+      "bytes": 9265
     },
     {
       "path": "research/object_aware_retokenization_frozen_89557_20261208_retry3/source/streamid/retokenization.py",

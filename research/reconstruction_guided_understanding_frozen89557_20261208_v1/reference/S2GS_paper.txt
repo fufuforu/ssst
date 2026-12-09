@@ -1,0 +1,959 @@
+S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding
+                          and Reconstruction
+
+
+     Renhe Zhang 1 Yuyang Tan 1 Jingyu Gong 1 Zhizhong Zhang 1 Lizhuang Ma 1 Yuan Xie 1 Xin Tan 1
+
+                                                                                                                                                   140
+                        Abstract                                                        2.5                                 SIU3R
+                                                                                                                                                   120
+                                                                                                                                                                 SIU3R             OOM
+                                                                                                                            Ours                                 Ours
+
+
+
+
+                                                                   Inference time (s)
+                                                                                        2.0
+                                                                                                                                                   100
+     Existing offline feed-forward methods for joint
+
+
+
+
+                                                                                                                                       VRAM (GB)
+                                                                                        1.5                          OOM                           80
+     scene understanding and reconstruction on long                                     1.0                                                        60
+     image streams often perform global computa-                                                                                                   40
+                                                                                        0.5
+     tion over an ever-growing set of past observa-                                                                                                20
+                                                                                        0.0
+                                                                                                                                                    0
+     tions, causing runtime and GPU memory to in-                                             2   4   8    16 32 64 128 256 512 1024                     2   4    8      16 32 64 128 256 512 1024
+                                                                                                          Number of views                                             Number of views
+     crease rapidly with sequence length. We pro-
+     pose Streaming Semantic Gaussian Splatting                      Figure 1. Comparison of current-frame inference time and GPU
+     (S2GS), a strictly causal and incremental frame-                memory usage between S2GS (Ours) and the recent advanced joint
+     work that builds a 3D Gaussian semantic field                   reconstruction and understanding method, SIU3R(Xu et al., 2025),
+                                                                     under varying sequence lengths in the online setting.
+     from image streams without accessing future
+     frames or reprocessing historical observations.
+     S2GS continuously updates scene geometry, ap-
+     pearance, and instance-level semantics through                   in jointly modeling geometry, appearance, and semantics for
+     a geometry–semantic decoupled dual-backbone                      3D reconstruction and scene understanding, enabling down-
+     design. The geometry branch performs causal                      stream applications such as robotic perception (Gong et al.,
+     modeling for incremental Gaussian updates, while                 2021; Shorinwa et al., 2024; Li et al., 2025b), AR/VR (Jiang
+     the semantic branch leverages a 2D foundation                    et al., 2024; Gong et al., 2026; Zhang et al., 2026), and dig-
+     vision model and a query-driven decoder to pre-                  ital twins (Craig, 2013; Jin et al., 2025). However, most
+     dict masks and identity embeddings. Query-                       existing approaches remain offline-global in the sense that,
+     level contrastive alignment and lightweight on-                  as new frames arrive, they repeatedly recompute cross-frame
+     line association with an instance memory fur-                    interactions over the growing history. While effective for
+     ther stabilize temporal identities. Experiments                  short sequences, this paradigm scales poorly: both runtime
+     show that S2GS matches or outperforms strong                     and memory typically grow rapidly with the number of
+     offline baselines, while substantially improving                 views, hindering long-horizon online scenarios. As shown
+     long-horizon scalability: it processes over 1,000                in Figure 1, even on an H200 GPU equipped with 140 GB of
+     frames with much slower runtime and GPU mem-                     VRAM, SIU3R (Xu et al., 2025) still encounters an out-of-
+     ory growth, whereas offline global-processing                    memory (OOM) after processing approximately 80 frames,
+     baselines typically run out of memory at around                  exposing a fundamental limitation of current joint model-
+     80 frames under the same setting. Project Page:                  ing paradigms under long input streams. This phenomenon
+     https://stdcoutzrh.github.io/projects/s2gs/.                     indicates that, for long-running online systems, there is an
+                                                                      urgent need for an incremental modeling approach that does
+                                                                      not require repeatedly reprocessing historical frames.
+1. Introduction                                                       Meanwhile, recent advances (Li et al., 2025c; Huang et al.,
+Recently, feed-forward methods (Xu et al., 2025; Sun et al.,          2025; Wang et al., 2025b; Lan et al., 2025; Zhuo et al.,
+2025; Tian et al., 2025) built upon 3D Gaussian Splatting             2025; Yuan et al., 2026) in streaming reconstruction have
+(3DGS) (Kerbl et al., 2023) have made substantial progress            demonstrated better time and memory scalability. However,
+                                                                      most existing approaches remain limited to streaming mod-
+  1
+    East China Normal University. Correspondence to: Xin Tan          eling of geometry and appearance, lacking semantic scene
+<xtan@cs.ecnu.edu.cn>.                                                understanding and instance-level, decomposable represen-
+Proceedings of the 43 rd International Conference on Machine          tations, and thus falling short for downstream applications
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026          that require both reconstruction and understanding. More
+by the author(s).                                                     fundamentally, in real-world online scenarios, inputs arrive
+
+                                                               1
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+sequentially over time and the system must update its state            achieves performance on par with or better than strong
+and produce outputs on the fly. This naturally imposes a               offline baselines, while significantly outperforming of-
+causal constraint on online joint reconstruction and under-            fline global paradigms in scalability with respect to se-
+standing: at each time step, the model can only rely on                quence length, in terms of both inference runtime and
+the current observation and a persistent state accumulated             GPU memory growth.
+from the past, without access to future information or global
+corrections via reprocessing historical frames. Under this          2. Related Work
+constraint, how to incorporate stable and temporally consis-
+tent semantic understanding while preserving the scalability        Feed-Forward 3D Reconstruction and Simultaneous Un-
+of streaming inference remains an open problem. Based on            derstanding. Scene-by-scene optimization–based recon-
+the above gaps, we revisit online joint 3D reconstruction and       struction paradigms (e.g., NeRF (Mildenhall et al., 2021)
+semantic understanding for long input streams, and propose          and 3DGS (Kerbl et al., 2023)) can deliver high-quality
+Streaming Semantic Gaussian Splatting (S2GS). S2GS is               rendering, but optimizing a single scene often takes min-
+designed to match the operating characteristics of real-world       utes to hours, making them ill-suited for real-time appli-
+online systems: without repeatedly reprocessing historical          cations. Recent feed-forward reconstruction approaches
+frames, it incrementally maintains scene geometry, appear-          have substantially accelerated the reconstruction process:
+ance, and an instance-aware semantic field, thereby unifying        both Gaussian-based methods (Charatan et al., 2024; Chen
+streaming reconstruction and semantic understanding within          et al., 2024; Ye et al., 2024; Jiang et al., 2025) and point-
+a single framework.                                                 map–based methods (Wang et al., 2024; Leroy et al., 2024;
+                                                                    Wang et al., 2025a; Yang et al., 2025) demonstrate improved
+S2GS addresses two core challenges in strictly causal on-
+                                                                    efficiency. However, most of these works focus primarily
+line joint modeling: (i) maintaining stable geometry with-
+                                                                    on recovering geometry and appearance, lacking semantic
+out future-view corrections, and (ii) preserving temporally
+                                                                    embeddings for representation, which limits their ability
+consistent instance identities under view-dependent seman-
+                                                                    to further understand and parse the content of 3D environ-
+tic observations. To this end, we adopt reprocessing-free
+                                                                    ments. More recent work has begun to jointly address scene
+streaming state updates and combine geometry–semantic
+                                                                    understanding and 3D reconstruction. Uni3R (Sun et al.,
+decoupling with identity stabilization mechanisms tailored
+                                                                    2025) and Uniforward (Tian et al., 2025) embed semantic
+for long-horizon inference, thereby enabling online joint
+                                                                    features into Gaussian points, enabling zero-shot 3D seman-
+reconstruction and understanding. Our contributions are
+                                                                    tic segmentation with arbitrary text prompts. SIU3R (Xu
+summarized as follows:
+                                                                    et al., 2025), meanwhile, uses learnable queries to endow
+1. We propose S2GS, a strictly causal and reprocessing-free         the model with 3D understanding capability. IGGT (Li
+   framework for online joint 3D reconstruction and scene           et al., 2025a) proposes an end-to-end unified Transformer
+   understanding, which incrementally maintains scene ge-           that learns 3D geometry and instance-level semantics from
+   ometry, appearance, and an instance-level semantic field.        2D images, enabling instance-aware 3D scene understand-
+2. We introduce a geometry–semantic decoupled dual-                 ing. Despite their ability to predict geometry/appearance
+   backbone design tailored for streaming inference: the            and semantic information simultaneously, these approaches
+   geometry stream performs frame-wise causal aggrega-              largely follow an offline feed-forward paradigm: given an
+   tion under geometric priors for stable scene maintenance,        image sequence, they repeatedly encode, match, and glob-
+   while the semantic stream independently extracts per-            ally optimize over the entire sequence (including historical
+   frame multi-scale features using a 2D foundation model,          frames) to obtain consistent reconstruction and semantic
+   preventing geometric update noise from corrupting se-            results. This paradigm is feasible for short to medium se-
+   mantic representations.                                          quences, but its computation and memory costs often grow
+3. We propose streaming-specific semantic and identity sta-         rapidly with the number of views, directly hindering scal-
+   bilization mechanisms: during training, query-level con-         ability to long sequences, large-scale scenes, and online
+   trastive alignment improves cross-frame consistency, and         real-time settings.
+   during inference, a lightweight instance-memory asso-            Online 3D Reconstruction of Image Streams. The stream-
+   ciation reduces ID switches; additionally, we introduce          ing paradigm offers a more scalable route for 3D reconstruc-
+   a lightweight query semantic projector with distillation         tion. In dense 3D geometric reconstruction, several represen-
+   to align queries to a vision–language semantic space, en-        tative works have advanced along this line: Spann3R (Wang
+   abling language-conditioned query retrieval and online           & Agapito, 2024) augments DUSt3R (Wang et al., 2024)
+   open-vocabulary segmentation.                                    with a memory-enhanced module to strengthen multi-view
+4. Across multiple joint reconstruction-and-understanding           geometric fusion, while CUT3R (Wang et al., 2025b) adopts
+   benchmarks and long-horizon online settings, S2GS                an RNN-like (Zaremba et al., 2014) incremental architec-
+
+
+                                                                2
+              S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Table 1. Comparison of S2GS with prior feed-forward paradigms           forwarding historical observations, and (iii) instance-level
+for 3D reconstruction and scene understanding. CS: causal stream-
+ing inference without using future frames; RF: reprocessing-
+                                                                        semantic understanding under scalable long-horizon set-
+free updates without repeatedly forwarding historical frames; IS:       tings. To make these capability trade-offs explicit, Table 1
+instance-level semantics; SS: streaming scalability.                    summarizes representative feed-forward paradigms from
+                                                                        this perspective. S2GS is positioned to combine the desir-
+ Method Category                            CS RF IS        SS          able properties: it performs causal, reprocessing-free online
+                                                                        updates from RGB-only uncalibrated streams, while main-
+ Offline joint methods                      ✗    ✗     ✓    ✗
+                                                                        taining instance-level semantics with scalable long-horizon
+ Streaming point recon. only                ✓    ✓     ✗    ✓
+                                                                        inference.
+ Streaming GS recon. only                   ✓    ✓     ✗    ✓
+ S2GS (Ours)                                ✓    ✓     ✓    ✓
+                                                                        3. Method
+                                                                        3.1. Overview and Online Setting
+ture that processes unstructured inputs step by step, en-
+abling streaming inference. Going further, STream3R (Lan                We consider online 3D reconstruction and instance-level
+et al., 2025) and StreamVGGT (Zhuo et al., 2025) formu-                 semantic understanding from an uncalibrated RGB video
+late streaming 3D reconstruction as a decoder-only causal               stream I = {It }Tt=1 , where It ∈ R3×H×W . S2GS oper-
+Transformer task and leverage KV caching and causal at-                 ates under a strictly causal setting: at time t, the model
+tention to achieve scalable online reconstruction over long             processes only the current frame It together with persistent
+image sequences. For novel view synthesis, StreamGS (Li                 states accumulated from previous steps, without reprocess-
+et al., 2025c) proposes an online generalizable 3D GS recon-            ing historical frames. The model maintains a persistent
+struction method for uncalibrated image streams, enabling               3D Gaussian scene representation and an instance-aware
+efficient, continuous, high-fidelity reconstruction without             semantic state, enabling scalable long-horizon streaming
+per-scene optimization. Although the above methods have                 inference. As illustrated in Figure 2, S2GS decouples ge-
+made notable progress in streaming geometric modeling or                ometry and semantics into two streams: a causal geometry
+view synthesis, they mostly focus on geometry or appear-                stream for incremental reconstruction and a semantic stream
+ance modeling itself and do not yet fully address the joint             for per-frame prediction and identity maintenance.
+modeling of semantic information in streaming scene re-
+construction. In contrast, we propose an incremental frame-             3.2. Causal Transformer for 3D Gaussian Regression
+work for joint scene and semantic reconstruction, which                 Causal Transformer with online state. Following prior
+updates geometric structure and semantic representations                designs (Wang et al., 2025a; Lan et al., 2025), each frame
+online as new images arrive, without repeatedly performing              is encoded into visual tokens (Oquab et al., 2023) and pro-
+forward passes over historical observations. This enables               cessed by a causal Transformer encoder. Causality is en-
+unified modeling of scene geometry and semantics while                  forced by a temporal attention mask that restricts tokens at
+maintaining efficient streaming inference. Online 3D recon-             time t to attend only to the history prefix {1, . . . , t}:
+struction has also been extensively studied in the SLAM                                            (
+literature (Zhu et al., 2022; Matsuki et al., 2024; Li et al.,                                       0,      τ ≤ t,
+2024; Deng et al., 2025; Hu & Han, 2025; Sandström et al.,                               Mt,τ =                                    (1)
+                                                                                                     −∞, τ > t.
+2025). SLAM-based methods represent another important
+paradigm for online reconstruction, typically relying on                This design allows parallel processing of training clips while
+explicit pose tracking, keyframe management, bundle ad-                 remaining equivalent to an autoregressive causal model. At
+justment, or map optimization to incrementally update the               inference, key/value tensors from past frames are cached and
+scene. While these optimization-based procedures improve                reused, enabling efficient long-horizon streaming without
+mapping accuracy, they may introduce additional computa-                re-forwarding previous inputs.
+tional overhead and limit reconstruction efficiency on long             Incremental 3D Gaussian construction. Under the causal
+image streams or dense Gaussian maps. In contrast, S2GS                 constraint, the Transformer aggregates information from
+follows a feed-forward streaming paradigm, updating geom-               {Iτ }τ ≤t to form geometry features Ht . We attach three
+etry, appearance, and instance-level semantics in a single-
+                                                                        lightweight heads to predict a dense depth map D̂t , cam-
+pass incremental manner without repeatedly performing
+                                                                        era parameters P̂t , and per-pixel Gaussian attributes Ât .
+global computation over historical observations.
+                                                                        To stabilize online reconstruction, we follow (Sun et al.,
+Paradigm Comparison and Positioning. The above feed-                    2025; Jiang et al., 2025) and distill geometric supervi-
+forward lines of work differ mainly in whether they sup-                sion from a strictly causal pretrained 3D foundation model
+port (i) causal streaming inference without accessing future            (teacher) (Lan et al., 2025). Specifically, at each time step
+frames, (ii) reprocessing-free updates without repeatedly               t, the teacher provides pseudo depth D̃t and pseudo cam-
+
+                                                                    3
+                   S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+                                                                                                                                                                                       Output
+                                                      3D Foundation Model                 ❄                         Incremental 3D
+                                                                                                              Gaussian and Semantic Field                                               NVS
+     t=1
+
+
+
+
+                                                                                                                                                                                                      …
+                                          Causal Transformer
+                                                                 ℒ!"#$"%%
+                                                                                                                                                                                       Semantic
+
+
+
+
+                                                                                                                                                                                                      …
+                                               Encoder
+                                                                                Camera
+                                                                                 Head
+                                                                                                                                                     Splat
+    t=2
+
+
+
+
+                                                                                                                                                                                       Instance
+                                                                                 Depth
+
+
+
+
+                                                                                                                                                                                                      …
+                                                                                 Head
+
+                                                                                                                                                                                       Panoptic
+                                                                                Gaussian
+
+
+
+
+                                                                                                                                                                                                      …
+                                                                                 Head
+
+
+
+
+                                                                                                                    …
+
+
+
+                                                                                                                                       …
+    t=3
+
+
+
+
+                                                2D Foundation                         Training only: Instance
+               …
+
+
+
+
+                                                    Model                   ❄      Embedding Contrastive Learning                                    Pixel Aligned
+                                                                                                                                                Semantic Lifting （2D→3D)
+        Uncalibrated &
+        Unposed Stream                         View-independent                                                                                                                     Inference: Online
+         Input Images                                                                      Pull Away   Push Close                                                                    Instance Tracker
+                                                Query Decoder
+                                                                                                                                       t=1                 t=2
+                                                                                         ℒ"#                                                                                  t=3
+                                                                                                                                       MB t=1              MB t=2             MB t=3
+                                                          t=1 t=2 t=3 …                                                                                                                     Initialization
+
+                                                                                                                                                                                       …
+                                                                                                                             Inst. 1             Inst. 1            Inst. 1
+                                                Inst. 1              …
+              Query Embedding.                                                                                               Inst. 2             Inst. 2            Inst. 2
+                                                Inst. 2              …                                                                                                                        Momentum
+                                                                                                                             Inst. 3             Inst. 3            Inst. 3                    Update
+     Same shape indicates the same instance.    Inst. 3              …
+
+
+
+Figure 2. Overview of S2GS. S2GS processes an uncalibrated and unposed RGB image stream in a strictly causal manner. A causal
+Transformer encoder, guided by geometric priors from a 3D foundation model, predicts camera parameters, depth, and Gaussian attributes
+to incrementally construct 3D Gaussian representation. A decoupled semantic stream leverages a 2D foundation model and a query-driven
+decoder to produce per-view semantic and instance predictions. Query-level contrastive learning and an online instance memory bank
+(MB) stabilize instance identities over time. Semantic confidence is lifted to the 3D Gaussian field and decoded via splatting, enabling
+unified novel view synthesis, semantic segmentation, instance segmentation, and panoptic segmentation without revisiting past frames.
+
+
+era/pose P̃t . We supervise the student by (i) an ℓ2 loss on                                               mask-classification decoder (Cheng et al., 2022). At each
+depth over valid pixels and (ii) a Huber loss on the camera                                                time step, a fixed set of learnable queries attends to the cur-
+parameters, encouraging the predicted geometry (depth and                                                  rent frame to produce per-frame masks, class scores, and
+camera) to remain consistent with the teacher. With the                                                    query embeddings:
+distilled D̂t and P̂t , we back-project pixels to obtain pixel-                                                                         
+                                                                                                                                                 (m)
+                                                                                                                                                      
+aligned 3D Gaussian centers, and combine them with the                                                                      Qt = Dec Q0 , {Ft } .                      (3)
+predicted attributes Ât :
+                                                                                                           The resulting query embeddings Qt serve as identity de-
+                                                                                                         scriptors for subsequent instance association.
+                  Gt = BackProj D̂t , P̂t                           ⊕ Ât .                    (2)
+                                                                                                           Online Instance Stabilization via Query-level Con-
+The resulting Gaussians are incrementally accumulated into                                                 trastive Learning. During training, we align predicted
+a persistent global scene representation and used for differ-                                              queries to ground-truth instances independently for each
+entiable rendering.                                                                                        frame using Hungarian (Kuhn, 1955) matching and apply
+                                                                                                           supervised contrastive learning to the aligned query embed-
+                                                                                                           dings. This encourages embeddings corresponding to the
+3.3. Online Instance Tracking and Semantic
+                                                                                                           same physical instance across frames to form compact clus-
+     Stabilization
+                                                                                                           ters, while separating different instances. Concretely, let zi
+Decoupled Semantic Stream with Query-based Segmen-                                                         denote a normalized query embedding with instance label
+tation. To prevent interference from geometric updates,                                                    yi , and let P(i) = {p ̸= i | yp = yi } be the positive set for
+semantic representation learning is decoupled from geo-                                                    anchor i. We optimize the supervised contrastive loss:
+metric modeling. Each incoming frame It is encoded by                                                                 |Z|
+a frozen 2D vision foundation model (Tschannen et al.,                                                                X    −1 X         exp(z⊤i zp /τ )
+                                                                                                                Lcl =            log P           ⊤ z /τ )
+                                                                                                                                                          ,                                                  (4)
+2025) to extract robust semantic features. A lightweight
+                                                                                                                      i=1
+                                                                                                                          |P(i)|       a̸=i exp(zi a
+                                                                                                                                             p∈P(i)
+adapter (Chen et al., 2022) converts these features into multi-
+scale representations, which are consumed by a query-based                                                 where τ is a temperature hyper-parameter and anchors with
+
+                                                                                                       4
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+|P(i)| = 0 are ignored.                                             where Cs denotes the SigLIP2 embedding dimension. Dur-
+                                                                    ing training, we freeze the semantic decoder and optimize
+At inference, per-frame predictions are associated with a
+                                                                    only the projector parameters θ. To provide a semantic
+lightweight instance memory bank using cosine similarity
+                                                                    teacher signal, we apply the predicted mask mt,n to the
+and bipartite matching:
+                                                                    input image and encode the masked region using the frozen
+                  Ati,k = cos(zti , z̄t−1                           SigLIP2 image encoder, yielding a normalized teacher em-
+                                      k ),               (5)
+                                                                    bedding vt,n . We then align the projected query embedding
+where zti denotes a normalized query embedding and z̄t−1            ut,n with vt,n using a cosine regression loss, so that pro-
+                                                        k
+is the prototype embedding of an existing instance. Matched         jected queries become directly comparable to SigLIP2 text
+prototypes are updated via exponential moving average:              embeddings.
+                                                                    Stabilizing distillation under momentum-updated
+             z̄tk = Norm (1 − α)z̄t−1  + α zti ,
+                                              
+                                  k                      (6)
+                                                                    queries. At inference, queries are updated across frames
+yielding temporally consistent instance identities under            via momentum to improve instance-level stability, which
+streaming inference.                                                induces temporal variations in query embeddings. To make
+                                                                    the projection robust to such dynamics, we enforce instance-
+2D-to-3D Semantic Lifting. Per-frame semantic and in-               level semantic invariance during training: supervised query-
+stance predictions are lifted into the 3D domain by assigning       level contrastive learning encourages embeddings corre-
+them to pixel-aligned 3D Gaussians. Semantic attributes             sponding to the same physical instance across frames to
+are treated analogously to appearance attributes and fused          form a compact cluster, and during distillation we randomly
+through differentiable Gaussian splatting, naturally aggre-         aggregate via weighted averaging same-instance queries
+gating multi-view evidence based on geometry and visibility.        from different views and distill the aggregated embedding
+The resulting 3D semantic field can be rendered from arbi-          toward the same SigLIP2 (Tschannen et al., 2025) teacher
+trary viewpoints, producing temporally and view-consistent          representation. This explicitly accounts for embedding drift
+semantic and instance predictions.                                  induced by momentum updates at test time.
+                                                                    Language-driven query retrieval. At test time, given a
+3.4. Language-driven Open-vocabulary Segmentation
+                                                                    text description r, we obtain a normalized text embedding
+Following SIU3R (Xu et al., 2025), we formulate language-           er using the SigLIP2 (Tschannen et al., 2025) text encoder
+driven segmentation as language-conditioned query retrieval         and compute cosine similarity with the projected queries,
+to support open-vocabulary segmentation. The key differ-
+                                                                           st,n = cos(ut,n , er ),   n⋆ = arg max st,n .    (8)
+ence is that SIU3R operates in an offline multi-view setting,                                                   n
+where queries are jointly updated via omnidirectional cross-        We return the corresponding mask mt,n⋆ as the segmenta-
+view attention, implicitly aggregating observations of the          tion result.
+same instance across viewpoints and yielding temporally
+consistent instance semantics without explicit cross-frame
+alignment or post-processing. In contrast, we focus on              4. Experiments
+streaming inference, where queries are generated per frame          4.1. Experimental Setup
+and updated online over time, making global multi-view
+interaction infeasible. Motivated by this discrepancy, we           Implementation Details. We train and validate on Scan-
+design a streaming-oriented language-conditioned query re-          Net (Dai et al., 2017), using the SIU3R (Xu et al., 2025)
+trieval mechanism that explicitly aligns the semantic space         preprocessed frames. The main difference lies in our long-
+and stabilizes temporal dynamics, enabling robust language          sequence sampling strategy. Instead of collecting more
+matching under continuously updated queries.                        context within a fixed viewpoint range, we construct stream-
+                                                                    ing sequences by progressively extrapolating the viewpoint:
+Query-to-semantic projection. Query embeddings Qt [n]               each context frame is sampled such that its viewpoint ex-
+from the semantic decoder are internal representations op-          tends beyond that of the previous frame, thereby contin-
+timized for mask prediction and instance association, and           uously expanding the viewing range over time. Detailed
+are not guaranteed to lie in the joint vision–language seman-       sequence construction, the IoU definition, and training set-
+tic space of 2D foundation vision model (Tschannen et al.,          tings are provided in the appendix.
+2025). To bridge this gap, we introduce a lightweight Query
+Semantic Projector gθ (·) that maps each per-frame query            Baselines and Metrics. Since there are currently no pub-
+embedding to the 2D foundation vision model (Tschannen              licly available online feed-forward 3DGS methods, we com-
+et al., 2025) embedding space:                                      pare against representative offline approaches, including
+                                                                    SIU3R (Xu et al., 2025), Uni3R (Sun et al., 2025), and
+                ut,n = gθ (Qt [n]) ∈ RCs ,               (7)        LSM (Fan et al., 2024). We also include widely used 2D
+
+                                                                5
+                S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Table 2. Comparison with feed-forward methods on the ScanNet (Dai et al., 2017) dataset under short-sequence inputs. “•”, “†”, and “⋆”
+denote reconstruction-only, understanding-only, and joint reconstruction-and-understanding methods, respectively.
+
+                                                          2 views                                         8 views
+  Method
+                                         PSNR↑ SSIM↑ mIoU↑ T-mIoU↑ T-SR↑ PSNR↑ SSIM↑ mIoU↑ T-mIoU↑ T-SR↑
+  • pixelSplat (Charatan et al., 2024)   24.76   0.804      -             -       -       -        -         -          -       -
+  • MVSplat (Chen et al., 2024)          23.63   0.784      -             -       -       -        -         -          -       -
+  • NoPoSplat (Ye et al., 2024)          25.27   0.811      -             -       -       -        -         -          -       -
+  † Mask2Former (Cheng et al., 2022)       -       -      47.32         42.11   90.17     -        -       45.85      31.93   66.55
+  † LSeg (Li et al., 2022)                 -       -      33.27           -       -       -        -       32.87        -       -
+  ⋆ LSM (Fan et al., 2024)               22.38   0.714    31.31           -       -       -        -         -          -       -
+  ⋆ Uni3R (Sun et al., 2025)             25.44   0.812    32.18           -       -     18.16    0.627     33.75        -       -
+  ⋆ SIU3R (Xu et al., 2025)              25.79   0.819    47.83         44.25   85.07   19.74    0.653     44.78      29.41   62.93
+  ⋆ S2GS (Ours)                          24.90   0.810    52.35         44.89   93.73   20.83    0.685     49.53      33.34   82.49
+                                                         14 views                                         32 views
+  Method
+                                         PSNR↑ SSIM↑ mIoU↑ T-mIoU↑ T-SR↑ PSNR↑ SSIM↑ mIoU↑ T-mIoU↑ T-SR↑
+  † Mask2Former (Cheng et al., 2022)       -       -      43.32         25.43   55.96     -        -       41.59      25.15   40.91
+  † LSeg (Li et al., 2022)                 -       -      29.17           -       -       -        -       30.46        -       -
+  ⋆ Uni3R (Sun et al., 2025)             16.36   0.583    31.31           -       -     16.74    0.593     32.17        -       -
+  ⋆ SIU3R (Xu et al., 2025)              17.29   0.591    37.38         27.37   50.18   17.82    0.629     39.98      29.39   41.24
+  ⋆ S2GS (Ours)                          19.68   0.645    46.64         30.19   76.50   19.92    0.665     48.95      30.01   62.39
+
+
+semantic segmentation baselines, LSeg (Li et al., 2022) and                 Table 3. Comparison under Long-sequence input views.
+Mask2Former (Cheng et al., 2022). In addition, we report
+results for reconstruction-only Gaussian splatting baselines,            Views Method PSNR↑ SSIM↑ T-mIoU↑ T-SR↑
+including pixelSplat (Charatan et al., 2024), MVSplat (Chen                      SIU3R       15.37       0.579       24.41    26.10
+et al., 2024), and NoPoSplat (Ye et al., 2024), which only                 64
+                                                                                 S2GS        18.71       0.638       26.71    45.91
+support two-view inputs and thus are evaluated under the
+2-view setting. For 3D reconstruction, we assess novel-view                      SIU3R       OOM         OOM         OOM      OOM
+                                                                          256
+synthesis quality using PSNR and SSIM. For 3D scene un-                          S2GS        16.37       0.581       20.46    21.37
+derstanding, we report per-frame semantic segmentation
+accuracy with mIoU, and cross-frame instance consistency
+using T-mIoU and T-SR. Detailed definitions of all metrics              Visual comparison. Figure 3 shows qualitative ScanNet
+are provided in the appendix.                                           results for novel view synthesis, semantic segmentation,
+                                                                        and instance tracking. We include two synthesis examples:
+4.2. Results.                                                           one with a small (early) viewpoint/temporal gap and one
+                                                                        with a larger (late) gap. Overall, S2GS yields sharper, more
+Quantitative Results. We evaluate S2GS on ScanNet (Dai
+                                                                        geometrically consistent renderings and more stable, tem-
+et al., 2017) and compare it with offline feed-forward base-
+                                                                        porally consistent semantic and instance predictions, while
+lines. As shown in Table 2, under the extremely sparse
+                                                                        baselines degrade with larger gaps.
+2-view setting, S2GS does not achieve the best PSNR/SSIM.
+This is expected, since offline baselines can exploit non-              Longer-sequence performance. Table 3 and Figure 4 show
+causal cross-view aggregation over the full input set to bet-           that for late-stage novel view synthesis, SIU3R (Xu et al.,
+ter resolve view ambiguity and occlusions when observa-                 2025) degrades at 64 views (blur and geometric instabil-
+tions are highly limited. In contrast, S2GS is designed for             ity) and fails at 256 views, while our method preserves
+streaming inputs and incrementally aggregates multi-view                sharper, more consistent renderings and still produces us-
+evidence as views arrive, without relying on global align-              able results. Overall, S2GS is more efficient and scalable
+ment. Consequently, it may be constrained by insufficient               for long-horizon streaming.
+geometric cues at only two views. Nevertheless, as the
+                                                                        Efficiency comparison under streaming input. Table 4
+number of input views increases (8/14/32), S2GS consis-
+                                                                        reports the per-frame latency (processing the current view
+tently improves and achieves strong performance in both
+                                                                        and updating the persistent state) and peak GPU memory
+reconstruction quality and temporal semantic/instance con-
+                                                                        (PGM) under online streaming input with different numbers
+sistency, highlighting its effectiveness in practical streaming
+                                                                        of views. Our method maintains low per-frame runtime
+multi-view regimes.
+                                                                        with only mild growth as the stream length increases, while
+
+                                                                    6
+              S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+      Context Inputs
+
+
+
+
+                                                                                                                             Novel View Synthesis
+                                                                                                                  Not
+                                                                                                                Support
+                                                                                                                  NVS
+           …
+
+
+                                                                                                                  Not
+                                                                                                                Support
+                                                                                                                  NVS
+
+
+
+
+                             GT           Ours              SIU3R             Uni3R             LSM        Mask2Former
+           …
+
+
+
+
+                                                                                                                             Semantic Segmentation
+           …
+           …
+
+
+
+
+                             GT           Ours              SIU3R             Uni3R             LSM         Mask2Former
+
+
+
+
+                                                                                                                             Instance Track
+                                  …                 …                      …                     …                  Not
+                                                                                                                 Support
+           …
+
+
+
+
+                                                                                                                 Instance
+                                                                                                                   Track
+                                  …                 …                       …                    …
+
+                               GT                  Ours                  SIU3R               Mask2Former      Uni3R/ LSM
+
+                                         Figure 3. Qualitative results on ScanNet dataset.
+
+
+    GT          Ours         SIU3R         GT           Ours                text query   Ours         SIU3R           LSeg
+                                                                                chair
+                                                                                desk
+
+
+
+
+           64-views input.               256-views input.
+                                                                                floor
+
+
+
+
+Figure 4. Late-stage novel view synthesis results under longer
+input streams.
+                                                                     Figure 5. Open-vocabulary language grounding with text queries.
+
+SIU3R (Xu et al., 2025) exhibits rapidly growing computa-
+tion and memory consumption.                                         our query-based design is more suitable for instance-centric
+                                                                     streaming, including cross-frame identity stabilization, on-
+Open-vocabulary language grounding results. We evalu-
+                                                                     line memory association, and panoptic reasoning. Thus, the
+ate open-vocabulary grounding with text queries and visual-
+                                                                     two designs represent different trade-offs.
+ize the results in Figure 5. As shown in Table 6, our method
+outperforms SIU3R (Xu et al., 2025) and LSeg (Li et al.,             Generalization evaluation. To comprehensively assess
+2022), producing more geometry-aligned masks with less               cross-dataset generalization, we conduct zero-shot experi-
+bleeding. We also compare with a direct pixel-wise feature           ments on ScanNet++ (Yeshwanth et al., 2023) and Replica
+lifting (PFL) baseline that lifts dense SigLIP2 (Tschannen           (Straub et al., 2019) : models are trained only on Scan-
+et al., 2025) features to 3D Gaussians. PFL obtains slightly         Net and directly transferred to the target datasets under the
+higher mIoU by preserving dense local semantics, while               32-view setting. The results are reported in Table 5. We
+
+                                                                 7
+              S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Table 4. Current-frame inference time and PGM under online             Table 6. mIoU of open-vocabulary language grounding from text
+streaming input.                                                       queries.
+
+                  SIU3R                       S2GS                        Method        S2GS         PFL        SIU3R        LSeg
+ Views
+         Time(s) ↓ PGM(GB) ↓ Time(s) ↓ PGM(GB) ↓                          mIoU          49.37       51.83       45.76        34.28
+ 16        0.26          6.14         0.10           6.68
+ 64        1.52         42.89         0.12           9.66              Table 7. Comparison with Splat-SLAM (Sandström et al., 2025),
+ 128       OOM          OOM           0.15          14.48              a representative optimization-based online SLAM method. The
+ 512       OOM          OOM           0.35          41.45              subscripts 32v and 256v denote the number of input views. For
+                                                                       Splat-SLAM, “Iters.” denotes refine/init/map iterations.
+ 1024      OOM          OOM           0.62          76.88
+                                                                         Method                   Iters.       PSNR↑        Time↓
+Table 5. Zero-shot cross-dataset comparison under 32-view input.
+                                                                         Splat-SLAM32            1/1/1           9.91       ∼115s
+                   ScanNet++                  Replica                    Splat-SLAM32         100/100/100       20.88       ∼345s
+  Method                                                                 S2GS32                    –            19.92        ∼4s
+               PSNR↑        mIoU↑       PSNR↑        mIoU↑
+                                                                         Splat-SLAM256           1/1/1           8.82      ∼725s
+  SIU3R         12.85        33.51        13.14       21.42
+                                                                         Splat-SLAM256        100/100/100       14.01      ∼2505s
+  S2GS          15.33        41.67        15.66       37.47
+                                                                         S2GS256                   –            16.37       ∼50s
+
+
+observe that both S2GS and the baseline SIU3R (Xu et al.,
+2025) exhibit non-trivial zero-shot generalization capability.         by the fact that S2GS follows a 2D semantic prediction
+Nevertheless, under the same training configuration, S2GS              followed by 3D lifting pipeline, where the quality of 2D se-
+achieves better reconstruction and semantic performance on             mantic features is critical for the final 3D semantic field. The
+both datasets, demonstrating stronger cross-dataset general-           shared-backbone variant predicts semantics from the geome-
+ization and robustness.                                                try stream, while the decoupled variant uses an independent
+                                                                       frozen SigLIP2(Tschannen et al., 2025) semantic stream to
+Comparison with Optimization-Based Online SLAM                         provide stronger 2D semantic representations before lifting
+Baseline.       To better position S2GS in streaming                   them to 3D Gaussians. As shown in Table 8, the decoupled
+3D reconstruction, we additionally compare it with                     design substantially improves both per-frame semantic ac-
+Splat-SLAM (Sandström et al., 2025), a representa-                    curacy and temporal instance consistency, suggesting that a
+tive optimization-based online SLAM method based on                    dedicated 2D semantic foundation stream is beneficial for
+3D Gaussian Splatting. As shown in Table 7, Splat-                     our 2D-to-3D semantic lifting framework. Figure 6 further
+SLAM strongly depends on iterative optimization: increas-              shows that the shared-backbone variant tends to produce
+ing the refine/init/map iterations from 1/1/1 to                       blurrier semantic segmentation, which degrades instance
+100/100/100 improves PSNR but also leads to substan-                   tracking accuracy, whereas the decoupled design maintains
+tially higher runtime. In contrast, S2GS is a strictly causal          more stable instance identities. We further equip SIU3R(Xu
+feed-forward method without explicit test-time optimization            et al., 2025) with an independent SigLIP2-based semantic
+or revision of past states. It achieves a favorable quality–           branch instead of reusing semantic features from the geo-
+efficiency trade-off, obtaining 19.92 PSNR in ∼4 s for 32              metric backbone. As a result, PSNR changes marginally
+views and 16.37 PSNR in ∼50 s for 256 views, compared                  from 17.82 to 18.03, whereas mIoU increases substantially
+with Splat-SLAM’s 20.88 PSNR in ∼345 s and 14.01 PSNR                  from 39.98 to 47.13, demonstrating that stronger semantic
+in ∼2505 s under the stronger optimization setting. This               modeling yields significant semantic gains while incurring
+comparison highlights the efficiency advantage of feed-                almost no geometric cost.
+forward streaming reconstruction, especially for longer se-
+quences. Moreover, Splat-SLAM still requires known cam-                Ablation on query-level semantic embedding contrastive
+era intrinsics, which may limit its applicability when such            learning. Table 9 evaluates the effect of query-level con-
+information is unavailable (e.g., web videos), whereas S2GS            trastive learning (CL) on instance consistency under online
+requires neither camera intrinsics nor camera extrinsics.              inference. With CL, embeddings of the same instance are
+                                                                       pulled closer while those of different instances are pushed
+                                                                       apart, leading to a clear improvement in cross-frame in-
+4.3. Ablation Studies.
+                                                                       stance consistency and a noticeable gain in semantic segmen-
+Analysis of shared backbone vs. geometry–semantic de-                  tation mIoU. Figure 7 further shows that CL helps the model
+coupling. Our geometry–semantic decoupling is motivated                better distinguish semantically similar instances within the
+
+                                                                   8
+                    S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Table 8. Analysis of shared-backbone and geometry–semantic                         Ablation study on geometric distillation. In Table 10, we
+decoupled designs.
+                                                                                   analyze the effect of geometric distillation under different
+                                                                                   sequence lengths. The distillation loss is applied only to
+   Method                         mIoU↑            T-mIoU↑             T-SR↑
+                                                                                   the depth and camera heads, providing a geometric prior for
+   Shared                          42.17              21.32            38.75       stable 3D Gaussian placement during streaming inference.
+   Decoupled                       48.95              30.01            62.39       Without distillation, the model tends to produce superfi-
+                                                                                   cially plausible renderings by view fitting while suffering
+                                                                                   from severe geometric drift and error accumulation. As the
+   Context Inputs                                                                  sequence length increases, the performance gap becomes
+                                                                                   larger, suggesting that geometric distillation not only im-
+                     GT
+
+
+
+
+                                                                                   proves short-sequence fitting but also stabilizes long-horizon
+                                                                                   streaming reconstruction.
+                     Decoupled
+
+
+
+
+                                                                                   5. Conclusion
+                     Shared
+
+
+
+
+                                                                                   We propose S2GS, a reprocessing-free framework that incre-
+                                                                                   mentally maintains a persistent 3D Gaussian semantic field
+                                                                                   for online scene understanding and reconstruction. S2GS de-
+                                  Semantic Segmentation       Instance Track       couples geometry and semantics: a causal geometry stream
+    Figure 6. Ablation on geometry–semantic decoupling.                            guided by geometric priors drives stable incremental recon-
+                                                                                   struction, while an independent semantic stream leverages
+Table 9. Ablation study on the effectiveness of query-level                        2D foundation features and a query-driven decoder to pre-
+semantic-embedding contrastive learning.                                           dict per-frame masks and identity embeddings. To reduce
+                                                                                   identity drift, we apply cross-frame contrastive alignment on
+    Method                       mIoU↑            T-mIoU↑             T-SR↑        query embeddings and perform lightweight online associa-
+                                                                                   tion with an instance memory. Experiments show that S2GS
+    w/o CL                       47.13               28.64             50.13
+                                                                                   achieves performance on par with or better than strong of-
+    w CL                         48.95               30.01             62.39       fline baselines, while significantly outperforming offline
+                                                                                   global paradigms in scalability with respect to sequence
+                                                                                   length, in terms of both inference runtime and GPU memory
+  Context Inputs
+                                                                                   growth.
+                     GT
+
+
+
+
+                                                                                   Impact Statement
+                     w/ CL
+
+
+
+
+                                                                                   This paper presents work whose goal is to advance the field
+                                                                                   of Machine Learning. There are many potential societal
+                                                                                   consequences of our work, none of which we feel must be
+                     w/o CL
+
+
+
+
+                                                                                   specifically highlighted here.
+
+
+                                  Semantic Segmentation       Instance Track       Acknowledgements
+    Figure 7. Ablation on query-level contrastive learning.                        This work was supported by the National Natural Science
+                                                                                   Foundation of China (Grant Nos. 62302167, 62222602,
+Table 10. Ablation study on geometric distillation under different                 62502159, U23A20343, W2521174), the Shanghai Commit-
+sequence lengths. Distillation significantly improves reconstruc-                  tee of Science and Technology (Grant Nos. 25511103300,
+tion quality and becomes increasingly important for long-horizon                   25511104302, 25511102700), the Young Elite Scientists
+streaming inference.
+                                                                                   Sponsorship Program by CAST YESS20240780, and the
+                                                                                   Open Project Program of the State Key Laboratory of
+    Method                       8 views          32 views         64 views
+                                                                                   CAD&CG, Zhejiang University (Grant No. A2501).
+    w/o Distill                   15.17             10.21            10.03
+    w Distill                     20.83             19.92            18.71         References
+                                                                                   Charatan, D., Li, S. L., Tagliasacchi, A., and Sitzmann,
+                                                                                     V. pixelsplat: 3d gaussian splats from image pairs for
+same category in cluttered regions (red boxes).
+
+                                                                               9
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+  scalable generalizable 3d reconstruction. In Proceedings             splatting from long sequence images. arXiv preprint
+  of the IEEE/CVF conference on computer vision and                    arXiv:2507.16144, 2025.
+  pattern recognition, pp. 19457–19467, 2024.
+                                                                     Jiang, L., Mao, Y., Xu, L., Lu, T., Ren, K., Jin, Y., Xu, X.,
+Chen, Y., Xu, H., Zheng, C., Zhuang, B., Pollefeys, M.,                 Yu, M., Pang, J., Zhao, F., et al. Anysplat: Feed-forward
+  Geiger, A., Cham, T.-J., and Cai, J. Mvsplat: Efficient               3d gaussian splatting from unconstrained views. ACM
+  3d gaussian splatting from sparse multi-view images. In               Transactions on Graphics (TOG), 44(6):1–16, 2025.
+  European Conference on Computer Vision, pp. 370–386.
+                                                                     Jiang, Y., Yu, C., Xie, T., Li, X., Feng, Y., Wang, H., Li,
+  Springer, 2024.
+                                                                        M., Lau, H., Gao, F., Yang, Y., et al. Vr-gs: A physical
+Chen, Z., Duan, Y., Wang, W., He, J., Lu, T., Dai, J., and              dynamics-aware interactive gaussian splatting system in
+  Qiao, Y. Vision transformer adapter for dense predictions.            virtual reality. In ACM SIGGRAPH 2024 Conference
+  arXiv preprint arXiv:2205.08534, 2022.                                Papers, pp. 1–1, 2024.
+
+Cheng, B., Misra, I., Schwing, A. G., Kirillov, A., and Gird-        Jin, Y., Li, J., Gu, T., Liu, Y., Zhao, B., Lai, J., Gan, Z.,
+  har, R. Masked-attention mask transformer for universal               Wang, Y., Wang, C., Tan, X., et al. Efficient multimodal
+  image segmentation. In Proceedings of the IEEE/CVF                    large language models: A survey. Visual Intelligence, 3
+  conference on computer vision and pattern recognition,                (1):27, 2025.
+  pp. 1290–1299, 2022.
+                                                                     Kerbl, B., Kopanas, G., Leimkühler, T., and Drettakis, G. 3d
+Craig, A. B. Understanding augmented reality: Concepts                 gaussian splatting for real-time radiance field rendering.
+  and applications. 2013.                                              ACM Transactions on Graphics, 42(4), July 2023.
+
+Dai, A., Chang, A. X., Savva, M., Halber, M., Funkhouser,            Kuhn, H. W. The hungarian method for the assignment
+  T., and Nießner, M. Scannet: Richly-annotated 3d recon-              problem. Naval research logistics quarterly, 2(1-2):83–
+  structions of indoor scenes. In Proceedings of the IEEE              97, 1955.
+  conference on computer vision and pattern recognition,             Lan, Y., Luo, Y., Hong, F., Zhou, S., Chen, H., Lyu, Z.,
+  pp. 5828–5839, 2017.                                                 Yang, S., Dai, B., Loy, C. C., and Pan, X. Stream3r: Scal-
+Deng, Y., Yue, Y., Dou, J., Zhao, J., Wang, J., Tang, Y.,              able sequential 3d reconstruction with causal transformer.
+ Yang, Y., and Fu, M. Omnimap: A general mapping                       arXiv preprint arXiv:2508.10893, 2025.
+  framework integrating optics, geometry, and semantics.             Leroy, V., Cabon, Y., and Revaud, J. Grounding image
+  IEEE Transactions on Robotics, 2025.                                 matching in 3d with mast3r. In European Conference on
+Fan, Z., Zhang, J., Cong, W., Wang, P., Li, R., Wen, K.,               Computer Vision, pp. 71–91. Springer, 2024.
+  Zhou, S., Kadambi, A., Wang, Z., Xu, D., et al. Large              Li, B., Weinberger, K. Q., Belongie, S., Koltun, V., and
+  spatial model: End-to-end unposed images to semantic                 Ranftl, R. Language-driven semantic segmentation. In
+  3d. Advances in neural information processing systems,               International Conference on Learning Representations,
+  37:40212–40229, 2024.                                                2022.
+Gong, J., Xu, J., Tan, X., Song, H., Qu, Y., Xie, Y., and Ma,        Li, H., Zou, Z., Liu, F., Zhang, X., Hong, F., Cao, Y., Lan,
+  L. Omni-supervised point cloud segmentation via gradual              Y., Zhang, M., Yu, G., Zhang, D., et al. Iggt: Instance-
+  receptive field component reasoning. In Proceedings of               grounded geometry transformer for semantic 3d recon-
+  the IEEE/CVF conference on computer vision and pattern               struction. arXiv preprint arXiv:2510.22706, 2025a.
+  recognition, pp. 11673–11682, 2021.
+                                                                     Li, L., Zhang, L., Wang, Z., and Shen, Y. Gs3lam: Gaussian
+Gong, J., Tong, K., Chen, Z., Yuan, C., Chen, M., Zhang,                semantic splatting slam. In Proceedings of the 32nd ACM
+  Z., Tan, X., and Xie, Y. Human motion synthesis in 3d                International Conference on Multimedia, pp. 3019–3027,
+  scenes via unified scene semantic occupancy. In Proceed-              2024.
+  ings of the AAAI Conference on Artificial Intelligence,
+ volume 40, pp. 4248–4256, 2026.                                     Li, L., Zhao, J., Xie, Y., Tan, X., and Li, X. Compassnav:
+                                                                       Steering from path imitation to decision understanding in
+Hu, P. and Han, Z. Vtgaussian-slam: Rgbd slam for large                navigation. arXiv preprint arXiv:2510.10154, 2025b.
+  scale scenes with splatting view-tied 3d gaussians. arXiv
+  preprint arXiv:2506.02741, 2025.                                   Li, Y., Wang, J., Chu, L., Li, X., Kao, S.-h., Chen, Y.-C., and
+                                                                        Lu, Y. Streamgs: Online generalizable gaussian splatting
+Huang, G., Wang, R., Gao, X., Sun, C., Wu, Y., Gao, S.,                 reconstruction for unposed image streams. arXiv preprint
+  and Jia, Y. Longsplat: Online generalizable 3d gaussian               arXiv:2503.06235, 2025c.
+
+                                                                10
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Matsuki, H., Murai, R., Kelly, P. H., and Davison, A. J.              Wang, Q., Zhang, Y., Holynski, A., Efros, A. A., and
+ Gaussian splatting slam. In Proceedings of the IEEE/CVF               Kanazawa, A. Continuous 3d perception model with
+ Conference on Computer Vision and Pattern Recognition,                persistent state. In Proceedings of the Computer Vision
+ pp. 18039–18048, 2024.                                                and Pattern Recognition Conference, pp. 10510–10522,
+                                                                       2025b.
+Mildenhall, B., Srinivasan, P. P., Tancik, M., Barron, J. T.,
+ Ramamoorthi, R., and Ng, R. Nerf: Representing scenes                Wang, S., Leroy, V., Cabon, Y., Chidlovskii, B., and Revaud,
+ as neural radiance fields for view synthesis. Communica-              J. Dust3r: Geometric 3d vision made easy. In Proceedings
+ tions of the ACM, 65(1):99–106, 2021.                                 of the IEEE/CVF Conference on Computer Vision and
+Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec,             Pattern Recognition, pp. 20697–20709, 2024.
+  M., Khalidov, V., Fernandez, P., Haziza, D., Massa, F., El-         Xu, Q., Wei, D., Zhao, L., Li, W., Huang, Z., Ji, S., and
+  Nouby, A., et al. Dinov2: Learning robust visual features             Liu, P. SIU3r: Simultaneous scene understanding and 3d
+ without supervision. arXiv preprint arXiv:2304.07193,                  reconstruction beyond feature alignment. In The Thirty-
+  2023.                                                                 ninth Annual Conference on Neural Information Process-
+Sandström, E., Zhang, G., Tateno, K., Oechsle, M.,                     ing Systems, 2025.
+  Niemeyer, M., Zhang, Y., Patel, M., Van Gool, L., Os-               Yang, J., Sax, A., Liang, K. J., Henaff, M., Tang, H., Cao,
+  wald, M., and Tombari, F. Splat-slam: Globally optimized              A., Chai, J., Meier, F., and Feiszli, M. Fast3r: Towards 3d
+  rgb-only slam with 3d gaussians. In Proceedings of the                reconstruction of 1000+ images in one forward pass. In
+  Computer Vision and Pattern Recognition Conference, pp.               Proceedings of the Computer Vision and Pattern Recog-
+  1680–1691, 2025.                                                      nition Conference, pp. 21924–21935, 2025.
+Shorinwa, O., Tucker, J., Smith, A., Swann, A., Chen, T.,
+                                                                      Ye, B., Liu, S., Xu, H., Li, X., Pollefeys, M., Yang, M.-H.,
+  Firoozi, R., Kennedy III, M., and Schwager, M. Splat-
+                                                                        and Peng, S. No pose, no problem: Surprisingly simple
+  mover: Multi-stage, open-vocabulary robotic manipu-
+                                                                        3d gaussian splats from sparse unposed images. arXiv
+  lation via editable gaussian splatting. arXiv preprint
+                                                                        preprint arXiv:2410.24207, 2024.
+  arXiv:2405.04378, 2024.
+Straub, J., Whelan, T., Ma, L., Chen, Y., Wijmans, E., Green,         Yeshwanth, C., Liu, Y.-C., Nießner, M., and Dai, A. Scan-
+   S., Engel, J. J., Mur-Artal, R., Ren, C., Verma, S., et al.          net++: A high-fidelity dataset of 3d indoor scenes. In
+  The replica dataset: A digital replica of indoor spaces.              Proceedings of the IEEE/CVF International Conference
+   arXiv preprint arXiv:1906.05797, 2019.                               on Computer Vision, pp. 12–22, 2023.
+
+Sun, X., Jiang, H., Liu, L., Nam, S., Kang, G., Wang, X.,             Yuan, S., Yang, Y., Yang, X., Zhang, X., Zhao, Z.,
+  Sui, W., Su, Z., Liu, W., Wang, X., et al. Uni3r: Unified             Zhang, L., and Zhang, Z. Infinitevggt: Visual geom-
+  3d reconstruction and semantic understanding via gen-                 etry grounded transformer for endless streams. arXiv
+  eralizable gaussian splatting from unposed multi-view                 preprint arXiv:2601.02281, 2026.
+  images. arXiv preprint arXiv:2508.03643, 2025.
+                                                                      Zaremba, W., Sutskever, I., and Vinyals, O. Recurrent neural
+Tian, Q., Tan, X., Gong, J., Xie, Y., and Ma, L. Uniforward:            network regularization. arXiv preprint arXiv:1409.2329,
+  Unified 3d scene and semantic field reconstruction via                2014.
+  feed-forward gaussian splatting from only sparse-view
+                                                                      Zhang, L., Xu, H., Gong, J., Wang, X., Xie, Y., and Tan,
+  images. arXiv preprint arXiv:2506.09378, 2025.
+                                                                        X. World2minecraft: Occupancy-driven simulated scenes
+Tschannen, M., Gritsenko, A., Wang, X., Naeem, M. F.,                   construction. arXiv preprint arXiv:2604.27578, 2026.
+  Alabdulmohsin, I., Parthasarathy, N., Evans, T., Beyer,
+  L., Xia, Y., Mustafa, B., et al. Siglip 2: Multilingual             Zhu, Z., Peng, S., Larsson, V., Xu, W., Bao, H., Cui, Z.,
+  vision-language encoders with improved semantic under-                Oswald, M. R., and Pollefeys, M. Nice-slam: Neural
+  standing, localization, and dense features. arXiv preprint            implicit scalable encoding for slam. In Proceedings of
+  arXiv:2502.14786, 2025.                                               the IEEE/CVF conference on computer vision and pattern
+                                                                        recognition, pp. 12786–12796, 2022.
+Wang, H. and Agapito, L. 3d reconstruction with spatial
+ memory. arXiv preprint arXiv:2408.16061, 2024.                       Zhuo, D., Zheng, W., Guo, J., Wu, Y., Zhou, J., and Lu, J.
+                                                                        Streaming 4d visual geometry transformer. arXiv preprint
+Wang, J., Chen, M., Karaev, N., Vedaldi, A., Rupprecht,                 arXiv:2507.11539, 2025.
+ C., and Novotny, D. Vggt: Visual geometry grounded
+ transformer. In Proceedings of the Computer Vision and
+ Pattern Recognition Conference, pp. 5294–5306, 2025a.
+
+                                                                 11
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Appendix
+In the appendix, we provide additional content to complement the main manuscript:
+
+   • Appendix A: Details about Training setting
+   • Appendix B: Details about Training Objective
+   • Appendix C: Details about Metrics
+   • Appendix D: Limitations and Future Works
+
+A. Details about Training Setting
+Training Setup. Unless otherwise specified, all methods are trained under the same protocol for a fair comparison. Training
+is conducted for 5 epochs on 8 NVIDIA H200 GPUs with a per-GPU batch size of 1 (total batch size 8). For methods
+that can take a variable number of input views, we train on mixed-length sequences with view counts {2, 8, 14}. At each
+iteration, we uniformly sample one view count and apply it to all samples in that mini-batch to avoid length-induced batch
+heterogeneity. We use AdamW with an initial learning rate of 1 × 10−4 and a cosine learning-rate decay schedule. The
+model is optimized end-to-end with a unified objective that jointly supervises geometric/appearance reconstruction and
+semantic understanding.
+Data Preprocessing. We use the ScanNet (Dai et al., 2017) frames preprocessed by SIU3R (Xu et al., 2025) . Building
+on these preprocessed frames, we construct our own training inputs by resampling view pairs/sequences. For two-view
+training, we follow SIU3R’s overlap-based sampling and use the same geometric IoU computed via depth reprojection,
+restricting the IoU range to [0.3, 0.8]. For the multi-view setting, different from SIU3R, we build multi-frame sequences
+via a view-extrapolation procedure: starting from an initial frame, the (t+1)-th frame is sampled from later frames whose
+geometric IoU with the t-th frame lies in [0.3, 0.8]. Iterating this step progressively extrapolates the viewpoint, resulting in
+larger viewpoint changes and accumulated occlusions as the sequence grows. For the ScanNet++ (Yeshwanth et al., 2023)
+and Replica (Straub et al., 2019) datasets used in the zero-shot evaluation, we perform data preprocessing and sampling in a
+manner similar to that described above.
+
+B. Details about Training Objective
+Geometry and Appearance Objective. To optimize geometry and appearance, we supervise the rendered image with
+both a photometric reconstruction term and a perceptual similarity term. In addition, we introduce depth distillation and
+camera-parameter distillation losses to further stabilize geometric structure and camera pose estimation. We also impose a
+rendered-depth consistency loss between the Gaussian-rendered depth and the predicted depth, and an instance-aware depth
+smoothness loss to encourage locally smooth geometry within the same instance region. The geometry appearance loss is
+defined as:
+                Lgeo = Lrgb + λp Llpips + λd Ldepth + λc Lcam + λdc Ldepth consis + λs Ldepth smooth ,                 (9)
+where we set λp = 0.05, λd = 0.1, λc = 10.0, λdc = 0.1, and λs = 0.05.
+
+Semantic Understanding Objective. For semantic understanding, we build upon the original segmentation-related
+objectives and further add a contrastive learning term to enhance representation discriminability and alignment. The
+semantic loss is:
+                                            Lsem = λmask Lmask + λcl Lcl ,                                       (10)
+
+where Lmask is the segmentation objective derived from Mask2Former (Cheng et al., 2022). Specifically, given the predicted
+mask logits and the ground-truth masks, we define:
+
+                                         Lmask = λce Lce + λdice Ldice + λcls Lcls ,                                       (11)
+
+where Lce is the binary cross-entropy loss on mask predictions, Ldice is the Dice loss for mask overlap, and Lcls is the
+classification loss for semantic categories. Following (Xu et al., 2025), we set λce = 5.0, λdice = 5.0, and λcls = 2.0. We
+set the semantic mask loss weightλmask = 0.05 and contrastive loss weight to λcl = 0.1.
+
+                                                              12
+             S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction
+
+Overall Training Objective. We jointly optimize geometry–appearance and semantic understanding with the overall
+objective:
+                                              L = Lgeo + Lsem .                                           (12)
+
+C. Details about Metrics
+Following prior works, we evaluate novel-view synthesis quality using PSNR and SSIM. Under the pose-free evaluation
+setting, we apply an alignment strategy similar to that of AnySplat (Jiang et al., 2025) to our method.
+For 3D scene understanding, we report per-frame semantic segmentation mIoU and two temporal metrics (T-mIoU and
+T-SR) to quantify cross-frame instance consistency. For reconstruction-only methods, semantic/instance predictions are
+obtained on top of the 3D Gaussian Splatting (3DGS) representation and rendered to each frame, producing per-view 2D
+segmentation masks for evaluation.
+Per-frame mIoU. For each frame, we compute class-wise IoU and average over C semantic classes:
+                                                                                C
+                                                |Pc ∩ Gc |                   1 X
+                                       IoUc =              ,        mIoU =         IoUc ,                              (13)
+                                                |Pc ∪ Gc |                   C c=1
+
+where Pc and Gc denote predicted and ground-truth pixel sets of class c. We then average mIoU over all frames. Since
+per-frame mIoU does not capture cross-frame instance consistency, we additionally report T-mIoU and T-SR (Li et al.,
+2025a).
+Temporal mIoU (T-mIoU). For an object instance o observed in T views, with predicted masks {M̂to }Tt=1 and ground-truth
+masks {Mto }Tt=1 , T-mIoU is defined as the average IoU across views:
+
+                                                                  o     o
+                                                         1 X M̂t ∩ Mt
+                                                            T
+                                             T-mIoU(o) =                  .                                            (14)
+                                                         T t=1 M̂ o ∪ M o
+                                                                 t     t
+
+
+Temporal Success Rate (T-SR). T-SR measures whether instance o is successfully tracked across all views:
+                                              h                             i
+                                  T-SR(o) = I ∀t ∈ {1, . . . , T }, M̂to > 0 ,                                         (15)
+
+where I[·] is the indicator function. Final temporal scores are averaged over all instances in the dataset.
+
+D. Limitations and Future Works
+S2GS adopts a causal streaming setting, where inference performs incremental updates using only the current frame and a
+persistent state, without repeatedly forwarding historical frames. While this design provides strong online efficiency and
+scalability, it may also introduce error accumulation in extremely long sequences. Since the model cannot revisit historical
+observations for global correction, geometric reconstruction quality and semantic consistency may gradually degrade as the
+input stream grows. In addition, the geometric branch of S2GS partially relies on geometric priors provided by a pretrained
+streaming teacher model; when the teacher produces unreliable predictions, the reconstruction quality of the student model
+may also be affected. Future work could improve robustness by training on larger and more diverse datasets, reducing the
+reliance on teacher supervision, or designing lightweight causal refinement mechanisms, such as semantic-guided geometric
+correction, local bundle-adjustment-like state updates, or short-window consistency constraints.
+Meanwhile, S2GS also inherits several common challenges in 3D Gaussian reconstruction. The current implementation does
+not explicitly incorporate Gaussian removal, merging, or pruning mechanisms, which may lead to redundant representations
+and additional computational and memory overhead in long sequences or scenes with highly redundant viewpoints. Existing
+strategies, such as voxelization-based Gaussian fusion, contribution-driven pruning, and budget-constrained maintenance,
+provide valuable references for online redundancy control. Furthermore, the current method is primarily designed for static
+or mildly dynamic scenes and does not explicitly model significant object motions. Future work could further explore online
+Gaussian maintenance mechanisms compatible with the causal streaming setting, as well as object-level dynamic modeling,
+to improve long-term stability and adaptability in dynamic environments.
+
+                                                               13
+
