@@ -1,0 +1,18 @@
+[
+  {
+    "source": "/space/mawb/ssst_querysplat_native_joint4_code_20261026_v3/third_party/native_querysplat/scripts/models/attention.py",
+    "sha256": "986a248a9b86ae54c0572f95348488efceabbbca626a299a7361e00a5b75f280",
+    "target": "/space/mawb/streamvggt_motip_v1_20261129/code/streamid/vendor/querysplat/attention.py"
+  },
+  {
+    "source": "/space/mawb/ssst_querysplat_native_joint4_code_20261026_v3/third_party/native_querysplat/scripts/models/enc_dec.py",
+    "sha256": "8c392bb213381a42be12553338517213967ee6435a2bf8cfad6a55541b2c32a6",
+    "target": "/space/mawb/streamvggt_motip_v1_20261129/code/streamid/vendor/querysplat/enc_dec.py"
+  },
+  {
+    "source": "/space/mawb/ssst_vggt_overfit_diagnostics_v1/tokengs/models/dual_stream_initialization.py",
+    "sha256": "80d9dd79a7787de61d41076cdb9783bcc5cb2a068eed42cff2a514758ab443b0",
+    "target": "/space/mawb/streamvggt_motip_v1_20261129/code/streamid/anchors.py",
+    "change": "Only seed_anchors and unproject; SAM initializer excluded"
+  }
+]

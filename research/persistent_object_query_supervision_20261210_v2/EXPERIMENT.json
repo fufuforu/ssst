@@ -1,0 +1,48 @@
+{
+  "name": "persistent_object_query_supervision_20261210_v2",
+  "parent": "persistent_object_state_update_20261210_v1",
+  "parent_commit": "2d5bf8cfb083829d2948ad28c38e5ba65fd45cbf",
+  "github_repo": "fufuforu/ssst",
+  "github_branch": "research/persistent-object-query-supervision-20261210-v2",
+  "github_directory": "research/persistent_object_query_supervision_20261210_v2",
+  "variants": [
+    "P0",
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "P3": "SUSPENDED",
+  "initialization": {
+    "understanding": "89557 step4172",
+    "identity": "B0c step4172",
+    "weights_copied": false
+  },
+  "trainable_scope": "objects.persistent_state.* only",
+  "train_windows": 96,
+  "stageA_windows": 48,
+  "holdout_windows": 12,
+  "budget_updates": 500,
+  "training_sequence": 2,
+  "milestones": [
+    0,
+    100,
+    300,
+    500
+  ],
+  "causal_controls": [
+    "valid",
+    "off",
+    "shuffle"
+  ],
+  "status": {
+    "implementation": "CPU_VERIFIED_GPU_PENDING",
+    "GPU_gate": "PENDING_PRIORITY_AT_SUBMISSION_CHECK",
+    "short_training": "NOT_STARTED",
+    "holdout": "NOT_RUN",
+    "GPU_gate_job": "90562",
+    "cpu_tests": 14,
+    "polling_stopped": true
+  },
+  "trainable_parameters_per_arm": 2506753
+}

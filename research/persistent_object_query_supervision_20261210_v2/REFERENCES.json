@@ -1,0 +1,149 @@
+{
+  "repositories": [
+    {
+      "repository": "miranheo/GenVIS",
+      "commit": "58db73c184b977a55cf19b19f50a1b496132bdc0",
+      "tree": "b02b7f032237161fd9ec83cf1562b6b2a6f79720"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS",
+      "commit": "6695214bbdda73a004c88c3ab697ce1d9356c3f4",
+      "tree": "57e4109eaae045a6a8e028de3c0dbfaeb80291c2"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS_Plus",
+      "commit": "c0eb2495d595937538139dab6081dc790c0a6fe3",
+      "tree": "445d5168c331146ebd9f8b0904c8e7298404ed61"
+    },
+    {
+      "repository": "timmeinhardt/trackformer",
+      "commit": "e468bf156b029869f6de1be358bc11cd1f517f3c",
+      "tree": "c0d0b82811215e48a82d196048630db1419a693f"
+    },
+    {
+      "repository": "megvii-research/MOTR",
+      "commit": "8690da3392159635ca37c31975126acf40220724",
+      "tree": "17a1d534c14f86697c962ae09832be6c025ae14d"
+    }
+  ],
+  "files": [
+    {
+      "repository": "miranheo/GenVIS",
+      "path": "README.md",
+      "blob_sha": "43617e000107fe3238af857f69b19f7ed2b98770",
+      "url": "https://github.com/miranheo/GenVIS/blob/58db73c184b977a55cf19b19f50a1b496132bdc0/README.md"
+    },
+    {
+      "repository": "miranheo/GenVIS",
+      "path": "genvis/modeling/genvis_matcher.py",
+      "blob_sha": "f418cdceecc2f065c49a6ca3ab091f3cd41486f5",
+      "url": "https://github.com/miranheo/GenVIS/blob/58db73c184b977a55cf19b19f50a1b496132bdc0/genvis/modeling/genvis_matcher.py"
+    },
+    {
+      "repository": "miranheo/GenVIS",
+      "path": "genvis/modeling/genvis_criterion.py",
+      "blob_sha": "8840e88b26aa2c2e05a4502711a91cc4325ecf95",
+      "url": "https://github.com/miranheo/GenVIS/blob/58db73c184b977a55cf19b19f50a1b496132bdc0/genvis/modeling/genvis_criterion.py"
+    },
+    {
+      "repository": "miranheo/GenVIS",
+      "path": "genvis/genvis_model.py",
+      "blob_sha": "69977347fb1a7bb7cdbbbe86a6bca8206fadf4a1",
+      "url": "https://github.com/miranheo/GenVIS/blob/58db73c184b977a55cf19b19f50a1b496132bdc0/genvis/genvis_model.py"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS",
+      "path": "README.md",
+      "blob_sha": "d81123da1e308a7f15261f6cdda0be753ca196f1",
+      "url": "https://github.com/zhang-tao-whu/DVIS/blob/6695214bbdda73a004c88c3ab697ce1d9356c3f4/README.md"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS",
+      "path": "dvis/video_dvis_modules.py",
+      "blob_sha": "4fbb8fd7e38dca27c9e025e61effbee6b88f570a",
+      "url": "https://github.com/zhang-tao-whu/DVIS/blob/6695214bbdda73a004c88c3ab697ce1d9356c3f4/dvis/video_dvis_modules.py"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS_Plus",
+      "path": "README.md",
+      "blob_sha": "e7331463a0c737eeef924c51c1aed1217886427d",
+      "url": "https://github.com/zhang-tao-whu/DVIS_Plus/blob/c0eb2495d595937538139dab6081dc790c0a6fe3/README.md"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS_Plus",
+      "path": "DVIS_Plus/dvis_Plus/tracker.py",
+      "blob_sha": "aaa6820da061b185c39ac8b864f765d31bed82dd",
+      "url": "https://github.com/zhang-tao-whu/DVIS_Plus/blob/c0eb2495d595937538139dab6081dc790c0a6fe3/DVIS_Plus/dvis_Plus/tracker.py"
+    },
+    {
+      "repository": "timmeinhardt/trackformer",
+      "path": "README.md",
+      "blob_sha": "f0be420ab139d3b3b5d352767088be08c0fd276a",
+      "url": "https://github.com/timmeinhardt/trackformer/blob/e468bf156b029869f6de1be358bc11cd1f517f3c/README.md"
+    },
+    {
+      "repository": "timmeinhardt/trackformer",
+      "path": "src/trackformer/models/detr.py",
+      "blob_sha": "bbf29bb0b11dbe038d93db9d6dde816ac987013c",
+      "url": "https://github.com/timmeinhardt/trackformer/blob/e468bf156b029869f6de1be358bc11cd1f517f3c/src/trackformer/models/detr.py"
+    },
+    {
+      "repository": "timmeinhardt/trackformer",
+      "path": "src/trackformer/models/matcher.py",
+      "blob_sha": "1ea5632fb88cff60e9c6dd4679c558ee635eeba6",
+      "url": "https://github.com/timmeinhardt/trackformer/blob/e468bf156b029869f6de1be358bc11cd1f517f3c/src/trackformer/models/matcher.py"
+    },
+    {
+      "repository": "timmeinhardt/trackformer",
+      "path": "src/trackformer/models/tracker.py",
+      "blob_sha": "ac59f77776c4764f469243cc97d77d042a2dee36",
+      "url": "https://github.com/timmeinhardt/trackformer/blob/e468bf156b029869f6de1be358bc11cd1f517f3c/src/trackformer/models/tracker.py"
+    },
+    {
+      "repository": "megvii-research/MOTR",
+      "path": "README.md",
+      "blob_sha": "955fa10832b1c12d378bc381c65b2004429c07a0",
+      "url": "https://github.com/megvii-research/MOTR/blob/8690da3392159635ca37c31975126acf40220724/README.md"
+    },
+    {
+      "repository": "megvii-research/MOTR",
+      "path": "models/motr.py",
+      "blob_sha": "c358e3f0d958f4b607207d1c9c20632e343a7b0a",
+      "url": "https://github.com/megvii-research/MOTR/blob/8690da3392159635ca37c31975126acf40220724/models/motr.py"
+    },
+    {
+      "repository": "megvii-research/MOTR",
+      "path": "models/qim.py",
+      "blob_sha": "11fc81a528f74a712023e51df57e8e9dc5594139",
+      "url": "https://github.com/megvii-research/MOTR/blob/8690da3392159635ca37c31975126acf40220724/models/qim.py"
+    },
+    {
+      "repository": "zhang-tao-whu/DVIS_Plus",
+      "path": "DVIS_Plus/dvis_Plus/noiser.py",
+      "blob_sha": "b42f97f26480a3baadad106f51d30d7a83bacbef",
+      "url": "https://github.com/zhang-tao-whu/DVIS_Plus/blob/c0eb2495d595937538139dab6081dc790c0a6fe3/DVIS_Plus/dvis_Plus/noiser.py"
+    }
+  ],
+  "papers": [
+    {
+      "name": "GenVIS",
+      "arxiv": "2211.08834"
+    },
+    {
+      "name": "DVIS",
+      "arxiv": "2306.03413"
+    },
+    {
+      "name": "DVIS++",
+      "arxiv": "2312.13305"
+    },
+    {
+      "name": "TrackFormer",
+      "arxiv": "2101.02702"
+    },
+    {
+      "name": "MOTR",
+      "arxiv": "2105.03247"
+    }
+  ]
+}
