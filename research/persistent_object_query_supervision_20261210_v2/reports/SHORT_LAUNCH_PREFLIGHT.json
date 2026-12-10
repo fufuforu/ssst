@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all_success_receipts_accepted",
+    "failed_gate_blocks_training",
+    "missing_ID_gradient_blocks_training",
+    "changed_sealed_source_blocks_training"
+  ],
+  "original_model_code_modified": false,
+  "existing_gate_snapshot_unchanged": true
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "gate_job": "90562",
+  "gate_state_at_submission_check": "PENDING_PRIORITY",
+  "jobs": [
+    {
+      "stage": "P0_baseline_evaluation",
+      "job_id": "90591",
+      "afterok": [
+        "90562"
+      ],
+      "GPU": 1
+    },
+    {
+      "stage": "P1a",
+      "job_id": "90592",
+      "afterok": [
+        "90591"
+      ],
+      "GPU": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P1b",
+      "job_id": "90593",
+      "afterok": [
+        "90591"
+      ],
+      "GPU": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2a",
+      "job_id": "90594",
+      "afterok": [
+        "90592"
+      ],
+      "GPU": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2b",
+      "job_id": "90595",
+      "afterok": [
+        "90593"
+      ],
+      "GPU": 1,
+      "updates": 500
+    },
+    {
+      "stage": "summary",
+      "job_id": "90596",
+      "afterok": [
+        "90594",
+        "90595"
+      ],
+      "GPU": 0
+    }
+  ],
+  "short_job_state_at_single_check": "PENDING_DEPENDENCY",
+  "nodes": "NOT_ASSIGNED",
+  "GPU_partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "GPU_job_host_memory_GiB": 24,
+  "GPU_job_timelimit": "1-00:00:00",
+  "milestones": [
+    0,
+    100,
+    300,
+    500
+  ],
+  "stageA_windows": 48,
+  "holdout_windows": 12,
+  "long_streams": [
+    4,
+    8,
+    16
+  ],
+  "source_seal_sha256": "e80a429b93284a26751e0c417b3793e4d7e107269957ac65761d82868712c1dc",
+  "launcher_seal_sha256": "79688b58356ac14a6bece40fe964e1e298f2d52bc7f9b0a752760137c1a1626e",
+  "gate_receipts_required": true,
+  "polling_stopped": true,
+  "new_model_code_changes": false,
+  "authorization": "User requested automatic short training after successful gate; paired P2 starts automatically after paired P1 completion"
+}

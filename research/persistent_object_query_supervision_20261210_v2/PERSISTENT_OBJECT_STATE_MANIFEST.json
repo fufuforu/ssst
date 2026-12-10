@@ -38,11 +38,20 @@
   "status": {
     "implementation": "CPU_VERIFIED_GPU_PENDING",
     "GPU_gate": "PENDING_PRIORITY_AT_SUBMISSION_CHECK",
-    "short_training": "NOT_STARTED",
+    "short_training": "SUBMITTED_PENDING_DEPENDENCY",
     "holdout": "NOT_RUN",
     "GPU_gate_job": "90562",
     "cpu_tests": 14,
-    "polling_stopped": true
+    "polling_stopped": true,
+    "short_jobs": {
+      "P1a": "90592",
+      "P1b": "90593",
+      "P2a": "90594",
+      "P2b": "90595"
+    },
+    "baseline_evaluation_job": "90591",
+    "summary_job": "90596",
+    "automatic_short_training": true
   },
   "trainable_parameters_per_arm": 2506753
 }

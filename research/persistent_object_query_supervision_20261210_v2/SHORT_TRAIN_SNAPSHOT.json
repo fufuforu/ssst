@@ -1,0 +1,17 @@
+{
+  "parent_gate_job": "90562",
+  "files": [
+    {
+      "path": "run_short_stage.py",
+      "sha256": "e23354b2b5666e89bdcf45c4e18779a53679f47baa582b234eb9851e67224880"
+    },
+    {
+      "path": "SHORT_TRAIN.sbatch",
+      "sha256": "079c13352c57408c3b2242a4475bb33e51f26ce25985b5ff0a1e7020eb19b0be"
+    },
+    {
+      "path": "SHORT_SUMMARY.sbatch",
+      "sha256": "fd5809a95e6c5236a643e5a6c482dbcfdea889384dbc540d818087f91cb6b3f3"
+    }
+  ]
+}

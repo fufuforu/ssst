@@ -11,7 +11,7 @@
     },
     {
       "path": "EXPERIMENT.json",
-      "sha256": "eded169c2c92fd98a8261599ec2100820be04c1969aeea1ca96033458d090ef5"
+      "sha256": "9dd7cc46226d7450ac4044acb939e3575f3b3810c4de1604d52b6c274c819c93"
     },
     {
       "path": "LOCAL_PERCEPTUAL_WEIGHTS.json",
@@ -27,7 +27,7 @@
     },
     {
       "path": "PERSISTENT_OBJECT_STATE_MANIFEST.json",
-      "sha256": "eded169c2c92fd98a8261599ec2100820be04c1969aeea1ca96033458d090ef5"
+      "sha256": "9dd7cc46226d7450ac4044acb939e3575f3b3810c4de1604d52b6c274c819c93"
     },
     {
       "path": "PLAN.json",
@@ -39,7 +39,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f990ec000f301957a58dcec01a02743a87536ce88e7a588fe6fe443fd6dd139d"
+      "sha256": "6e184029e6b98f9493836720e7c57684d37cc78f844dcbd1a3a7a91e5c1fc3de"
     },
     {
       "path": "REFERENCES.json",
@@ -51,7 +51,23 @@
     },
     {
       "path": "SERVER_CODEX_HANDOFF_ZH.md",
-      "sha256": "25994fc0039dc378b8af43db5cafb55028026bebbd66f171de1a4b4869f01545"
+      "sha256": "60595681834e6e2645f0a6dff66b35141cb0a6b57f6a62a4245b8e11668bb29f"
+    },
+    {
+      "path": "SHORT_SUMMARY.sbatch",
+      "sha256": "fd5809a95e6c5236a643e5a6c482dbcfdea889384dbc540d818087f91cb6b3f3"
+    },
+    {
+      "path": "SHORT_TRAIN.sbatch",
+      "sha256": "079c13352c57408c3b2242a4475bb33e51f26ce25985b5ff0a1e7020eb19b0be"
+    },
+    {
+      "path": "SHORT_TRAIN_SNAPSHOT.json",
+      "sha256": "79688b58356ac14a6bece40fe964e1e298f2d52bc7f9b0a752760137c1a1626e"
+    },
+    {
+      "path": "SHORT_TRAIN_SUBMITTED.json",
+      "sha256": "95ce0390d112fe103b11b3a5d147f917c3f9063e191e7936e6b198abcabc0e73"
     },
     {
       "path": "SUBMITTED.json",
@@ -190,6 +206,10 @@
       "sha256": "42bb2f3d6374f22747f292146a67d4e6e7dc49c46f0d4228025edb7b88b4b525"
     },
     {
+      "path": "reports/SHORT_LAUNCH_PREFLIGHT.json",
+      "sha256": "a86ec4f45ed1dae140bca80d7ec6a8e646b6bcc57310e8a64d4c87aa0cb0f0b8"
+    },
+    {
       "path": "reports/SOURCE_AUDIT_ZH.md",
       "sha256": "9d7fe85eeff30f303f96150db48038bd9a4bbac0af6b6a0bdf69b584c32a1943"
     },
@@ -204,6 +224,10 @@
     {
       "path": "ria_diagnostics.py",
       "sha256": "e227daf7fa863ba9666a904d797fdc00496ae4d514d5b51cc49c767f9c4841d6"
+    },
+    {
+      "path": "run_short_stage.py",
+      "sha256": "e23354b2b5666e89bdcf45c4e18779a53679f47baa582b234eb9851e67224880"
     },
     {
       "path": "runtime.py",
@@ -697,5 +721,6 @@
       "path": "verify_snapshot.py",
       "sha256": "955abfd7b0eaa6c135760d3bffa30e2279140c40dd63ec4d02b460d10a55f789"
     }
-  ]
+  ],
+  "update": "Added automatic short-training dependency orchestration; sealed model/gate source unchanged"
 }
