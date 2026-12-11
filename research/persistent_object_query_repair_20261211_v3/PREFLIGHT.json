@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "CPU_tests": 24,
+  "GPU_gate": "NOT_RUN",
+  "all_source_AST_and_shell_syntax": "PASS",
+  "baseline_protocol_and_P0_source_byte_comparison": "PASS",
+  "new_trainable_parameters": 2506753,
+  "prior_checkpoints_reused_for_training": false,
+  "source_files": 143,
+  "code_snapshot_sha256": "28dda6c71bac1128189fcc79e49116a2209d0949268954bde80a0b0e9a92aed6",
+  "CPU_test_log_sha256": "5423c502f78b4b83bc023fcaa2df505287f66f2bf797e1b2eecceb268d1c4fd9"
+}

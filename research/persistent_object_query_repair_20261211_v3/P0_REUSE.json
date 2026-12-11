@@ -1,0 +1,18 @@
+{
+  "source": "/space/mawb/persistent_object_query_supervision_20261211_retry1",
+  "reuse_reason": "P0 weights, per-frame code, camera, renderer and metric definitions unchanged; only diagnostic fields extended",
+  "files": [
+    {
+      "path": "evaluation/P0_step000_stageA_valid.json",
+      "sha256": "51e1c3bb11cd812da502adca76b4c22212961901f3b645b244b1395b7723369c"
+    },
+    {
+      "path": "evaluation/P0_step000_holdout_valid.json",
+      "sha256": "f98cbfefbd80dd2e006fd2aa29b11e78c690b9478c2426d02106d3665ebb427f"
+    },
+    {
+      "path": "evaluation/P0_step000_sequences.json",
+      "sha256": "d49c430a4ace9a91d1777cacf566e318669659cd2be747d90d4b44fc75a37391"
+    }
+  ]
+}

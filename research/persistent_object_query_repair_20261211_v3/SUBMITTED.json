@@ -1,0 +1,15 @@
+{
+  "job_id": 90746,
+  "stage": "GPU_GATE",
+  "code_snapshot_sha256": "28dda6c71bac1128189fcc79e49116a2209d0949268954bde80a0b0e9a92aed6",
+  "GPU_gate_status": "SUBMITTED_NOT_VERIFIED",
+  "GPU_count": 1,
+  "partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "state_at_acceptance": "PENDING_PRIORITY",
+  "node_at_acceptance": null,
+  "polling_stopped": true
+}

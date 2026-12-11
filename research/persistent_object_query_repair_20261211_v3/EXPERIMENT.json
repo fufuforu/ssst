@@ -1,0 +1,19 @@
+{
+  "version": "v3",
+  "date": "2026-12-11",
+  "variants": [
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "baseline": "P0 reused job90676",
+  "updates_per_variant": 500,
+  "trainable_parameters": 2506753,
+  "initialization": "89557 step4172 + B0c; fresh updater",
+  "P3": "SUSPENDED",
+  "GPU_gate": "REQUIRED_PENDING",
+  "architecture_budget": "unchanged",
+  "training_protocol": "PLAN.json unchanged",
+  "source_branch": "research/persistent-object-query-repair-20261211-v3"
+}

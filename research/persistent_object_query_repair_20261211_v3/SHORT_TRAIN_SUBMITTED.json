@@ -1,0 +1,62 @@
+{
+  "GPU_gate": 90746,
+  "jobs": [
+    {
+      "stage": "P1a",
+      "job_id": 90747,
+      "afterok": [
+        90746
+      ],
+      "GPUs": 1,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    },
+    {
+      "stage": "P1b",
+      "job_id": 90748,
+      "afterok": [
+        90746
+      ],
+      "GPUs": 1,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    },
+    {
+      "stage": "P2a",
+      "job_id": 90749,
+      "afterok": [
+        90747
+      ],
+      "GPUs": 1,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    },
+    {
+      "stage": "P2b",
+      "job_id": 90750,
+      "afterok": [
+        90748
+      ],
+      "GPUs": 1,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    },
+    {
+      "stage": "summary",
+      "job_id": 90751,
+      "afterok": [
+        90749,
+        90750
+      ],
+      "GPUs": 0,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    }
+  ],
+  "baseline_reused_from_job": 90676,
+  "CPU_tests": 24,
+  "training_updates_per_variant": 500,
+  "GPU_gate_passed": false,
+  "submission_acceptance_check": "ACCEPTED; one bounded squeue inspection performed",
+  "polling_stopped": true
+}
