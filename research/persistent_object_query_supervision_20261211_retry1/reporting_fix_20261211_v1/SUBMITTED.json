@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "reused_successful_gate": "90661",
+  "successful_gate_repeated": false,
+  "failed_P0_job": "90662",
+  "cancelled_never_started_dependents": [
+    "90663",
+    "90664",
+    "90665",
+    "90666",
+    "90667"
+  ],
+  "jobs": [
+    {
+      "stage": "P0_baseline",
+      "job_id": "90676",
+      "afterok": [],
+      "GPUs": 1,
+      "state_at_single_submission_check": "RUNNING",
+      "node_at_check": "3dimage-12"
+    },
+    {
+      "stage": "P1a",
+      "job_id": "90677",
+      "afterok": [
+        "90676"
+      ],
+      "GPUs": 1,
+      "state_at_single_submission_check": "PENDING_DEPENDENCY",
+      "node_at_check": "NOT_ASSIGNED"
+    },
+    {
+      "stage": "P1b",
+      "job_id": "90678",
+      "afterok": [
+        "90676"
+      ],
+      "GPUs": 1,
+      "state_at_single_submission_check": "PENDING_DEPENDENCY",
+      "node_at_check": "NOT_ASSIGNED"
+    },
+    {
+      "stage": "P2a",
+      "job_id": "90679",
+      "afterok": [
+        "90677"
+      ],
+      "GPUs": 1,
+      "state_at_single_submission_check": "PENDING_DEPENDENCY",
+      "node_at_check": "NOT_ASSIGNED"
+    },
+    {
+      "stage": "P2b",
+      "job_id": "90680",
+      "afterok": [
+        "90678"
+      ],
+      "GPUs": 1,
+      "state_at_single_submission_check": "PENDING_DEPENDENCY",
+      "node_at_check": "NOT_ASSIGNED"
+    },
+    {
+      "stage": "summary",
+      "job_id": "90681",
+      "afterok": [
+        "90679",
+        "90680"
+      ],
+      "GPUs": 0,
+      "state_at_single_submission_check": "PENDING_DEPENDENCY",
+      "node_at_check": "NOT_ASSIGNED"
+    }
+  ],
+  "model_source_unchanged": true,
+  "report_only_overlay_sha256": "d0b85fe4e49f4e45408b969c7c7a2a90bb2faae3dbbd106f1e26fa5e91e4a002",
+  "training_budget_per_variant": 500,
+  "short_updates_verified": 0,
+  "metrics_available": false,
+  "polling_stopped": true
+}

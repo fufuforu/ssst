@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "report_json.py",
+      "sha256": "527bc304099eea168ba2cc9bbdfa69b1c995b76a5f53b740976c3cb78fc8d9bf"
+    },
+    {
+      "path": "run_stage.py",
+      "sha256": "699512f2c38bf61a00a5468f15bdd206d33e2ccd7d53f3904683c935bb73eadb"
+    },
+    {
+      "path": "persistent_evaluate_fixed.py",
+      "sha256": "f90391c525e4502e1f1ae6dfb31c34c557fcecfa1fddaaf6b695e18d14c5fbae"
+    },
+    {
+      "path": "SHORT_TRAIN.sbatch",
+      "sha256": "7c7f2e19375c11ac2491ec4c04f71bb5bc252fae6a54913368770337356f8ffe"
+    },
+    {
+      "path": "SHORT_SUMMARY.sbatch",
+      "sha256": "27ac2838fffb892b17218f8d4f68211692199b1ba746b18344c0dc81cbe59ab9"
+    },
+    {
+      "path": "tests/test_report_output.py",
+      "sha256": "5a9c76fc240611bec79f514d31e869f23a09c3ecc6589ce962e575dc4aa2feb9"
+    },
+    {
+      "path": "PATCH.json",
+      "sha256": "df4930a2c9ae1f91a903b1f147f2f4877a4822a15a7add8d921983f7fd042e23"
+    },
+    {
+      "path": "PASSED_GATE_PROVENANCE.json",
+      "sha256": "dd4c5449cfd13ede54f80b47aa09123122fa50645ae0276adab0ce28008cbe0a"
+    }
+  ]
+}

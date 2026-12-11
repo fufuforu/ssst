@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tests": 4,
+  "actual_report_collector_test_variants": [
+    "P0",
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "serialization_only": true,
+  "gate_reused": "90661",
+  "GPU_verified_source_unchanged": true,
+  "metric_definitions_unchanged": true,
+  "weights_copied": false
+}

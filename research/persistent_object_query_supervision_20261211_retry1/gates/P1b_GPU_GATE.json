@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "deterministic_runtime_enabled": true,
+    "three_updates_and_component_gradients": true,
+    "frozen_hash_and_parameter_updates": true,
+    "fresh_updater_and_optimizer_restore": true,
+    "checkpoint_two_frame_rgb_roundtrip": true,
+    "same_path_rgb_repeat_exact": true,
+    "training_inference_transition_exact": true
+  },
+  "same_path_repeat_differences": {
+    "query_max_abs": 0.0,
+    "channel_max_abs": 0.0
+  },
+  "deterministic_algorithms": true,
+  "cublas_workspace": ":4096:8",
+  "status": "GATE_PASSED",
+  "variant": "P1b",
+  "steps": [
+    {
+      "step": 1,
+      "position": 0,
+      "loss": 0.3360622525215149,
+      "gradient_l2": 0.0037948989892122123,
+      "component_gradient_l2": {
+        "classification": 0.01086586555690412,
+        "mask_bce": 0.0011824719040508468,
+        "mask_dice": 0.0020167622249102238,
+        "id_prediction": 0.002357888244879814
+      },
+      "label_bindings": [
+        {},
+        {
+          "0": 38,
+          "1": 39
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "position": 4,
+      "loss": 1.551093578338623,
+      "gradient_l2": 0.027147357424280275,
+      "component_gradient_l2": {
+        "classification": 0.08823997178928396,
+        "mask_bce": 0.017249885598528414,
+        "mask_dice": 0.004705764361959052,
+        "id_prediction": 0.03605581289593286
+      },
+      "label_bindings": [
+        {},
+        {
+          "3": 33,
+          "4": 3
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "position": 168,
+      "loss": 0.5692797303199768,
+      "gradient_l2": 0.004017643645734288,
+      "component_gradient_l2": {
+        "classification": 0.01565591331091879,
+        "mask_bce": 0.0034419298846817617,
+        "mask_dice": 0.001112023165805191,
+        "id_prediction": 0.009563958085804536
+      },
+      "label_bindings": [
+        {},
+        {
+          "0": 4
+        }
+      ]
+    }
+  ],
+  "component_gradients_verified": {
+    "classification": true,
+    "mask_bce": true,
+    "mask_dice": true,
+    "id_prediction": true
+  },
+  "updated_parameters": [
+    "objects.persistent_state.state.0.weight",
+    "objects.persistent_state.state.0.bias",
+    "objects.persistent_state.state.1.weight",
+    "objects.persistent_state.state.1.bias",
+    "objects.persistent_state.decoded.0.weight",
+    "objects.persistent_state.decoded.0.bias",
+    "objects.persistent_state.decoded.1.weight",
+    "objects.persistent_state.decoded.1.bias",
+    "objects.persistent_state.spatial.0.weight",
+    "objects.persistent_state.spatial.0.bias",
+    "objects.persistent_state.spatial.1.weight",
+    "objects.persistent_state.spatial.1.bias",
+    "objects.persistent_state.gate.0.weight",
+    "objects.persistent_state.gate.0.bias",
+    "objects.persistent_state.gate.2.weight",
+    "objects.persistent_state.gate.2.bias",
+    "objects.persistent_state.delta.0.weight",
+    "objects.persistent_state.delta.0.bias",
+    "objects.persistent_state.delta.2.weight",
+    "objects.persistent_state.delta.2.bias"
+  ],
+  "trainable_parameters": 2506753,
+  "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+  "checkpoint_restored_into_fresh_updater": true,
+  "optimizer_restored": true,
+  "RGB_roundtrip_verified": true,
+  "roundtrip_tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "IDs_exact": true
+  },
+  "training_inference_transition_parity": true,
+  "original_parameters_frozen": true,
+  "duplicate_commits": 0,
+  "RGB_only_frames": 2,
+  "GPU": "NVIDIA GeForce RTX 3090",
+  "GPU_total_bytes": 25430786048,
+  "peak_allocated_bytes": 14003218944,
+  "node": "3dimage-12",
+  "seconds": 566.7212195396423
+}

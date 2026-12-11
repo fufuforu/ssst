@@ -41,15 +41,21 @@
     "GPU_gate": "RUNNING_AT_SUBMISSION_CHECK_NOT_VERIFIED",
     "GPU_gate_job": "90661",
     "GPU_gate_node": "3dimage-12",
-    "short_training": "PENDING_DEPENDENCY",
+    "short_training": "PENDING_BASELINE",
     "short_jobs": {
-      "P1a": "90663",
-      "P1b": "90664",
-      "P2a": "90665",
-      "P2b": "90666"
+      "P1a": "90677",
+      "P1b": "90678",
+      "P2a": "90679",
+      "P2b": "90680"
     },
     "holdout": "NOT_RUN",
-    "polling_stopped": true
+    "polling_stopped": true,
+    "gate": "PASSED_ALL_FOUR",
+    "gate_job": "90661",
+    "baseline": "RUNNING_AT_SUBMISSION_CHECK",
+    "baseline_job": "90676",
+    "summary_job": "90681",
+    "reporting_fix": "reporting_fix_20261211_v1"
   },
   "trainable_parameters_per_arm": 2506753,
   "parent_root": "/space/mawb/persistent_object_query_supervision_20261210_v2",

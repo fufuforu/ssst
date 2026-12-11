@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETED",
+  "job_id": "90661",
+  "node": "3dimage-12",
+  "variants": {
+    "P1a": 0,
+    "P1b": 0,
+    "P2a": 0,
+    "P2b": 0
+  },
+  "GPU": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\nNVIDIA GeForce RTX 3090, 24576 MiB, 550.76\n"
+}

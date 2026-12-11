@@ -1,0 +1,16 @@
+{
+  "gate_job": "90661",
+  "status": "GATE_PASSED_ALL_FOUR",
+  "node": "3dimage-12",
+  "GPU": "RTX3090",
+  "receipts": {
+    "gates/GATE_JOB_RECEIPT.json": "6b846eba8cc1601e6e20f6aa4dd11426c9af8c79e005fba98b2bcb93d7cbc7b5",
+    "gates/P1a_GPU_GATE.json": "2aa6aafb10141d78527d63b09d00782dc49f173d21e43c101844efb171ead5fe",
+    "gates/P1b_GPU_GATE.json": "ce7b044977bbbe5ce434191c75238a88f1938ac81cdd50869580ddd64feeecfd",
+    "gates/P2a_GPU_GATE.json": "3c1347e6453109d41b2490dd1af90a56c21429d6c02b25bd640069e33828893f",
+    "gates/P2b_GPU_GATE.json": "6dc3e54c6b90bf957dd4e61b29cbe0b30bf76cf5fd0110851a9885d34d8e0262"
+  },
+  "source_code_seal_sha256": "7ab554ec3042b98acb0b451a76d50ff312c9e8996770da4ca724b3b8aab85dfc",
+  "failed_baseline_job": "90662",
+  "short_updates": 0
+}

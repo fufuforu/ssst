@@ -1,0 +1,16 @@
+{
+  "gate": "PASSED_ALL_FOUR",
+  "gate_job": "90661",
+  "baseline": "RUNNING_AT_SUBMISSION_CHECK",
+  "baseline_job": "90676",
+  "short_training": "PENDING_BASELINE",
+  "short_jobs": {
+    "P1a": "90677",
+    "P1b": "90678",
+    "P2a": "90679",
+    "P2b": "90680"
+  },
+  "summary_job": "90681",
+  "reporting_fix": "reporting_fix_20261211_v1",
+  "polling_stopped": true
+}

@@ -1,0 +1,139 @@
+{
+  "gate_job": "90661",
+  "gate_status": "PASSED_ALL_FOUR",
+  "gate_node": "3dimage-12",
+  "gate_elapsed": "00:41:54",
+  "variants": {
+    "P1a": {
+      "status": "GATE_PASSED",
+      "steps": 3,
+      "gradient_l2": [
+        0.004031025667883009,
+        0.02178168001291299,
+        0.008998336889098776
+      ],
+      "component_gradients": {
+        "classification": true,
+        "mask_bce": true,
+        "mask_dice": true,
+        "id_prediction": true
+      },
+      "checks": {
+        "deterministic_runtime_enabled": true,
+        "three_updates_and_component_gradients": true,
+        "frozen_hash_and_parameter_updates": true,
+        "fresh_updater_and_optimizer_restore": true,
+        "checkpoint_two_frame_rgb_roundtrip": true,
+        "same_path_rgb_repeat_exact": true,
+        "training_inference_transition_exact": true
+      },
+      "repeat_max_absolute_error": {
+        "query_max_abs": 0.0,
+        "channel_max_abs": 0.0
+      },
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "GPU": "NVIDIA GeForce RTX 3090",
+      "seconds": 733.4672894477844
+    },
+    "P1b": {
+      "status": "GATE_PASSED",
+      "steps": 3,
+      "gradient_l2": [
+        0.0037948989892122123,
+        0.027147357424280275,
+        0.004017643645734288
+      ],
+      "component_gradients": {
+        "classification": true,
+        "mask_bce": true,
+        "mask_dice": true,
+        "id_prediction": true
+      },
+      "checks": {
+        "deterministic_runtime_enabled": true,
+        "three_updates_and_component_gradients": true,
+        "frozen_hash_and_parameter_updates": true,
+        "fresh_updater_and_optimizer_restore": true,
+        "checkpoint_two_frame_rgb_roundtrip": true,
+        "same_path_rgb_repeat_exact": true,
+        "training_inference_transition_exact": true
+      },
+      "repeat_max_absolute_error": {
+        "query_max_abs": 0.0,
+        "channel_max_abs": 0.0
+      },
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "GPU": "NVIDIA GeForce RTX 3090",
+      "seconds": 566.7212195396423
+    },
+    "P2a": {
+      "status": "GATE_PASSED",
+      "steps": 3,
+      "gradient_l2": [
+        0.004421808656622237,
+        0.021515126303672652,
+        0.00878423422618383
+      ],
+      "component_gradients": {
+        "classification": true,
+        "mask_bce": true,
+        "mask_dice": true,
+        "id_prediction": true
+      },
+      "checks": {
+        "deterministic_runtime_enabled": true,
+        "three_updates_and_component_gradients": true,
+        "frozen_hash_and_parameter_updates": true,
+        "fresh_updater_and_optimizer_restore": true,
+        "checkpoint_two_frame_rgb_roundtrip": true,
+        "same_path_rgb_repeat_exact": true,
+        "training_inference_transition_exact": true
+      },
+      "repeat_max_absolute_error": {
+        "query_max_abs": 0.0,
+        "channel_max_abs": 0.0
+      },
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "GPU": "NVIDIA GeForce RTX 3090",
+      "seconds": 407.8869061470032
+    },
+    "P2b": {
+      "status": "GATE_PASSED",
+      "steps": 3,
+      "gradient_l2": [
+        0.0042206576308985045,
+        0.02780279217125013,
+        0.0039407290499908175
+      ],
+      "component_gradients": {
+        "classification": true,
+        "mask_bce": true,
+        "mask_dice": true,
+        "id_prediction": true
+      },
+      "checks": {
+        "deterministic_runtime_enabled": true,
+        "three_updates_and_component_gradients": true,
+        "frozen_hash_and_parameter_updates": true,
+        "fresh_updater_and_optimizer_restore": true,
+        "checkpoint_two_frame_rgb_roundtrip": true,
+        "same_path_rgb_repeat_exact": true,
+        "training_inference_transition_exact": true
+      },
+      "repeat_max_absolute_error": {
+        "query_max_abs": 0.0,
+        "channel_max_abs": 0.0
+      },
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "GPU": "NVIDIA GeForce RTX 3090",
+      "seconds": 405.0774881839752
+    }
+  },
+  "baseline_job": "90662",
+  "baseline_status": "FAILED_REPORT_SERIALIZATION",
+  "baseline_elapsed": "00:17:47",
+  "baseline_fail_reason": "TypeError: Object of type Tensor is not JSON serializable",
+  "short_training_updates": 0,
+  "evaluation_metrics": "NO_PERSISTED_RESULTS",
+  "next_action": "Reuse successful gate; reporting-only overlay; recover baseline and dependent short runs"
+}

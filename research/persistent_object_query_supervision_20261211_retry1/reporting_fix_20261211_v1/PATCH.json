@@ -1,0 +1,18 @@
+{
+  "source_root": "/space/mawb/persistent_object_query_supervision_20261211_retry1",
+  "source_file": "persistent_evaluate.py",
+  "source_sha256": "fcda11d4b6b8dd1db131138cfa23269067cf3f70361b9b9c1da7cd9dd21913ed",
+  "patched_file": "persistent_evaluate_fixed.py",
+  "patched_sha256": "f90391c525e4502e1f1ae6dfb31c34c557fcecfa1fddaaf6b695e18d14c5fbae",
+  "replacements": [
+    [
+      "ids=out[\"global_ids\"].detach().cpu(),kept=things.detach().cpu(),",
+      "ids=out[\"global_ids\"].detach().cpu().tolist(),kept=things.detach().cpu().tolist(),"
+    ],
+    [
+      "        path.write_text(json.dumps(summary,indent=2,allow_nan=False)+\"\\n\")",
+      "        from report_json import write_json\n        write_json(path,summary)"
+    ]
+  ],
+  "changes": "Output conversion/atomic serialization only; no prediction, metric, loss or window changes"
+}
