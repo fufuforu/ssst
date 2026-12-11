@@ -1,0 +1,11 @@
+{
+  "version": "v4",
+  "variant": "P1b",
+  "experiment": "semantic_commit_split",
+  "scope": "single supervision change; no network/routing change",
+  "new_training_updates": 500,
+  "initialization": "89557 step4172 + B0c + fresh updater; no v3 trained weights",
+  "trainable_parameters": 2506753,
+  "P1a_P2_P3": "NOT_SUBMITTED",
+  "branch": "research/persistent-object-semantic-commit-20261211-v4"
+}

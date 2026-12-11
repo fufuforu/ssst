@@ -1,0 +1,10 @@
+{
+  "job_id": 90787,
+  "stage": "GPU_GATE_P1b_ONLY",
+  "code_snapshot_sha256": "706dde1bc67e9fb6e37ea8389d3ddd148a124acb578375a9cc7e533d8ca11280",
+  "GPU_gate_status": "SUBMITTED_NOT_VERIFIED",
+  "GPU_count": 1,
+  "state_at_acceptance": "RUNNING",
+  "node_at_acceptance": "3dimage-11",
+  "polling_stopped": true
+}

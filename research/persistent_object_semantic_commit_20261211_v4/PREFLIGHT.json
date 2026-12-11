@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "CPU_tests": 28,
+  "GPU_gate": "NOT_RUN",
+  "variant": "P1b",
+  "budget": 500,
+  "changed_model_source_files": [
+    "source/streamid/persistent_supervision.py"
+  ],
+  "architecture_and_routing_unchanged": true,
+  "same_protocols_verified": true,
+  "trainable_parameters": 2506753,
+  "new_losses": 0,
+  "prior_trained_updater_reused": false,
+  "reused_initialization_requires_GPU_digest_check": true
+}

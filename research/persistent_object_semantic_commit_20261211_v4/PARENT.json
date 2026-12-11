@@ -1,0 +1,7 @@
+{
+  "source": "/space/mawb/persistent_object_query_repair_20261211_v3",
+  "source_seal_sha256": "28dda6c71bac1128189fcc79e49116a2209d0949268954bde80a0b0e9a92aed6",
+  "diagnosis_job": 90782,
+  "source_checkpoint_reused_for_training": false,
+  "experimental_change": "semantic/Mask loss targets separated from unique ID targets; network and routing unchanged"
+}
