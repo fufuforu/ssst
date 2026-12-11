@@ -1,0 +1,20 @@
+{
+  "job_id": "90661",
+  "job_name": "POQr1_gate",
+  "state_at_single_submission_check": "RUNNING",
+  "node": "3dimage-12",
+  "nodes": 1,
+  "GPUs": 1,
+  "partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "host_memory_GiB": 24,
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "parent_failed_gate": "90562",
+  "code_snapshot_sha256": "7ab554ec3042b98acb0b451a76d50ff312c9e8996770da4ca724b3b8aab85dfc",
+  "polling_stopped": true,
+  "GPU_gate_success": "NOT_VERIFIED"
+}

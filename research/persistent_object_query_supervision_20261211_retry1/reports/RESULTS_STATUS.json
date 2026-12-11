@@ -1,0 +1,8 @@
+{
+  "status": "NO_TRAINING_RESULTS",
+  "parent_gate": "90562_FAILED",
+  "short_updates": 0,
+  "stageA": "NOT_RUN",
+  "holdout": "NOT_RUN",
+  "note": "Do not interpret GPU parity engineering failure as a method effectiveness result"
+}

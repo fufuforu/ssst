@@ -1,0 +1,18 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "commit": "93e3dbe2d81ef22d2cd07d204f7f654eaf3d00fa",
+  "changed_files": 11,
+  "model_source_seal_unchanged": true,
+  "launcher_seal_verified": true,
+  "short_training_jobs": [
+    "90592",
+    "90593",
+    "90594",
+    "90595"
+  ],
+  "baseline_job": "90591",
+  "summary_job": "90596",
+  "gate_job": "90562",
+  "state_at_single_submission_check": "PENDING_DEPENDENCY",
+  "polling_stopped": true
+}

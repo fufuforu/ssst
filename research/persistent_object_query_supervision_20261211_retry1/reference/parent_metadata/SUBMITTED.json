@@ -1,0 +1,29 @@
+{
+  "job_id": "90562",
+  "job_name": "POQv2_gate",
+  "state_at_single_submission_check": "PENDING",
+  "reason": "Priority",
+  "node": "not_assigned",
+  "nodes": 1,
+  "GPUs": 1,
+  "partitions": [
+    "3090",
+    "4090",
+    "a6000"
+  ],
+  "host_memory_GiB": 24,
+  "variants": [
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "steps_per_variant": 3,
+  "script": "POSU_GATE.sbatch",
+  "date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "code_snapshot_sha256": "e80a429b93284a26751e0c417b3793e4d7e107269957ac65761d82868712c1dc",
+  "polling_stopped": true,
+  "automatic_short_training_submitted": false,
+  "GPU_gate_success": "NOT_VERIFIED"
+}

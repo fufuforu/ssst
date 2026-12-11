@@ -1,0 +1,7 @@
+{
+  "status": "FAILED",
+  "variant": "P1a",
+  "step": 3,
+  "traceback": "Traceback (most recent call last):\n  File \"/space/mawb/persistent_object_query_supervision_20261210_v2/persistent_gpu_gate.py\", line 89, in main\n    for w,value in prefix_states.items():torch.testing.assert_close(value,model.objects.persistent_state.memory.states[w].query,rtol=0,atol=0)\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/space/mawb/streamvggt_2view_adapt_a2sam2048_20261202_v1/runtime/environment/lib/python3.11/site-packages/torch/testing/_comparison.py\", line 1519, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not equal!\n\nMismatched elements: 1725 / 2048 (84.2%)\nGreatest absolute difference: 7.599592208862305e-07 at index (1719,)\nGreatest relative difference: 0.0018432836513966322 at index (195,)\n",
+  "seconds": 203.83926343917847
+}

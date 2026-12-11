@@ -1,0 +1,12 @@
+{
+  "status": "FAILED",
+  "job_id": "90562",
+  "node": "3dimage-14",
+  "variants": {
+    "P1a": 1,
+    "P1b": 1,
+    "P2a": 1,
+    "P2b": 1
+  },
+  "GPU": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\nNVIDIA GeForce RTX 4090, 24564 MiB, 550.76\n"
+}

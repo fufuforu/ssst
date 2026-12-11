@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "parent_gate": "90562",
+  "parent_gate_status": "FAILED",
+  "parent_short_updates": 0,
+  "failed_stage": "exact_training_prefix_vs_step_query_comparison",
+  "engineering_repair": "enable deterministic algorithms and same-path repeat control; exact assertions retained",
+  "retry_root": "/space/mawb/persistent_object_query_supervision_20261211_retry1",
+  "retry_gate": "90661",
+  "state_at_single_submission_check": "RUNNING",
+  "node": "3dimage-12",
+  "GPUs": 1,
+  "retry_gate_pass": "NOT_VERIFIED",
+  "short_jobs": [
+    {
+      "stage": "P0_baseline_evaluation",
+      "job_id": "90662",
+      "afterok": [
+        "90661"
+      ],
+      "GPUs": 1,
+      "updates": 0
+    },
+    {
+      "stage": "P1a",
+      "job_id": "90663",
+      "afterok": [
+        "90662"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P1b",
+      "job_id": "90664",
+      "afterok": [
+        "90662"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2a",
+      "job_id": "90665",
+      "afterok": [
+        "90663"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2b",
+      "job_id": "90666",
+      "afterok": [
+        "90664"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "summary",
+      "job_id": "90667",
+      "afterok": [
+        "90665",
+        "90666"
+      ],
+      "GPUs": 0,
+      "updates": 0
+    }
+  ],
+  "cancelled_unstarted_dependents": [
+    "90591",
+    "90592",
+    "90593",
+    "90594",
+    "90595",
+    "90596"
+  ],
+  "polling_stopped": true
+}

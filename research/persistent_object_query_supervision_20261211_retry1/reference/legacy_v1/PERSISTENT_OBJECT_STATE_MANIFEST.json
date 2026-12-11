@@ -1,0 +1,45 @@
+{
+  "name": "persistent_object_state_update_20261210_v1",
+  "initialization": {
+    "understanding_checkpoint": "89557 step 4172",
+    "identity_checkpoint": "B0c step 4172",
+    "reconstruction": "frozen",
+    "ome": "frozen",
+    "retokenization": false
+  },
+  "variants": {
+    "P0": "current frozen streaming baseline",
+    "P1": "persistent query update from current observation only",
+    "P2": "P1 plus causal historical Gaussian projection reliability",
+    "P3": "P2 plus soft revisable historical Membership inheritance"
+  },
+  "trainable_scope": "objects.persistent_state.* only for P1/P2/P3",
+  "budget": {
+    "gate_steps": 3,
+    "short_training_steps": [100, 300, 500],
+    "train_windows": 96,
+    "stage_a_validation_windows": 48,
+    "independent_holdout_windows": 12
+  },
+  "causal_policy": {
+    "formal_prediction_uses": ["current_rgb", "predicted_camera", "predicted_query", "predicted_id", "predicted_membership", "historical_scene_records"],
+    "gt_allowed_for": ["training_supervision", "posthoc_metrics", "explicit_oracle_diagnostics"],
+    "oracle_routes_in_formal_prediction": false
+  },
+  "controls": [
+    "P1/P2/P3 share updater architecture and optimizer budget",
+    "P2 spatial correspondence can be shuffled as a falsification control",
+    "P3 Membership inheritance is capped and current prediction remains revisable",
+    "hidden persistent states are not updated when no reliable observation exists"
+  ],
+  "status": {
+    "source_audit": "completed",
+    "implementation": "completed_in_isolated_branch",
+    "unit_tests": "4_passed",
+    "gpu_gate_job": 90532,
+    "gpu_gate_node": "any-available-node",
+    "gpu_gate_gpu": "1xGPU",
+    "gpu_gate_status_at_submission_check": "PENDING_PRIORITY",
+    "short_training": "not_started"
+  }
+}

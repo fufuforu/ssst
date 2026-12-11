@@ -1,0 +1,74 @@
+{
+  "gate_job": "90661",
+  "jobs": [
+    {
+      "stage": "P0_baseline_evaluation",
+      "job_id": "90662",
+      "afterok": [
+        "90661"
+      ],
+      "GPUs": 1,
+      "updates": 0
+    },
+    {
+      "stage": "P1a",
+      "job_id": "90663",
+      "afterok": [
+        "90662"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P1b",
+      "job_id": "90664",
+      "afterok": [
+        "90662"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2a",
+      "job_id": "90665",
+      "afterok": [
+        "90663"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "P2b",
+      "job_id": "90666",
+      "afterok": [
+        "90664"
+      ],
+      "GPUs": 1,
+      "updates": 500
+    },
+    {
+      "stage": "summary",
+      "job_id": "90667",
+      "afterok": [
+        "90665",
+        "90666"
+      ],
+      "GPUs": 0,
+      "updates": 0
+    }
+  ],
+  "short_job_state_at_single_check": "PENDING_DEPENDENCY",
+  "source_seal_sha256": "7ab554ec3042b98acb0b451a76d50ff312c9e8996770da4ca724b3b8aab85dfc",
+  "launcher_seal_sha256": "8f0996ab97e094c8600c605d3a503aa31d2a3aea68ada686f635af5a44238888",
+  "cancelled_never_started_jobs": [
+    "90591",
+    "90592",
+    "90593",
+    "90594",
+    "90595",
+    "90596"
+  ],
+  "original_budget_unchanged": true,
+  "weights_copied": false,
+  "polling_stopped": true
+}

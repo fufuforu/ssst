@@ -1,0 +1,17 @@
+{
+  "status": "CPU_PREFLIGHT_PASS_GPU_UNVERIFIED",
+  "CPU_tests": 19,
+  "deterministic_CPU_suite": true,
+  "full_import": "PASS",
+  "shell_syntax": "PASS",
+  "original_plan_unchanged": true,
+  "original_model_modules_unchanged": true,
+  "parent_source_unchanged": true,
+  "weights_copied": false,
+  "exact_parity_assertions_retained": true,
+  "missing_runtime_setting_fixed": "torch.use_deterministic_algorithms(True)",
+  "GPU_repair_verified": false,
+  "parent_gate_job": "90562",
+  "parent_gate_status": "FAILED",
+  "short_training_updates": 0
+}

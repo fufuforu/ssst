@@ -1,0 +1,50 @@
+{
+  "status": "FAILED_NOT_PASSED",
+  "gate_job": "90562",
+  "node": "3dimage-14",
+  "GPU": "RTX4090",
+  "seconds": 811,
+  "short_updates": 0,
+  "variants": {
+    "P1a": {
+      "checkpoint_step": 3,
+      "optimizer_steps": [
+        3.0
+      ],
+      "all_updater_parameters_finite": true,
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "failure": "exact_training_prefix_vs_step_query_comparison",
+      "max_absolute_error": 7.599592208862305e-07
+    },
+    "P1b": {
+      "checkpoint_step": 3,
+      "optimizer_steps": [
+        3.0
+      ],
+      "all_updater_parameters_finite": true,
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "failure": "exact_training_prefix_vs_step_query_comparison",
+      "max_absolute_error": 1.0728836059570312e-06
+    },
+    "P2a": {
+      "checkpoint_step": 3,
+      "optimizer_steps": [
+        3.0
+      ],
+      "all_updater_parameters_finite": true,
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "failure": "exact_training_prefix_vs_step_query_comparison",
+      "max_absolute_error": 9.5367431640625e-07
+    },
+    "P2b": {
+      "checkpoint_step": 3,
+      "optimizer_steps": [
+        3.0
+      ],
+      "all_updater_parameters_finite": true,
+      "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+      "failure": "exact_training_prefix_vs_step_query_comparison",
+      "max_absolute_error": 7.152557373046875e-07
+    }
+  }
+}

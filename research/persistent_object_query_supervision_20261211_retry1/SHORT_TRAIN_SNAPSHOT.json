@@ -1,0 +1,17 @@
+{
+  "parent_gate_job": "FROM_SUBMITTED_JSON",
+  "files": [
+    {
+      "path": "run_short_stage.py",
+      "sha256": "215e135b643b24968494974c43e9695bd21b3da835942a2e019349c9258b9734"
+    },
+    {
+      "path": "SHORT_TRAIN.sbatch",
+      "sha256": "37e06513e416eff5ab415f6899c795474476b80fcfdd6382a13370d952c44178"
+    },
+    {
+      "path": "SHORT_SUMMARY.sbatch",
+      "sha256": "1551b11d1205d52bfba56a5a2e28e0bc2ccd146d3670e6b44f74a685c768c882"
+    }
+  ]
+}

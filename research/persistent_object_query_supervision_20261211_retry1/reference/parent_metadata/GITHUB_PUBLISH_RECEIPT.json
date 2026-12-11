@@ -1,0 +1,16 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "repository": "fufuforu/ssst",
+  "branch": "research/persistent-object-query-supervision-20261210-v2",
+  "commit": "83c0ca53c86d89c292ed5fb28584da10a3005f25",
+  "files": 175,
+  "remote_blob_hash_match": true,
+  "sealed_source_unchanged": true,
+  "gate_job": "90562",
+  "state_at_single_submission_check": "PENDING_PRIORITY",
+  "GPU_result": "NOT_VERIFIED",
+  "short_training": "NOT_STARTED",
+  "holdout": "NOT_RUN",
+  "polling_stopped": true,
+  "url": "https://github.com/fufuforu/ssst/tree/research/persistent-object-query-supervision-20261210-v2/research/persistent_object_query_supervision_20261210_v2"
+}
