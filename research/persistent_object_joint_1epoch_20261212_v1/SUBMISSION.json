@@ -1,0 +1,94 @@
+{
+  "submitted_at": "2026-12-12T03:30:56.583979+00:00",
+  "source_seal_sha256": "efddc8e71b44888843fe710f66091015f29f53d191e0d5323795df0c8d60999c",
+  "jobs": [
+    {
+      "id": 90796,
+      "name": "POQ1e_A_gate",
+      "phase": "GATE.sbatch",
+      "arm": "A",
+      "node": "3dimage-14",
+      "gpus": 8,
+      "dependencies": []
+    },
+    {
+      "id": 90797,
+      "name": "POQ1e_B_gate",
+      "phase": "GATE.sbatch",
+      "arm": "B",
+      "node": "3dimage-17",
+      "gpus": 8,
+      "dependencies": []
+    },
+    {
+      "id": 90798,
+      "name": "POQ1e_C_gate",
+      "phase": "GATE.sbatch",
+      "arm": "C",
+      "node": "3dimage-18",
+      "gpus": 8,
+      "dependencies": []
+    },
+    {
+      "id": 90799,
+      "name": "POQ1e_verify",
+      "phase": "VERIFY_GATES.sbatch",
+      "arm": null,
+      "node": null,
+      "gpus": 0,
+      "dependencies": [
+        90796,
+        90797,
+        90798
+      ]
+    },
+    {
+      "id": 90800,
+      "name": "POQ1e_A_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "A",
+      "node": "3dimage-14",
+      "gpus": 8,
+      "dependencies": [
+        90799
+      ]
+    },
+    {
+      "id": 90801,
+      "name": "POQ1e_B_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "B",
+      "node": "3dimage-17",
+      "gpus": 8,
+      "dependencies": [
+        90799
+      ]
+    },
+    {
+      "id": 90802,
+      "name": "POQ1e_C_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "C",
+      "node": "3dimage-18",
+      "gpus": 8,
+      "dependencies": [
+        90799
+      ]
+    },
+    {
+      "id": 90803,
+      "name": "POQ1e_summary",
+      "phase": "SUMMARY.sbatch",
+      "arm": null,
+      "node": null,
+      "gpus": 0,
+      "dependencies": [
+        90800,
+        90801,
+        90802
+      ]
+    }
+  ],
+  "GPU_gate_verified": false,
+  "dependencies": "all three 8GPU gates -> CPU cross-arm verifier -> three independent 8GPU one-epoch trainings -> CPU results summary"
+}

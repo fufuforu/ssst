@@ -1,0 +1,80 @@
+{
+  "protocol": "First 16 available audited chronological RGB frames; fixed first two StageA scenes and first holdout scene; prefixes4/8/16",
+  "sequences": [
+    {
+      "split": "stageA",
+      "index": 48,
+      "scan": "scene0030_00",
+      "scene_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/dataset_snapshot/val/scene0030_00",
+      "frames": [
+        76,
+        78,
+        79,
+        104,
+        114,
+        137,
+        439,
+        451,
+        453,
+        457,
+        509,
+        519,
+        808,
+        823,
+        835,
+        837
+      ],
+      "data_audit": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/data_audit/scene0030_00.json"
+    },
+    {
+      "split": "stageA",
+      "index": 1830,
+      "scan": "scene0702_00",
+      "scene_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/dataset_snapshot/val/scene0702_00",
+      "frames": [
+        15,
+        17,
+        21,
+        29,
+        30,
+        52,
+        169,
+        170,
+        171,
+        176,
+        178,
+        181,
+        284,
+        285,
+        289,
+        292
+      ],
+      "data_audit": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/data_audit/scene0702_00.json"
+    },
+    {
+      "split": "holdout",
+      "index": 0,
+      "scan": "scene0011_00",
+      "scene_root": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/dataset_snapshot/val/scene0011_00",
+      "frames": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        87,
+        255,
+        267,
+        310,
+        325,
+        331,
+        337,
+        480,
+        484,
+        487,
+        489
+      ],
+      "data_audit": "/space/mawb/streamvggt_2view_a2causal_siu3r1860_eval_20261204_v1/data_audit/scene0011_00.json"
+    }
+  ]
+}

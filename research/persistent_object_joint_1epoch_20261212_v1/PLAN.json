@@ -1,0 +1,124 @@
+{
+  "parent_plan_sha256": "b62a15f7cb6e5472ec6564e875d244755a3fee457b38aa0a01b0faebd37fc5a8",
+  "seed": 42,
+  "initialization": {
+    "job": 89557,
+    "step": 4172
+  },
+  "train": {
+    "windows": 8337,
+    "epochs": 1,
+    "context": 2,
+    "novel": 2,
+    "sampler": "DistributedSampler seed42 epoch0, padding7, global batch8",
+    "updates": 1043
+  },
+  "validation": {
+    "source": "Stage A diagnostic windows",
+    "indices": [
+      48,
+      1830,
+      185,
+      168,
+      12,
+      908,
+      602,
+      1496,
+      1580,
+      764,
+      1812,
+      1322,
+      888,
+      1266,
+      154,
+      965,
+      1001,
+      696,
+      988,
+      1089,
+      1519,
+      1601,
+      286,
+      709,
+      140,
+      471,
+      97,
+      1627,
+      266,
+      388,
+      397,
+      488,
+      1292,
+      1539,
+      1589,
+      214,
+      1526,
+      1210,
+      1428,
+      1564,
+      323,
+      343,
+      428,
+      507,
+      570,
+      1215,
+      1755,
+      1854
+    ],
+    "physical_scenes": 48,
+    "context": 2,
+    "novel": 4,
+    "purposefully_selected": true,
+    "generalization_claim": false
+  },
+  "independent_holdout": {
+    "indices": [
+      0,
+      18,
+      30,
+      66,
+      102,
+      108,
+      120,
+      221,
+      239,
+      257,
+      293,
+      299
+    ],
+    "physical_scenes": 12,
+    "disjoint_from_training_and_stageA": true,
+    "submitted_only_if_predeclared_positive_trigger": false
+  },
+  "milestones": [
+    0,
+    100,
+    300,
+    500,
+    1043
+  ],
+  "variants": [
+    "A",
+    "B",
+    "C"
+  ],
+  "gpu": {
+    "partitions": [
+      "3090",
+      "4090",
+      "a6000"
+    ],
+    "count": 1,
+    "host_memory_GiB": 24
+  },
+  "P3": "suspended",
+  "update_budget": 1043,
+  "holdout_policy": "Evaluate fixed12 for all completed arms; no positive-result trigger",
+  "P2_controls": [
+    "valid",
+    "off",
+    "shuffle"
+  ],
+  "training_sequence_length": 2,
+  "long_training": false
+}

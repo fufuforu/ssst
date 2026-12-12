@@ -1,0 +1,34 @@
+test_duplicate_births_do_not_inflate_NEW_recall (test_diagnostics.DiagnosticsTests.test_duplicate_births_do_not_inflate_NEW_recall) ... ok
+test_empty_prediction_is_zero_AP_not_missing (test_diagnostics.DiagnosticsTests.test_empty_prediction_is_zero_AP_not_missing) ... ok
+test_preserves_previously_successful_assignments (test_id_convergence.IDConvergenceTests.test_preserves_previously_successful_assignments) ... ok
+test_suppression_reveals_a_second_claimant (test_id_convergence.IDConvergenceTests.test_suppression_reveals_a_second_claimant) ... ok
+test_B_C_identical_initial_output_with_and_without_history (test_joint.JointTests.test_B_C_identical_initial_output_with_and_without_history) ... ok
+test_C_residual_receives_gradient_from_identity_initialization (test_joint.JointTests.test_C_residual_receives_gradient_from_identity_initialization) ... /space/mawb/streamvggt_2view_adapt_a2sam2048_20261202_v1/runtime/environment/lib/python3.11/site-packages/torch/autograd/graph.py:824: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 10010). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+ok
+test_checkpoint_arm_guard_and_cpu_roundtrip (test_joint.JointTests.test_checkpoint_arm_guard_and_cpu_roundtrip) ... ok
+test_forward_keeps_student_and_reconstruction_gradients (test_joint.JointTests.test_forward_keeps_student_and_reconstruction_gradients) ... ok
+test_full_gradient_runtime_policy (test_joint.JointTests.test_full_gradient_runtime_policy) ... ok
+test_one_epoch_sampler_and_checkpoint_budget (test_joint.JointTests.test_one_epoch_sampler_and_checkpoint_budget) ... ok
+test_shared_core_initialization_and_train_range (test_joint.JointTests.test_shared_core_initialization_and_train_range) ... ok
+test_P2_without_prior_equals_paired_P1 (test_persistent_state.Tests.test_P2_without_prior_equals_paired_P1) ... ok
+test_decoder_and_loss_integration_all_arms (test_persistent_state.Tests.test_decoder_and_loss_integration_all_arms) ... ok
+test_final_transition_commits_each_ID_once (test_persistent_state.Tests.test_final_transition_commits_each_ID_once) ... ok
+test_identity_binding_does_not_follow_wrong_current_match (test_persistent_state.Tests.test_identity_binding_does_not_follow_wrong_current_match) ... ok
+test_invisible_history_ignored_and_rediscovery_allowed (test_persistent_state.Tests.test_invisible_history_ignored_and_rediscovery_allowed) ... ok
+test_masked_greedy_and_shapes (test_persistent_state.Tests.test_masked_greedy_and_shapes) ... ok
+test_memory_preserves_hidden_and_rejects_duplicate_commit (test_persistent_state.Tests.test_memory_preserves_hidden_and_rejects_duplicate_commit) ... ok
+test_p0_numerical_parity (test_persistent_state.Tests.test_p0_numerical_parity) ... ok
+test_padding_does_not_change_labels_or_loss (test_persistent_state.Tests.test_padding_does_not_change_labels_or_loss) ... ok
+test_projection_controls_use_only_predicted_history (test_persistent_state.Tests.test_projection_controls_use_only_predicted_history) ... ok
+test_same_architecture_pair_and_zero_evidence (test_persistent_state.Tests.test_same_architecture_pair_and_zero_evidence) ... ok
+test_shared_seed_enables_deterministic_runtime (test_persistent_state.Tests.test_shared_seed_enables_deterministic_runtime) ... ok
+test_wrong_ID_contenders_not_blindly_averaged (test_persistent_state.Tests.test_wrong_ID_contenders_not_blindly_averaged) ... ok
+test_history_coverage_never_flips_current_semantic_target (test_semantic_commit.SemanticCommitTests.test_history_coverage_never_flips_current_semantic_target) ... ok
+test_same_GT_discoveries_keep_semantics_with_unique_identity_target (test_semantic_commit.SemanticCommitTests.test_same_GT_discoveries_keep_semantics_with_unique_identity_target) ... ok
+test_unsupported_current_query_still_has_NoObject_target (test_semantic_commit.SemanticCommitTests.test_unsupported_current_query_still_has_NoObject_target) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 17.749s
+
+OK

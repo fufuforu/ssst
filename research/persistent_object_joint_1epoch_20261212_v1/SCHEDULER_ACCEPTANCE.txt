@@ -1,0 +1,9 @@
+             JOBID                   NAME      STATE       NODELIST               NODELIST(REASON)      TRES_PER_NODE
+             90803          POQ1e_summary    PENDING                                  (Dependency)                N/A
+             90799           POQ1e_verify    PENDING                                  (Dependency)                N/A
+             90802          POQ1e_C_train    PENDING                                  (Dependency)         gres/gpu:8
+             90801          POQ1e_B_train    PENDING                                  (Dependency)         gres/gpu:8
+             90800          POQ1e_A_train    PENDING                                  (Dependency)         gres/gpu:8
+             90798           POQ1e_C_gate    PENDING                                        (None)         gres/gpu:8
+             90797           POQ1e_B_gate    PENDING                                        (None)         gres/gpu:8
+             90796           POQ1e_A_gate    PENDING                                        (None)         gres/gpu:8
