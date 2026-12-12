@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "f573d3cdc5fe461a2ea160b05003e9fae7881b59d583fe515af6aad22ab23fb6",
+  "train_windows": 8337,
+  "val_windows": 1625,
+  "train_physical_scenes": 561,
+  "val_physical_scenes": 142,
+  "train_val_overlap": 0,
+  "train_stageA_overlap": 0,
+  "train_holdout_overlap": 0,
+  "holdout_stageA_overlap": 0
+}

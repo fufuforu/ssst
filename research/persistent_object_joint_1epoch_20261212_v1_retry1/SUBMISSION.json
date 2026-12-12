@@ -1,0 +1,90 @@
+{
+  "submitted_at": "2026-12-12T04:30:06.032659+00:00",
+  "source_seal_sha256": "a896869fb1b5503d6bd782fc3a02fa4f3aa48f9ab8b09c70d89df6da2b409034",
+  "jobs": [
+    {
+      "id": 90805,
+      "name": "POQ1er1_B_branch",
+      "phase": "SUPPLEMENT.sbatch",
+      "arm": "B",
+      "node": "3dimage-17",
+      "gpus": 8,
+      "dependencies": []
+    },
+    {
+      "id": 90806,
+      "name": "POQ1er1_C_branch",
+      "phase": "SUPPLEMENT.sbatch",
+      "arm": "C",
+      "node": "3dimage-18",
+      "gpus": 8,
+      "dependencies": []
+    },
+    {
+      "id": 90807,
+      "name": "POQ1er1_verify",
+      "phase": "VERIFY_GATES.sbatch",
+      "arm": null,
+      "node": null,
+      "gpus": 0,
+      "dependencies": [
+        90805,
+        90806
+      ]
+    },
+    {
+      "id": 90808,
+      "name": "POQ1er1_A_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "A",
+      "node": "3dimage-14",
+      "gpus": 8,
+      "dependencies": [
+        90807
+      ]
+    },
+    {
+      "id": 90809,
+      "name": "POQ1er1_B_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "B",
+      "node": "3dimage-17",
+      "gpus": 8,
+      "dependencies": [
+        90807
+      ]
+    },
+    {
+      "id": 90810,
+      "name": "POQ1er1_C_train",
+      "phase": "TRAIN.sbatch",
+      "arm": "C",
+      "node": "3dimage-18",
+      "gpus": 8,
+      "dependencies": [
+        90807
+      ]
+    },
+    {
+      "id": 90811,
+      "name": "POQ1er1_summary",
+      "phase": "SUMMARY.sbatch",
+      "arm": null,
+      "node": null,
+      "gpus": 0,
+      "dependencies": [
+        90808,
+        90809,
+        90810
+      ]
+    }
+  ],
+  "prior_full_model_gate_jobs": [
+    90796,
+    90797,
+    90798
+  ],
+  "prior_gate_evidence_reused_only_if_production_source_unchanged": true,
+  "supplemental_GPU_gate_verified": false,
+  "dependencies": "B/C eightGPU controlled branch contracts -> CPU prior fullGPU evidence + source consistency verifier -> A/B/C eightGPU oneepoch training -> CPU summary"
+}

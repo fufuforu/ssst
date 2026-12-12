@@ -1,0 +1,88 @@
+{
+  "formal_training_updates": 0,
+  "cross_arm_verifier": "FAILED",
+  "blocking_reason": "B/C history rows present but zero accepted observation associations across every rank",
+  "arms": {
+    "A": {
+      "GPU_steps": 3,
+      "rank_checks": {
+        "UPDATES": true,
+        "RESTORE": true,
+        "INFERENCE": true
+      },
+      "trainable_parameters": 1642721412,
+      "persistent_rows": 0,
+      "observed_persistent_rows": 0,
+      "last_step": {
+        "diagnostic/effective_Thing_queries": 0.0,
+        "diagnostic/matched_query_class_accuracy": 0.15625,
+        "diagnostic/matched_query_class_correct": 0.75,
+        "diagnostic/matched_query_count": 28.5,
+        "grad/backbone": 0.08950866013765335,
+        "grad/identity": 0.25622236728668213,
+        "grad/objects": 14.93479061126709,
+        "grad/ome": 8.237935844590538e-07,
+        "grad/ome_group_encoder": 7.910656130150073e-09,
+        "grad/reconstruction": 1.4546127319335938,
+        "id/fixed_teacher_forced_existing_accuracy": 0.8179827077048165,
+        "id/fixed_teacher_forced_existing_to_NEW_FPR": 0.0,
+        "id/fixed_teacher_forced_new_accuracy": 0.5
+      }
+    },
+    "B": {
+      "GPU_steps": 3,
+      "rank_checks": {
+        "UPDATES": true,
+        "RESTORE": true,
+        "INFERENCE": true
+      },
+      "trainable_parameters": 1642721412,
+      "persistent_rows": 8,
+      "observed_persistent_rows": 0,
+      "last_step": {
+        "diagnostic/effective_Thing_queries": 0.0,
+        "diagnostic/matched_query_class_accuracy": 0.0,
+        "diagnostic/matched_query_class_correct": 0.0,
+        "diagnostic/matched_query_count": 0.0,
+        "grad/backbone": 0.0892568975687027,
+        "grad/identity": 0.08031035214662552,
+        "grad/objects": 7.893712043762207,
+        "grad/ome": 0.0,
+        "grad/ome_group_encoder": 0.0,
+        "grad/reconstruction": 1.4551974534988403,
+        "id/fixed_teacher_forced_existing_accuracy": null,
+        "id/fixed_teacher_forced_existing_to_NEW_FPR": null,
+        "id/fixed_teacher_forced_new_accuracy": null
+      }
+    },
+    "C": {
+      "GPU_steps": 3,
+      "rank_checks": {
+        "UPDATES": true,
+        "RESTORE": true,
+        "INFERENCE": true
+      },
+      "trainable_parameters": 1645228165,
+      "persistent_rows": 8,
+      "observed_persistent_rows": 0,
+      "last_step": {
+        "diagnostic/effective_Thing_queries": 0.0,
+        "diagnostic/matched_query_class_accuracy": 0.0,
+        "diagnostic/matched_query_class_correct": 0.0,
+        "diagnostic/matched_query_count": 0.0,
+        "grad/backbone": 0.08955259621143341,
+        "grad/identity": 0.08021163940429688,
+        "grad/objects": 7.886861801147461,
+        "grad/ome": 0.0,
+        "grad/ome_group_encoder": 0.0,
+        "grad/reconstruction": 1.4553793668746948,
+        "id/fixed_teacher_forced_existing_accuracy": null,
+        "id/fixed_teacher_forced_existing_to_NEW_FPR": null,
+        "id/fixed_teacher_forced_new_accuracy": null
+      }
+    }
+  },
+  "shared_initialization_verified": true,
+  "interpretation": "Fresh task model has zero effective Thing detections after three updates. Auxiliary observation losses still provide supervision to classification/masks and Explicit ID; zero persistent readout metrics do not establish absence of gradients. A separate controlled history/association integration test is needed; do not waive the gate or claim training completed.",
+  "actions": "Inspection only. No jobs resubmitted; source unchanged."
+}

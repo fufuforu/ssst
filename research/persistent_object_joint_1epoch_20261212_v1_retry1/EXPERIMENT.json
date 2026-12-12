@@ -1,0 +1,45 @@
+{
+  "arms": {
+    "A": "fresh P0",
+    "B": "persistent direct q_base",
+    "C": "B + gated residual updater, zero output initialization"
+  },
+  "world": 8,
+  "epochs": 1,
+  "updates": 1043,
+  "windows": 8337,
+  "padding": 7,
+  "teacher_frozen": true,
+  "other_task_parameters_trainable": true,
+  "task_checkpoint_loaded": false,
+  "B0c_loaded": false,
+  "shared_seed": 42,
+  "strict_cuda_determinism": false,
+  "full_objective_original": "/space/mawb/streamvggt_novelcamgrad_multidistill_20261206_v1/source/streamid/training.py",
+  "full_objective_sha256": "de7f8f07264a6c26d413b40da494a07b5cadebb06b1f79423065c98c9879cb7d",
+  "stageA_milestones": [
+    0,
+    100,
+    300,
+    500,
+    1043
+  ],
+  "holdout_final": 12,
+  "sequence_lengths": [
+    4,
+    8,
+    16
+  ],
+  "schedule": "independent one epoch",
+  "updater_extra_parameters": 2506753,
+  "source_parent": "persistent_object_semantic_commit_20261212_v4_retry1",
+  "github_parent": "421cf9c2ad7178793f9a64819d876da6e1c4dbe9",
+  "repair": "Controlled history-update branch contract; production model unchanged",
+  "prior_full_gate_root": "/space/mawb/persistent_object_joint_1epoch_20261212_v1",
+  "unchanged_production_python_files": 121,
+  "natural_history_association_count_old": {
+    "B": 0,
+    "C": 0
+  },
+  "controlled_fixture_is_performance_result": false
+}
