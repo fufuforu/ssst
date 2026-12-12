@@ -1,0 +1,383 @@
+{
+  "checked_at": "2026-12-12T13:24:15.969050+08:00",
+  "arms": {
+    "A": {
+      "job": 90808,
+      "node": 14,
+      "gpus": 8,
+      "last_step": 146,
+      "recent_median_seconds": 17.245147824287415,
+      "last_metric": {
+        "diagnostic/effective_Thing_queries": 3.25,
+        "grad/backbone": 0.08043532818555832,
+        "grad/identity": 0.2743794918060303,
+        "grad/objects": 25.40990447998047,
+        "grad/ome": 0.0006234057946130633,
+        "grad/ome_group_encoder": 1.47570335684577e-05,
+        "grad/reconstruction": 0.6825799942016602,
+        "loss/total": 2.1884310245513916,
+        "memory/kv_cache_size": 0.0,
+        "memory/num_gaussians": 32768.0,
+        "memory/num_historical_object_tokens": 25.375,
+        "memory/num_reconstruction_tokens": 2048.0
+      },
+      "checkpoint": {
+        "step": 100,
+        "epoch": 0,
+        "offset": 100,
+        "budget": 1043,
+        "format": "cpu_optimizer_shards_v1",
+        "directory": "/datapool/mawb/persistent_object_joint_1epoch_20261212_v1_retry1/runs/A/checkpoints/step_000100",
+        "world": 8,
+        "teacher_included": false,
+        "students_included": true
+      },
+      "failure_receipts": [],
+      "evaluations": [
+        {
+          "step": 0,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 11.294375732541084,
+              "ssim": 0.509299479631914,
+              "png_fixed1_psnr": 11.31293791698085,
+              "png_fixed1_ssim": 0.5090580017616352,
+              "png_original_default_psnr": 11.166135335961977,
+              "png_original_default_ssim": 0.5041493113773564,
+              "lpips": 0.8121134137941731,
+              "mIoU": 0.00239818532165396,
+              "T_mIoU": 0.0020246230373501344,
+              "T_SR": 0.4329501915708812,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 11.292594416273964,
+              "ssim": 0.5091820306455096,
+              "png_fixed1_psnr": 11.311241727736261,
+              "png_fixed1_ssim": 0.5089421112918191,
+              "png_original_default_psnr": 11.164439151684443,
+              "png_original_default_ssim": 0.5040306233180066,
+              "lpips": 0.8118616307361258,
+              "mIoU": 0.00251621965100794,
+              "T_mIoU": 0.0020953136097553856,
+              "T_SR": 0.47509578544061304,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        },
+        {
+          "step": 100,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 19.093463798364002,
+              "ssim": 0.6368530777593454,
+              "png_fixed1_psnr": 18.920141627391178,
+              "png_fixed1_ssim": 0.634828040169345,
+              "png_original_default_psnr": 18.773339092731476,
+              "png_original_default_ssim": 0.6304551918680469,
+              "lpips": 0.6262640058994293,
+              "mIoU": 0.24110916056548928,
+              "T_mIoU": 0.2074661643963027,
+              "T_SR": 0.8697318007662835,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 19.04971875084771,
+              "ssim": 0.6367917637237244,
+              "png_fixed1_psnr": 18.881228841013378,
+              "png_fixed1_ssim": 0.6348069803789258,
+              "png_original_default_psnr": 18.734426299730938,
+              "png_original_default_ssim": 0.6304544059352742,
+              "lpips": 0.626248311665323,
+              "mIoU": 0.23912667878475036,
+              "T_mIoU": 0.2055918606590617,
+              "T_SR": 0.896551724137931,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        }
+      ]
+    },
+    "B": {
+      "job": 90809,
+      "node": 17,
+      "gpus": 8,
+      "last_step": 363,
+      "recent_median_seconds": 6.895097613334656,
+      "last_metric": {
+        "diagnostic/effective_Thing_queries": 2.875,
+        "grad/backbone": 0.3620682656764984,
+        "grad/identity": 0.1794581562280655,
+        "grad/objects": 3.7960262298583984,
+        "grad/ome": 0.005268024746328592,
+        "grad/ome_group_encoder": 0.000512154190801084,
+        "grad/reconstruction": 0.3224312365055084,
+        "loss/total": 1.244753010571003,
+        "memory/kv_cache_size": 0.0,
+        "memory/num_gaussians": 32768.0,
+        "memory/num_historical_object_tokens": 7.5,
+        "memory/num_reconstruction_tokens": 2048.0
+      },
+      "checkpoint": {
+        "step": 300,
+        "epoch": 0,
+        "offset": 300,
+        "budget": 1043,
+        "format": "cpu_optimizer_shards_v1",
+        "directory": "/datapool/mawb/persistent_object_joint_1epoch_20261212_v1_retry1/runs/B/checkpoints/step_000300",
+        "world": 8,
+        "teacher_included": false,
+        "students_included": true
+      },
+      "failure_receipts": [],
+      "evaluations": [
+        {
+          "step": 0,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 11.294472361604372,
+              "ssim": 0.509300514900436,
+              "png_fixed1_psnr": 11.313035963310135,
+              "png_fixed1_ssim": 0.5090593851895796,
+              "png_original_default_psnr": 11.166233403815163,
+              "png_original_default_ssim": 0.504150674937086,
+              "lpips": 0.8121041185739968,
+              "mIoU": 0.0019860332481143905,
+              "T_mIoU": 0.001460677887429458,
+              "T_SR": 0.367816091954023,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 11.29271329111523,
+              "ssim": 0.5091833131801751,
+              "png_fixed1_psnr": 11.311360261506504,
+              "png_fixed1_ssim": 0.5089437028186189,
+              "png_original_default_psnr": 11.164557695388794,
+              "png_original_default_ssim": 0.5040321700378425,
+              "lpips": 0.8118504298230013,
+              "mIoU": 0.0020205547104297384,
+              "T_mIoU": 0.0014076475052597437,
+              "T_SR": 0.42911877394636017,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        },
+        {
+          "step": 100,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 19.003821551799774,
+              "ssim": 0.6366582025463382,
+              "png_fixed1_psnr": 18.881537155972588,
+              "png_fixed1_ssim": 0.6347966367999712,
+              "png_original_default_psnr": 18.734734618001514,
+              "png_original_default_ssim": 0.6302624097507861,
+              "lpips": 0.6487015766195126,
+              "mIoU": 0.26454614728761716,
+              "T_mIoU": 0.1833530232512657,
+              "T_SR": 0.7777777777777778,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 18.978702694177628,
+              "ssim": 0.6367946870418059,
+              "png_fixed1_psnr": 18.865682721138,
+              "png_fixed1_ssim": 0.6350121806479163,
+              "png_original_default_psnr": 18.71888017985556,
+              "png_original_default_ssim": 0.6305015308575498,
+              "lpips": 0.6495615442593893,
+              "mIoU": 0.2604085362014444,
+              "T_mIoU": 0.18625329222070022,
+              "T_SR": 0.8850574712643678,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        },
+        {
+          "step": 300,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 21.31556671857834,
+              "ssim": 0.698401887797647,
+              "png_fixed1_psnr": 20.32497415939967,
+              "png_fixed1_ssim": 0.6911178725875087,
+              "png_original_default_psnr": 20.178171634674072,
+              "png_original_default_ssim": 0.6875898973602388,
+              "lpips": 0.5135815034930905,
+              "mIoU": 0.4009646105628514,
+              "T_mIoU": 0.23436299894255505,
+              "T_SR": 0.7164750957854407,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 284,
+              "semantic_undefined_frames": 4
+            },
+            "final_scene": {
+              "psnr": 21.209561321470474,
+              "ssim": 0.6971585225934783,
+              "png_fixed1_psnr": 20.221839560402763,
+              "png_fixed1_ssim": 0.6898879495759805,
+              "png_original_default_psnr": 20.075037042299908,
+              "png_original_default_ssim": 0.6864082666320933,
+              "lpips": 0.5138101236273845,
+              "mIoU": 0.40255375391234965,
+              "T_mIoU": 0.23854844088416394,
+              "T_SR": 0.8237547892720306,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 284,
+              "semantic_undefined_frames": 4
+            }
+          }
+        }
+      ]
+    },
+    "C": {
+      "job": 90810,
+      "node": 18,
+      "gpus": 8,
+      "last_step": 109,
+      "recent_median_seconds": 23.56677234172821,
+      "last_metric": {
+        "diagnostic/effective_Thing_queries": 2.3125,
+        "grad/backbone": 0.1368897706270218,
+        "grad/identity": 0.17556172609329224,
+        "grad/objects": 4.701663970947266,
+        "grad/ome": 0.0025583321694284678,
+        "grad/ome_group_encoder": 1.4888402802171186e-05,
+        "grad/reconstruction": 1.3391884565353394,
+        "loss/total": 2.063364878296852,
+        "memory/kv_cache_size": 0.0,
+        "memory/num_gaussians": 32768.0,
+        "memory/num_historical_object_tokens": 5.5,
+        "memory/num_reconstruction_tokens": 2048.0
+      },
+      "checkpoint": {
+        "step": 100,
+        "epoch": 0,
+        "offset": 100,
+        "budget": 1043,
+        "format": "cpu_optimizer_shards_v1",
+        "directory": "/datapool/mawb/persistent_object_joint_1epoch_20261212_v1_retry1/runs/C/checkpoints/step_000100",
+        "world": 8,
+        "teacher_included": false,
+        "students_included": true
+      },
+      "failure_receipts": [],
+      "evaluations": [
+        {
+          "step": 0,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 11.294472388095325,
+              "ssim": 0.5093005075533357,
+              "png_fixed1_psnr": 11.31303604443868,
+              "png_fixed1_ssim": 0.509059420786798,
+              "png_original_default_psnr": 11.166233463419807,
+              "png_original_default_ssim": 0.5041507116208473,
+              "lpips": 0.8121042206055589,
+              "mIoU": 0.0019860332481143905,
+              "T_mIoU": 0.001460677887429458,
+              "T_SR": 0.367816091954023,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 11.29271331263913,
+              "ssim": 0.5091833129214743,
+              "png_fixed1_psnr": 11.31136031779978,
+              "png_fixed1_ssim": 0.5089437430724502,
+              "png_original_default_psnr": 11.164557750026384,
+              "png_original_default_ssim": 0.5040322158278691,
+              "lpips": 0.8118506506499317,
+              "mIoU": 0.0020205547104297384,
+              "T_mIoU": 0.0014076475052597437,
+              "T_SR": 0.42911877394636017,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        },
+        {
+          "step": 100,
+          "status": "COMPLETED",
+          "windows": 48,
+          "metrics": {
+            "online": {
+              "psnr": 19.231755303012,
+              "ssim": 0.640996798976428,
+              "png_fixed1_psnr": 18.91685233844651,
+              "png_fixed1_ssim": 0.6377957406350308,
+              "png_original_default_psnr": 18.770049790541332,
+              "png_original_default_ssim": 0.6337894692810045,
+              "lpips": 0.6178104554613432,
+              "mIoU": 0.22240400822463957,
+              "T_mIoU": 0.1697009478164256,
+              "T_SR": 0.8544061302681992,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            },
+            "final_scene": {
+              "psnr": 19.192506339814926,
+              "ssim": 0.6409031150655614,
+              "png_fixed1_psnr": 18.87895139058431,
+              "png_fixed1_ssim": 0.6377200288698077,
+              "png_original_default_psnr": 18.73214884267913,
+              "png_original_default_ssim": 0.6337194760433502,
+              "lpips": 0.6183365932148364,
+              "mIoU": 0.2169266281124145,
+              "T_mIoU": 0.17016044179599726,
+              "T_SR": 0.9157088122605364,
+              "objects": 261,
+              "frames": 288,
+              "semantic_defined_frames": 288,
+              "semantic_undefined_frames": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
