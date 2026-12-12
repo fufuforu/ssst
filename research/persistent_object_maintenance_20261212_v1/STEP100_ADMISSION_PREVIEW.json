@@ -1,0 +1,26 @@
+{
+  "admitted": false,
+  "reasons": [
+    "Both mIoU and T-mIoU deteriorated beyond the predeclared budget threshold"
+  ],
+  "baseline": {
+    "mIoU": 0.4522782393265736,
+    "T_mIoU": 0.3610942952507648,
+    "T_SR": 0.8735632183908046
+  },
+  "candidate": {
+    "mIoU": 0.4495348783367957,
+    "T_mIoU": 0.351513128101372,
+    "T_SR": 0.8697318007662835
+  },
+  "delta": {
+    "mIoU": -0.0027433609897778988,
+    "T_mIoU": -0.009581167149392833,
+    "T_SR": -0.003831417624521105
+  },
+  "kept_query_raw_mask_recall": {
+    "baseline": 0.4916467780429594,
+    "candidate": 0.4916467780429594,
+    "delta": 0.0
+  }
+}

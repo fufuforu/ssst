@@ -1,0 +1,308 @@
+{
+  "scope": "retired P-series only",
+  "files": [
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261210_v2/gates/P1a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796921414000000000,
+      "inode": 37672969474,
+      "sha256": "ff21da5a2807b40dd4ecb48fd840b454e6f8fb514d2e09dff9067dd1daa0add1"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261210_v2/gates/P1b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796921606000000000,
+      "inode": 37660431874,
+      "sha256": "60a7ac739bdba3941f13bc63696c9f63b128022abb983e3fcc969e910371b56c"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261210_v2/gates/P2a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796921806000000000,
+      "inode": 37627042306,
+      "sha256": "491df973c5339ea2dfc03bdc2c8f0508147858f23d1a16f530ef715f1b7c749c"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261210_v2/gates/P2b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796921999000000000,
+      "inode": 37679166978,
+      "sha256": "690a5f64b3d8a51a2dc426f6f4fbbf515ef3c17f8807e0065b4ff8e8dc7c6b96"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/gates/P1a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796952823000000000,
+      "inode": 37639647746,
+      "sha256": "a703bdb69927a341f4cac6b6eb500ef0a7c6591ba6098764ef3c698f995d38de"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/gates/P1b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796953625000000000,
+      "inode": 37660689922,
+      "sha256": "97fd54d4ef23e5a8f159c87a24b3c7e806a5fdd2ffdd995a3fa484399b4a3f56"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/gates/P2a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796954121000000000,
+      "inode": 37652279042,
+      "sha256": "1d66a0c51abf088ed527f8165edd3dc1d80c582fc08957c94f1045e8861bedc3"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/gates/P2b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796954576000000000,
+      "inode": 37664876546,
+      "sha256": "630c2c071e40a1ccce5e04b834e892643d4c3b3a20784ea35297a701e8fa23a5"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/gates/P1a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796976468000000000,
+      "inode": 37652424962,
+      "sha256": "bc2a6d7030a9ab9bc2b91fbca97f0d1501e13f731573ce888e85e1a7b7584033"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/gates/P1b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796976869000000000,
+      "inode": 37662880514,
+      "sha256": "e408d364f936d0ea3fa0d1bdf3a103a324b18665c76d01c14775f3b074d426de"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/gates/P2a_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796977252000000000,
+      "inode": 37652427778,
+      "sha256": "0231d585f684f6f0108d3c4b09d35be040891fb7b0506beff788ff09e6323c24"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/gates/P2b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796977611000000000,
+      "inode": 37641994498,
+      "sha256": "3b47c710622b08ccdfbaedc2a48064bcf323a4b767364ced9fe8310e044b4142"
+    },
+    {
+      "path": "/space/mawb/persistent_object_semantic_commit_20261211_v4/gates/P1b_roundtrip.pt",
+      "reason": "retired three-update gate payload; JSON evidence retained",
+      "bytes": 30118333,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796999980000000000,
+      "inode": 37662907394,
+      "sha256": "1ba7385de9afd8dd17d47d11b23563aa5ab62bf56d790ceba1a2155e7a0b9675"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1a/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796959768000000000,
+      "inode": 39316033281,
+      "sha256": "cd691529878d2491922021c2033e8676ae0bbc2027666f434097cd4f214b2651"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1a/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796961684000000000,
+      "inode": 37629384962,
+      "sha256": "27cdbe019aa3ed84691c500a0e585c7d293e86f453799dd70efb3ccd695229fd"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1b/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796960727000000000,
+      "inode": 23844000257,
+      "sha256": "26ec184ffcb2d0d022d748aaa5c362da0f1056809e8929a93db4ebdd53e2d4dc"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1b/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796962532000000000,
+      "inode": 37639828482,
+      "sha256": "611e805a8e3319c4f668348c7c110c47bfb589f84c26a5b0372b9a5377dc3433"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2a/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796966724000000000,
+      "inode": 39312662273,
+      "sha256": "35905e78466408159a4f69948c71935cd1b6f8f54f09e898f4a0fa43a74f62a6"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2a/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796968724000000000,
+      "inode": 37637719810,
+      "sha256": "94747f34b7a494e96957dc37db8ca788701223396da7a335fb8b0feb25acc2b9"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2b/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796967047000000000,
+      "inode": 23997078529,
+      "sha256": "bd34c0175a4fa8e454604a25b1f4f4e0c69f6037f706ebcdb9196274b0592ba8"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2b/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796968812000000000,
+      "inode": 37667004930,
+      "sha256": "d7533c7986f505310262d2161ccaca12d03f10123f919798bdd7f418888c9f4b"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1a/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796979236000000000,
+      "inode": 39310502145,
+      "sha256": "cf3b1ff89ba33283574bbab16c8ebcf697ee791a5843a92de2d66ac938e756da"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1a/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796980974000000000,
+      "inode": 37658720770,
+      "sha256": "439c171717b4b3980c659f990eeb806a34eebefe45949d65e0dc417dfc7d51a7"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1b/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796979462000000000,
+      "inode": 39295115777,
+      "sha256": "ac63d5a23c8e8410c43e6548678ed3c37e091fbfcbb1351097eebed18055cce9"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1b/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796981186000000000,
+      "inode": 37669185794,
+      "sha256": "00c3882cc9b5adea20f92e5ce851da997db96350d2632bba3e59cb49cbefd0b8"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2a/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796985454000000000,
+      "inode": 39318216449,
+      "sha256": "7989ef9a9596dd750d75249d4895197a3e63214b53cbc3a0f0e27f1368911ef7"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2a/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796987056000000000,
+      "inode": 37667102210,
+      "sha256": "af0493506aef4670510c34d74b7f532816e69b0f6b578bdc0dfedc58057d67a0"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2b/step_100.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796985523000000000,
+      "inode": 34373950977,
+      "sha256": "290d907fd97dfe321220c291c8f4ea612c69b547e8f512daa22b2cc722dbaea8"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2b/step_300.pt",
+      "reason": "superseded intermediate checkpoint; step500 and measured curves retained",
+      "bytes": 30117957,
+      "allocated_bytes": 30117888,
+      "mtime_ns": 1796987124000000000,
+      "inode": 37681679106,
+      "sha256": "47166574879dc3b1a1db5c371d4e357f65b65a51be095b3bdb28ccde4f246acc"
+    }
+  ],
+  "protected": [
+    {
+      "path": "/space/mawb/persistent_object_semantic_commit_20261211_v4/checkpoints/P1b/step_100.pt",
+      "sha256": "2e2d42722fcf87a3cb803cf2967906398a8521eda3af1745068e2c57b9976287"
+    },
+    {
+      "path": "/space/mawb/persistent_object_state_update_20261210_v1/reference/B0c.pt",
+      "sha256": "7535af376f2678c0a6ba12eb795362f0fac9d0de9090b5d21bc5645793db51f2"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1a/step_500.pt",
+      "sha256": "b0e6f1ee863218451c63ffb77ecdc777c4ddbdfc6ab1baded2a2e387a23dea33"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P1b/step_500.pt",
+      "sha256": "175c05d77b7361a3fbd5375ef5914b1e62cf6c737acafbb867c442ab0c7f1368"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2a/step_500.pt",
+      "sha256": "05835a0d88a2ad4ca2237cb94b9f813bbc7327e56e04f4f6a73214b9568de236"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_supervision_20261211_retry1/checkpoints/P2b/step_500.pt",
+      "sha256": "e4e35104c736ab490bf23add58baa60305260c7c0f421b1016590c22e217c7db"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1a/step_500.pt",
+      "sha256": "e650f4aad8768a6fc7849bb697aede003975308afb4d0b0773629a3c93cbe75b"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P1b/step_500.pt",
+      "sha256": "31c2cb803f2279110778dad1a9331e636b5db80a231fa0efc93365f248f1c37c"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2a/step_500.pt",
+      "sha256": "712429ded6f3791f16a612a2683994bbbb85f37bf44d044b30809a19142e36de"
+    },
+    {
+      "path": "/space/mawb/persistent_object_query_repair_20261211_v3/checkpoints/P2b/step_500.pt",
+      "sha256": "7dcf14af2363501be720fd6486f0969b918e4251f4a638e494b89c541922940d"
+    }
+  ]
+}

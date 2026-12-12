@@ -29,5 +29,16 @@
   "CPU_tests": 30,
   "GPU_gate_verified": false,
   "acceptance_checks": 1,
-  "polling_stopped": true
+  "polling_stopped": true,
+  "latest_update": {
+    "date": "2026-12-12",
+    "cancelled_jobs": [
+      90792,
+      90793
+    ],
+    "reason": "Predeclared conservative step100 admission block after pipeline audit",
+    "remaining_training": 0,
+    "checkpoint_retained": true,
+    "audit_only_job": 90794
+  }
 }

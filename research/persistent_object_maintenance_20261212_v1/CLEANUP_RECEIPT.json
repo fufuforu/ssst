@@ -1,0 +1,11 @@
+{
+  "status": "CLEANED_AND_VERIFIED",
+  "deleted_files": 29,
+  "bytes_removed": 873425641,
+  "allocated_bytes_removed": 873418752,
+  "MiB_removed": 832.9636011123657,
+  "protected_weights_verified": 10,
+  "active_directory_untouched": "persistent_object_semantic_commit_20261212_v4_retry1",
+  "source_logs_metrics_preserved": true,
+  "manifest": "CLEANUP_PLAN.json"
+}

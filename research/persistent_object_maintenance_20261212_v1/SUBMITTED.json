@@ -1,0 +1,16 @@
+{
+  "job_id": 90794,
+  "purpose": "StageA-only pretraining engineering audit; zero optimizer updates; will not release any training job",
+  "audit_only": true,
+  "GPUs": 1,
+  "requested_node": "3dimage-17",
+  "cancelled_pending_training": 90792,
+  "cancelled_pending_summary": 90793,
+  "last_actual_training_step": 100,
+  "remaining400_not_submitted": true,
+  "GPU_audit_verified": false,
+  "state_at_acceptance": "RUNNING",
+  "node_at_acceptance": "3dimage-17",
+  "acceptance_checks": 1,
+  "polling_stopped": true
+}

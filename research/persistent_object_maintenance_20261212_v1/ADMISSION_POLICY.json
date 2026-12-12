@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "declared_before_reading_step100_metrics": true,
+  "source_root": "/space/mawb/persistent_object_semantic_commit_20261212_v4_retry1",
+  "resume_job": 90792,
+  "required_step": 100,
+  "required_windows": 48,
+  "required_GPU_gate_job": 90791,
+  "baseline_file": "evaluation/P1b_step000_stageA_valid.json",
+  "candidate_file": "evaluation/P1b_step100_stageA_valid.json",
+  "scope": [
+    "final_scene",
+    "all_target6"
+  ],
+  "stop_if_both_mIoU_and_T_mIoU_drop_more_than": 0.0025,
+  "interpretation": "Conservative resource admission threshold, not statistical significance or proof of module efficacy; official evaluation definitions unchanged.",
+  "stop_if_kept_raw_mask_recall50_drops_more_than": 0.02,
+  "candidate_recall_caveat": "This is raw mask recall among kept queries, not final assembled-pixel instance recall.",
+  "require_pretrain_4_8_16_RGB_sequence_check": true,
+  "pretrain_long_sequences": "Original two StageA scenes only; no holdout data used",
+  "audit_only": true,
+  "run_engineering_checks_after_metric_block": true,
+  "resume_job_cancelled_after_early_block": true
+}

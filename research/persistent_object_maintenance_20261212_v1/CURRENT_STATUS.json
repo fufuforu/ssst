@@ -1,0 +1,17 @@
+{
+  "status": "REMAINING_TRAINING_CANCELLED_AFTER_EARLY_ADMISSION_BLOCK",
+  "actual_training_updates": 100,
+  "cancelled_pending_jobs": [
+    90792,
+    90793
+  ],
+  "checkpoint": "/space/mawb/persistent_object_semantic_commit_20261211_v4/checkpoints/P1b/step_100.pt",
+  "GPU_gate90791": "COMPLETED_AND_STEP100_FULL48_VALIDATED",
+  "engineering_audit_job": 90794,
+  "engineering_audit_GPU_verified": false,
+  "next_training_job": null,
+  "holdout_used_for_admission": false,
+  "official_metrics_unchanged": true,
+  "source_code_seal_unchanged": true,
+  "metric_preview": "STEP100_ADMISSION_PREVIEW.json"
+}

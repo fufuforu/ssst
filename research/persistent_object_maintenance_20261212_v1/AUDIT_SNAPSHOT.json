@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "test_pipeline.py",
+      "sha256": "b9d5236aea411f1da02f7d3494d2a5b55fe8bfdaccf337608b4c9c4aec4f50d3"
+    },
+    {
+      "path": "admission_checks.py",
+      "sha256": "1b8ac0f3a36164b88e234cbba146e592998c8de15d7fb7f8192057608ad6aab7"
+    },
+    {
+      "path": "pretrain_gpu.py",
+      "sha256": "3714bf4c9e87be4a53cc7ed45d7c0ef128627ce45fcec3bae982c6c3e4b3b470"
+    },
+    {
+      "path": "ADMISSION.sbatch",
+      "sha256": "68d86c442913602b4a53f8859607ee11ea57ae4b423d1dc2ec142a67a487038e"
+    },
+    {
+      "path": "ADMISSION_POLICY.json",
+      "sha256": "a2a5ec4aad13289912bb699e1023ea3be1cb1b0a8211b0d7c50f0d5286310302"
+    },
+    {
+      "path": "SEQUENCE_PLAN.json",
+      "sha256": "f045ca9b196fe0082ab347c1e03bd92b05b77b2eac32d94f01d1ea8a682b67e3"
+    },
+    {
+      "path": "CPU_AUDIT.json",
+      "sha256": "6f26b4adf6744e13ec21a499c7cbba6a4c3c92cd061524da0f4c726d695fb0be"
+    }
+  ]
+}

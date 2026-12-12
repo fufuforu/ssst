@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "CPU_test_cases": 6,
+  "fuzz_ID_cases": 1000,
+  "source_code_seal_sha256": "6b2e6357d18991f14b5da4a5ef19fdeba8fa7d53bb0f331b680cd877ccc6fab5",
+  "data_manifest_and_scene_disjointness": "PASS",
+  "GT_does_not_mutate_route_inputs": "PASS",
+  "admission_blocks_bad_or_missing_metrics": "PASS",
+  "GPU_long_sequences": "NOT_RUN",
+  "new_optimizer_updates": 0
+}

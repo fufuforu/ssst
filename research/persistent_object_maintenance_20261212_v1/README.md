@@ -1,0 +1,9 @@
+# P系列清理与Pipeline开训前审查
+
+主报告：PIPELINE_REVIEW_ZH.md。删除清单：CLEANUP_PLAN.json，结果：CLEANUP_RECEIPT.json。
+
+当前只完成100次训练更新，step100验证触发预先固定的保守暂缓规则；剩余训练90792与汇总90793在运行前取消，恢复点保留。90794是单4090工程检查，不更新参数、不自动恢复训练，仅使用原两个StageA场景4/8/16帧。GPU结果尚未验证。
+
+当前模型源码在父目录对应的 `research/persistent_object_semantic_commit_20261212_v4_retry1`，模型seal保持不变。新增CPU边界检查6项通过，含1000组确定性候选输入、实际数据manifest与物理场景隔离、Loss不修改路由、状态保留及预算放行规则。CPU结果不是GPU结果或效果证明。
+
+本目录的admission_checks.py、pretrain_gpu.py和ADMISSION_POLICY.json构成审查门禁模板。本次audit_only为true，阈值在读取step100分数前固定。当前不会自动提交新训练，所有负结果保留。
