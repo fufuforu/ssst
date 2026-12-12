@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "SHORT_SUMMARY.sbatch",
+      "sha256": "db6e4695b0c9daec3b1989027446bb33251163e695005f8d9af520a2c4d7082a"
+    },
+    {
+      "path": "SHORT_TRAIN.sbatch",
+      "sha256": "19c856a5e4b1013373499a2fe70a5f6fb3a7a7eab49cdec640e11f2d654e6210"
+    },
+    {
+      "path": "run_short_stage.py",
+      "sha256": "67334fad0366a68b5a0b780eabc742789d87d4624ff45df84bc544db19052118"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "/space/mawb/persistent_object_query_repair_20261211_v3",
+  "P0_source_job": 90676,
+  "files": [
+    {
+      "path": "evaluation/P0_step000_stageA_valid.json",
+      "sha256": "51e1c3bb11cd812da502adca76b4c22212961901f3b645b244b1395b7723369c"
+    },
+    {
+      "path": "evaluation/P0_step000_holdout_valid.json",
+      "sha256": "f98cbfefbd80dd2e006fd2aa29b11e78c690b9478c2426d02106d3665ebb427f"
+    },
+    {
+      "path": "evaluation/P0_step000_sequences.json",
+      "sha256": "d49c430a4ace9a91d1777cacf566e318669659cd2be747d90d4b44fc75a37391"
+    },
+    {
+      "path": "evaluation/BASELINE_COMPLETE.json",
+      "sha256": "ae25c7a09129c6fa34217b6f485381594dcc492f245896723c51ab7db46005b5"
+    },
+    {
+      "path": "evaluation/P1b_step000_stageA_valid.json",
+      "sha256": "fc8b83153b30dda4f633d3ea81941e7d85013b9f53500a16264897665f7fcdd3"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "variant": "P1b",
+  "experiment": "semantic_commit_split with bounded ID uniqueness repair",
+  "resume_step": 100,
+  "remaining_updates": 400,
+  "total_budget": 500,
+  "network_and_losses_unchanged_from_v4": true,
+  "source_checkpoint": "RESUME_PROVENANCE.json",
+  "new_gpu_gate": "REQUIRED",
+  "repair_check": "full48 StageA evaluation at saved step100 before resuming",
+  "hardware": "single4090 on3dimage-17"
+}

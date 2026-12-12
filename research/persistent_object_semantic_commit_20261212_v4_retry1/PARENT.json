@@ -1,0 +1,9 @@
+{
+  "source": "/space/mawb/persistent_object_semantic_commit_20261211_v4",
+  "failed_job": 90788,
+  "failure_step": 100,
+  "cause": "Candidates can reappear after suppression and assemble, bypassing one-pass ID competition",
+  "preserved_source_and_checkpoint": true,
+  "resume_checkpoint": "/space/mawb/persistent_object_semantic_commit_20261211_v4/checkpoints/P1b/step_100.pt",
+  "remaining_updates": 400
+}

@@ -1,0 +1,33 @@
+{
+  "GPU_gate": 90791,
+  "jobs": [
+    {
+      "stage": "P1b_resume100",
+      "job_id": 90792,
+      "afterok": [
+        90791
+      ],
+      "GPUs": 1,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    },
+    {
+      "stage": "summary",
+      "job_id": 90793,
+      "afterok": [
+        90792
+      ],
+      "GPUs": 0,
+      "state_at_acceptance": "PENDING_DEPENDENCY",
+      "node_at_acceptance": null
+    }
+  ],
+  "resume_step": 100,
+  "remaining_updates": 400,
+  "total_budget": 500,
+  "cancelled_stale_summary": 90789,
+  "CPU_tests": 30,
+  "GPU_gate_verified": false,
+  "acceptance_checks": 1,
+  "polling_stopped": true
+}

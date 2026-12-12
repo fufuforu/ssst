@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "CPU_tests": 30,
+  "deterministic_competition_cases": 200,
+  "optimizer_and_RNG_restore": "CPU_VERIFIED",
+  "GPU_gate": "NOT_RUN",
+  "validation100": "NOT_RUN",
+  "new_optimizer_updates": 400,
+  "prior_optimizer_updates_retained": 100,
+  "total_budget": 500,
+  "Loss_and_network_unchanged": true,
+  "requested_node": "3dimage-17",
+  "GPUs": 1
+}

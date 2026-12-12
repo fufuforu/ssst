@@ -1,0 +1,821 @@
+{
+  "scope": "final_scene/all_target6",
+  "variants": {
+    "P0": {
+      "stageA": {
+        "metrics": {
+          "psnr": 24.400037464168335,
+          "ssim": 0.7794994657031364,
+          "png_fixed1_psnr": 21.67147889898883,
+          "png_fixed1_ssim": 0.7621401963341567,
+          "png_original_default_psnr": 21.524676374263233,
+          "png_original_default_ssim": 0.7593520123304592,
+          "lpips": 0.30962745959146154,
+          "mIoU": 0.4600520787273501,
+          "T_mIoU": 0.3625065997306956,
+          "T_SR": 0.8773946360153256,
+          "objects": 261,
+          "frames": 288,
+          "semantic_defined_frames": 284,
+          "semantic_undefined_frames": 4
+        },
+        "identity_counts": {
+          "frames": 96,
+          "GT_visible": 419,
+          "recalled50": 208,
+          "ID_switches": 8,
+          "ID_retained": 64,
+          "ID_comparisons": 72,
+          "history_miss_recovered": 11,
+          "history_miss_opportunities": 72,
+          "unobserved_deleted": 0,
+          "wrong_associations": 4,
+          "association_comparisons": 68,
+          "NEW_TP": 124,
+          "NEW_predicted": 245,
+          "NEW_actual": 259,
+          "duplicate_query_pairs": 13219,
+          "historical_current_duplicate_pairs": 0,
+          "query_pairs": 39724,
+          "duplicate_commit_attempts": 0,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 167.7870501279831,
+          "membership_iou_count": 211,
+          "same_gt_ID_conflicts": 0,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {}
+      },
+      "holdout": {
+        "metrics": {
+          "psnr": 24.821505970425076,
+          "ssim": 0.8115678735905223,
+          "png_fixed1_psnr": 19.820067663987476,
+          "png_fixed1_ssim": 0.7837167738212479,
+          "png_original_default_psnr": 19.363946590158676,
+          "png_original_default_ssim": 0.7766027442283101,
+          "lpips": 0.29224527027044034,
+          "mIoU": 0.4720949203305185,
+          "T_mIoU": 0.4256187107479334,
+          "T_SR": 0.8846153846153846,
+          "objects": 52,
+          "frames": 72,
+          "semantic_defined_frames": 72,
+          "semantic_undefined_frames": 0
+        },
+        "identity_counts": {
+          "frames": 24,
+          "GT_visible": 90,
+          "recalled50": 56,
+          "ID_switches": 1,
+          "ID_retained": 19,
+          "ID_comparisons": 20,
+          "history_miss_recovered": 3,
+          "history_miss_opportunities": 14,
+          "unobserved_deleted": 0,
+          "wrong_associations": 0,
+          "association_comparisons": 19,
+          "NEW_TP": 32,
+          "NEW_predicted": 54,
+          "NEW_actual": 52,
+          "duplicate_query_pairs": 2081,
+          "historical_current_duplicate_pairs": 0,
+          "query_pairs": 7277,
+          "duplicate_commit_attempts": 0,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 46.658434331417084,
+          "membership_iou_count": 58,
+          "same_gt_ID_conflicts": 0,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {}
+      },
+      "sequence16_counts": {
+        "frames": 48,
+        "GT_visible": 200,
+        "recalled50": 108,
+        "ID_switches": 28,
+        "ID_retained": 57,
+        "ID_comparisons": 85,
+        "history_miss_recovered": 10,
+        "history_miss_opportunities": 68,
+        "unobserved_deleted": 0,
+        "wrong_associations": 0,
+        "association_comparisons": 57,
+        "NEW_TP": 13,
+        "NEW_predicted": 70,
+        "NEW_actual": 36,
+        "duplicate_query_pairs": 2919,
+        "historical_current_duplicate_pairs": 0,
+        "query_pairs": 14133,
+        "duplicate_commit_attempts": 0,
+        "duplicate_commits": 0,
+        "recovered_after_gap": 3,
+        "reappearance_count": 4,
+        "unobserved_retained": 0,
+        "unobserved_changed": 0,
+        "membership_iou_sum": 83.65102177858353,
+        "membership_iou_count": 108,
+        "same_gt_ID_conflicts": 0,
+        "different_gt_ID_conflicts": 0
+      }
+    },
+    "P1a": {
+      "updates_verified": 500,
+      "stageA": {
+        "metrics": {
+          "psnr": 24.414317074749206,
+          "ssim": 0.7794828505979644,
+          "png_fixed1_psnr": 21.68360039260652,
+          "png_fixed1_ssim": 0.7621657840079732,
+          "png_original_default_psnr": 21.53679784801271,
+          "png_original_default_ssim": 0.759368087268538,
+          "lpips": 0.30967203134463894,
+          "mIoU": 0.4317186020572193,
+          "T_mIoU": 0.3482793015690546,
+          "T_SR": 0.8850574712643678,
+          "objects": 261,
+          "frames": 288,
+          "semantic_defined_frames": 284,
+          "semantic_undefined_frames": 4
+        },
+        "identity_counts": {
+          "frames": 96,
+          "GT_visible": 419,
+          "recalled50": 200,
+          "ID_switches": 10,
+          "ID_retained": 61,
+          "ID_comparisons": 71,
+          "history_miss_recovered": 11,
+          "history_miss_opportunities": 76,
+          "unobserved_deleted": 0,
+          "wrong_associations": 2,
+          "association_comparisons": 63,
+          "NEW_TP": 117,
+          "NEW_predicted": 253,
+          "NEW_actual": 259,
+          "duplicate_query_pairs": 14587,
+          "historical_current_duplicate_pairs": 702,
+          "query_pairs": 45461,
+          "duplicate_commit_attempts": 3,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 160.11912029981613,
+          "membership_iou_count": 200,
+          "same_gt_ID_conflicts": 4167,
+          "different_gt_ID_conflicts": 6
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 419,
+            "recalled50": 229,
+            "candidates": 2502
+          },
+          "after_mask_nms": {
+            "GT_visible": 419,
+            "recalled50": 225,
+            "candidates": 841
+          },
+          "after_id_competition": {
+            "GT_visible": 419,
+            "recalled50": 225,
+            "candidates": 838
+          },
+          "committed": {
+            "GT_visible": 419,
+            "recalled50": 200,
+            "candidates": 348
+          }
+        }
+      },
+      "holdout": {
+        "metrics": {
+          "psnr": 24.873006025950115,
+          "ssim": 0.8120632419983546,
+          "png_fixed1_psnr": 19.92971427573098,
+          "png_fixed1_ssim": 0.7847847425275378,
+          "png_original_default_psnr": 19.473593201902176,
+          "png_original_default_ssim": 0.7777061876323488,
+          "lpips": 0.291843452801307,
+          "mIoU": 0.4874609340389174,
+          "T_mIoU": 0.39051613740860286,
+          "T_SR": 0.9230769230769231,
+          "objects": 52,
+          "frames": 72,
+          "semantic_defined_frames": 72,
+          "semantic_undefined_frames": 0
+        },
+        "identity_counts": {
+          "frames": 24,
+          "GT_visible": 90,
+          "recalled50": 53,
+          "ID_switches": 0,
+          "ID_retained": 19,
+          "ID_comparisons": 19,
+          "history_miss_recovered": 4,
+          "history_miss_opportunities": 15,
+          "unobserved_deleted": 0,
+          "wrong_associations": 0,
+          "association_comparisons": 19,
+          "NEW_TP": 30,
+          "NEW_predicted": 50,
+          "NEW_actual": 52,
+          "duplicate_query_pairs": 2459,
+          "historical_current_duplicate_pairs": 223,
+          "query_pairs": 8357,
+          "duplicate_commit_attempts": 1,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 43.11918485164642,
+          "membership_iou_count": 53,
+          "same_gt_ID_conflicts": 680,
+          "different_gt_ID_conflicts": 9
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 90,
+            "recalled50": 59,
+            "candidates": 599
+          },
+          "after_mask_nms": {
+            "GT_visible": 90,
+            "recalled50": 59,
+            "candidates": 170
+          },
+          "after_id_competition": {
+            "GT_visible": 90,
+            "recalled50": 59,
+            "candidates": 169
+          },
+          "committed": {
+            "GT_visible": 90,
+            "recalled50": 53,
+            "candidates": 76
+          }
+        }
+      },
+      "sequence16_counts": {
+        "frames": 48,
+        "GT_visible": 200,
+        "recalled50": 104,
+        "ID_switches": 23,
+        "ID_retained": 60,
+        "ID_comparisons": 83,
+        "history_miss_recovered": 12,
+        "history_miss_opportunities": 71,
+        "unobserved_deleted": 0,
+        "wrong_associations": 7,
+        "association_comparisons": 62,
+        "NEW_TP": 11,
+        "NEW_predicted": 57,
+        "NEW_actual": 36,
+        "duplicate_query_pairs": 5397,
+        "historical_current_duplicate_pairs": 1066,
+        "query_pairs": 23627,
+        "duplicate_commit_attempts": 0,
+        "duplicate_commits": 0,
+        "recovered_after_gap": 3,
+        "reappearance_count": 4,
+        "unobserved_retained": 208,
+        "unobserved_changed": 0,
+        "membership_iou_sum": 81.1591444015503,
+        "membership_iou_count": 104,
+        "same_gt_ID_conflicts": 1126,
+        "different_gt_ID_conflicts": 0
+      },
+      "GPU_gate_verified": true
+    },
+    "P1b": {
+      "updates_verified": 500,
+      "stageA": {
+        "metrics": {
+          "psnr": 24.410636067390442,
+          "ssim": 0.7794776193590628,
+          "png_fixed1_psnr": 21.672900666793186,
+          "png_fixed1_ssim": 0.7621519144417511,
+          "png_original_default_psnr": 21.52609810233116,
+          "png_original_default_ssim": 0.7593528587991992,
+          "lpips": 0.30967034332247245,
+          "mIoU": 0.44062111819510635,
+          "T_mIoU": 0.34437667555387347,
+          "T_SR": 0.8888888888888888,
+          "objects": 261,
+          "frames": 288,
+          "semantic_defined_frames": 284,
+          "semantic_undefined_frames": 4
+        },
+        "identity_counts": {
+          "frames": 96,
+          "GT_visible": 419,
+          "recalled50": 200,
+          "ID_switches": 5,
+          "ID_retained": 64,
+          "ID_comparisons": 69,
+          "history_miss_recovered": 15,
+          "history_miss_opportunities": 79,
+          "unobserved_deleted": 0,
+          "wrong_associations": 2,
+          "association_comparisons": 67,
+          "NEW_TP": 115,
+          "NEW_predicted": 233,
+          "NEW_actual": 259,
+          "duplicate_query_pairs": 13351,
+          "historical_current_duplicate_pairs": 680,
+          "query_pairs": 36660,
+          "duplicate_commit_attempts": 1,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 162.05966675281525,
+          "membership_iou_count": 201,
+          "same_gt_ID_conflicts": 4204,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 419,
+            "recalled50": 218,
+            "candidates": 1006
+          },
+          "after_mask_nms": {
+            "GT_visible": 419,
+            "recalled50": 218,
+            "candidates": 657
+          },
+          "after_id_competition": {
+            "GT_visible": 419,
+            "recalled50": 218,
+            "candidates": 656
+          },
+          "committed": {
+            "GT_visible": 419,
+            "recalled50": 200,
+            "candidates": 334
+          }
+        }
+      },
+      "holdout": {
+        "metrics": {
+          "psnr": 24.872211747699314,
+          "ssim": 0.8119548542631997,
+          "png_fixed1_psnr": 19.926562852329678,
+          "png_fixed1_ssim": 0.7846721849507756,
+          "png_original_default_psnr": 19.470441778500874,
+          "png_original_default_ssim": 0.7775782686140802,
+          "lpips": 0.2919644661661651,
+          "mIoU": 0.4679682862799004,
+          "T_mIoU": 0.40748355897589167,
+          "T_SR": 0.8846153846153846,
+          "objects": 52,
+          "frames": 72,
+          "semantic_defined_frames": 72,
+          "semantic_undefined_frames": 0
+        },
+        "identity_counts": {
+          "frames": 24,
+          "GT_visible": 90,
+          "recalled50": 53,
+          "ID_switches": 0,
+          "ID_retained": 17,
+          "ID_comparisons": 17,
+          "history_miss_recovered": 5,
+          "history_miss_opportunities": 15,
+          "unobserved_deleted": 0,
+          "wrong_associations": 0,
+          "association_comparisons": 17,
+          "NEW_TP": 31,
+          "NEW_predicted": 51,
+          "NEW_actual": 52,
+          "duplicate_query_pairs": 2205,
+          "historical_current_duplicate_pairs": 225,
+          "query_pairs": 6765,
+          "duplicate_commit_attempts": 0,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 44.7809271812439,
+          "membership_iou_count": 54,
+          "same_gt_ID_conflicts": 592,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 90,
+            "recalled50": 58,
+            "candidates": 223
+          },
+          "after_mask_nms": {
+            "GT_visible": 90,
+            "recalled50": 58,
+            "candidates": 142
+          },
+          "after_id_competition": {
+            "GT_visible": 90,
+            "recalled50": 58,
+            "candidates": 142
+          },
+          "committed": {
+            "GT_visible": 90,
+            "recalled50": 53,
+            "candidates": 75
+          }
+        }
+      },
+      "sequence16_counts": {
+        "frames": 48,
+        "GT_visible": 200,
+        "recalled50": 104,
+        "ID_switches": 28,
+        "ID_retained": 55,
+        "ID_comparisons": 83,
+        "history_miss_recovered": 11,
+        "history_miss_opportunities": 71,
+        "unobserved_deleted": 0,
+        "wrong_associations": 7,
+        "association_comparisons": 57,
+        "NEW_TP": 11,
+        "NEW_predicted": 62,
+        "NEW_actual": 36,
+        "duplicate_query_pairs": 5409,
+        "historical_current_duplicate_pairs": 1198,
+        "query_pairs": 20491,
+        "duplicate_commit_attempts": 0,
+        "duplicate_commits": 0,
+        "recovered_after_gap": 3,
+        "reappearance_count": 4,
+        "unobserved_retained": 260,
+        "unobserved_changed": 0,
+        "membership_iou_sum": 80.87876272201538,
+        "membership_iou_count": 104,
+        "same_gt_ID_conflicts": 1493,
+        "different_gt_ID_conflicts": 15
+      },
+      "GPU_gate_verified": true
+    },
+    "P2a": {
+      "updates_verified": 500,
+      "stageA": {
+        "metrics": {
+          "psnr": 24.415860305229824,
+          "ssim": 0.7795537134839429,
+          "png_fixed1_psnr": 21.68426650431421,
+          "png_fixed1_ssim": 0.7622551223677065,
+          "png_original_default_psnr": 21.53746395309766,
+          "png_original_default_ssim": 0.7594602963783674,
+          "lpips": 0.30970911159076625,
+          "mIoU": 0.4293343463650236,
+          "T_mIoU": 0.347583966518281,
+          "T_SR": 0.896551724137931,
+          "objects": 261,
+          "frames": 288,
+          "semantic_defined_frames": 284,
+          "semantic_undefined_frames": 4
+        },
+        "identity_counts": {
+          "frames": 96,
+          "GT_visible": 419,
+          "recalled50": 196,
+          "ID_switches": 7,
+          "ID_retained": 62,
+          "ID_comparisons": 69,
+          "history_miss_recovered": 11,
+          "history_miss_opportunities": 78,
+          "unobserved_deleted": 0,
+          "wrong_associations": 1,
+          "association_comparisons": 63,
+          "NEW_TP": 115,
+          "NEW_predicted": 245,
+          "NEW_actual": 259,
+          "duplicate_query_pairs": 14485,
+          "historical_current_duplicate_pairs": 698,
+          "query_pairs": 45146,
+          "duplicate_commit_attempts": 2,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 157.2629233598709,
+          "membership_iou_count": 196,
+          "same_gt_ID_conflicts": 4366,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 419,
+            "recalled50": 228,
+            "candidates": 2504
+          },
+          "after_mask_nms": {
+            "GT_visible": 419,
+            "recalled50": 223,
+            "candidates": 841
+          },
+          "after_id_competition": {
+            "GT_visible": 419,
+            "recalled50": 223,
+            "candidates": 839
+          },
+          "committed": {
+            "GT_visible": 419,
+            "recalled50": 196,
+            "candidates": 341
+          }
+        }
+      },
+      "holdout": {
+        "metrics": {
+          "psnr": 24.877601650026108,
+          "ssim": 0.8119885474443436,
+          "png_fixed1_psnr": 19.894828432136112,
+          "png_fixed1_ssim": 0.7843654130895933,
+          "png_original_default_psnr": 19.43870735830731,
+          "png_original_default_ssim": 0.7772944735156165,
+          "lpips": 0.29197715781629086,
+          "mIoU": 0.4695555396957739,
+          "T_mIoU": 0.38050304855419437,
+          "T_SR": 0.8653846153846154,
+          "objects": 52,
+          "frames": 72,
+          "semantic_defined_frames": 72,
+          "semantic_undefined_frames": 0
+        },
+        "identity_counts": {
+          "frames": 24,
+          "GT_visible": 90,
+          "recalled50": 52,
+          "ID_switches": 0,
+          "ID_retained": 19,
+          "ID_comparisons": 19,
+          "history_miss_recovered": 4,
+          "history_miss_opportunities": 15,
+          "unobserved_deleted": 0,
+          "wrong_associations": 0,
+          "association_comparisons": 19,
+          "NEW_TP": 29,
+          "NEW_predicted": 50,
+          "NEW_actual": 52,
+          "duplicate_query_pairs": 2455,
+          "historical_current_duplicate_pairs": 226,
+          "query_pairs": 8359,
+          "duplicate_commit_attempts": 1,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 42.24917459487915,
+          "membership_iou_count": 52,
+          "same_gt_ID_conflicts": 685,
+          "different_gt_ID_conflicts": 6
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 90,
+            "recalled50": 60,
+            "candidates": 600
+          },
+          "after_mask_nms": {
+            "GT_visible": 90,
+            "recalled50": 60,
+            "candidates": 171
+          },
+          "after_id_competition": {
+            "GT_visible": 90,
+            "recalled50": 60,
+            "candidates": 170
+          },
+          "committed": {
+            "GT_visible": 90,
+            "recalled50": 52,
+            "candidates": 75
+          }
+        }
+      },
+      "sequence16_counts": {
+        "frames": 48,
+        "GT_visible": 200,
+        "recalled50": 106,
+        "ID_switches": 20,
+        "ID_retained": 65,
+        "ID_comparisons": 85,
+        "history_miss_recovered": 10,
+        "history_miss_opportunities": 69,
+        "unobserved_deleted": 0,
+        "wrong_associations": 6,
+        "association_comparisons": 66,
+        "NEW_TP": 11,
+        "NEW_predicted": 58,
+        "NEW_actual": 36,
+        "duplicate_query_pairs": 5043,
+        "historical_current_duplicate_pairs": 1022,
+        "query_pairs": 23421,
+        "duplicate_commit_attempts": 0,
+        "duplicate_commits": 0,
+        "recovered_after_gap": 3,
+        "reappearance_count": 4,
+        "unobserved_retained": 208,
+        "unobserved_changed": 0,
+        "membership_iou_sum": 82.80997407436371,
+        "membership_iou_count": 106,
+        "same_gt_ID_conflicts": 1205,
+        "different_gt_ID_conflicts": 0
+      },
+      "GPU_gate_verified": true
+    },
+    "P2b": {
+      "updates_verified": 500,
+      "stageA": {
+        "metrics": {
+          "psnr": 24.420562479231094,
+          "ssim": 0.7796289080546962,
+          "png_fixed1_psnr": 21.67716494533751,
+          "png_fixed1_ssim": 0.762264975036184,
+          "png_original_default_psnr": 21.530362394120957,
+          "png_original_default_ssim": 0.7594698657178216,
+          "lpips": 0.3093750278155009,
+          "mIoU": 0.4487807337596819,
+          "T_mIoU": 0.35237283809090103,
+          "T_SR": 0.8773946360153256,
+          "objects": 261,
+          "frames": 288,
+          "semantic_defined_frames": 284,
+          "semantic_undefined_frames": 4
+        },
+        "identity_counts": {
+          "frames": 96,
+          "GT_visible": 419,
+          "recalled50": 202,
+          "ID_switches": 4,
+          "ID_retained": 66,
+          "ID_comparisons": 70,
+          "history_miss_recovered": 15,
+          "history_miss_opportunities": 78,
+          "unobserved_deleted": 0,
+          "wrong_associations": 3,
+          "association_comparisons": 69,
+          "NEW_TP": 116,
+          "NEW_predicted": 226,
+          "NEW_actual": 259,
+          "duplicate_query_pairs": 12765,
+          "historical_current_duplicate_pairs": 688,
+          "query_pairs": 34529,
+          "duplicate_commit_attempts": 1,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 164.08373081684113,
+          "membership_iou_count": 204,
+          "same_gt_ID_conflicts": 4119,
+          "different_gt_ID_conflicts": 0
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 419,
+            "recalled50": 220,
+            "candidates": 1010
+          },
+          "after_mask_nms": {
+            "GT_visible": 419,
+            "recalled50": 220,
+            "candidates": 624
+          },
+          "after_id_competition": {
+            "GT_visible": 419,
+            "recalled50": 220,
+            "candidates": 623
+          },
+          "committed": {
+            "GT_visible": 419,
+            "recalled50": 202,
+            "candidates": 337
+          }
+        }
+      },
+      "holdout": {
+        "metrics": {
+          "psnr": 24.87062414487203,
+          "ssim": 0.8119412163893381,
+          "png_fixed1_psnr": 19.926568693584866,
+          "png_fixed1_ssim": 0.7846315329273542,
+          "png_original_default_psnr": 19.47044761975606,
+          "png_original_default_ssim": 0.7775367349386215,
+          "lpips": 0.29197130911052227,
+          "mIoU": 0.4711469984655889,
+          "T_mIoU": 0.4115500768790333,
+          "T_SR": 0.8653846153846154,
+          "objects": 52,
+          "frames": 72,
+          "semantic_defined_frames": 72,
+          "semantic_undefined_frames": 0
+        },
+        "identity_counts": {
+          "frames": 24,
+          "GT_visible": 90,
+          "recalled50": 53,
+          "ID_switches": 0,
+          "ID_retained": 19,
+          "ID_comparisons": 19,
+          "history_miss_recovered": 3,
+          "history_miss_opportunities": 14,
+          "unobserved_deleted": 0,
+          "wrong_associations": 0,
+          "association_comparisons": 19,
+          "NEW_TP": 31,
+          "NEW_predicted": 51,
+          "NEW_actual": 52,
+          "duplicate_query_pairs": 2136,
+          "historical_current_duplicate_pairs": 205,
+          "query_pairs": 6240,
+          "duplicate_commit_attempts": 0,
+          "duplicate_commits": 0,
+          "recovered_after_gap": 0,
+          "reappearance_count": 0,
+          "unobserved_retained": 0,
+          "unobserved_changed": 0,
+          "membership_iou_sum": 44.23794037103653,
+          "membership_iou_count": 54,
+          "same_gt_ID_conflicts": 578,
+          "different_gt_ID_conflicts": 4
+        },
+        "filter_stages": {
+          "readout_candidates": {
+            "GT_visible": 90,
+            "recalled50": 57,
+            "candidates": 223
+          },
+          "after_mask_nms": {
+            "GT_visible": 90,
+            "recalled50": 57,
+            "candidates": 125
+          },
+          "after_id_competition": {
+            "GT_visible": 90,
+            "recalled50": 57,
+            "candidates": 125
+          },
+          "committed": {
+            "GT_visible": 90,
+            "recalled50": 53,
+            "candidates": 74
+          }
+        }
+      },
+      "sequence16_counts": {
+        "frames": 48,
+        "GT_visible": 200,
+        "recalled50": 105,
+        "ID_switches": 30,
+        "ID_retained": 54,
+        "ID_comparisons": 84,
+        "history_miss_recovered": 12,
+        "history_miss_opportunities": 71,
+        "unobserved_deleted": 0,
+        "wrong_associations": 3,
+        "association_comparisons": 55,
+        "NEW_TP": 11,
+        "NEW_predicted": 64,
+        "NEW_actual": 36,
+        "duplicate_query_pairs": 4602,
+        "historical_current_duplicate_pairs": 1256,
+        "query_pairs": 19582,
+        "duplicate_commit_attempts": 1,
+        "duplicate_commits": 0,
+        "recovered_after_gap": 3,
+        "reappearance_count": 4,
+        "unobserved_retained": 280,
+        "unobserved_changed": 0,
+        "membership_iou_sum": 81.49966561794281,
+        "membership_iou_count": 105,
+        "same_gt_ID_conflicts": 1061,
+        "different_gt_ID_conflicts": 0
+      },
+      "GPU_gate_verified": true
+    }
+  },
+  "source_seal_verified": true,
+  "GPU_gate_job": 90746,
+  "summary_job": 90751,
+  "all_jobs_completed": true,
+  "interpretation": "All GPU gates and 500-step runs completed. b variants recover versus previous implementation, but no variant beats P0 T-mIoU on either split. StageA metrics decrease from step0 for all variants. Correct 3D prior has no consistent robust gain over off/shuffle. No further training submitted."
+}

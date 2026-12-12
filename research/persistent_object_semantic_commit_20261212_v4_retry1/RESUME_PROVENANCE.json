@@ -1,0 +1,15 @@
+{
+  "status": "CPU_RESTORE_VERIFIED",
+  "checkpoint": "/space/mawb/persistent_object_semantic_commit_20261211_v4/checkpoints/P1b/step_100.pt",
+  "checkpoint_sha256": "2e2d42722fcf87a3cb803cf2967906398a8521eda3af1745068e2c57b9976287",
+  "resume_step": 100,
+  "remaining_updates": 400,
+  "total_budget": 500,
+  "optimizer_steps_min": 100,
+  "optimizer_steps_max": 100,
+  "RNG_states_present": true,
+  "initial_100_update_log_preserved": true,
+  "frozen_sha256": "f487a8b6238381fdd30f125cfd54c26d4a37ab6e0a3fdba5d28b114cfb2b778e",
+  "old_failure_job": 90788,
+  "new_training_hardware": "single4090 on3dimage-17; cross-GPU bitwise identity not claimed"
+}
